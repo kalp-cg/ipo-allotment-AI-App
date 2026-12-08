@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T20:03:14Z",
+  "generated_at": "2026-12-08T22:03:24Z",
   "items": {
     "airpro_technology": {
       "tried_on": "2026-12-08",
@@ -2573,15 +2573,304 @@
       ]
     },
     "sahajanand_medical_technologies": {
+      "tried_on": "2026-12-08",
+      "prospectus": {
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791785603861.pdf",
+        "kind": "rhp",
+        "page": "https://www.sebi.gov.in/filings/public-issues/oct-2026/sahajanand-medical-technologies-limited-rhp_105149.html",
+        "facts": {
+          "peer_pe": {
+            "high": 51.4,
+            "low": 36.35,
+            "average": 43.87,
+            "page": 140
+          },
+          "promoter_cost": {
+            "average": 53.81,
+            "page": 122
+          }
+        },
+        "facts_v": 2
+      },
       "lockin": {
         "half": "2026-11-19",
         "rest": "2027-01-18"
+      },
+      "checks": [
+        {
+          "id": "ofs",
+          "tone": "watch",
+          "text": "100% of the ₹475 Cr issue is an offer for sale: that money goes to existing shareholders, not into the company."
+        },
+        {
+          "id": "revenue",
+          "tone": "strong",
+          "text": "Income grew about 16% a year (FY24 to FY26: ₹909 Cr to ₹1,219 Cr)."
+        },
+        {
+          "id": "loss",
+          "tone": "watch",
+          "text": "Loss-making in FY24."
+        },
+        {
+          "id": "debt",
+          "tone": "info",
+          "text": "Debt/equity 0.44."
+        },
+        {
+          "id": "pe",
+          "tone": "watch",
+          "text": "Priced at 57.9 times earnings after the issue (P/E), 50.6 before it: above every listed rival named in the RHP (listed rivals named in the RHP trade at 43.9 on average (36.4 to 51.4, p. 140))."
+        },
+        {
+          "id": "promoter",
+          "tone": "watch",
+          "text": "Promoters keep only 36.2% after the IPO (from 40.8%)."
+        },
+        {
+          "id": "promoter_cost",
+          "tone": "info",
+          "text": "Promoters paid ₹53.81 a share on average (bonus shares included, p. 122); the issue price is ₹344, 6.4 times that."
+        }
+      ],
+      "ai": {
+        "en": {
+          "bottom_line": "The main attraction is 16% annual income growth (FY24‑FY26). The main worry is that 100% of the ₹475 million issue is an offer for sale, so no fresh capital reaches the company.",
+          "summary": "The issue size is ₹475 million, fully an offer for sale. The price band is up to ₹344 per share.",
+          "business": "Sahajanand Medical Technologies makes Class III and Class C/D cardiovascular devices, including drug‑eluting stents and aortic valve systems. It sells mainly to hospitals and interventional cardiologists.",
+          "strengths": [
+            "Income grew about 16% a year (FY24 to FY26: ₹909 Cr to ₹1,219 Cr) – shows consistent top‑line expansion.",
+            "PE before issue is 50.6× and after issue 57.9× – indicates market expects strong future earnings.",
+            "Promoter holding remains above 30% (36.2% post‑IPO) – provides continued alignment with shareholders."
+          ],
+          "risks": [
+            "100% of the ₹475 million issue is an offer for sale, so proceeds go to existing shareholders, not to fund growth.",
+            "Loss‑making in FY24 – profit after tax was negative (‑₹7.35 Cr) indicating recent earnings volatility.",
+            "Promoter holding fell from 40.8% to 36.2% – may signal reduced promoter confidence.",
+            "Debt/equity ratio of 0.44 – moderate borrowing that could limit financial flexibility."
+          ],
+          "beginner_note": "",
+          "hidden_points": [
+            "Regulatory approvals are required in each market and delays can affect product launches (p. 25).",
+            "The company holds multiple CE certificates for its devices under EU MDR and MDD (p. 26)."
+          ],
+          "moat": [
+            "The company holds CE certification for a biodegradable polymer drug‑eluting stent, a first globally (p. 25).",
+            "It possesses a portfolio of CE‑certified cardiovascular devices, including aortic valves and occluders (p. 26)."
+          ],
+          "long_term_positives": [
+            "Consistent 16% annual income growth suggests a growing market for its cardiovascular devices.",
+            "Extensive CE certifications enable sales in Europe and other regulated markets."
+          ],
+          "long_term_concerns": [
+            "Recent loss in FY24 indicates earnings can be volatile.",
+            "High post‑issue P/E (57.9×) may reflect an overvaluation relative to peers."
+          ],
+          "study": {
+            "product": "Cardiovascular devices such as drug‑eluting stents, aortic valve delivery systems and occluder devices sold to hospitals and interventional cardiologists.",
+            "demand": "The prospectus cites an industry research report on cardiovascular devices, implying market demand (p. 25).",
+            "future_growth": "The company plans to expand its product portfolio and obtain further regulatory approvals, while the cardiovascular device market is expected to grow (p. 25).",
+            "promoters": "Founders led by Mr. Dhirajlal Kotadia; promoter holding reduced from 40.8% to 36.2% post‑IPO; no specific court or tax cases mentioned."
+          }
+        },
+        "hi": {
+          "bottom_line": "मुख्य आकर्षण है 16% वार्षिक आय वृद्धि (FY24‑FY26). मुख्य चिंता है कि ₹475 मिलियन का 100% ऑफर फॉर सेल है, इसलिए नई पूँजी कंपनी तक नहीं पहुँचती.",
+          "summary": "इश्यू साइज ₹475 मिलियन है, पूरी तरह ऑफर फॉर सेल. प्राइस बैंड अधिकतम ₹344 प्रति शेयर.",
+          "business": "सहजानंद मेडिकल टेक्नोलॉजीज वर्ग III और वर्ग C/D हृदय‑वास्कुलर डिवाइस बनाती है, जैसे ड्रग‑एलिंग स्टेंट और एओर्टिक वाल्व सिस्टम. मुख्य ग्राहक अस्पताल और इंटरवेंशनल कार्डियोलॉजिस्ट हैं.",
+          "strengths": [
+            "आय FY24‑FY26 में लगभग 16% वार्षिक बढ़ी (₹909 Cr से ₹1,219 Cr) – निरंतर टॉप‑लाइन विस्तार.",
+            "इश्यू से पहले P/E 50.6× और बाद में 57.9× – भविष्य की कमाई की उम्मीद दर्शाता है.",
+            "प्रोमोटर की हिस्सेदारी 30% से ऊपर बनी (इश्यू के बाद 36.2%) – शेयरधारकों के साथ संरेखण."
+          ],
+          "risks": [
+            "₹475 मिलियन का 100% ऑफर फॉर सेल है, इसलिए धन कंपनी को नहीं मिलता.",
+            "FY24 में नुकसान (PAT ‑₹7.35 Cr) – कमाई में अस्थिरता का संकेत.",
+            "प्रोमोटर की हिस्सेदारी 40.8% से घटकर 36.2% हुई – प्रोमोटर भरोसे में कमी का संकेत.",
+            "ऋण‑इक्विटी अनुपात 0.44 है – मध्यम उधारी, वित्तीय लचीलापन सीमित कर सकती है."
+          ],
+          "beginner_note": "",
+          "hidden_points": [
+            "विभिन्न देशों में नियामक अनुमोदन आवश्यक हैं और देरी से उत्पाद लॉन्च पर असर पड़ सकता है (p. 25).",
+            "कंपनी के पास EU MDR और MDD के तहत कई CE प्रमाणपत्र हैं (p. 26)."
+          ],
+          "moat": [
+            "बायोडिग्रेडेबल पॉलिमर ड्रग‑एलिंग स्टेंट के लिए कंपनी को वैश्विक प्रथम CE प्रमाणपत्र मिला है (p. 25).",
+            "कंपनी के पास CE‑प्रमाणित हृदय‑वास्कुलर डिवाइस का पोर्टफोलियो है, जिसमें एओर्टिक वाल्व और ओक्लूडर शामिल हैं (p. 26)."
+          ],
+          "long_term_positives": [
+            "लगातार 16% वार्षिक आय वृद्धि हृदय‑वास्कुलर डिवाइस बाजार के विस्तार को दर्शाती है.",
+            "विस्तृत CE प्रमाणपत्र यूरोप और अन्य नियमन वाले बाजारों में बिक्री को सक्षम बनाते हैं."
+          ],
+          "long_term_concerns": [
+            "FY24 में नुकसान कमाई की अस्थिरता दर्शाता है.",
+            "इश्यू के बाद उच्च P/E (57.9×) सहकर्मियों की तुलना में अधिक मूल्यांकन का संकेत दे सकता है."
+          ],
+          "study": {
+            "product": "हृदय‑वास्कुलर डिवाइस जैसे ड्रग‑एलिंग स्टेंट, एओर्टिक वाल्व डिलीवरी सिस्टम और ओक्लूडर, मुख्य ग्राहक अस्पताल और इंटरवेंशनल कार्डियोलॉजिस्ट.",
+            "demand": "प्रॉस्पेक्टस में हृदय‑वास्कुलर डिवाइस बाजार पर एक उद्योग रिपोर्ट का उल्लेख है, जो मांग को दर्शाता है (p. 25).",
+            "future_growth": "कंपनी अपने उत्पाद पोर्टफोलियो का विस्तार और अतिरिक्त नियामक अनुमोदन प्राप्त करने की योजना बताती है, जबकि हृदय‑वास्कुलर डिवाइस बाजार का विस्तार अपेक्षित है (p. 25).",
+            "promoters": "स्थापना के संस्थापक श्री धीरज लाल कोटाडिया; प्रोमोटर की हिस्सेदारी इश्यू से पहले 40.8% और बाद में 36.2% रही; कोई विशेष कोर्ट या टैक्स केस उल्लेख नहीं."
+          }
+        },
+        "gu": {
+          "bottom_line": "મુખ્ય આકર્ષણ છે 16% વાર્ષિક આવક વૃદ્ધિ (FY24‑FY26). મુખ્ય ચિંતા છે કે ₹475 મિલિયનનું 100% ઓફર ફોર સેલ છે, એટલે નવી મૂડી કંપની સુધી નથી પહોંચતી.",
+          "summary": "ઇશ્યુ સાઇઝ ₹475 મિલિયન છે, સંપૂર્ણ ઓફર ફોર સેલ. પ્રાઇસ બૅન્ડ મહત્તમ ₹344 પ્રતિ શેર.",
+          "business": "સહજાનંદ મેડિકલ ટેકનોલોજીસ વર્ગ III અને વર્ગ C/D કાર્ડિયોલોજીકલ ઉપકરણો બનાવે છે, જેમ કે ડ્રગ‑એલિંગ સ્ટેન્ટ અને એઓર્ટિક વાલ્વ સિસ્ટમ. મુખ્ય ગ્રાહકો હોસ્પિટલ અને ઇન્ટરવેન્શનલ કાર્ડિયોલોજિસ્ટ છે.",
+          "strengths": [
+            "આવક FY24‑FY26માં લગભગ 16% વાર્ષિક વધેલી (₹909 Cr થી ₹1,219 Cr) – સતત ટોપ‑લાઇન વિસ્તરણ.",
+            "ઇશ્યુ પહેલાં P/E 50.6× અને પછી 57.9× – ભવિષ્યની કમાણીની અપેક્ષા દર્શાવે છે.",
+            "પ્રોમોટર હોલ્ડિંગ 30%થી ઉપર છે (ઇશ્યુ પછી 36.2%) – શેરહોલ્ડર્સ સાથે સંલગ્નતા."
+          ],
+          "risks": [
+            "₹475 મિલિયનનું 100% ઓફર ફોર સેલ છે, એટલે કંપનીને નવું મૂડી મળતું નથી.",
+            "FY24માં નુકસાન (PAT ‑₹7.35 Cr) – કમાણીમાં અસ્થિરતા.",
+            "પ્રોમોટર હોલ્ડિંગ 40.8%થી ઘટીને 36.2% થઈ ગઈ – પ્રોમોટર વિશ્વાસમાં ઘટાડો.",
+            "ડેટ/ઇક્વિટી રેશિયો 0.44 – મધ્યમ ઉધાર, નાણાકીય લવચીકતા મર્યાદિત કરી શકે."
+          ],
+          "beginner_note": "",
+          "hidden_points": [
+            "વિવિધ દેશોમાં નિયમનકારી મંજૂરી જરૂરી છે અને વિલંબ ઉત્પાદન લોન્ચને અસર કરી શકે છે (p. 25).",
+            "કંપની પાસે EU MDR અને MDD હેઠળ અનેક CE પ્રમાણપત્રો છે (p. 26)."
+          ],
+          "moat": [
+            "બાયોડિગ્રેડેબલ પોલિમર ડ્રગ‑એલિંગ સ્ટેન્ટ માટે વૈશ્વિક પ્રથમ CE પ્રમાણપત્ર કંપનીને મળ્યું છે (p. 25).",
+            "કંપની પાસે CE‑પ્રમાણિત કાર્ડિયોલોજીકલ ઉપકરણોનું પોર્ટફોલિયો છે, જેમ કે એઓર્ટિક વાલ્વ અને ઓક્લુડર્સ (p. 26)."
+          ],
+          "long_term_positives": [
+            "સતત 16% વાર્ષિક આવક વૃદ્ધિ કાર્ડિયોલોજીકલ ઉપકરણ બજારના વિસ્તરણને દર્શાવે છે.",
+            "વિસ્તૃત CE પ્રમાણપત્રો યુરોપ અને અન્ય નિયમિત બજારોમાં વેચાણને સક્ષમ કરે છે."
+          ],
+          "long_term_concerns": [
+            "FY24માં નુકસાન કમાણીની અસ્થિરતા દર્શાવે છે.",
+            "ઇશ્યુ પછીનું ઊંચું P/E (57.9×) સમકક્ષો કરતા વધુ મૂલ્યાંકન સૂચવી શકે છે."
+          ],
+          "study": {
+            "product": "કાર્ડિયોલોજીકલ ઉપકરણો જેમ કે ડ્રગ‑એલિંગ સ્ટેન્ટ, એઓર્ટિક વાલ્વ ડિલિવરી સિસ્ટમ અને ઓક્લુડર્સ, મુખ્ય ગ્રાહકો હોસ્પિટલ અને ઇન્ટરવેન્શનલ કાર્ડિયોલોજિસ્ટ.",
+            "demand": "પ્રોસ્પેક્ટસમાં કાર્ડિયોલોજીકલ ડિવાઇસ માર્કેટ પર એક ઇન્ડસ્ટ્રી રિપોર્ટનો ઉલ્લેખ છે, જે માંગ દર્શાવે છે (p. 25).",
+            "future_growth": "કંપની તેના પ્રોડક્ટ પોર્ટફોલિયોને વિસ્તૃત કરવા અને વધુ નિયમનકારી મંજૂરી મેળવવાની યોજના કરે છે, જ્યારે કાર્ડિયોલોજીકલ ડિવાઇસ માર્કેટનું વિસ્તરણ અપેક્ષિત છે (p. 25).",
+            "promoters": "સ્થાપક શ્રી ધીરજલ કોટાડિયા; પ્રોમોટર હોલ્ડિંગ ઇશ્યુ પહેલાં 40.8% અને પછી 36.2% હતી; કોઈ ખાસ કોર્ટ અથવા ટેક્સ કેસનો ઉલ્લેખ નથી."
+          }
+        },
+        "model": "openai/gpt-oss-120b",
+        "generated_at": "2026-12-08T22:03:24Z",
+        "facts_hash": "e5593b12e3a9e7bb"
       }
     },
     "bonfiglioli_transmissions": {
+      "tried_on": "2026-12-08",
+      "prospectus": {},
       "lockin": {
         "half": "2026-11-19",
         "rest": "2027-01-18"
+      },
+      "checks": [
+        {
+          "id": "ofs",
+          "tone": "watch",
+          "text": "100% of the ₹2,534 Cr issue is an offer for sale: that money goes to existing shareholders, not into the company."
+        },
+        {
+          "id": "pe",
+          "tone": "info",
+          "text": "Priced at 37.1 times earnings after the issue (P/E), 46.3 before it. Compare with listed companies in the same business."
+        },
+        {
+          "id": "promoter",
+          "tone": "info",
+          "text": "Promoters go from 100.0% to 77.0% after the IPO."
+        }
+      ],
+      "ai": {
+        "en": {
+          "bottom_line": "The main attraction is the growth in profit after tax from ₹148.49 Cr on 31 Dec 2023 to ₹237.87 Cr on 31 Dec 2025. The main worry is that 100% of the ₹2533.66 Cr issue is an offer for sale, meaning none of the money goes to the company.",
+          "summary": "The public offer has a total issue size of ₹2533.66 Cr at an upper price band of ₹586.0 per share. The entire ₹2533.66 Cr is an offer for sale by existing shareholders, with no fresh issue.",
+          "business": "Bonfiglioli Transmissions manufactures mechanical and electro-mechanical power transmission products, including gearboxes, gear motors, and electric drives. It operates across three segments: Industry and Automation Solutions, Off-Highway Mobility, and Wind Industry. The company runs three manufacturing facilities located in Tamil Nadu and Maharashtra.",
+          "strengths": [
+            "Profit after tax grew from ₹148.49 Cr on 31 Dec 2023 to ₹237.87 Cr on 31 Dec 2025, showing improved earnings.",
+            "Total income increased from ₹1701.8 Cr on 31 Dec 2023 to ₹2023.59 Cr on 31 Dec 2025, reflecting top-line expansion.",
+            "Return on capital employed is 20.03% and EBITDA margin is 19.78%, reflecting operational profitability."
+          ],
+          "risks": [
+            "The entire ₹2533.66 Cr issue is an offer for sale, so the company receives no funds for capital expenditure or business needs.",
+            "Promoter holding drops from 100.0% before the offer to 77.0% after the offer.",
+            "The issue is valued at a post-issue P/E of 37.07 and a price to book value of 10.65."
+          ],
+          "beginner_note": "An offer for sale (OFS) means existing owners are monetizing their equity shares, so the proceeds go directly to them rather than funding company operations.",
+          "hidden_points": [],
+          "moat": [],
+          "long_term_positives": [
+            "Net worth expanded from ₹801.36 Cr on 31 Dec 2023 to ₹1034.27 Cr on 30 Jun 2026.",
+            "Total income reached ₹2023.59 Cr on 31 Dec 2025 compared to ₹1701.8 Cr on 31 Dec 2023."
+          ],
+          "long_term_concerns": [
+            "Zero fresh capital is being raised, meaning future growth relies entirely on internal cash generation or new debt."
+          ],
+          "study": {
+            "product": "The company produces power transmission equipment such as gearboxes, gear motors, electric motors, and drives for industrial and mobility OEMs.",
+            "promoters": "Promoters hold 100.0% of the equity capital before the issue, which decreases to 77.0% after the issue."
+          }
+        },
+        "hi": {
+          "bottom_line": "मुख्य आकर्षण कर पश्चात लाभ का 31 Dec 2023 को ₹148.49 Cr से बढ़कर 31 Dec 2025 को ₹237.87 Cr होना है। मुख्य चिंता यह है कि ₹2533.66 Cr का पूरा 100% निर्गम ऑफर फॉर सेल है, जिसका अर्थ है कि कंपनी को कोई पैसा नहीं मिलता।",
+          "summary": "यह सार्वजनिक निर्गम ₹586.0 प्रति शेयर के ऊपरी मूल्य बैंड पर कुल ₹2533.66 Cr का है। यह पूरा ₹2533.66 Cr मौजूदा शेयरधारकों द्वारा ऑफर फॉर सेल है, जिसमें कोई नया निर्गम शामिल नहीं है।",
+          "business": "बोनफिग्लिओली ट्रांसमिशन गियरबॉक्स, गियर मोटर और इलेक्ट्रिक ड्राइव जैसे मैकेनिकल और इलेक्ट्रो-मैकेनिकल पावर ट्रांसमिशन उत्पाद बनाती है। यह तीन प्रमुख क्षेत्रों में काम करती है: उद्योग और ऑटोमेशन समाधान, ऑफ-हाईवे मोबिलिटी और पवन उद्योग। कंपनी के तमिलनाडु और महाराष्ट्र में तीन विनिर्माण संयंत्र हैं।",
+          "strengths": [
+            "कर पश्चात लाभ 31 Dec 2023 को ₹148.49 Cr से बढ़कर 31 Dec 2025 को ₹237.87 Cr हो गया, जो बेहतर मुनाफे को दर्शाता है।",
+            "कुल आय 31 Dec 2023 को ₹1701.8 Cr से बढ़कर 31 Dec 2025 को ₹2023.59 Cr हो गई, जिससे राजस्व में वृद्धि दिखाई देती है।",
+            "कैपिटल एम्प्लॉईड पर रिटर्न (ROCE) 20.03% और EBITDA मार्जिन 19.78% है, जो परिचालन लाभप्रदता दिखाता है।"
+          ],
+          "risks": [
+            "पूरा ₹2533.66 Cr का निर्गम ऑफर फॉर सेल है, इसलिए कंपनी को विस्तार या पूंजीगत व्यय के लिए कोई राशि नहीं मिलती है।",
+            "प्रमोटर की हिस्सेदारी निर्गम से पहले के 100.0% से घटकर निर्गम के बाद 77.0% रह जाती है।",
+            "निर्गम का मूल्यांकन निर्गम के बाद 37.07 के P/E और 10.65 के प्राइस टू बुक वैल्यू पर किया गया है।"
+          ],
+          "beginner_note": "ऑफर फॉर सेल (OFS) का मतलब है कि मौजूदा शेयरधारक अपने शेयर बेचकर बाहर निकल रहे हैं, और यह पैसा सीधे उन्हें मिलता है, कंपनी में नहीं आता।",
+          "hidden_points": [],
+          "moat": [],
+          "long_term_positives": [
+            "कुल नेट वर्थ 31 Dec 2023 को ₹801.36 Cr से बढ़कर 30 Jun 2026 को ₹1034.27 Cr हो गई।",
+            "कुल आय 31 Dec 2023 को ₹1701.8 Cr से बढ़कर 31 Dec 2025 को ₹2023.59 Cr दर्ज की गई।"
+          ],
+          "long_term_concerns": [
+            "कंपनी को कोई नया फंड नहीं मिल रहा है, इसलिए भविष्य का विस्तार पूरी तरह से आंतरिक मुनाफे या नए कर्ज पर निर्भर करेगा।"
+          ],
+          "study": {
+            "product": "कंपनी गियरबॉक्स, गियर मोटर और ड्राइव जैसे पावर ट्रांसमिशन समाधान बनाती है, जो औद्योगिक और मोबिलिटी ओईएम ग्राहकों को दिए जाते हैं।",
+            "promoters": "निर्गम से पहले प्रमोटरों की हिस्सेदारी 100.0% है, जो ऑफर फॉर सेल के बाद घटकर 77.0% हो जाएगी।"
+          }
+        },
+        "gu": {
+          "bottom_line": "મુખ્ય આકર્ષણ 31 Dec 2023 ના રોજ કર પછીનો નફો ₹148.49 Cr થી વધીને 31 Dec 2025 ના રોજ ₹237.87 Cr થવાનું છે. મુખ્ય ચિંતા એ છે કે ₹2533.66 Cr નો 100% ઇશ્યૂ ઓફર ફોર સેલ છે, એટલે કે કંપનીને કોઈ રકમ મળતી નથી.",
+          "summary": "આ પબ્લિક ઇશ્યૂ ₹586.0 પ્રતિ શેરની અપર પ્રાઇસ બેન્ડ પર કુલ ₹2533.66 Cr નો છે. સમગ્ર ₹2533.66 Cr વર્તમાન શેરધારકો દ્વારા ઓફર ફોર સેલ છે, જેમાં કોઈ ફ્રેશ ઇશ્યૂ નથી.",
+          "business": "બોનફિગ્લિઓલી ટ્રાન્સમિશન્સ ગિયરબોક્સ, ગિયર મોટર્સ અને ઇલેક્ટ્રિક ડ્રાઇવ્સ જેવા મિકેનિકલ અને ઇલેક્ટ્રો-મિકેનિકલ પાવર ટ્રાન્સમિશન ઉત્પાદનો બનાવે છે. તે ઇન્ડસ્ટ્રી એન્ડ ઓટોમેશન સોલ્યુશન્સ, ઓફ-હાઇવે મોબિલિટી અને વિન્ડ ઇન્ડસ્ટ્રી ક્ષેત્રે કાર્યરત છે. કંપની તમિલનાડુ અને મહારાષ્ટ્રમાં ત્રણ ઉત્પાદન પ્લાન્ટ ધરાવે છે.",
+          "strengths": [
+            "કર પછીનો નફો 31 Dec 2023 ના ₹148.49 Cr થી વધીને 31 Dec 2025 ના ₹237.87 Cr થયો છે, જે નફાકારકતામાં વધારો દર્શાવે છે.",
+            "કુલ આવક 31 Dec 2023 ના ₹1701.8 Cr થી વધીને 31 Dec 2025 ના ₹2023.59 Cr થઈ છે.",
+            "કેપિટલ એમ્પ્લોઇડ પર વળતર (ROCE) 20.03% અને EBITDA માર્જિન 19.78% છે."
+          ],
+          "risks": [
+            "સમગ્ર ₹2533.66 Cr નો ઇશ્યૂ ઓફર ફોર સેલ છે, તેથી કંપનીને વ્યવસાયના વિસ્તરણ માટે કોઈ નાણાં મળતા નથી.",
+            "પ્રમોટર હોલ્ડિંગ ઇશ્યૂ પહેલાના 100.0% થી ઘટીને ઇશ્યૂ પછી 77.0% થઈ જાય છે.",
+            "આ ઇશ્યૂનું વેલ્યુએશન ઇશ્યૂ પછી 37.07 ના P/E અને 10.65 ના પ્રાઇસ ટુ બુક વેલ્યુ પર છે."
+          ],
+          "beginner_note": "ઓફર ફોર સેલ (OFS) એટલે કે વર્તમાન શેરધારકો તેમના શેર વેચી રહ્યા છે અને આ નાણાં કંપનીમાં જવાને બદલે સીધા તેમના ખાતામાં જાય છે.",
+          "hidden_points": [],
+          "moat": [],
+          "long_term_positives": [
+            "કંપનીની નેટવર્થ 31 Dec 2023 ના ₹801.36 Cr થી વધીને 30 Jun 2026 ના ₹1034.27 Cr થઈ છે.",
+            "કુલ આવક 31 Dec 2023 ના ₹1701.8 Cr થી વધીને 31 Dec 2025 ના ₹2023.59 Cr સુધી પહોંચી છે."
+          ],
+          "long_term_concerns": [
+            "કંપનીમાં નવું ભંડોળ આવતું ન હોવાથી ભવિષ્યનો વિકાસ આંતરિક રોકડ અથવા નવા દેવા પર નિર્ભર રહેશે."
+          ],
+          "study": {
+            "product": "કંપની ઔદ્યોગિક ગ્રાહકો માટે ગિયરબોક્સ, ગિયર મોટર્સ અને ડ્રાઇવ્સ જેવા પાવર ટ્રાન્સમિશન ઉત્પાદનો બનાવે છે.",
+            "promoters": "ઇશ્યૂ પહેલાં પ્રમોટર્સ પાસે 100.0% હિસ્સો છે, જે ઓફર ફોર સેલ પછી ઘટીને 77.0% થશે."
+          }
+        },
+        "model": "gemini-3.8-flash",
+        "generated_at": "2026-12-08T22:03:24Z",
+        "facts_hash": "859b3c23720df00b"
       }
     },
     "ravita_engineering_services": {
@@ -2882,6 +3171,24 @@
     },
     "pind_hospitality": {
       "lockin_tried_on": "2026-12-08"
+    },
+    "acme_universal_safezone_9": {
+      "lockin": {
+        "half": "2026-11-01",
+        "rest": "2026-12-31"
+      }
+    },
+    "sai_urja_indo": {
+      "lockin": {
+        "half": "2026-10-31",
+        "rest": "2026-12-30"
+      }
+    },
+    "runwal_enterprises": {
+      "lockin": {
+        "half": "2026-10-29",
+        "rest": "2026-12-28"
+      }
     }
   }
 }
