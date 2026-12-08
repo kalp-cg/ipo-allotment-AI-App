@@ -1,0 +1,247 @@
+"""Finds each IPO's offer document and pulls the parts where problems hide, with PDF page numbers.
+
+* Link: the IPO page's `prospectus_rhp` field. It is either the SEBI filing page (then we take the
+  SEBI-published Abridged Prospectus PDF: a short official summary of the RHP) or a direct RHP PDF on
+  the company's or lead manager's site (then we read its "Summary of the Offer Document" and the
+  first pages of "Risk Factors").
+* The excerpt goes only to the AI writer, marked [page N] so every point can cite its page. It is
+  fetched only when an IPO's analysis has to be (re)written, never on every run.
+* All fetches go through polite_fetch (robots.txt and per-domain rate limits).
+"""
+
+from __future__ import annotations
+
+import io
+import logging
+import re
+import time
+from typing import Any, Callable
+
+from collectors.rhp_facts import rhp_facts
+
+PER_RUN = 6  # IPO pages looked at per run for a missing link
+MAX_PDF_BYTES = 40_000_000
+MAX_SCAN_PAGES = 700
+EXCERPT_CHARS = 58_000
+FACTS_VERSION = 2  # bump to re-read every document's tables after a reader fix
+FACTS_PER_RUN = 3  # offer documents downloaded per run just to read their tables
+_PAGES: dict[str, list[str]] = {}  # pdf url -> page texts, so one run downloads a document once
+
+_RHP_FIELD = re.compile(r'prospectus_rhp\\?"\s*:\s*\\?"([^"\\]+)')
+_SEBI_ABRIDGED = re.compile(r'https://www\.sebi\.gov\.in/sebi_data/commondocs/[^"\'\s<>]+?\.pdf', re.I)
+_SEBI_FULL = re.compile(r'https://www\.sebi\.gov\.in/sebi_data/attachdocs/[^"\'\s<>]+?\.pdf', re.I)
+
+FetchText = Callable[[str], str | None]
+FetchBytes = Callable[[str], bytes | None]
+
+
+def rhp_link(ipo_page_html: str) -> str | None:
+    m = _RHP_FIELD.search(ipo_page_html or "")
+    url = m.group(1).replace("\\/", "/") if m else None
+    return url if url and url.startswith("https://") else None
+
+
+def pdf_from_sebi_page(html: str) -> tuple[str | None, str]:
+    """(pdf url, kind): the abridged prospectus if SEBI published one, else the full RHP."""
+    abridged = [u for u in _SEBI_ABRIDGED.findall(html or "") if "abridged" in u.lower()]
+    if abridged:
+        return abridged[0], "abridged"
+    full = _SEBI_FULL.findall(html or "")
+    return (full[0], "rhp") if full else (None, "")
+
+
+def attach_prospectus_links(
+    ipos: list[dict[str, Any]],
+    previous_by_id: dict[str, dict[str, Any]],
+    fetch_text: FetchText,
+    today: str,
+) -> list[str]:
+    """Sets ipo['prospectus'] = {pdf, kind, page}; looks once a day per IPO until found."""
+    warnings: list[str] = []
+    looked = 0
+    for ipo in ipos:
+        prev = (previous_by_id.get(ipo.get("id")) or {}).get("prospectus")
+        if prev:
+            if prev.get("facts_v") != FACTS_VERSION:
+                prev = {k: v for k, v in prev.items() if k != "facts"}
+            ipo["prospectus"] = prev
+            if prev.get("pdf"):
+                continue
+        if ipo.get("data_origin") == "sample" or ipo.get("status") not in ("upcoming", "open", "allotment_pending"):
+            continue
+        if (prev or {}).get("checked_on") == today or looked >= PER_RUN:
+            continue
+        source = (ipo.get("profile") or {}).get("source_url")
+        if not source:
+            continue
+        looked += 1
+        info: dict[str, Any] = {"checked_on": today}
+        try:
+            link = rhp_link(fetch_text(source) or "")
+            if link and link.lower().split("?")[0].endswith(".pdf"):
+                info.update(pdf=link, kind="rhp", page=link)
+            elif link and "sebi.gov.in" in link:
+                pdf, kind = pdf_from_sebi_page(fetch_text(link) or "")
+                info.update(page=link)
+                if pdf:
+                    info.update(pdf=pdf, kind=kind)
+        except Exception as exc:  # one site down must not stop the run
+            warnings.append(f"prospectus {ipo.get('id')}: {type(exc).__name__}: {exc}"[:200])
+        ipo["prospectus"] = info
+    return warnings
+
+
+def _heading(text: str) -> str:
+    return re.sub(r"\s+", " ", text[:400]).upper()
+
+
+# Full RHP: (headings, pages to take, character budget), where analysts find what retail investors miss.
+SECTIONS = (
+    (("SUMMARY OF THE OFFER DOCUMENT", "SUMMARY OF OFFER DOCUMENT", "OFFER DOCUMENT SUMMARY",
+      "SUMMARY OF THE ISSUE DOCUMENT", "SUMMARY OF ISSUE DOCUMENT", "PROSPECTUS SUMMARY"), 10, 8000),
+    (("RISK FACTORS",), 6, 8000),
+    # What numbers miss: own technology, patents, approvals, order book, market position, peers.
+    (("OUR BUSINESS",), 4, 10000),
+    (("INDUSTRY OVERVIEW",), 2, 4000),
+    (("OUTSTANDING LITIGATION",), 3, 4000),
+    (("OBJECTS OF THE OFFER", "OBJECTS OF THE ISSUE"), 3, 3000),
+    (("CONTINGENT LIABILITIES",), 1, 2000),
+    (("RELATED PARTY TRANSACTIONS",), 1, 2000),
+)
+_BASIS = ("BASIS FOR OFFER PRICE", "BASIS FOR ISSUE PRICE", "BASIS OF OFFER PRICE", "BASIS OF ISSUE PRICE")
+_WACA = "COST OF ACQUISITION"
+_SHARE = re.compile(r"(?<!LOSS OF )(?<!LOSE )MARKET SHARES? (?:OF|IN)\b|(?:LARGEST|LEADING) [A-Z ,&-]{0,80}(?:IN INDIA|GLOBALLY|IN THE WORLD)"
+                    r"[^.]{0,120}(?:MARKET SHARE|IN TERMS OF|BY REVENUE|BY VOLUME)")
+# Abridged prospectus: pages ranked by these words.
+_KEYWORDS = ("TOP 10", "TOP TEN", "CUSTOMER", "LITIGATION", "CRIMINAL", "WEIGHTED AVERAGE COST", "RISK",
+             "OBJECTS", "CONTINGENT", "RELATED PART", "AUDITOR", "REPAYMENT", "PLEDGE", "PROMOTER",
+             "PROPRIETARY", "PATENT", "IN-HOUSE", "ORDER BOOK", "MARKET SHARE", "DEFENCE", "CERTIFI",
+             "STRENGTHS", "PEER", "INDUSTRY")
+
+
+def _blocks(pages: list[str], chosen: dict[int, int]) -> str:
+    out = []
+    for i in sorted(chosen):
+        # Without the number printed on the page, or the AI cites it instead of the PDF page.
+        text = re.sub(r"^\s*(?:Page\s*\|?\s*)?\d{1,3}[ \t]*\n|\n[ \t]*\d{1,3}\s*$", "\n", pages[i])
+        text = re.sub(r"[ \t]+", " ", text[: chosen[i]]).strip()
+        if text:
+            out.append(f"[page {i + 1}]\n{text}\n")
+    return "\n".join(out)[:EXCERPT_CHARS]
+
+
+def excerpt_from_pages(pages: list[str], kind: str) -> str:
+    """'[page N]' blocks in page order, at most EXCERPT_CHARS."""
+    flat = [re.sub(r"\s+", " ", t).upper() for t in pages]
+    chosen: dict[int, int] = {}
+    if kind == "abridged":
+        score = {i: sum(t.count(k) for k in _KEYWORDS) for i, t in enumerate(flat) if t.strip()}
+        size = 0
+        for i in sorted(score, key=lambda i: (-score[i], i)):
+            if score[i] == 0 or size + len(pages[i]) > EXCERPT_CHARS:
+                continue
+            chosen[i] = len(pages[i])
+            size += len(pages[i])
+        return _blocks(pages, chosen)
+
+    def start_of(names: tuple[str, ...]) -> int | None:
+        for i, text in enumerate(flat):
+            # A heading sits at the very top of its page (after the page number).
+            head = text[:160]
+            # "Risks relating to our business" is a risk page, not the business chapter.
+            if names == ("OUR BUSINESS",) and "RISK" in head:
+                continue
+            if "CONTENTS" not in text[:400] and any(n in head for n in names):
+                return i
+        return None
+
+    has_summary = start_of(SECTIONS[0][0]) is not None
+    for names, take, budget in SECTIONS:
+        if names == ("RISK FACTORS",) and not has_summary:
+            take, budget = 5, 14000  # the summary's share goes to risks
+        start = start_of(names)
+        if start is None:
+            continue
+        for i in range(start, min(start + take, len(pages))):
+            if budget <= 0:
+                break
+            if i not in chosen:
+                chosen[i] = min(len(pages[i]), budget)
+                budget -= chosen[i]
+    # What promoters paid per share sits inside "Basis for Offer Price".
+    basis = start_of(_BASIS)
+    if basis is not None:
+        waca = next((i for i in range(basis, min(basis + 25, len(pages))) if _WACA in flat[i]), basis)
+        chosen.setdefault(waca, min(len(pages[waca]), 4000))
+    # The promoters' chapter: capitals only, because the glossary and risk pages name it in normal text.
+    promoters = next((i for i, t in enumerate(pages)
+                      if "OUR PROMOTER" in re.sub(r"\s+", " ", t[:400])[:160] and "CONTENTS" not in flat[i][:400]), None)
+    if promoters is not None:
+        chosen.setdefault(promoters, min(len(pages[promoters]), 4000))
+    # The company's share of its market is stated on a page or two, anywhere in the document.
+    claims = {i: len(_SHARE.findall(t)) for i, t in enumerate(flat) if i not in chosen}
+    for i in sorted((i for i in claims if claims[i]), key=lambda i: (-claims[i], i))[:2]:
+        chosen[i] = min(len(pages[i]), 4000)
+    return _blocks(pages, chosen)
+
+
+def pdf_pages(data: bytes) -> list[str]:
+    from pypdf import PdfReader  # pipeline-only dependency
+
+    logging.getLogger("pypdf").setLevel(logging.ERROR)  # broken-xref warnings are harmless and noisy
+
+    reader = PdfReader(io.BytesIO(data))
+    pages = []
+    for page in reader.pages[:MAX_SCAN_PAGES]:
+        try:
+            pages.append(page.extract_text() or "")
+        except Exception:
+            pages.append("")
+    return pages
+
+
+def load_excerpt(ipo: dict[str, Any], fetch_bytes: FetchBytes) -> str:
+    """Downloads the PDF and returns the page-marked excerpt; '' when unavailable."""
+    info = ipo.get("prospectus") or {}
+    if not info.get("pdf"):
+        return ""
+    pages = _load_pages(info["pdf"], fetch_bytes)
+    if not pages:
+        return ""
+    if "facts" not in info:
+        info.update(facts=rhp_facts(pages), facts_v=FACTS_VERSION)
+    return excerpt_from_pages(pages, info.get("kind", "rhp"))
+
+
+def _load_pages(url: str, fetch_bytes: FetchBytes) -> list[str]:
+    if url not in _PAGES:
+        data = fetch_bytes(url)
+        _PAGES[url] = pdf_pages(data) if data and data.startswith(b"%PDF") else []
+    return _PAGES[url]
+
+
+def read_rhp_tables(
+    ipos: list[dict[str, Any]], fetch_bytes: FetchBytes, deadline: float, per_run: int = FACTS_PER_RUN
+) -> list[str]:
+    """Fills ipo['prospectus']['facts'] (rivals' P/E, promoters' cost, use of money) once per document.
+
+    Open IPOs first. A document that cannot be read gets an empty result and is not retried; a new
+    document link (the RHP replacing a draft) starts over because the prospectus entry is replaced.
+    """
+    order = {"open": 0, "upcoming": 1, "allotment_pending": 2}
+    todo = [
+        i for i in sorted(ipos, key=lambda i: order.get(i.get("status", ""), 3))
+        if (i.get("prospectus") or {}).get("pdf") and "facts" not in i["prospectus"]
+        and i.get("status") in order
+    ]
+    warnings: list[str] = []
+    for ipo in todo[:per_run]:
+        if time.monotonic() > deadline:
+            break
+        info = ipo["prospectus"]
+        try:
+            info.update(facts=rhp_facts(_load_pages(info["pdf"], fetch_bytes)), facts_v=FACTS_VERSION)
+        except Exception as exc:  # one bad PDF must not stop the run
+            info.update(facts={}, facts_v=FACTS_VERSION)
+            warnings.append(f"rhp tables {ipo.get('id')}: {type(exc).__name__}: {exc}"[:200])
+    return warnings

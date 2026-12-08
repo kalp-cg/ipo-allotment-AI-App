@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T10:41:53Z",
+  "full_run_at": "2026-12-08T09:50:31Z",
+  "overall_ok": true,
+  "data_mode": "live",
+  "collectors": {
+    "ai": {
+      "ok": false,
+      "summaries": 25,
+      "waiting": 0,
+      "warnings": [
+        "AI atomberg_technologies: prospectus not read: PdfStreamError: Stream has ended unexpectedly",
+        "AI vishwas_refoils_consumer: RuntimeError: gemini: HTTP Error 503: Service Unavailable: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dema"
+      ]
+    },
+    "listed_ai": {
+      "ok": false,
+      "analysed": 13,
+      "warnings": [
+        "listed crystal_crop_protection: ValueError: no company profile on the IPO page",
+        "listed maxwell_engineering_solutions: ValueError: no company profile on the IPO page"
+      ]
+    },
+    "ai_quality": {
+      "checked": 38,
+      "clean": 33,
+      "issues": {
+        "mother_agri_food": [
+          "hidden point without page: Promoters paid ₹5.00 a share on average (bonus shares includ",
+          "hidden point without page: Fresh money use (stated amounts, p. 23): 58% factory, machin"
+        ],
+        "shreyas_fabtech": [
+          "hard-to-copy point looks generic: The company has established longstanding relationships with "
+        ],
+        "integris_medtech": [
+          "hard-to-copy point looks generic: Integris Medtech is the only company among assessed global a"
+        ],
+        "foodlink_f_b_holdings": [
+          "no English bottom_line",
+          "hard-to-copy point looks generic: The company operates an integrated business model comprising",
+          "hard-to-copy point looks generic: The company has built a brand portfolio that includes China ",
+          "hard-to-copy point looks generic: The company employs 1,481 permanent employees across its bus",
+          "no hi bottom_line",
+          "no gu bottom_line"
+        ],
+        "watrana_rentals": [
+          "no English bottom_line",
+          "no hi bottom_line",
+          "no gu bottom_line"
+        ]
+      }
+    },
+    "history": {
+      "ok": true,
+      "count": 362,
+      "last_success_at": "2026-12-08T09:51:18Z",
+      "errors": [],
+      "warnings": []
+    },
+    "ipos": {
+      "ok": true,
+      "last_success_at": "2026-12-08T10:41:53Z",
+      "warnings": [
+        "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
+        "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
+        "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
+        "bigshare: HTTP Error 403: Forbidden",
+        "kfintech: Expecting value: line 1 column 1 (char 0)",
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
+      ],
+      "registrar_health": {
+        "mufg_intime": {
+          "name": "MUFG Intime India",
+          "ok": true,
+          "error": null,
+          "at": "2026-12-08T10:41:53Z"
+        },
+        "bigshare": {
+          "name": "Bigshare Services",
+          "ok": false,
+          "error": "HTTP Error 403: Forbidden",
+          "at": "2026-12-08T10:41:53Z"
+        },
+        "skyline": {
+          "name": "Skyline Financial Services",
+          "ok": true,
+          "error": null,
+          "at": "2026-12-08T10:41:53Z"
+        },
+        "kfintech": {
+          "name": "KFin Technologies",
+          "ok": false,
+          "error": "Expecting value: line 1 column 1 (char 0)",
+          "at": "2026-12-08T10:41:53Z"
+        }
+      },
+      "count": 40
+    },
+    "flows": {
+      "ok": true,
+      "skipped": "not due"
+    },
+    "push": {
+      "configured": true,
+      "events": 0,
+      "sent": 0,
+      "errors": []
+    },
+    "news": {
+      "ok": true,
+      "last_success_at": "2026-12-08T09:54:10Z",
+      "warnings": [],
+      "count": 135
+    },
+    "adapters": {
+      "ok": true,
+      "last_success_at": "2026-12-08T09:50:31Z",
+      "errors": []
+    },
+    "glossary": {
+      "ok": true,
+      "last_success_at": "2026-12-08T09:50:31Z",
+      "errors": []
+    },
+    "predictions": {
+      "ok": true,
+      "last_success_at": "2026-12-08T09:50:31Z",
+      "errors": []
+    },
+    "alerts": {
+      "ok": true,
+      "last_success_at": "2026-12-08T10:41:53Z",
+      "errors": []
+    }
+  }
+}

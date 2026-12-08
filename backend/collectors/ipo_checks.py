@@ -1,0 +1,197 @@
+"""Analyst checklist computed from published numbers: no AI, so it is always there and never invents.
+
+The checks follow what research analysts read first in an RHP: where the money goes (fresh issue vs
+offer for sale), whether revenue and profit grow steadily (and a profit jump just before the IPO),
+borrowing, return on equity, margins, the price paid (P/E, against the rivals the RHP names), how much
+the promoters keep and what they paid, what the fresh money is for, and the extra risks of an SME
+issue. Each check is a fact with its numbers, tagged 'strong', 'watch' or 'info'. Nothing here says
+buy, sell, apply or avoid.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+
+def _rows(profile: dict[str, Any]) -> tuple[list[str], dict[str, list[float | None]]]:
+    fin = profile.get("financials") or {}
+    periods = [str(p) for p in fin.get("periods") or []]
+    rows = {}
+    for r in fin.get("rows") or []:
+        label = str(r.get("label", "")).strip().lower()
+        rows[label] = [v if isinstance(v, (int, float)) else None for v in r.get("values") or []]
+    return periods, rows
+
+
+def _fy(period: str) -> str:
+    """'31 Mar 2026' -> 'FY26'."""
+    return "FY" + period[-2:]
+
+
+def _annual(periods: list[str], values: list[float | None]) -> list[tuple[str, float]]:
+    """Full financial years only (31 Mar), oldest first: a quarter would distort growth."""
+    out = [(_fy(p), v) for p, v in zip(periods, values) if p.startswith("31 Mar") and v is not None]
+    return list(reversed(out))
+
+
+def _find(rows: dict[str, list[float | None]], *names: str) -> list[float | None]:
+    for n in names:
+        if n in rows:
+            return rows[n]
+    return []
+
+
+def _pct(x: float) -> str:
+    return f"{x:.0f}%"
+
+
+def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
+    profile = ipo.get("profile") or {}
+    kpis = profile.get("kpis") or {}
+    checks: list[dict[str, str]] = []
+
+    def add(cid: str, tone: str, text: str) -> None:
+        checks.append({"id": cid, "tone": tone, "text": text})
+
+    # 1. Where the money goes
+    issue = ipo.get("issue_size_cr") or profile.get("issue_size_cr")
+    ofs = ipo.get("ofs_cr") or profile.get("ofs_cr") or 0
+    fresh = profile.get("fresh_issue_cr") or 0
+    if issue and (ofs or fresh):
+        ofs_share = 100 * ofs / issue
+        if ofs_share >= 75:
+            add("ofs", "watch", f"{_pct(ofs_share)} of the ₹{issue:,.0f} Cr issue is an offer for sale: "
+                "that money goes to existing shareholders, not into the company.")
+        elif ofs_share <= 25:
+            add("ofs", "strong", f"{_pct(100 - ofs_share)} of the ₹{issue:,.0f} Cr issue is fresh money "
+                "that goes into the company.")
+        else:
+            add("ofs", "info", f"Issue of ₹{issue:,.0f} Cr: ₹{fresh:,.0f} Cr fresh money for the company, "
+                f"₹{ofs:,.0f} Cr offer for sale to existing shareholders.")
+
+    periods, rows = _rows(profile)
+    revenue = _annual(periods, _find(rows, "total income", "revenue", "total revenue"))
+    pat = _annual(periods, _find(rows, "profit after tax", "pat", "net profit"))
+    debt = _annual(periods, _find(rows, "total borrowing", "borrowing", "total debt"))
+    worth = _annual(periods, _find(rows, "net worth"))
+
+    # 2. Revenue growth
+    if len(revenue) >= 2 and revenue[0][1] > 0:
+        (y0, r0), (y1, r1) = revenue[0], revenue[-1]
+        years = len(revenue) - 1
+        cagr = 100 * ((r1 / r0) ** (1 / years) - 1)
+        span = f"{y0} to {y1}"
+        if cagr >= 15:
+            add("revenue", "strong", f"Income grew about {_pct(cagr)} a year ({span}: ₹{r0:,.0f} Cr to ₹{r1:,.0f} Cr).")
+        elif cagr < 0:
+            add("revenue", "watch", f"Income fell ({span}: ₹{r0:,.0f} Cr to ₹{r1:,.0f} Cr).")
+        else:
+            add("revenue", "info", f"Income grew about {_pct(cagr)} a year ({span}: ₹{r0:,.0f} Cr to ₹{r1:,.0f} Cr).")
+
+    # 3. Profit: losses, and a sudden jump right before the IPO
+    if pat:
+        losses = [y for y, v in pat if v < 0]
+        if losses:
+            add("loss", "watch", f"Loss-making in {', '.join(losses)}.")
+        if len(pat) >= 2:
+            (yp, prev), (yl, last) = pat[-2], pat[-1]
+            if prev > 0 and last >= 3 * prev:
+                add("profit_jump", "watch", f"Profit jumped {last / prev:.1f} times in the year before the IPO "
+                    f"({yp} ₹{prev:,.1f} Cr to {yl} ₹{last:,.1f} Cr): check whether it can last.")
+            elif prev > 0 and last > prev and not losses:
+                add("profit", "strong", f"Profit rose from ₹{prev:,.1f} Cr ({yp}) to ₹{last:,.1f} Cr ({yl}).")
+            elif prev > 0 and last < prev:
+                add("profit", "watch", f"Profit fell from ₹{prev:,.1f} Cr ({yp}) to ₹{last:,.1f} Cr ({yl}).")
+            elif prev <= 0 < last:
+                add("profit", "info", f"Turned profitable in {yl} (₹{last:,.1f} Cr) after a loss in {yp}.")
+
+    # 4. Borrowing. Ratios come from the last full year: the source's KPIs can be for a quarter.
+    last_worth = worth[-1][1] if worth and worth[-1][1] > 0 else None
+    de = debt[-1][1] / last_worth if debt and last_worth else kpis.get("Debt / Equity")
+    if isinstance(de, (int, float)):
+        if de > 1:
+            add("debt", "watch", f"High borrowing: debt is {de:.2f} times the owners' money (debt/equity).")
+        elif de <= 0.3:
+            add("debt", "strong", f"Low borrowing: debt/equity {de:.2f}.")
+        else:
+            add("debt", "info", f"Debt/equity {de:.2f}.")
+
+    # 5. Returns and margin
+    if pat and last_worth and pat[-1][0] == worth[-1][0]:
+        roe, year = 100 * pat[-1][1] / last_worth, pat[-1][0]
+        if roe > 60:
+            add("roe", "watch", f"Return on equity {roe:.0f}% in {year} is unusually high: often a sign of a "
+                "very small equity base. Read the balance sheet.")
+        elif roe >= 15:
+            add("roe", "strong", f"Return on equity {roe:.1f}% in {year}: earns well on shareholders' money.")
+        elif 0 <= roe < 8:
+            add("roe", "watch", f"Return on equity only {roe:.1f}% in {year}.")
+    if pat and revenue and pat[-1][0] == revenue[-1][0] and revenue[-1][1] > 0:
+        margin, year = 100 * pat[-1][1] / revenue[-1][1], pat[-1][0]
+        if 0 <= margin < 3:
+            add("margin", "watch", f"Thin profit margin: {margin:.1f}% of income was left as profit in {year}.")
+
+    ocf = _annual(periods, _find(rows, "operating cash flow", "cash from operating", "cash flow from operating", "net cash from operating"))
+    if ocf and pat and ocf[-1][0] == pat[-1][0]:
+        year, ocf_val, pat_val = ocf[-1][0], ocf[-1][1], pat[-1][1]
+        if pat_val > 0 and ocf_val < 0:
+            add("cash_flow", "watch", f"Reported ₹{pat_val:,.1f} Cr profit in {year}, but operating cash flow was negative (₹{ocf_val:,.1f} Cr).")
+        elif pat_val > 0 and ocf_val >= pat_val:
+            add("cash_flow", "strong", f"Cash-backed profit in {year}: operating cash flow (₹{ocf_val:,.1f} Cr) covered net profit (₹{pat_val:,.1f} Cr).")
+
+    # 6. Price, against the listed rivals the company itself names in its RHP
+    rhp = (ipo.get("prospectus") or {}).get("facts") or {}
+    peers = rhp.get("peer_pe")
+    pe_pre, pe_post = profile.get("pe_pre"), profile.get("pe_post")
+    if isinstance(pe_post, (int, float)) and pe_post > 0:
+        priced = f"Priced at {pe_post:.1f} times earnings after the issue (P/E)" + (
+            f", {pe_pre:.1f} before it" if isinstance(pe_pre, (int, float)) else "")
+        if peers:
+            rivals = (f"listed rivals named in the RHP trade at {peers['average']:.1f} on average "
+                      f"({peers['low']:.1f} to {peers['high']:.1f}, p. {peers['page']})")
+            if pe_post > peers["high"]:
+                add("pe", "watch", f"{priced}: above every listed rival named in the RHP ({rivals}).")
+            else:
+                add("pe", "info", f"{priced}; {rivals}.")
+        else:
+            add("pe", "watch" if pe_post >= 50 else "info",
+                f"{priced}. Compare with listed companies in the same business.")
+    elif peers:
+        add("pe", "info", f"Listed rivals named in the RHP trade at {peers['average']:.1f} times earnings on "
+            f"average ({peers['low']:.1f} to {peers['high']:.1f}, p. {peers['page']}).")
+
+    # 7. Promoters
+    pre, post = profile.get("promoter_holding_pre"), profile.get("promoter_holding_post")
+    if isinstance(post, (int, float)) and 0 < post <= 100 and (not isinstance(pre, (int, float)) or post <= pre):
+        if post < 50:
+            add("promoter", "watch", f"Promoters keep only {post:.1f}% after the IPO"
+                + (f" (from {pre:.1f}%)" if isinstance(pre, (int, float)) else "") + ".")
+        elif isinstance(pre, (int, float)):
+            add("promoter", "info", f"Promoters go from {pre:.1f}% to {post:.1f}% after the IPO.")
+
+    # 8. What the promoters paid, against the issue price (bonus shares lower the average)
+    cost, price = rhp.get("promoter_cost"), ipo.get("price_max")
+    if cost and cost.get("average", 0) > 0 and isinstance(price, (int, float)) and price > 0:
+        add("promoter_cost", "info", f"Promoters paid ₹{cost['average']:,.2f} a share on average (bonus "
+            f"shares included, p. {cost['page']}); the issue price is ₹{price:,.0f}, "
+            f"{price / cost['average']:,.1f} times that.")
+
+    # 9. What the fresh money is for (amounts the RHP states; parts still blank are left out)
+    use = rhp.get("money_use")
+    if use and use.get("shares"):
+        names = {"factory": "factory, machines or buildings", "working_capital": "day-to-day running (working capital)",
+                 "loans": "repaying loans", "acquisition": "buying or funding other companies",
+                 "general": "general purposes"}
+        parts = sorted(use["shares"].items(), key=lambda kv: -kv[1])
+        text = ", ".join(f"{v}% {names.get(k, k)}" for k, v in parts)
+        tone = "watch" if use["shares"].get("loans", 0) >= 50 else "info"
+        add("money_use", tone, f"Fresh money (stated amounts, p. {use['page']}): {text}."
+            + (" Repaying loans cuts interest but does not add new capacity." if tone == "watch" else ""))
+
+    # 10. SME
+    if str(ipo.get("category", "")).lower() == "sme":
+        price, lot = ipo.get("price_max"), ipo.get("lot_size")
+        min_inv = f" Minimum bid is ₹{price * lot / 1e5:.2f} lakh." if price and lot else ""
+        add("sme", "watch", "SME issue: smaller company, exchange-approved (lighter checks than mainboard), "
+            "and trading can be thin after listing (few buyers on some days)." + min_inv)
+    return checks

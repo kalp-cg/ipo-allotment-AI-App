@@ -1,0 +1,191 @@
+name: Allotly Static JSON Pipeline
+
+on:
+  schedule:
+    # GitHub cron is UTC, and GitHub silently drops most scheduled runs (2026-12-07: "every 10 min"
+    # really ran 3 hours apart). So each run starts the next one itself (the `next` job), and cron only
+    # restarts a broken chain. Odd minutes: the top of the hour is dropped most.
+    - cron: "7,22,37,52 1-18 * * 1-5"
+    - cron: "13 0,19-23 * * 1-5"
+    - cron: "13 * * * 0,6"
+  workflow_dispatch:
+    inputs:
+      chained:
+        description: "Started by the previous run (same code, so its tests are skipped)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write   # the `next` job starts the next run
+  pages: write     # publish backend/data to GitHub Pages (a CDN) for the app
+  id-token: write
+
+# Two runs pushing data at once would conflict; queue them instead.
+concurrency:
+  group: ipo-pipeline
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.publish.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main  # not the commit this run was queued at: stale data would repeat notifications
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # A failing test is a code bug, not a data outage: stop before publishing anything.
+      - name: Unit tests
+        if: ${{ !inputs.chained }}
+        working-directory: backend
+        run: python3 -m unittest discover -s tests -v
+
+      # Optional extras: AI summaries (GEMINI_API_KEY / GROQ_API_KEY, free tiers) and Firebase pushes
+      # (FCM_SERVICE_ACCOUNT_JSON). Each is skipped cleanly when its secret is absent.
+      - name: Install optional SDKs
+        run: pip install "anthropic>=2,<3" "google-auth[requests]>=2,<3" "pypdf>=6,<7"
+
+      # Collector failures are expected (sites down, blocked, changed). The pipeline keeps the
+      # previous valid file per collector and records the failure in status.json.
+      - name: Run live pipeline
+        id: pipeline
+        continue-on-error: true
+        working-directory: backend
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+        run: python3 run_pipeline.py --live --auto --output-dir data
+
+      # Always publish, so status.json tells the app "data may be delayed" instead of going silent.
+      - name: Publish static JSONs
+        id: publish
+        run: |
+          # GitHub's own Actions account. (bot@users.noreply.github.com belongs to a stranger named "bot".)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A backend/data
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(pipeline): update static IPO JSONs [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase --autostash && git push && break
+              [ "$i" = 3 ] && exit 1
+            done
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Also when the unit tests failed (then nothing was published at all).
+      - name: Open alert issue on failure (once)
+        if: ${{ !cancelled() && (failure() || steps.pipeline.outcome != 'success') }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = 'Pipeline collector failure alert';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'pipeline-failure',
+            });
+            if (open.some(i => i.title === title)) return;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              labels: ['pipeline-failure'],
+              body: `Failure on run ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId} (unit tests or a collector). Previous valid JSON files were kept; see backend/data/status.json. Closes itself after the next healthy run.`,
+            });
+
+      - name: Close alert issue once healthy again
+        if: ${{ success() && steps.pipeline.outcome == 'success' }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'pipeline-failure',
+            });
+            for (const issue of open) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number,
+                body: `Healthy again on run ${context.runId}.`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, state: 'closed',
+              });
+            }
+
+  # The app reads the data from GitHub Pages (a CDN); the raw repository files stay as its fallback.
+  pages:
+    needs: collect
+    if: ${{ !cancelled() && needs.collect.result == 'success' && (needs.collect.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main  # the data commit the collect job just pushed
+      - name: Assemble site (data files + privacy policy)
+        run: |
+          mkdir -p _site
+          cp -r backend/data/. _site/
+          cp site/privacy.html _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      # GitHub Pages sometimes answers "Deployment failed, try again later": so try again.
+      - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: ${{ steps.deploy.outcome == 'failure' }}
+        run: sleep 30
+      - id: retry
+        if: ${{ steps.deploy.outcome == 'failure' }}
+        uses: actions/deploy-pages@v4
+
+  # Start the next run, day and night: about 5 minutes after this one started on weekdays 8:30 AM to
+  # 2:30 AM IST (bids, then allotment results), 15 minutes otherwise. Cron only restarts a broken chain.
+  # To stop the chain: disable this workflow in the Actions tab.
+  next:
+    needs: [collect, pages]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        continue-on-error: true  # without the code it just waits
+        with:
+          ref: main
+      - run: |
+          now=$(date -u +%H%M); day=$(date -u +%u)
+          every=300
+          if [ "$day" -gt 5 ] || [ "$now" -lt 0300 ] || [ "$now" -ge 2100 ]; then every=900; fi
+          started=$(date -u -d "$(gh api "repos/$GH_REPO/actions/runs/${{ github.run_id }}" --jq .run_started_at)" +%s) || started=$(date -u +%s)
+          wait=$(( started + every - $(date -u +%s) ))
+          [ "$wait" -lt 60 ] && wait=60
+          # Meanwhile look every minute for a result due today, and go at once when it is out.
+          timeout "$((wait + 60))" python3 backend/watch_now.py "$wait" || sleep "$wait"
+          # One failed call to GitHub must not end the chain.
+          for try in 1 2 3 4 5; do
+            # A cron run already waiting continues the chain; a second one would only cancel it.
+            if waiting=$(gh run list --workflow pipeline.yml --json status --jq '[.[] | select(.status == "pending" or .status == "queued")] | length'); then
+              [ "$waiting" -gt 0 ] && exit 0
+              gh workflow run pipeline.yml --ref main -f chained=true && exit 0
+            fi
+            sleep 20
+          done
+          exit 1

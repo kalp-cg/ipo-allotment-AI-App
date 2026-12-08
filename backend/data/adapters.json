@@ -1,0 +1,163 @@
+{
+  "version": 7,
+  "generated_at": "2026-12-08T09:54:11Z",
+  "adapters": {
+    "kfintech": {
+      "name": "KFin Technologies",
+      "hosts": [
+        "ipostatus.kfintech.com",
+        "ris.kfintech.com",
+        "0uz601ms56.execute-api.ap-south-1.amazonaws.com"
+      ],
+      "mode": "pan",
+      "supported_modes": [
+        "pan",
+        "app_no",
+        "dp_id"
+      ],
+      "fields": {
+        "ipo": "#ddl_ipo",
+        "pan": "#txt_pan",
+        "app_no": "#txt_appno",
+        "dp_id": "#txt_dpid",
+        "captcha": "#txt_captcha",
+        "submit": "#btn_submit"
+      },
+      "result": {
+        "container": "#result_panel",
+        "allotted_regex": "(?i)allot(?:ted)?\\s*[:-]?\\s*(\\d+)",
+        "not_allotted_regex": "(?i)not\\s+allot|no\\s+record|0\\s+shares"
+      },
+      "min_app_version": "1.0.0",
+      "needs_manual_default": false
+    },
+    "mufg_intime": {
+      "name": "MUFG Intime India (formerly Link Intime)",
+      "hosts": [
+        "in.mpms.mufg.com",
+        "linkintime.co.in"
+      ],
+      "mode": "pan",
+      "supported_modes": [
+        "pan",
+        "app_no",
+        "dp_id"
+      ],
+      "fields": {
+        "ipo": "#ddlCompany",
+        "pan": "#txtPAN",
+        "app_no": "#txtAppNo",
+        "dp_id": "#txtDPID",
+        "captcha": "#txtCaptcha",
+        "submit": "#btnSearch"
+      },
+      "result": {
+        "container": "#pnlResult",
+        "allotted_regex": "(?i)allot(?:ted)?\\s*(?:shares|lots)?\\s*[:-]?\\s*(\\d+)",
+        "not_allotted_regex": "(?i)not\\s+allot|no\\s+record\\s+found|sorry"
+      },
+      "min_app_version": "1.0.0",
+      "needs_manual_default": false
+    },
+    "bigshare": {
+      "name": "Bigshare Services",
+      "hosts": [
+        "ipo.bigshareonline.com"
+      ],
+      "mode": "pan",
+      "supported_modes": [
+        "pan",
+        "app_no",
+        "dp_id"
+      ],
+      "fields": {
+        "ipo": "#ddlcompany",
+        "pan": "#txtpan",
+        "app_no": "#txtappno",
+        "dp_id": "#txtdpid",
+        "captcha": "#txtcaptcha",
+        "submit": "#btnsearch"
+      },
+      "result": {
+        "container": "#divResult",
+        "allotted_regex": "(?i)allot(?:ted)?\\s*[:-]?\\s*(\\d+)",
+        "not_allotted_regex": "(?i)not\\s+allot|no\\s+data"
+      },
+      "min_app_version": "1.0.0",
+      "needs_manual_default": false
+    },
+    "skyline": {
+      "name": "Skyline Financial Services",
+      "hosts": [
+        "www.skylinerta.com",
+        "skylinerta.com"
+      ],
+      "mode": "pan",
+      "supported_modes": [
+        "pan",
+        "app_no"
+      ],
+      "fields": {
+        "ipo": "select[name='company']",
+        "pan": "input[name='pan']",
+        "app_no": "input[name='appno']",
+        "captcha": "input[name='captcha']",
+        "submit": "button[type='submit'], input[type='submit']"
+      },
+      "result": {
+        "container": ".allotment-result, #result",
+        "allotted_regex": "(?i)allot(?:ted)?\\s*[:-]?\\s*(\\d+)",
+        "not_allotted_regex": "(?i)not\\s+allot|no\\s+record"
+      },
+      "min_app_version": "1.0.0",
+      "needs_manual_default": false
+    },
+    "cameo": {
+      "name": "Cameo Corporate Services",
+      "hosts": [
+        "ipo.cameoindia.com"
+      ],
+      "mode": "pan",
+      "supported_modes": [
+        "pan",
+        "app_no"
+      ],
+      "fields": {
+        "ipo": "#drpCompany",
+        "pan": "#txtPAN",
+        "app_no": "#txtAppNo",
+        "captcha": "#txtCaptcha",
+        "submit": "#btnSubmit"
+      },
+      "result": {
+        "container": "#lblResult, #resultBox",
+        "allotted_regex": "(?i)allot(?:ted)?\\s*[:-]?\\s*(\\d+)",
+        "not_allotted_regex": "(?i)not\\s+allot|no\\s+record"
+      },
+      "min_app_version": "1.0.0",
+      "needs_manual_default": false
+    },
+    "generic_manual": {
+      "name": "Generic Manual Fallback",
+      "hosts": [
+        "www.purvashare.com",
+        "maashitla.com",
+        "www.integratedregistry.in"
+      ],
+      "mode": "pan",
+      "supported_modes": [
+        "pan",
+        "app_no",
+        "dp_id"
+      ],
+      "fields": {},
+      "result": {
+        "container": "",
+        "allotted_regex": "(?i)allot(?:ted)?\\s*[:-]?\\s*(\\d+)",
+        "not_allotted_regex": "(?i)not\\s+allot|no\\s+record"
+      },
+      "min_app_version": "1.0.0",
+      "needs_manual_default": true
+    }
+  }
+}

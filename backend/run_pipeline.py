@@ -1,0 +1,312 @@
+"""Main entry point for the Allotly static JSON pipeline."""
+
+from __future__ import annotations
+
+import argparse
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from collectors.adapters_builder import build_adapters_payload, validate_adapters_payload
+from collectors.ai_quality import quality_report
+from collectors.ai_writer import ai_facts, facts_hash, free_caller, write_ai_summaries
+from collectors.alerts_builder import active_announcements, build_alerts_payload, validate_alerts_payload
+from collectors.base import (
+    DomainRateLimiter,
+    RobotsChecker,
+    load_previous_json,
+    polite_fetch,
+    polite_fetch_bytes,
+    utc_now_iso,
+    write_json_failsafe,
+)
+from collectors.glossary_builder import build_glossary_payload, validate_glossary_payload
+from collectors.ipo_checks import analyst_checks
+from collectors.ipo_collector import collect_ipos, keep_allotment_out, validate_ipos_payload
+from collectors.ipo_history import backfill_logo_urls, collect_history, validate_history_payload
+from collectors.logo_mirror import mirror_logos
+from collectors.news_collector import collect_news, validate_news_payload
+from collectors.listed_analysis import analyse_listed, validate_listed_payload
+from collectors.prospectus_reader import MAX_PDF_BYTES, attach_prospectus_links, load_excerpt, read_rhp_tables
+from collectors.prediction_scorer import build_predictions_payload, score_ipo, validate_predictions_payload
+from collectors.market_flows import collect_flows, validate_flows_payload
+from collectors.push_notifier import announcement_events, detect_events, fcm_sender, flows_event, push_events
+
+
+AI_TOTAL_S = 330  # live + listed analyses; the job is cancelled at 15 minutes
+RHP_TABLES_S = 150  # time for downloading offer documents just to read their tables
+IST = timezone(timedelta(hours=5, minutes=30))
+AI_WAITING_EVERY = timedelta(hours=1)  # sooner while open or upcoming IPOs wait for their AI analysis
+FULL_RUN_EVERY = timedelta(hours=2)
+
+
+def should_run_quick(status: dict[str, Any], now_utc: datetime) -> bool:
+    """Whenever the last full run is recent: runs follow each other day and night."""
+    try:
+        last_full = datetime.fromisoformat(str(status.get("full_run_at")).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    waiting = ((status.get("collectors") or {}).get("ai") or {}).get("waiting")
+    return now_utc - last_full < (AI_WAITING_EVERY if waiting else FULL_RUN_EVERY)
+
+
+def _slow_work(
+    output_dir: Path,
+    ipos_payload: dict[str, Any],
+    ipos_status: dict[str, Any],
+    previous_by_id: dict[str, dict[str, Any]],
+    collectors_status: dict[str, Any],
+    use_live_network: bool,
+    ts: str,
+) -> None:
+    """History, logos, offer documents and AI: minutes of work that changes slowly."""
+    # One year of listed IPOs (searchable history; rebuilt at most daily, logos filled in a few per run)
+    archive_path = output_dir / "ipos_archive.json"
+    archive_payload, archive_status = collect_history(load_previous_json(archive_path, None), use_live_network)
+    if use_live_network:
+        robots, limiter = RobotsChecker(), DomainRateLimiter()
+        archive_status.setdefault("warnings", []).extend(
+            backfill_logo_urls(archive_payload["ipos"], lambda u: polite_fetch(u, robots, limiter, timeout=10.0))
+        )
+        # One call for live + history: mirror_logos prunes every logo file it is not given.
+        ipos_status.setdefault("warnings", []).extend(
+            mirror_logos(ipos_payload.get("ipos", []) + archive_payload["ipos"], output_dir)
+        )
+    excerpt_loader = None
+    if use_live_network:
+        # Offer-document links (once a day per IPO until found); the PDF itself is read only
+        # when an IPO's analysis is being written.
+        robots, limiter = RobotsChecker(), DomainRateLimiter()
+        ipos_status.setdefault("warnings", []).extend(
+            attach_prospectus_links(
+                ipos_payload.get("ipos", []),
+                previous_by_id,
+                lambda u: polite_fetch(u, robots, limiter, timeout=20.0).text,
+                ts[:10],
+            )
+        )
+        fetch_pdf = lambda u: polite_fetch_bytes(u, robots, limiter, max_bytes=MAX_PDF_BYTES, timeout=120.0)[0]  # noqa: E731
+        excerpt_loader = lambda ipo: load_excerpt(ipo, fetch_pdf)  # noqa: E731
+        # Rivals' P/E, promoters' cost and use of money, read from the offer document's own tables.
+        ipos_status.setdefault("warnings", []).extend(
+            read_rhp_tables(ipos_payload.get("ipos", []), fetch_pdf, deadline=time.monotonic() + RHP_TABLES_S)
+        )
+        for ipo in ipos_payload.get("ipos", []):
+            ipo["checks"] = analyst_checks(ipo)
+    caller = free_caller() if use_live_network else None
+    ai_deadline = time.monotonic() + AI_TOTAL_S
+    ai_warnings = write_ai_summaries(
+        ipos_payload.get("ipos", []),
+        previous_by_id,
+        ts,
+        caller=caller,
+        excerpt_loader=excerpt_loader,
+    )
+    collectors_status["ai"] = {
+        "ok": not ai_warnings,
+        "summaries": sum(1 for i in ipos_payload.get("ipos", []) if i.get("ai")),
+        "waiting": sum(
+            1 for i in ipos_payload.get("ipos", [])
+            if i.get("status") in ("open", "upcoming") and (i.get("profile") or {}).get("about")
+            and (i.get("ai") or {}).get("facts_hash") != facts_hash(ai_facts(i))
+        ),
+        "warnings": ai_warnings,
+    }
+    # Listed IPOs, analysed from their pre-IPO documents, with whatever AI time is left.
+    listed_path = output_dir / "listed_analysis.json"
+    listed_payload, listed_warnings = analyse_listed(
+        archive_payload.get("ipos", []),
+        load_previous_json(listed_path, None),
+        (lambda u: polite_fetch(u, robots, limiter, timeout=20.0).text) if use_live_network else (lambda u: None),
+        caller,
+        excerpt_loader,
+        ts,
+        deadline=ai_deadline,
+    )
+    ok_listed, listed_errs = write_json_failsafe(listed_path, listed_payload, validate_listed_payload)
+    collectors_status["listed_ai"] = {
+        "ok": ok_listed and not listed_warnings,
+        "analysed": sum(1 for v in listed_payload["items"].values() if v.get("ai")),
+        "warnings": listed_warnings + listed_errs,
+    }
+    collectors_status["ai_quality"] = quality_report(ipos_payload.get("ipos", []), listed_payload["items"])
+    # Publish the history collected above
+    ok_archive, archive_errs = write_json_failsafe(archive_path, archive_payload, validate_history_payload)
+    if not ok_archive:
+        archive_status = {"ok": False, "errors": archive_errs, "last_attempt_at": ts}
+    collectors_status["history"] = archive_status
+
+
+WATCH_FIELDS = ("id", "name", "aliases", "status", "category", "dates", "data_origin", "allotment_live", "adapter_id",
+                "registrar_url", "registrar_company_id", "lot_size", "listing_price")
+
+
+def run_pipeline(
+    output_dir: Path,
+    use_live_network: bool = False,
+    include_samples: bool | None = None,
+    quick: bool = False,
+) -> tuple[bool, dict[str, Any]]:
+    """quick: status, GMP, subscription and alerts only (about 1 minute instead of 7).
+
+    AI, offer documents, history, logos and news keep their last published state.
+    """
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ts = utc_now_iso()
+    previous_status = load_previous_json(output_dir / "status.json", {})
+    collectors_status: dict[str, Any] = dict(previous_status.get("collectors") or {}) if quick else {}
+    all_ok = True
+
+    # 1. IPOs (enriched with explainable AI score + drivers)
+    ipos_path = output_dir / "ipos.json"
+    previous_ipos = load_previous_json(ipos_path, {})
+    previous_by_id = {i["id"]: i for i in previous_ipos.get("ipos", []) if isinstance(i, dict) and i.get("id")}
+    ipos_payload, ipos_status = collect_ipos(
+        use_live_network=use_live_network,
+        include_samples=include_samples,
+        previous_payload=previous_ipos,
+    )
+    keep_allotment_out(ipos_payload.get("ipos", []), previous_by_id, datetime.now(IST).date())
+    for ipo in ipos_payload.get("ipos", []):
+        scored = score_ipo(ipo)
+        ipo["ai_score"] = scored["ai_score"]
+        ipo["probability_band"] = scored["probability_band"]
+        ipo["ai_drivers"] = scored["drivers"]
+        ipo["ai_label"] = scored["label"]
+        if quick:
+            old = previous_by_id.get(ipo["id"], {})
+            ipo.update({k: old[k] for k in ("prospectus", "logo") if k in old})
+        ipo["checks"] = analyst_checks(ipo)
+    if quick:
+        write_ai_summaries(ipos_payload.get("ipos", []), previous_by_id, ts)  # no caller: reuses what is published
+    else:
+        _slow_work(output_dir, ipos_payload, ipos_status, previous_by_id, collectors_status, use_live_network, ts)
+    for ipo in ipos_payload.get("ipos", []):
+        if pdf := (ipo.get("prospectus") or {}).get("pdf"):
+            ipo["rhp_url"] = pdf  # this IPO's own document, not SEBI's general list
+    ok_ipos, ipos_errs = write_json_failsafe(ipos_path, ipos_payload, validate_ipos_payload)
+    if not ok_ipos:
+        all_ok = False
+        ipos_status = {"ok": False, "errors": ipos_errs, "last_attempt_at": ts}
+        ipos_payload = load_previous_json(ipos_path, {"ipos": []})
+    collectors_status["ipos"] = ipos_status
+    # What phones need for their 15-minute background check: about 1 KB instead of 100+.
+    watch = {"ipos": [{k: i[k] for k in WATCH_FIELDS if k in i} for i in ipos_payload.get("ipos", [])]}
+    write_json_failsafe(output_dir / "watch.json", watch, lambda d: [] if d["ipos"] else ["no IPOs"])
+
+    # 1b. FII / DII daily cash flows (weekday evenings until today's row is out)
+    flows_path = output_dir / "market_flows.json"
+    previous_flows = load_previous_json(flows_path, None)
+    flows_payload, flows_status = collect_flows(previous_flows, use_live_network)
+    ok_flows, flows_errs = write_json_failsafe(flows_path, flows_payload, validate_flows_payload)
+    if not ok_flows:
+        flows_status = {"ok": False, "errors": flows_errs, "last_attempt_at": ts}
+        flows_payload = previous_flows or {"days": []}
+    collectors_status["flows"] = flows_status
+
+    # Hand-written Important updates (backend/announcements.json)
+    alerts_path = output_dir / "alerts.json"
+    previous_alerts = load_previous_json(alerts_path, {})
+    announcements = active_announcements(load_previous_json(Path(__file__).parent / "announcements.json", {}))
+
+    # 1c. Push: allotment out, new IPO, FII/DII, important updates (each once, see push_log.json)
+    events = ((previous_status.get("collectors") or {}).get("push") or {}).get("retry") or []
+    events = events + announcement_events(previous_alerts, announcements)
+    if ok_ipos:
+        events += detect_events(previous_ipos, ipos_payload)
+    if ok_flows:
+        events += flows_event(previous_flows, flows_payload)
+    push_log_path = output_dir / "push_log.json"
+    push_log = load_previous_json(push_log_path, {})
+    collectors_status["push"] = push_events(events, fcm_sender() if use_live_network else None, push_log, ts)
+    write_json_failsafe(push_log_path, push_log, lambda d: [] if isinstance(d, dict) else ["invalid push log"])
+
+    if not quick:
+        # 2. News
+        news_path = output_dir / "news.json"
+        news_payload, news_status = collect_news(
+            ipos_payload.get("ipos", []), use_live_network=use_live_network, include_samples=include_samples
+        )
+        ok_news, news_errs = write_json_failsafe(news_path, news_payload, validate_news_payload)
+        if not ok_news:
+            all_ok = False
+            news_status = {"ok": False, "errors": news_errs, "last_attempt_at": ts}
+        collectors_status["news"] = news_status
+
+        # 3. Adapters
+        adapters_path = output_dir / "adapters.json"
+        adapters_payload = build_adapters_payload()
+        ok_adapters, adapters_errs = write_json_failsafe(adapters_path, adapters_payload, validate_adapters_payload)
+        if not ok_adapters:
+            all_ok = False
+        collectors_status["adapters"] = {"ok": ok_adapters, "last_success_at": ts if ok_adapters else None, "errors": adapters_errs}
+
+        # 4. Glossary
+        glossary_path = output_dir / "glossary.json"
+        glossary_payload = build_glossary_payload()
+        ok_glossary, glossary_errs = write_json_failsafe(glossary_path, glossary_payload, validate_glossary_payload)
+        if not ok_glossary:
+            all_ok = False
+        collectors_status["glossary"] = {"ok": ok_glossary, "last_success_at": ts if ok_glossary else None, "errors": glossary_errs}
+
+        # 5. Predictions
+        predictions_path = output_dir / "predictions.json"
+        predictions_payload = build_predictions_payload(
+            ipos_payload.get("ipos", []), include_samples=ipos_payload.get("data_mode") != "live"
+        )
+        ok_pred, pred_errs = write_json_failsafe(predictions_path, predictions_payload, validate_predictions_payload)
+        if not ok_pred:
+            all_ok = False
+        collectors_status["predictions"] = {"ok": ok_pred, "last_success_at": ts if ok_pred else None, "errors": pred_errs}
+
+    # 6. Alerts
+    alerts_payload = build_alerts_payload(
+        ipos_payload.get("ipos", []),
+        announcements=announcements,
+        flows=flows_payload,
+        previous_alerts=previous_alerts,
+        push_log=push_log,
+    )
+    ok_alerts, alerts_errs = write_json_failsafe(alerts_path, alerts_payload, validate_alerts_payload)
+    if not ok_alerts:
+        all_ok = False
+    collectors_status["alerts"] = {"ok": ok_alerts, "last_success_at": ts if ok_alerts else None, "errors": alerts_errs}
+
+    # 7. Status health file
+    status_payload = {
+        "schema_version": 1,
+        "generated_at": ts,
+        "full_run_at": previous_status.get("full_run_at") if quick else ts,
+        "overall_ok": all_ok,
+        "data_mode": ipos_payload.get("data_mode", "sample"),
+        "collectors": collectors_status,
+    }
+    write_json_failsafe(output_dir / "status.json", status_payload, lambda d: [] if isinstance(d, dict) else ["invalid status"])
+    return all_ok, status_payload
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run Allotly static JSON pipeline.")
+    parser.add_argument("--output-dir", type=Path, default=Path(__file__).parent / "data")
+    parser.add_argument("--live", action="store_true", help="Enable polite live HTTP fetches (respecting robots.txt)")
+    parser.add_argument(
+        "--include-samples",
+        action="store_true",
+        default=None,
+        help="Also publish the labelled sample fixtures (default: only when not --live)",
+    )
+    parser.add_argument("--auto", action="store_true", help="Quick run when a full run is recent")
+    args = parser.parse_args()
+
+    quick = args.auto and should_run_quick(
+        load_previous_json(args.output_dir / "status.json", {}), datetime.now(timezone.utc)
+    )
+    ok, _ = run_pipeline(
+        args.output_dir, use_live_network=args.live, include_samples=args.include_samples, quick=quick
+    )
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

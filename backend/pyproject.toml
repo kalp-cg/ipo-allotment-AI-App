@@ -1,0 +1,9 @@
+[project]
+name = "allotly-pipeline"
+version = "0.1.0"
+description = "Zero-budget static JSON collector pipeline for Allotly (no PANs stored)."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
