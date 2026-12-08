@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T17:58:45Z",
+  "generated_at": "2026-12-08T20:03:14Z",
   "items": {
     "airpro_technology": {
       "tried_on": "2026-12-08",
@@ -2516,16 +2516,61 @@
       }
     },
     "tonbo_imaging_india": {
+      "tried_on": "2026-12-08",
       "lockin": {
         "half": "2026-11-19",
         "rest": "2027-01-18"
       }
     },
     "shellz_india": {
+      "tried_on": "2026-12-08",
+      "prospectus": {},
       "lockin": {
         "half": "2026-11-19",
         "rest": "2027-01-18"
-      }
+      },
+      "checks": [
+        {
+          "id": "ofs",
+          "tone": "strong",
+          "text": "100% of the ₹60 Cr issue is fresh money that goes into the company."
+        },
+        {
+          "id": "revenue",
+          "tone": "info",
+          "text": "Income grew about 9% a year (FY24 to FY26: ₹163 Cr to ₹193 Cr)."
+        },
+        {
+          "id": "profit",
+          "tone": "strong",
+          "text": "Profit rose from ₹8.3 Cr (FY25) to ₹13.4 Cr (FY26)."
+        },
+        {
+          "id": "debt",
+          "tone": "watch",
+          "text": "High borrowing: debt is 1.71 times the owners' money (debt/equity)."
+        },
+        {
+          "id": "roe",
+          "tone": "strong",
+          "text": "Return on equity 22.7% in FY26: earns well on shareholders' money."
+        },
+        {
+          "id": "pe",
+          "tone": "info",
+          "text": "Priced at 13.2 times earnings after the issue (P/E), 11.7 before it. Compare with listed companies in the same business."
+        },
+        {
+          "id": "promoter",
+          "tone": "info",
+          "text": "Promoters go from 88.1% to 63.6% after the IPO."
+        },
+        {
+          "id": "sme",
+          "tone": "watch",
+          "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days)."
+        }
+      ]
     },
     "sahajanand_medical_technologies": {
       "lockin": {
@@ -2828,6 +2873,15 @@
         "half": "2026-10-30",
         "rest": "2026-12-29"
       }
+    },
+    "srit_india": {
+      "lockin": {
+        "half": "2026-10-30",
+        "rest": "2026-12-29"
+      }
+    },
+    "pind_hospitality": {
+      "lockin_tried_on": "2026-12-08"
     }
   }
 }
