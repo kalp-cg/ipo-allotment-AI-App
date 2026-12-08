@@ -1434,6 +1434,35 @@ def _ipoji_url(ipo: dict[str, Any]) -> str:
     return f"https://www.ipoji.com/ipo/{ipo['id'].replace('_', '-')}-ipo"
 
 
+IPOPREMIUM_HOME = "https://www.ipopremium.in/"
+
+
+def _ipopremium_url(ipo: dict[str, Any], home: str) -> str | None:
+    """This IPO's page, from the site's home page. Its names can be shorter or longer than ours."""
+    slug = ipo["id"].replace("_", "-")
+    for url, theirs in re.findall(r'href="(https://www\.ipopremium\.in/view/ipo/\d+/([a-z0-9-]+))"', home):
+        theirs = re.sub(r"-(ltd|limited)$", "", theirs)
+        short, long = sorted((slug, theirs), key=len)
+        if short == long or (len(short) >= 8 and long.startswith(short + "-")):
+            return url
+    return None
+
+
+def find_anchor_file(ipo: dict[str, Any], robots: RobotsChecker, limiter: DomainRateLimiter) -> str | None:
+    """The anchor list's own file: the exchange's link on IPOji, else IPO Premium's copy.
+
+    8 Dec 2026: IPO Premium had an SME's list while IPOji and InvestorGain did not.
+    """
+    res = polite_fetch(_ipoji_url(ipo), robots=robots, limiter=limiter, timeout=10.0)
+    if res.ok and (found := anchor_file_url(res.text)):
+        return found
+    home = polite_fetch(IPOPREMIUM_HOME, robots=robots, limiter=limiter, timeout=10.0)
+    url = _ipopremium_url(ipo, home.text) if home.ok else None
+    res = polite_fetch(url, robots=robots, limiter=limiter, timeout=10.0) if url else None
+    m = re.search(r'href="(https://assets\.ipopremium\.in/[^"]*anchor[^"]*\.(?:pdf|zip))"', res.text, re.I) if res and res.ok else None
+    return m.group(1) if m else None
+
+
 def _check_allotment_badges(
     ipos: list[dict[str, Any]],
     robots: RobotsChecker,
@@ -1612,8 +1641,9 @@ def _sync_live_registrar_dropdowns(
     ts: str,
     registrar_health: dict[str, dict[str, Any]],
     live_errors: list[str],
+    only: set[str] | None = None,
 ) -> None:
-    """Polls the 4 verified registrar company-list endpoints and binds live IDs."""
+    """Polls the 4 verified registrar company-list endpoints (or `only` some) and binds live IDs."""
     import urllib.request
 
     ua = (
@@ -1654,6 +1684,8 @@ def _sync_live_registrar_dropdowns(
     }
 
     for aid, fn in loaders.items():
+        if only is not None and aid not in only:
+            continue
         try:
             opts = fn()
             live_by_adapter[aid] = [(cid.strip(), cname.strip()) for cid, cname in opts]
@@ -1663,6 +1695,8 @@ def _sync_live_registrar_dropdowns(
             live_errors.append(f"{aid}: {exc}")
 
     try:
+        if only is not None and "kfintech" not in only:
+            return _bind_registrar_matches(ipos, live_by_adapter, ts)
         manifest = json.loads(_get("https://ipostatus.kfintech.com/asset-manifest.json", {"Referer": "https://ipostatus.kfintech.com/"}))
         main_js = manifest.get("files", {}).get("main.js", "").lstrip("./")
         if main_js:
@@ -1894,8 +1928,7 @@ def _attach_profiles(
         if old.get("anchor_file"):
             ipo["anchor_file"] = old["anchor_file"]
         elif _awaiting_anchor(ipo, profile, now):
-            res = polite_fetch(_ipoji_url(ipo), robots=robots, limiter=limiter, timeout=10.0)
-            if res.ok and (found := anchor_file_url(res.text)):
+            if found := find_anchor_file(ipo, robots, limiter):
                 ipo["anchor_file"] = found
         if ipo.get("anchor_file"):
             ipo["anchor_url"] = ipo["anchor_file"]  # the app's "Anchor List" button; otherwise a general exchange page

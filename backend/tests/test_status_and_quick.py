@@ -146,7 +146,7 @@ class TestWatchNow(unittest.TestCase):
 
         def out(ipo, page):
             res = mock.Mock(return_value=FetchResult(ok=True, text=page))
-            with mock.patch.object(ipo_collector, "polite_fetch", res), mock.patch.object(watch_now, "polite_fetch", res):
+            with mock.patch.object(ipo_collector, "polite_fetch", res):
                 return watch_now.is_out(ipo, None, None)
 
         self.assertTrue(out(waiting, '<s data-ipo-slug="swara-ipo" data-ipo-status="Allotment Out">'))
@@ -154,6 +154,41 @@ class TestWatchNow(unittest.TestCase):
         self.assertTrue(out(anchor, "https://nsearchives.nseindia.com/content/ipo/ANCHOR_MOTHER.zip"))
         self.assertFalse(out(anchor, "nothing"))
         self.assertEqual(waiting["status"], "allotment_pending")
+
+    def test_watches_the_registrars_own_list(self) -> None:
+        import io
+        from datetime import datetime, timezone
+        from unittest import mock
+        import watch_now
+
+        today = datetime.now(timezone.utc).astimezone(watch_now.IST).date().isoformat()
+        encube = {"id": "encube_ethicals", "name": "Encube Ethicals", "status": "allotment_pending",
+                  "adapter_id": "mufg_intime", "dates": {"allotment": today}}
+
+        def out(ipo, names):
+            rows = "".join(f"<company_id>1</company_id><companyname>{n}</companyname>" for n in names)
+            with mock.patch("urllib.request.urlopen", side_effect=lambda *a, **k: io.BytesIO(json.dumps({"d": rows}).encode())) as net:
+                return watch_now.out_at_registrar([ipo]), net.call_count
+
+        self.assertEqual(out(encube, ["Swara Baby Products Limited - IPO"]), ([], 1))
+        self.assertEqual(out(encube, ["Encube Ethicals Limited - IPO"]), (["encube_ethicals"], 1))
+        self.assertEqual(encube["status"], "allotment_pending")
+        self.assertEqual(out(dict(encube, adapter_id="bigshare"), []), ([], 0))  # refuses us: left alone
+
+    def test_anchor_list_on_ipo_premium(self) -> None:
+        from unittest import mock
+        from collectors import ipo_collector
+        from collectors.base import FetchResult
+
+        page = "https://www.ipopremium.in/view/ipo/1468/aditya-creative-ornaments-ltd"
+        pdf = "https://assets.ipopremium.in/images/ipo/aditya_creative_ornaments_ltd_nse_sme_anchor_1796735398.pdf"
+        site = {ipo_collector.IPOPREMIUM_HOME: f'<a href="{page}">', page: f'<a href="{pdf}" class="ip-btn">Anchor List</a>'}
+        fetch = lambda url, **k: FetchResult(ok=True, text=site.get(url, ""))  # noqa: E731
+        with mock.patch.object(ipo_collector, "polite_fetch", side_effect=fetch):
+            self.assertEqual(ipo_collector.find_anchor_file({"id": "aditya_creative_ornaments"}, None, None), pdf)
+            self.assertIsNone(ipo_collector.find_anchor_file({"id": "aditya_birla"}, None, None))
+            site[page] = "<td>Anchor</td>"
+            self.assertIsNone(ipo_collector.find_anchor_file({"id": "aditya_creative_ornaments"}, None, None))
 
 
 if __name__ == "__main__":

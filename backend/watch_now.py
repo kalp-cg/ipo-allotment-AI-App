@@ -13,11 +13,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from collectors.base import DomainRateLimiter, RobotsChecker, polite_fetch
-from collectors.ipo_collector import IST, _awaiting_anchor, _check_allotment_badges, _ipoji_url
-from collectors.ipo_profile import anchor_file_url
+from collectors.base import DomainRateLimiter, RobotsChecker
+from collectors.ipo_collector import (
+    IST,
+    _awaiting_anchor,
+    _check_allotment_badges,
+    _sync_live_registrar_dropdowns,
+    find_anchor_file,
+)
 
-LOOK_EVERY = 60
+LOOK_EVERY = 60  # IPO pages
+REGISTRARS_EVERY = 120  # the registrars' own lists
+FAST_REGISTRARS = {"mufg_intime", "skyline"}  # those that answer us; Bigshare and KFintech refuse, so are not pressed
 
 
 def due_now(ipos: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:
@@ -34,8 +41,16 @@ def is_out(ipo: dict[str, Any], robots: RobotsChecker, limiter: DomainRateLimite
         probe = dict(ipo)
         _check_allotment_badges([probe], robots, limiter, "", {})
         return probe["status"] == "allotment_out"
-    res = polite_fetch(_ipoji_url(ipo), robots=robots, limiter=limiter, timeout=10.0)
-    return bool(res.ok and anchor_file_url(res.text))
+    return bool(find_anchor_file(ipo, robots, limiter))
+
+
+def out_at_registrar(waiting: list[dict[str, Any]]) -> list[str]:
+    """IPOs whose result can now be checked at their registrar: one request per registrar, for all of them."""
+    probes = [dict(i, sources=dict(i.get("sources") or {})) for i in waiting if i["status"] == "allotment_pending"]
+    only = {i.get("adapter_id") for i in probes} & FAST_REGISTRARS
+    if only:
+        _sync_live_registrar_dropdowns(probes, "", {}, [], only=only)
+    return [i["id"] for i in probes if i["status"] == "allotment_out"]
 
 
 def main() -> int:
@@ -44,8 +59,14 @@ def main() -> int:
     waiting = due_now(ipos, datetime.now(timezone.utc))
     print("Watching:", [i["id"] for i in waiting])
     robots, limiter = RobotsChecker(), DomainRateLimiter()
+    registrars_at = 0.0
     while (left := end - time.monotonic()) > 0:
         time.sleep(min(LOOK_EVERY, left) if waiting else left)
+        if waiting and time.monotonic() - registrars_at >= REGISTRARS_EVERY:
+            registrars_at = time.monotonic()
+            if out := out_at_registrar(waiting):
+                print("Out at the registrar:", out)
+                return 0
         for ipo in waiting:
             if is_out(ipo, robots, limiter):
                 print("Out:", ipo["id"])
