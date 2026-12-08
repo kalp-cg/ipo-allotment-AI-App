@@ -1,7 +1,24 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T12:57:11Z",
+  "generated_at": "2026-12-08T13:02:42Z",
   "alerts": [
+    {
+      "id": "flows_2026-12-08",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 08 Dec",
+      "body": "🌍 FII sold ₹10,230 Cr net · 🇮🇳 DII bought ₹14,879 Cr net (provisional).",
+      "flows": {
+        "date": "2026-12-08",
+        "fii_net": -10230.39,
+        "dii_net": 14879.4
+      },
+      "detected_at": "2026-12-08T13:02:38Z",
+      "action": "none"
+    },
     {
       "id": "new_govindah_nutrition",
       "type": "new_ipo",
@@ -75,23 +92,6 @@
       "body": "Anchor list is out. ₹45.19 Cr at ₹240 a share · 8 investors.",
       "detected_at": "2026-12-07T13:44:36Z",
       "action": "open_detail"
-    },
-    {
-      "id": "flows_2026-12-07",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 07 Dec",
-      "body": "🌍 FII bought ₹684 Cr net · 🇮🇳 DII bought ₹3,345 Cr net (provisional).",
-      "flows": {
-        "date": "2026-12-07",
-        "fii_net": 683.6,
-        "dii_net": 3344.6
-      },
-      "detected_at": "2026-12-07T13:29:50Z",
-      "action": "none"
     },
     {
       "id": "new_atomberg_technologies",
