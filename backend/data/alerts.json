@@ -1,7 +1,33 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T17:35:43Z",
+  "generated_at": "2026-12-08T17:39:09Z",
   "alerts": [
+    {
+      "id": "allot_encube_ethicals",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "encube_ethicals",
+      "ipo_name": "Encube Ethicals",
+      "category": "MAINBOARD",
+      "title": "Encube Ethicals (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-08T17:38:35Z",
+      "event_date": "2026-12-08",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_vishwas_refoils_consumer",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "vishwas_refoils_consumer",
+      "ipo_name": "Vishwas Refoils & Consumer",
+      "category": "SME",
+      "title": "Vishwas Refoils & Consumer (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-08T17:38:35Z",
+      "event_date": "2026-12-08",
+      "action": "open_queue"
+    },
     {
       "id": "anchor_incred_holdings",
       "type": "anchor_list",
