@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T17:38:35Z",
+  "generated_at": "2026-12-08T17:43:37Z",
   "full_run_at": "2026-12-08T15:58:26Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -55,11 +55,12 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-08T17:38:35Z",
+      "last_success_at": "2026-12-08T17:43:37Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
+        "mufg_intime: HTTP Error 503: Service Unavailable",
         "bigshare: HTTP Error 403: Forbidden",
         "kfintech: Expecting value: line 1 column 1 (char 0)",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
@@ -67,27 +68,27 @@
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
-          "ok": true,
-          "error": null,
-          "at": "2026-12-08T17:38:35Z"
+          "ok": false,
+          "error": "HTTP Error 503: Service Unavailable",
+          "at": "2026-12-08T17:43:37Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP Error 403: Forbidden",
-          "at": "2026-12-08T17:38:35Z"
+          "at": "2026-12-08T17:43:37Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-08T17:38:35Z"
+          "at": "2026-12-08T17:43:37Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "Expecting value: line 1 column 1 (char 0)",
-          "at": "2026-12-08T17:38:35Z"
+          "at": "2026-12-08T17:43:37Z"
         }
       },
       "count": 39
@@ -98,8 +99,8 @@
     },
     "push": {
       "configured": true,
-      "events": 2,
-      "sent": 2,
+      "events": 0,
+      "sent": 0,
       "errors": []
     },
     "news": {
@@ -125,7 +126,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-08T17:38:35Z",
+      "last_success_at": "2026-12-08T17:43:37Z",
       "errors": []
     }
   }
