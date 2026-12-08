@@ -1,7 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T14:58:11Z",
+  "generated_at": "2026-12-08T15:03:10Z",
   "alerts": [
+    {
+      "id": "anchor_incred_holdings",
+      "type": "anchor_list",
+      "severity": "info",
+      "ipo_id": "incred_holdings",
+      "ipo_name": "InCred Holdings",
+      "category": "MAINBOARD",
+      "title": "InCred Holdings (Mainboard)",
+      "body": "Anchor list is out. The official list is on this IPO's page.",
+      "detected_at": "2026-12-08T15:02:30Z",
+      "action": "open_detail"
+    },
     {
       "id": "anchor_veritas_finance",
       "type": "anchor_list",
