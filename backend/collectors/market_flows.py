@@ -3,11 +3,12 @@
 The exchanges publish provisional FII/DII cash figures after the close, usually by about
 6 PM IST. NSE serves them only through an internal API, so we read a public page that
 republishes them (robots.txt allows it; fetched politely) and label it unofficial.
-Checked only on weekday evenings until today's row appears, at most every CHECK_EVERY.
+Checked only on weekdays after the close until today's row appears, at most every CHECK_EVERY.
 """
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Any
@@ -19,10 +20,12 @@ from .gmp_collector import _num, _text
 SOURCES = (
     ("5paisa", "https://www.5paisa.com/share-market-today/fii-dii"),
     ("Groww", "https://groww.in/fii-dii-data"),
+    # On 8 Dec 2026 this had the day's figures at 6:22 PM when neither of the above did. Net only.
+    ("NiftyTrader", "https://www.niftytrader.in/fii-dii-activity"),
 )
 IST = timezone(timedelta(hours=5, minutes=30))
-PUBLISH_AFTER = (17, 30)  # IST: no point asking earlier
-CHECK_EVERY = timedelta(minutes=9)
+PUBLISH_AFTER = (16, 30)  # IST: no point asking earlier
+CHECK_EVERY = timedelta(minutes=4)  # every run: they are about 5 minutes apart
 KEEP_DAYS = 30
 
 
@@ -45,7 +48,24 @@ def parse_flows(page: str) -> list[dict[str, Any]]:
             "fii": {"buy": nums[0], "sell": nums[1], "net": nums[2]},
             "dii": {"buy": nums[3], "sell": nums[4], "net": nums[5]},
         })
+    days = days or _niftytrader_days(page)
     return sorted(days, key=lambda d: d["date"], reverse=True)
+
+
+def _niftytrader_days(page: str) -> list[dict[str, Any]]:
+    """NiftyTrader's daily series (JSON inside the page): net figures only."""
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+    try:
+        series = json.loads(m[1])["props"]["pageProps"]["series"] if m else []
+        rows = [(r["created_at"][:10], float(r["fii_net_value"]), float(r["dii_net_value"])) for r in series]
+    except (ValueError, KeyError, TypeError):
+        return []
+    # A row that is zero or repeats the day before is a placeholder, not that day's figures.
+    return [
+        {"date": day, "fii": {"net": fii}, "dii": {"net": dii}}
+        for before, (day, fii, dii) in zip([None, *rows], rows)
+        if (fii or dii) and (before is None or before[1:] != (fii, dii))
+    ]
 
 
 def _due(previous: dict[str, Any] | None, now: datetime) -> bool:

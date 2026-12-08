@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -11,6 +12,7 @@ from collectors import market_flows
 from collectors.alerts_builder import active_announcements, build_alerts_payload, validate_alerts_payload
 from collectors.base import FetchResult
 from collectors.market_flows import collect_flows, parse_flows, validate_flows_payload
+from collectors.push_notifier import flows_event
 
 PAGE = (Path(__file__).parent / "fixtures" / "fii_dii_groww.html").read_text(encoding="utf-8")
 DAYS = parse_flows(PAGE)
@@ -43,11 +45,11 @@ class TestFlows(unittest.TestCase):
         self.assertEqual(self.run_at(payload, utc(2026, 12, 4, 14, 0))[2], 0)
         # Saturday evening: markets shut.
         self.assertEqual(self.run_at(prev, utc(2026, 12, 5, 13, 0))[2], 0)
-        # Asked 5 minutes ago without today's row: wait CHECK_EVERY.
-        recent = dict(prev, checked_at="2026-12-04T12:40:00Z")
+        # Asked 3 minutes ago without today's row: wait CHECK_EVERY.
+        recent = dict(prev, checked_at="2026-12-04T12:42:00Z")
         self.assertEqual(self.run_at(recent, utc(2026, 12, 4, 12, 45))[2], 0)
         # First run ever: fetch at any time.
-        self.assertEqual(self.run_at(None, utc(2026, 12, 6, 3, 0))[2], 2)  # Sunday: no row for today, so both sources
+        self.assertEqual(self.run_at(None, utc(2026, 12, 6, 3, 0))[2], len(market_flows.SOURCES))  # Sunday: no row for today, so every source
 
     def test_reads_5paisa_first_and_never_goes_back_a_day(self) -> None:
         row = "<tr><th scope='row'>07 Dec 2026</th>" + "".join(f"<td><span>{n}</span></td>" for n in (
@@ -56,8 +58,29 @@ class TestFlows(unittest.TestCase):
         payload, _, calls = self.run_at({"days": DAYS, "checked_at": "2026-12-07T12:00:00Z"}, now, page=row)
         self.assertEqual((calls, payload["days"][0]["fii"]["net"], payload["days"][0]["dii"]["net"]), (1, 683.6, 3344.6))
         self.assertIn("5paisa", payload["sources"]["flows"]["name"])
-        later, status, _ = self.run_at(payload, utc(2026, 12, 8, 12, 45))  # both sites still on 04 Dec
+        later, status, _ = self.run_at(dict(payload, checked_at="2026-12-08T12:00:00Z"), utc(2026, 12, 8, 12, 45))  # both sites still on 04 Dec
         self.assertEqual((later["days"], status["ok"]), (payload["days"], False))
+
+    def test_niftytrader_fills_in_when_the_others_are_late(self) -> None:
+        # 8 Dec 2026, 6:22 PM: 5paisa and Groww were still on 7 Dec, so nobody was notified.
+        def page(*rows):
+            series = [{"created_at": f"{d}T00:00:00", "fii_net_value": f, "dii_net_value": i} for d, f, i in rows]
+            return ('<script id="__NEXT_DATA__" type="application/json">'
+                    + json.dumps({"props": {"pageProps": {"series": series}}}) + "</script>")
+
+        monday = ("2026-12-07", 683.64, 3344.6)
+        nifty = page(monday, ("2026-12-08", -10230.39, 14879.4))
+        fetch = lambda url, *a, **k: FetchResult(ok=True, text=nifty if "niftytrader" in url else PAGE)  # noqa: E731
+        prev = {"days": [{"date": "2026-12-07", "fii": {"net": 683.6}, "dii": {"net": 3344.6}}], "checked_at": "2026-12-08T12:40:00Z"}
+        with mock.patch.object(market_flows, "polite_fetch", side_effect=fetch):
+            payload, _ = collect_flows(prev, True, robots=mock.Mock(), limiter=mock.Mock(), now_utc=utc(2026, 12, 8, 12, 52))
+        self.assertEqual(payload["days"][0], {"date": "2026-12-08", "fii": {"net": -10230.39}, "dii": {"net": 14879.4}})
+        self.assertEqual(validate_flows_payload(payload), [])
+        [event] = flows_event(prev, payload)
+        self.assertEqual(event["body"], "🌍 FII sold ₹10,230 Cr · 🇮🇳 DII bought ₹14,879 Cr")
+        # Placeholder rows are never sent as the day's figures.
+        for fake in (("2026-12-08", 0, 0), ("2026-12-08", 683.64, 3344.6), ("2026-12-08", None, None)):
+            self.assertNotIn("2026-12-08", [d["date"] for d in parse_flows(page(monday, fake))])
 
     def test_failure_keeps_previous(self) -> None:
         prev = {"days": DAYS[1:], "checked_at": "2026-12-04T11:00:00Z"}
