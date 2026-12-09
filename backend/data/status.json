@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T16:29:35Z",
-  "full_run_at": "2026-12-09T14:30:12Z",
+  "generated_at": "2026-12-09T16:34:42Z",
+  "full_run_at": "2026-12-09T16:34:42Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
@@ -15,7 +15,8 @@
       "ok": false,
       "analysed": 24,
       "warnings": [
-        "AI fusion_cx: RuntimeError: gemini: HTTP Error 503: Service Unavailable: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+        "AI vaibhav_vyapaar: RuntimeError: gemini: HTTP Error 503: Service Unavailable: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are us",
+        "listed hd_fire_protect: ValueError: no company profile on the IPO page"
       ]
     },
     "ai_quality": {
@@ -55,39 +56,47 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-09T16:29:35Z",
+      "last_success_at": "2026-12-09T16:34:42Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
         "bigshare: HTTP Error 403: Forbidden",
         "kfintech: Expecting value: line 1 column 1 (char 0)",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
+        "Logo fx_multitech: too large (> 300000 bytes)",
+        "Logo ss_retail: too large (> 300000 bytes)",
+        "Logo lcc_projects: too large (> 300000 bytes)",
+        "Logo credent_connect: too large (> 300000 bytes)",
+        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
+        "Logo speciality_medicines: too large (> 300000 bytes)",
+        "Logo central_mine_planning: too large (> 300000 bytes)",
+        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-09T16:29:35Z"
+          "at": "2026-12-09T16:34:42Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP Error 403: Forbidden",
-          "at": "2026-12-09T16:29:35Z"
+          "at": "2026-12-09T16:34:42Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-09T16:29:35Z"
+          "at": "2026-12-09T16:34:42Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "Expecting value: line 1 column 1 (char 0)",
-          "at": "2026-12-09T16:29:35Z"
+          "at": "2026-12-09T16:34:42Z"
         }
       },
       "count": 39
@@ -104,28 +113,28 @@
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-09T14:31:33Z",
+      "last_success_at": "2026-12-09T16:37:37Z",
       "warnings": [],
-      "count": 161
+      "count": 166
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-09T14:30:12Z",
+      "last_success_at": "2026-12-09T16:34:42Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-09T14:30:12Z",
+      "last_success_at": "2026-12-09T16:34:42Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-09T14:30:12Z",
+      "last_success_at": "2026-12-09T16:34:42Z",
       "errors": []
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-09T16:29:35Z",
+      "last_success_at": "2026-12-09T16:34:42Z",
       "errors": []
     }
   }
