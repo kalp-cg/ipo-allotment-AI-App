@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T17:41:33Z",
+  "generated_at": "2026-12-09T17:46:10Z",
   "alerts": [
+    {
+      "id": "allot_travelstack_tech",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "travelstack_tech",
+      "ipo_name": "Travelstack Tech",
+      "category": "MAINBOARD",
+      "title": "Travelstack Tech (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-09T17:45:36Z",
+      "event_date": "2026-12-09",
+      "action": "open_queue"
+    },
     {
       "id": "anchor_social_worth_technologies",
       "type": "anchor_list",
