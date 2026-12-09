@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T18:11:31Z",
+  "generated_at": "2026-12-09T18:16:03Z",
   "alerts": [
+    {
+      "id": "allot_tmc_transformers_india",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "tmc_transformers_india",
+      "ipo_name": "Tmc Transformers (India)",
+      "category": "MAINBOARD",
+      "title": "Tmc Transformers (India) (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-09T18:15:29Z",
+      "event_date": "2026-12-09",
+      "action": "open_queue"
+    },
     {
       "id": "allot_travelstack_tech",
       "type": "allotment_out",
