@@ -1,7 +1,24 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T12:29:15Z",
+  "generated_at": "2026-12-09T12:34:00Z",
   "alerts": [
+    {
+      "id": "flows_2026-12-09",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 09 Dec",
+      "body": "🌍 FII bought ₹3,412 Cr net · 🇮🇳 DII sold ₹654 Cr net (provisional).",
+      "flows": {
+        "date": "2026-12-09",
+        "fii_net": 3412.23,
+        "dii_net": -654.44
+      },
+      "detected_at": "2026-12-09T12:33:55Z",
+      "action": "none"
+    },
     {
       "id": "allot_shree_balajee_tapes_packaging",
       "type": "allotment_out",
@@ -76,23 +93,6 @@
       "body": "Anchor list is out. ₹6.27 Cr at ₹106 a share · 3 investors.",
       "detected_at": "2026-12-08T13:25:04Z",
       "action": "open_detail"
-    },
-    {
-      "id": "flows_2026-12-08",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 08 Dec",
-      "body": "🌍 FII sold ₹10,230 Cr net · 🇮🇳 DII bought ₹14,879 Cr net (provisional).",
-      "flows": {
-        "date": "2026-12-08",
-        "fii_net": -10230.4,
-        "dii_net": 14879.4
-      },
-      "detected_at": "2026-12-08T13:02:38Z",
-      "action": "none"
     },
     {
       "id": "new_govindah_nutrition",
