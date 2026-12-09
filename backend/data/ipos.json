@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-09T06:18:10Z",
+  "generated_at": "2026-12-09T06:25:03Z",
   "data_mode": "live",
   "ipos": [
     {
@@ -37,7 +37,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -162,7 +162,7 @@
       "face_value": 10.0,
       "listing_exchanges": "BSE SME",
       "gmp_backfilled_on": "2026-12-09",
-      "gmp_updated_at": "2026-12-09T06:18:10Z",
+      "gmp_updated_at": "2026-12-09T06:25:03Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796715017672_1434.pdf",
@@ -211,6 +211,15 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-09",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/govindah-nutrition-limited_106135.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796715017672_1434.pdf",
+        "kind": "rhp",
+        "facts": {},
+        "facts_v": 2
+      },
+      "logo": "logos/govindah_nutrition.jpg",
       "checks": [
         {
           "id": "ofs",
@@ -253,15 +262,6 @@
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.42 lakh."
         }
       ],
-      "logo": "logos/govindah_nutrition.jpg",
-      "prospectus": {
-        "checked_on": "2026-12-09",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/govindah-nutrition-limited_106135.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796715017672_1434.pdf",
-        "kind": "rhp",
-        "facts": {},
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the annual revenue growth of about 27%, rising from ₹140 Cr in FY24 to ₹225 Cr in FY26. The main worry is that 100% of revenue and procurement is concentrated in Madhya Pradesh, with debt at 1.37 times equity.",
@@ -428,12 +428,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -443,9 +443,9 @@
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/atomberg-technologies-ipo/2381/",
-      "gmp_inr": 26.5,
-      "gmp_pct": 20.87,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_inr": 25.0,
+      "gmp_pct": 19.69,
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 08",
@@ -459,8 +459,8 @@
         },
         {
           "date": "Dec 09",
-          "gmp_inr": 26.5,
-          "gmp_pct": 20.87
+          "gmp_inr": 25.0,
+          "gmp_pct": 19.69
         }
       ],
       "profile": {
@@ -591,13 +591,13 @@
           "min_amount": 1004062.0
         }
       },
-      "ai_score": 57,
-      "probability_band": "47-67%",
+      "ai_score": 56,
+      "probability_band": "46-66%",
       "ai_drivers": [
         {
           "factor": "GMP %",
           "impact": "positive",
-          "weight": 0.939
+          "weight": 0.886
         },
         {
           "factor": "Fresh issue %",
@@ -616,6 +616,22 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-07",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796617177892.pdf",
+        "kind": "rhp",
+        "facts": {
+          "money_use": {
+            "shares": {
+              "loans": 100
+            },
+            "page": 187
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/atomberg_technologies.png",
       "checks": [
         {
           "id": "ofs",
@@ -648,22 +664,6 @@
           "text": "Fresh money (stated amounts, p. 187): 100% repaying loans. Repaying loans cuts interest but does not add new capacity."
         }
       ],
-      "logo": "logos/atomberg_technologies.png",
-      "prospectus": {
-        "checked_on": "2026-12-07",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796617177892.pdf",
-        "kind": "rhp",
-        "facts": {
-          "money_use": {
-            "shares": {
-              "loans": 100
-            },
-            "page": 187
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is revenue growth of 27% CAGR (FY24‑FY26). The main worry is a loss of ₹148.88 Cr in FY26.",
@@ -794,12 +794,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T04:59:00Z"
+          "at": "2026-12-09T06:05:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -809,9 +809,9 @@
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/oyo-ipo/2095/",
-      "gmp_inr": 0.3,
-      "gmp_pct": 2.31,
-      "gmp_updated_at": "2026-12-09T04:59:00Z",
+      "gmp_inr": 0.2,
+      "gmp_pct": 1.54,
+      "gmp_updated_at": "2026-12-09T06:05:00Z",
       "gmp_history": [
         {
           "date": "Dec 08",
@@ -825,8 +825,8 @@
         },
         {
           "date": "Dec 09",
-          "gmp_inr": 0.3,
-          "gmp_pct": 2.31
+          "gmp_inr": 0.2,
+          "gmp_pct": 1.54
         }
       ],
       "profile": {
@@ -964,8 +964,8 @@
           "min_amount": 1004263.0
         }
       },
-      "ai_score": 46,
-      "probability_band": "36-56%",
+      "ai_score": 45,
+      "probability_band": "35-55%",
       "ai_drivers": [
         {
           "factor": "Fresh issue %",
@@ -975,7 +975,7 @@
         {
           "factor": "GMP %",
           "impact": "positive",
-          "weight": 0.104
+          "weight": 0.069
         },
         {
           "factor": "QIB subscription",
@@ -989,6 +989,32 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-08",
+        "pdf": "https://www.axiscapital.co.in/contents/Oravel%20Stays%20Limited%20-%20RHP-1796614020.pdf",
+        "kind": "rhp",
+        "page": "https://www.axiscapital.co.in/contents/Oravel%20Stays%20Limited%20-%20RHP-1796614020.pdf",
+        "facts": {
+          "peer_pe": {
+            "high": 65.97,
+            "low": 43.22,
+            "average": 55.44,
+            "page": 331
+          },
+          "promoter_cost": {
+            "average": 49.09,
+            "page": 295
+          },
+          "money_use": {
+            "shares": {
+              "loans": 100
+            },
+            "page": 95
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/oyo.jpg",
       "checks": [
         {
           "id": "ofs",
@@ -1031,32 +1057,6 @@
           "text": "Fresh money (stated amounts, p. 95): 100% repaying loans. Repaying loans cuts interest but does not add new capacity."
         }
       ],
-      "logo": "logos/oyo.jpg",
-      "prospectus": {
-        "checked_on": "2026-12-08",
-        "pdf": "https://www.axiscapital.co.in/contents/Oravel%20Stays%20Limited%20-%20RHP-1796614020.pdf",
-        "kind": "rhp",
-        "page": "https://www.axiscapital.co.in/contents/Oravel%20Stays%20Limited%20-%20RHP-1796614020.pdf",
-        "facts": {
-          "peer_pe": {
-            "high": 65.97,
-            "low": 43.22,
-            "average": 55.44,
-            "page": 331
-          },
-          "promoter_cost": {
-            "average": 49.09,
-            "page": 295
-          },
-          "money_use": {
-            "shares": {
-              "loans": 100
-            },
-            "page": 95
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is that 100% of the ₹3,350 Cr issue is fresh money that goes into the company. The main worry is that profit jumped 4.1 times in the year before the IPO (FY25 ₹244.8 Cr to FY26 ₹994.2 Cr): check whether it can last.",
@@ -1223,24 +1223,24 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/social-worth-technologies-ipo/2319/",
       "gmp_inr": 7.0,
       "gmp_pct": 3.91,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 07",
@@ -1363,7 +1363,7 @@
         "registrar_name": "MUFG Intime India Pvt.Ltd.",
         "face_value": 5.0,
         "price_low": 170.0,
-        "fetched_at": "2026-12-09T06:18:10Z",
+        "fetched_at": "2026-12-09T06:25:03Z",
         "source_url": "https://www.investorgain.com/ipo/social-worth-technologies-ipo/2319/",
         "v": 3
       },
@@ -1418,6 +1418,15 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-07",
+        "pdf": "https://investor-relation-content.fibe.in/Investor-disclosures/Offer%20Related/Social%20Worth%20Technologies%20Limited%20-%20RHP.pdf",
+        "kind": "rhp",
+        "page": "https://investor-relation-content.fibe.in/Investor-disclosures/Offer%20Related/Social%20Worth%20Technologies%20Limited%20-%20RHP.pdf",
+        "facts": {},
+        "facts_v": 2
+      },
+      "logo": "logos/social_worth_technologies.png",
       "checks": [
         {
           "id": "ofs",
@@ -1444,16 +1453,7 @@
           "tone": "info",
           "text": "Priced at 15.1 times earnings after the issue (P/E), 23.5 before it. Compare with listed companies in the same business."
         }
-      ],
-      "logo": "logos/social_worth_technologies.png",
-      "prospectus": {
-        "checked_on": "2026-12-07",
-        "pdf": "https://investor-relation-content.fibe.in/Investor-disclosures/Offer%20Related/Social%20Worth%20Technologies%20Limited%20-%20RHP.pdf",
-        "kind": "rhp",
-        "page": "https://investor-relation-content.fibe.in/Investor-disclosures/Offer%20Related/Social%20Worth%20Technologies%20Limited%20-%20RHP.pdf",
-        "facts": {},
-        "facts_v": 2
-      }
+      ]
     },
     {
       "id": "lalbaba_engineering",
@@ -1489,24 +1489,24 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/lalbaba-engineering-ipo/1929/",
-      "gmp_inr": 50.5,
-      "gmp_pct": 11.97,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_inr": 56.0,
+      "gmp_pct": 13.27,
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 07",
@@ -1520,8 +1520,8 @@
         },
         {
           "date": "Dec 09",
-          "gmp_inr": 50.5,
-          "gmp_pct": 11.97
+          "gmp_inr": 56.0,
+          "gmp_pct": 13.27
         }
       ],
       "profile": {
@@ -1631,7 +1631,7 @@
         "registrar_name": "MUFG Intime India Pvt.Ltd.",
         "face_value": 5.0,
         "price_low": 400.0,
-        "fetched_at": "2026-12-09T06:18:10Z",
+        "fetched_at": "2026-12-09T06:25:03Z",
         "source_url": "https://www.investorgain.com/ipo/lalbaba-engineering-ipo/1929/",
         "v": 3
       },
@@ -1661,13 +1661,13 @@
           "min_amount": 1004360.0
         }
       },
-      "ai_score": 53,
-      "probability_band": "43-63%",
+      "ai_score": 54,
+      "probability_band": "44-64%",
       "ai_drivers": [
         {
           "factor": "GMP %",
           "impact": "positive",
-          "weight": 0.539
+          "weight": 0.597
         },
         {
           "factor": "Fresh issue %",
@@ -1686,6 +1686,10 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-09"
+      },
+      "logo": "logos/lalbaba_engineering.png",
       "checks": [
         {
           "id": "ofs",
@@ -1718,10 +1722,6 @@
           "text": "Promoters go from 100.0% to 80.7% after the IPO."
         }
       ],
-      "logo": "logos/lalbaba_engineering.png",
-      "prospectus": {
-        "checked_on": "2026-12-09"
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is income grew about 35% a year to ₹1,098 Cr. The main worry is high borrowing with debt/equity at 1.53 x.",
@@ -1846,29 +1846,29 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
+        },
+        "subscription": {
+          "name": "InvestorGain subscription (unofficial)",
+          "official": false,
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-08T15:48:19Z"
-        },
-        "subscription": {
-          "name": "InvestorGain subscription (unofficial)",
-          "official": false,
-          "at": "2026-12-09T06:18:10Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/incred-holdings-ipo/2051/",
       "gmp_inr": 2.0,
       "gmp_pct": 1.54,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 04",
@@ -2052,13 +2052,13 @@
       "day_wise_subscription": [
         {
           "day": "Day 1",
-          "date": "9th Dec 2026 11:11",
+          "date": "9th Dec 2026 11:41",
           "qib": 0.0,
           "nii": 0.02,
           "snii": 0.02,
           "bnii": 0.02,
           "retail": 0.02,
-          "employee": 0.06,
+          "employee": 0.07,
           "total": 0.01
         }
       ],
@@ -2074,44 +2074,44 @@
         {
           "category": "HNI (total)",
           "offered_shares": 17123646,
-          "applied_shares": 297850,
+          "applied_shares": 323955,
           "times": 0.02,
-          "demand_cr": 3.87
+          "demand_cr": 4.21
         },
         {
           "category": "HNI 2-10 lakh",
           "offered_shares": 5707882,
-          "applied_shares": 89930,
+          "applied_shares": 108330,
           "times": 0.02,
-          "demand_cr": 1.17
+          "demand_cr": 1.41
         },
         {
           "category": "HNI 10 lakh+",
           "offered_shares": 11415764,
-          "applied_shares": 207920,
+          "applied_shares": 215625,
           "times": 0.02,
-          "demand_cr": 2.7
+          "demand_cr": 2.8
         },
         {
           "category": "Retail",
           "offered_shares": 39955174,
-          "applied_shares": 824090,
+          "applied_shares": 978650,
           "times": 0.02,
-          "demand_cr": 10.71
+          "demand_cr": 12.72
         },
         {
           "category": "Employees",
           "offered_shares": 847458,
-          "applied_shares": 47150,
-          "times": 0.06,
-          "demand_cr": 0.61
+          "applied_shares": 57155,
+          "times": 0.07,
+          "demand_cr": 0.74
         },
         {
           "category": "Total",
           "offered_shares": 115005098,
-          "applied_shares": 1169090,
+          "applied_shares": 1359760,
           "times": 0.01,
-          "demand_cr": 15.2
+          "demand_cr": 17.68
         }
       ],
       "is_new_sme": false,
@@ -2160,6 +2160,26 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "pdf": "https://www.incredholdings.com/doc/Investor%20Relation/Others/InCred%20Holdings%20Limited%20-%20Red%20Herring%20Prospectus.pdf",
+        "kind": "rhp",
+        "page": "https://www.incredholdings.com/doc/Investor%20Relation/Others/InCred%20Holdings%20Limited%20-%20Red%20Herring%20Prospectus.pdf",
+        "facts": {
+          "peer_pe": {
+            "high": 75.29,
+            "low": 11.44,
+            "average": 31.17,
+            "page": 162
+          },
+          "promoter_cost": {
+            "average": 120.0,
+            "page": 139
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/incred_holdings.png",
       "checks": [
         {
           "id": "ofs",
@@ -2197,26 +2217,6 @@
           "text": "Promoters paid ₹120.00 a share on average (bonus shares included, p. 139); the issue price is ₹130, 1.1 times that."
         }
       ],
-      "logo": "logos/incred_holdings.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "pdf": "https://www.incredholdings.com/doc/Investor%20Relation/Others/InCred%20Holdings%20Limited%20-%20Red%20Herring%20Prospectus.pdf",
-        "kind": "rhp",
-        "page": "https://www.incredholdings.com/doc/Investor%20Relation/Others/InCred%20Holdings%20Limited%20-%20Red%20Herring%20Prospectus.pdf",
-        "facts": {
-          "peer_pe": {
-            "high": 75.29,
-            "low": 11.44,
-            "average": 31.17,
-            "page": 162
-          },
-          "promoter_cost": {
-            "average": 120.0,
-            "page": 139
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is income growth of about 41% a year (₹1,296 Cr to ₹2,573 Cr). The main worry is high borrowing at 2.48 times equity.",
@@ -2302,10 +2302,10 @@
       "lot_size": 1200,
       "issue_size_cr": 55.08,
       "subscription": {
-        "retail": 0.05,
-        "nii": 0.08,
+        "retail": 0.07,
+        "nii": 0.13,
         "qib": 0.83,
-        "total": 0.13
+        "total": 0.16
       },
       "dates": {
         "open": "2026-12-09",
@@ -2320,12 +2320,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -2483,13 +2483,13 @@
       "day_wise_subscription": [
         {
           "day": "Day 1",
-          "date": "9th Dec 2026 11:11",
+          "date": "9th Dec 2026 11:41",
           "qib": 0.83,
-          "nii": 0.08,
+          "nii": 0.13,
           "snii": 0.01,
-          "bnii": 0.11,
-          "retail": 0.05,
-          "total": 0.13
+          "bnii": 0.19,
+          "retail": 0.07,
+          "total": 0.16
         }
       ],
       "subscription_final": false,
@@ -2504,9 +2504,9 @@
         {
           "category": "HNI (total)",
           "offered_shares": 1185600,
-          "applied_shares": 93600,
-          "times": 0.08,
-          "demand_cr": 0.99
+          "applied_shares": 157200,
+          "times": 0.13,
+          "demand_cr": 1.67
         },
         {
           "category": "HNI 2-10 lakh",
@@ -2518,26 +2518,26 @@
         {
           "category": "HNI 10 lakh+",
           "offered_shares": 790400,
-          "applied_shares": 90000,
-          "times": 0.11,
-          "demand_cr": 0.95
+          "applied_shares": 153600,
+          "times": 0.19,
+          "demand_cr": 1.63
         },
         {
           "category": "Retail",
           "offered_shares": 2760000,
-          "applied_shares": 148800,
-          "times": 0.05,
-          "demand_cr": 1.58
+          "applied_shares": 192000,
+          "times": 0.07,
+          "demand_cr": 2.04
         },
         {
           "category": "Total",
           "offered_shares": 4340400,
-          "applied_shares": 571200,
-          "times": 0.13,
-          "demand_cr": 6.05
+          "applied_shares": 678000,
+          "times": 0.16,
+          "demand_cr": 7.19
         }
       ],
-      "gmp_updated_at": "2026-12-09T06:18:10Z",
+      "gmp_updated_at": "2026-12-09T06:25:03Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.svkfinvalue.com/wp-content/uploads/2026/08/Red_Herring_Prospectus.pdf",
@@ -2575,15 +2575,35 @@
         {
           "factor": "NII subscription",
           "impact": "positive",
-          "weight": 0.012
+          "weight": 0.02
         },
         {
           "factor": "Retail subscription",
           "impact": "positive",
-          "weight": 0.011
+          "weight": 0.015
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "pdf": "https://www.svkfinvalue.com/wp-content/uploads/2026/08/Red_Herring_Prospectus.pdf",
+        "kind": "rhp",
+        "page": "https://www.svkfinvalue.com/wp-content/uploads/2026/08/Red_Herring_Prospectus.pdf",
+        "facts": {
+          "peer_pe": {
+            "high": 46.43,
+            "low": 10.29,
+            "average": 23.67,
+            "page": 120
+          },
+          "promoter_cost": {
+            "average": 5.55,
+            "page": 97
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/aditya_creative_ornaments.png",
       "checks": [
         {
           "id": "ofs",
@@ -2631,26 +2651,6 @@
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.27 lakh."
         }
       ],
-      "logo": "logos/aditya_creative_ornaments.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "pdf": "https://www.svkfinvalue.com/wp-content/uploads/2026/08/Red_Herring_Prospectus.pdf",
-        "kind": "rhp",
-        "page": "https://www.svkfinvalue.com/wp-content/uploads/2026/08/Red_Herring_Prospectus.pdf",
-        "facts": {
-          "peer_pe": {
-            "high": 46.43,
-            "low": 10.29,
-            "average": 23.67,
-            "page": 120
-          },
-          "promoter_cost": {
-            "average": 5.55,
-            "page": 97
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is 100% fresh money of ₹55 million funding growth. The main worry is high borrowing at 1.07 times equity.",
@@ -2795,7 +2795,7 @@
         "retail": 0.01,
         "nii": 0.0,
         "qib": 0.0,
-        "total": 0.0
+        "total": 0.01
       },
       "dates": {
         "open": "2026-12-09",
@@ -2810,29 +2810,29 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
+        },
+        "subscription": {
+          "name": "InvestorGain subscription (unofficial)",
+          "official": false,
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-08T15:22:55Z"
-        },
-        "subscription": {
-          "name": "InvestorGain subscription (unofficial)",
-          "official": false,
-          "at": "2026-12-09T06:18:10Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/veritas-finance-ipo/1614/",
-      "gmp_inr": 5.0,
-      "gmp_pct": 1.42,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_inr": 3.0,
+      "gmp_pct": 0.85,
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 05",
@@ -2856,8 +2856,8 @@
         },
         {
           "date": "Dec 09",
-          "gmp_inr": 5.0,
-          "gmp_pct": 1.42
+          "gmp_inr": 3.0,
+          "gmp_pct": 0.85
         }
       ],
       "anchor_file": "https://assets.ipopremium.in/images/ipo/veritas_finance_ltd_mainboard_anchor_1796738429.pdf",
@@ -3008,13 +3008,13 @@
       "day_wise_subscription": [
         {
           "day": "Day 1",
-          "date": "9th Dec 2026 11:11",
+          "date": "9th Dec 2026 11:41",
           "qib": 0.0,
           "nii": 0.0,
           "snii": 0.0,
           "bnii": 0.0,
           "retail": 0.01,
-          "total": 0.0
+          "total": 0.01
         }
       ],
       "subscription_final": false,
@@ -3029,16 +3029,16 @@
         {
           "category": "HNI (total)",
           "offered_shares": 5057998,
-          "applied_shares": 5964,
+          "applied_shares": 7140,
           "times": 0.0,
-          "demand_cr": 0.21
+          "demand_cr": 0.25
         },
         {
           "category": "HNI 2-10 lakh",
           "offered_shares": 1685999,
-          "applied_shares": 5964,
+          "applied_shares": 7140,
           "times": 0.0,
-          "demand_cr": 0.21
+          "demand_cr": 0.25
         },
         {
           "category": "HNI 10 lakh+",
@@ -3050,16 +3050,16 @@
         {
           "category": "Retail",
           "offered_shares": 11801996,
-          "applied_shares": 90888,
+          "applied_shares": 112434,
           "times": 0.01,
-          "demand_cr": 3.19
+          "demand_cr": 3.95
         },
         {
           "category": "Total",
           "offered_shares": 23603992,
-          "applied_shares": 96852,
-          "times": 0.0,
-          "demand_cr": 3.4
+          "applied_shares": 119574,
+          "times": 0.01,
+          "demand_cr": 4.2
         }
       ],
       "is_new_sme": false,
@@ -3083,8 +3083,8 @@
           "min_amount": 1002456.0
         }
       },
-      "ai_score": 42,
-      "probability_band": "32-52%",
+      "ai_score": 41,
+      "probability_band": "31-51%",
       "ai_drivers": [
         {
           "factor": "Fresh issue %",
@@ -3094,7 +3094,7 @@
         {
           "factor": "GMP %",
           "impact": "positive",
-          "weight": 0.064
+          "weight": 0.038
         },
         {
           "factor": "Retail subscription",
@@ -3108,6 +3108,15 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "pdf": "https://www.veritasfin.in/rhp/Project%20Phoenix%20-%20RHP%20(Filing%20version)%20(revised%20signed)%20December%203,%202026.pdf",
+        "kind": "rhp",
+        "page": "https://www.veritasfin.in/rhp/Project%20Phoenix%20-%20RHP%20(Filing%20version)%20(revised%20signed)%20December%203,%202026.pdf",
+        "facts": {},
+        "facts_v": 2
+      },
+      "logo": "logos/veritas_finance.png",
       "checks": [
         {
           "id": "ofs",
@@ -3135,15 +3144,6 @@
           "text": "Priced at 13.2 times earnings after the issue (P/E), 13.9 before it. Compare with listed companies in the same business."
         }
       ],
-      "logo": "logos/veritas_finance.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "pdf": "https://www.veritasfin.in/rhp/Project%20Phoenix%20-%20RHP%20(Filing%20version)%20(revised%20signed)%20December%203,%202026.pdf",
-        "kind": "rhp",
-        "page": "https://www.veritasfin.in/rhp/Project%20Phoenix%20-%20RHP%20(Filing%20version)%20(revised%20signed)%20December%203,%202026.pdf",
-        "facts": {},
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is that 76% of the ₹1,184 Cr issue is fresh money that goes into the company. The main worry is that debt is 2.36 times the owners' money (debt/equity).",
@@ -3262,7 +3262,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -3272,7 +3272,7 @@
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         }
       },
       "data_origin": "live",
@@ -3392,7 +3392,7 @@
       "day_wise_subscription": [
         {
           "day": "Day 1",
-          "date": "9th Dec 2026 11:31",
+          "date": "9th Dec 2026 11:41",
           "nii": 0.0,
           "bnii": 0.0,
           "retail": 0.0,
@@ -3430,7 +3430,7 @@
           "demand_cr": 0.03
         }
       ],
-      "gmp_updated_at": "2026-12-09T06:18:10Z",
+      "gmp_updated_at": "2026-12-09T06:25:03Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://sobofilms.com/wp-content/uploads/2026/12/Prospectus.pdf",
@@ -3478,6 +3478,26 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "pdf": "https://sobofilms.com/wp-content/uploads/2026/12/Prospectus.pdf",
+        "kind": "rhp",
+        "page": "https://sobofilms.com/wp-content/uploads/2026/12/Prospectus.pdf",
+        "facts": {
+          "peer_pe": {
+            "high": 10.17,
+            "low": 7.8,
+            "average": 8.99,
+            "page": 118
+          },
+          "promoter_cost": {
+            "average": 0.5,
+            "page": 48
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/sobo_films_holdings.png",
       "checks": [
         {
           "id": "ofs",
@@ -3520,26 +3540,6 @@
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.30 lakh."
         }
       ],
-      "logo": "logos/sobo_films_holdings.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "pdf": "https://sobofilms.com/wp-content/uploads/2026/12/Prospectus.pdf",
-        "kind": "rhp",
-        "page": "https://sobofilms.com/wp-content/uploads/2026/12/Prospectus.pdf",
-        "facts": {
-          "peer_pe": {
-            "high": 10.17,
-            "low": 7.8,
-            "average": 8.99,
-            "page": 118
-          },
-          "promoter_cost": {
-            "average": 0.5,
-            "page": 48
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is that 100% of the ₹28 million issue is fresh money for the company. The main worry is a 67.68% drop in revenue and a high post‑issue P/E of 16.2x.",
@@ -3631,10 +3631,10 @@
       "lot_size": 60,
       "issue_size_cr": 153.24,
       "subscription": {
-        "retail": 2.11,
-        "nii": 3.08,
+        "retail": 2.36,
+        "nii": 3.85,
         "qib": 1.52,
-        "total": 2.14
+        "total": 2.42
       },
       "dates": {
         "open": "2026-12-08",
@@ -3649,17 +3649,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -3669,9 +3669,9 @@
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/mehta-hitech-ipo/2086/",
-      "gmp_inr": 24.5,
-      "gmp_pct": 10.21,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_inr": 22.0,
+      "gmp_pct": 9.17,
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 02",
@@ -3710,8 +3710,8 @@
         },
         {
           "date": "Dec 09",
-          "gmp_inr": 24.5,
-          "gmp_pct": 10.21
+          "gmp_inr": 22.0,
+          "gmp_pct": 9.17
         }
       ],
       "anchor_file": "https://nsearchives.nseindia.com/content/ipo/ANCHOR_MEHTAHITEC.zip",
@@ -3866,14 +3866,14 @@
         },
         {
           "day": "Day 2",
-          "date": "9th Dec 2026 11:11",
+          "date": "9th Dec 2026 11:41",
           "qib": 1.52,
-          "nii": 3.08,
-          "snii": 3.58,
-          "bnii": 2.83,
-          "retail": 2.11,
-          "employee": 1.59,
-          "total": 2.14
+          "nii": 3.85,
+          "snii": 4.27,
+          "bnii": 3.64,
+          "retail": 2.36,
+          "employee": 1.67,
+          "total": 2.42
         }
       ],
       "subscription_final": false,
@@ -3888,44 +3888,44 @@
         {
           "category": "HNI (total)",
           "offered_shares": 941400,
-          "applied_shares": 2901960,
-          "times": 3.08,
-          "demand_cr": 69.65
+          "applied_shares": 3620640,
+          "times": 3.85,
+          "demand_cr": 86.9
         },
         {
           "category": "HNI 2-10 lakh",
           "offered_shares": 313800,
-          "applied_shares": 1123680,
-          "times": 3.58,
-          "demand_cr": 26.97
+          "applied_shares": 1338480,
+          "times": 4.27,
+          "demand_cr": 32.12
         },
         {
           "category": "HNI 10 lakh+",
           "offered_shares": 627600,
-          "applied_shares": 1778280,
-          "times": 2.83,
-          "demand_cr": 42.68
+          "applied_shares": 2282160,
+          "times": 3.64,
+          "demand_cr": 54.77
         },
         {
           "category": "Retail",
           "offered_shares": 2196600,
-          "applied_shares": 4644780,
-          "times": 2.11,
-          "demand_cr": 111.47
+          "applied_shares": 5188320,
+          "times": 2.36,
+          "demand_cr": 124.52
         },
         {
           "category": "Employees",
           "offered_shares": 120000,
-          "applied_shares": 190800,
-          "times": 1.59,
-          "demand_cr": 4.58
+          "applied_shares": 200280,
+          "times": 1.67,
+          "demand_cr": 4.81
         },
         {
           "category": "Total",
           "offered_shares": 4513200,
-          "applied_shares": 9647340,
-          "times": 2.14,
-          "demand_cr": 231.54
+          "applied_shares": 10919040,
+          "times": 2.42,
+          "demand_cr": 262.06
         }
       ],
       "is_new_sme": false,
@@ -3960,7 +3960,7 @@
         {
           "factor": "GMP %",
           "impact": "positive",
-          "weight": 0.459
+          "weight": 0.413
         },
         {
           "factor": "QIB subscription",
@@ -3970,10 +3970,39 @@
         {
           "factor": "Retail subscription",
           "impact": "positive",
-          "weight": 0.25
+          "weight": 0.267
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "pdf": "https://mehtaindia.com/wp-content/uploads/2026/11/RHP-and-Abridged-Prospectus.pdf",
+        "kind": "rhp",
+        "page": "https://mehtaindia.com/wp-content/uploads/2026/11/RHP-and-Abridged-Prospectus.pdf",
+        "facts": {
+          "peer_pe": {
+            "high": 70.36,
+            "low": 61.9,
+            "average": 66.13,
+            "page": 218,
+            "high_name": "Jyoti CNC Automation Limited   2.00",
+            "low_name": "MacPower CNC Machines Limited   10.00"
+          },
+          "promoter_cost": {
+            "average": 0.82,
+            "page": 149
+          },
+          "money_use": {
+            "shares": {
+              "factory": 71,
+              "working_capital": 29
+            },
+            "page": 152
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/mehta_hitech.png",
       "checks": [
         {
           "id": "ofs",
@@ -4021,35 +4050,6 @@
           "text": "Fresh money (stated amounts, p. 152): 71% factory, machines or buildings, 29% day-to-day running (working capital)."
         }
       ],
-      "logo": "logos/mehta_hitech.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "pdf": "https://mehtaindia.com/wp-content/uploads/2026/11/RHP-and-Abridged-Prospectus.pdf",
-        "kind": "rhp",
-        "page": "https://mehtaindia.com/wp-content/uploads/2026/11/RHP-and-Abridged-Prospectus.pdf",
-        "facts": {
-          "peer_pe": {
-            "high": 70.36,
-            "low": 61.9,
-            "average": 66.13,
-            "page": 218,
-            "high_name": "Jyoti CNC Automation Limited   2.00",
-            "low_name": "MacPower CNC Machines Limited   10.00"
-          },
-          "promoter_cost": {
-            "average": 0.82,
-            "page": 149
-          },
-          "money_use": {
-            "shares": {
-              "factory": 71,
-              "working_capital": 29
-            },
-            "page": 152
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is 100% fresh issue funding of ₹154 million. The main worry is profit fell to ₹12.0 million in FY26.",
@@ -4186,7 +4186,7 @@
       "lot_size": 67,
       "issue_size_cr": 975.0,
       "subscription": {
-        "retail": 0.06,
+        "retail": 0.07,
         "nii": 0.02,
         "qib": 0.54,
         "total": 0.19
@@ -4204,17 +4204,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -4226,7 +4226,7 @@
       "aggregator_url": "https://www.investorgain.com/gmp/milestone-gears-ipo/2053/",
       "gmp_inr": 5.0,
       "gmp_pct": 2.25,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 03",
@@ -4434,12 +4434,12 @@
         },
         {
           "day": "Day 2",
-          "date": "9th Dec 2026 11:11",
+          "date": "9th Dec 2026 11:41",
           "qib": 0.54,
           "nii": 0.02,
           "snii": 0.03,
           "bnii": 0.01,
-          "retail": 0.06,
+          "retail": 0.07,
           "total": 0.19
         }
       ],
@@ -4455,37 +4455,37 @@
         {
           "category": "HNI (total)",
           "offered_shares": 6587837,
-          "applied_shares": 111823,
+          "applied_shares": 118255,
           "times": 0.02,
-          "demand_cr": 2.48
+          "demand_cr": 2.63
         },
         {
           "category": "HNI 2-10 lakh",
           "offered_shares": 2195945,
-          "applied_shares": 66263,
+          "applied_shares": 68139,
           "times": 0.03,
-          "demand_cr": 1.47
+          "demand_cr": 1.51
         },
         {
           "category": "HNI 10 lakh+",
           "offered_shares": 4391892,
-          "applied_shares": 45560,
+          "applied_shares": 50116,
           "times": 0.01,
-          "demand_cr": 1.01
+          "demand_cr": 1.11
         },
         {
           "category": "Retail",
           "offered_shares": 15371621,
-          "applied_shares": 977396,
-          "times": 0.06,
-          "demand_cr": 21.7
+          "applied_shares": 1047411,
+          "times": 0.07,
+          "demand_cr": 23.25
         },
         {
           "category": "Total",
           "offered_shares": 30743245,
-          "applied_shares": 5797644,
+          "applied_shares": 5874091,
           "times": 0.19,
-          "demand_cr": 128.71
+          "demand_cr": 130.4
         }
       ],
       "is_new_sme": false,
@@ -4530,10 +4530,30 @@
         {
           "factor": "Retail subscription",
           "impact": "positive",
-          "weight": 0.013
+          "weight": 0.015
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "pdf": "https://milestonegroup.co.in/wp-content/uploads/2026/12/Aradhna-RHP-Filing-Version-Signed.pdf",
+        "kind": "rhp",
+        "page": "https://milestonegroup.co.in/wp-content/uploads/2026/12/Aradhna-RHP-Filing-Version-Signed.pdf",
+        "facts": {
+          "peer_pe": {
+            "high": 198.16,
+            "low": 48.34,
+            "average": 95.13,
+            "page": 144
+          },
+          "promoter_cost": {
+            "average": 0.01,
+            "page": 112
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/milestone_gears.png",
       "checks": [
         {
           "id": "ofs",
@@ -4576,26 +4596,6 @@
           "text": "Promoters paid ₹0.01 a share on average (bonus shares included, p. 112); the issue price is ₹222, 22,200.0 times that."
         }
       ],
-      "logo": "logos/milestone_gears.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "pdf": "https://milestonegroup.co.in/wp-content/uploads/2026/12/Aradhna-RHP-Filing-Version-Signed.pdf",
-        "kind": "rhp",
-        "page": "https://milestonegroup.co.in/wp-content/uploads/2026/12/Aradhna-RHP-Filing-Version-Signed.pdf",
-        "facts": {
-          "peer_pe": {
-            "high": 198.16,
-            "low": 48.34,
-            "average": 95.13,
-            "page": 144
-          },
-          "promoter_cost": {
-            "average": 0.01,
-            "page": 112
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is 82% of the ₹975 million issue is fresh money that goes into the company. The main worry is debt is 2.76 times the owners' money.",
@@ -4729,10 +4729,10 @@
       "lot_size": 3000,
       "issue_size_cr": 26.57,
       "subscription": {
-        "retail": 0.16,
-        "nii": 0.26,
+        "retail": 0.17,
+        "nii": 0.28,
         "qib": 0.0,
-        "total": 0.14
+        "total": 0.15
       },
       "dates": {
         "open": "2026-12-08",
@@ -4747,12 +4747,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -4925,13 +4925,13 @@
         },
         {
           "day": "Day 2",
-          "date": "9th Dec 2026 11:11",
+          "date": "9th Dec 2026 11:41",
           "qib": 0.0,
-          "nii": 0.26,
-          "snii": 0.2,
+          "nii": 0.28,
+          "snii": 0.25,
           "bnii": 0.29,
-          "retail": 0.16,
-          "total": 0.14
+          "retail": 0.17,
+          "total": 0.15
         }
       ],
       "subscription_final": false,
@@ -4946,16 +4946,16 @@
         {
           "category": "HNI (total)",
           "offered_shares": 918000,
-          "applied_shares": 240000,
-          "times": 0.26,
-          "demand_cr": 1.01
+          "applied_shares": 258000,
+          "times": 0.28,
+          "demand_cr": 1.08
         },
         {
           "category": "HNI 2-10 lakh",
           "offered_shares": 306000,
-          "applied_shares": 60000,
-          "times": 0.2,
-          "demand_cr": 0.25
+          "applied_shares": 78000,
+          "times": 0.25,
+          "demand_cr": 0.33
         },
         {
           "category": "HNI 10 lakh+",
@@ -4967,19 +4967,19 @@
         {
           "category": "Retail",
           "offered_shares": 2112000,
-          "applied_shares": 348000,
-          "times": 0.16,
-          "demand_cr": 1.46
+          "applied_shares": 366000,
+          "times": 0.17,
+          "demand_cr": 1.54
         },
         {
           "category": "Total",
           "offered_shares": 4227000,
-          "applied_shares": 588000,
-          "times": 0.14,
-          "demand_cr": 2.47
+          "applied_shares": 624000,
+          "times": 0.15,
+          "demand_cr": 2.62
         }
       ],
-      "gmp_updated_at": "2026-12-09T06:18:10Z",
+      "gmp_updated_at": "2026-12-09T06:25:03Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://motheragrifood.com/wp-content/uploads/2026/09/RHP.pdf",
@@ -5003,7 +5003,7 @@
         }
       },
       "ai_score": 46,
-      "probability_band": "35-56%",
+      "probability_band": "36-56%",
       "ai_drivers": [
         {
           "factor": "Fresh issue %",
@@ -5013,12 +5013,12 @@
         {
           "factor": "NII subscription",
           "impact": "positive",
-          "weight": 0.037
+          "weight": 0.039
         },
         {
           "factor": "Retail subscription",
           "impact": "positive",
-          "weight": 0.033
+          "weight": 0.035
         },
         {
           "factor": "GMP %",
@@ -5027,6 +5027,33 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "pdf": "https://motheragrifood.com/wp-content/uploads/2026/09/RHP.pdf",
+        "kind": "rhp",
+        "page": "https://motheragrifood.com/wp-content/uploads/2026/09/RHP.pdf",
+        "facts": {
+          "peer_pe": {
+            "high": 34.93,
+            "low": 12.79,
+            "average": 23.86,
+            "page": 113
+          },
+          "promoter_cost": {
+            "average": 5.0,
+            "page": 27
+          },
+          "money_use": {
+            "shares": {
+              "factory": 58,
+              "working_capital": 42
+            },
+            "page": 23
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/mother_agri_food.png",
       "checks": [
         {
           "id": "ofs",
@@ -5079,33 +5106,6 @@
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.26 lakh."
         }
       ],
-      "logo": "logos/mother_agri_food.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "pdf": "https://motheragrifood.com/wp-content/uploads/2026/09/RHP.pdf",
-        "kind": "rhp",
-        "page": "https://motheragrifood.com/wp-content/uploads/2026/09/RHP.pdf",
-        "facts": {
-          "peer_pe": {
-            "high": 34.93,
-            "low": 12.79,
-            "average": 23.86,
-            "page": 113
-          },
-          "promoter_cost": {
-            "average": 5.0,
-            "page": 27
-          },
-          "money_use": {
-            "shares": {
-              "factory": 58,
-              "working_capital": 42
-            },
-            "page": 23
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the 30.2% return on equity in FY26. The main worry is the SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.26 lakh.",
@@ -5251,10 +5251,10 @@
       "lot_size": 2000,
       "issue_size_cr": 43.03,
       "subscription": {
-        "retail": 0.34,
-        "nii": 17.37,
-        "qib": 9.74,
-        "total": 4.69
+        "retail": 0.43,
+        "nii": 22.09,
+        "qib": 10.0,
+        "total": 5.94
       },
       "dates": {
         "open": "2026-12-07",
@@ -5269,17 +5269,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -5291,7 +5291,7 @@
       "aggregator_url": "https://www.investorgain.com/gmp/cloud-interiors-ipo/2300/",
       "gmp_inr": 5.0,
       "gmp_pct": 7.58,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 03",
@@ -5462,13 +5462,13 @@
         },
         {
           "day": "Day 3",
-          "date": "9th Dec 2026 11:11",
-          "qib": 9.74,
-          "nii": 17.37,
-          "snii": 2.46,
-          "bnii": 24.82,
-          "retail": 0.34,
-          "total": 4.69
+          "date": "9th Dec 2026 11:41",
+          "qib": 10.0,
+          "nii": 22.09,
+          "snii": 2.39,
+          "bnii": 31.94,
+          "retail": 0.43,
+          "total": 5.94
         }
       ],
       "subscription_final": false,
@@ -5476,44 +5476,44 @@
         {
           "category": "QIB",
           "offered_shares": 62000,
-          "applied_shares": 604000,
-          "times": 9.74,
-          "demand_cr": 3.99
+          "applied_shares": 620000,
+          "times": 10.0,
+          "demand_cr": 4.09
         },
         {
           "category": "HNI (total)",
           "offered_shares": 1548000,
-          "applied_shares": 26886000,
-          "times": 17.37,
-          "demand_cr": 177.45
+          "applied_shares": 34190000,
+          "times": 22.09,
+          "demand_cr": 225.65
         },
         {
           "category": "HNI 2-10 lakh",
           "offered_shares": 516000,
-          "applied_shares": 1268000,
-          "times": 2.46,
-          "demand_cr": 8.37
+          "applied_shares": 1232000,
+          "times": 2.39,
+          "demand_cr": 8.13
         },
         {
           "category": "HNI 10 lakh+",
           "offered_shares": 1032000,
-          "applied_shares": 25618000,
-          "times": 24.82,
-          "demand_cr": 169.08
+          "applied_shares": 32958000,
+          "times": 31.94,
+          "demand_cr": 217.52
         },
         {
           "category": "Retail",
           "offered_shares": 4584000,
-          "applied_shares": 1544000,
-          "times": 0.34,
-          "demand_cr": 10.19
+          "applied_shares": 1964000,
+          "times": 0.43,
+          "demand_cr": 12.96
         },
         {
           "category": "Total",
           "offered_shares": 6194000,
-          "applied_shares": 29034000,
-          "times": 4.69,
-          "demand_cr": 191.62
+          "applied_shares": 36774000,
+          "times": 5.94,
+          "demand_cr": 242.71
         }
       ],
       "is_new_sme": false,
@@ -5544,7 +5544,7 @@
         {
           "factor": "QIB subscription",
           "impact": "positive",
-          "weight": 0.712
+          "weight": 0.719
         },
         {
           "factor": "Fresh issue %",
@@ -5554,7 +5554,7 @@
         {
           "factor": "NII subscription",
           "impact": "positive",
-          "weight": 0.466
+          "weight": 0.502
         },
         {
           "factor": "GMP %",
@@ -5563,6 +5563,20 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "pdf": "https://cloudinteriors.in/Offer%20Documents/RHP_Cloud_01.12.2026.pdf",
+        "kind": "rhp",
+        "page": "https://cloudinteriors.in/Offer%20Documents/RHP_Cloud_01.12.2026.pdf",
+        "facts": {
+          "promoter_cost": {
+            "average": 0.45,
+            "page": 41
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/cloud_interiors.png",
       "checks": [
         {
           "id": "ofs",
@@ -5610,20 +5624,6 @@
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.32 lakh."
         }
       ],
-      "logo": "logos/cloud_interiors.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "pdf": "https://cloudinteriors.in/Offer%20Documents/RHP_Cloud_01.12.2026.pdf",
-        "kind": "rhp",
-        "page": "https://cloudinteriors.in/Offer%20Documents/RHP_Cloud_01.12.2026.pdf",
-        "facts": {
-          "promoter_cost": {
-            "average": 0.45,
-            "page": 41
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the profit rising from ₹3.3 Cr (FY25) to ₹8.5 Cr (FY26). The main worry is that it is an SME issue, meaning it is a smaller company with lighter checks than the mainboard and potential thin trading.",
@@ -5774,10 +5774,10 @@
       "lot_size": 98,
       "issue_size_cr": 281.2,
       "subscription": {
-        "retail": 1.51,
-        "nii": 3.06,
+        "retail": 1.61,
+        "nii": 3.18,
         "qib": 0.74,
-        "total": 1.63
+        "total": 1.7
       },
       "dates": {
         "open": "2026-12-07",
@@ -5792,17 +5792,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -5812,9 +5812,9 @@
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/gujarat-victory-forging-ipo/2237/",
-      "gmp_inr": 3.0,
-      "gmp_pct": 1.97,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_inr": 1.0,
+      "gmp_pct": 0.66,
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 02",
@@ -5853,8 +5853,8 @@
         },
         {
           "date": "Dec 09",
-          "gmp_inr": 3.0,
-          "gmp_pct": 1.97
+          "gmp_inr": 1.0,
+          "gmp_pct": 0.66
         }
       ],
       "profile": {
@@ -6017,13 +6017,13 @@
         },
         {
           "day": "Day 3",
-          "date": "9th Dec 2026 11:11",
+          "date": "9th Dec 2026 11:41",
           "qib": 0.74,
-          "nii": 3.06,
-          "snii": 2.27,
-          "bnii": 3.46,
-          "retail": 1.51,
-          "total": 1.63
+          "nii": 3.18,
+          "snii": 2.43,
+          "bnii": 3.56,
+          "retail": 1.61,
+          "total": 1.7
         }
       ],
       "subscription_final": false,
@@ -6038,37 +6038,37 @@
         {
           "category": "HNI (total)",
           "offered_shares": 2775000,
-          "applied_shares": 8501892,
-          "times": 3.06,
-          "demand_cr": 129.23
+          "applied_shares": 8829408,
+          "times": 3.18,
+          "demand_cr": 134.21
         },
         {
           "category": "HNI 2-10 lakh",
           "offered_shares": 925000,
-          "applied_shares": 2100140,
-          "times": 2.27,
-          "demand_cr": 31.92
+          "applied_shares": 2247532,
+          "times": 2.43,
+          "demand_cr": 34.16
         },
         {
           "category": "HNI 10 lakh+",
           "offered_shares": 1850000,
-          "applied_shares": 6401752,
-          "times": 3.46,
-          "demand_cr": 97.31
+          "applied_shares": 6581876,
+          "times": 3.56,
+          "demand_cr": 100.04
         },
         {
           "category": "Retail",
           "offered_shares": 6475000,
-          "applied_shares": 9804214,
-          "times": 1.51,
-          "demand_cr": 149.02
+          "applied_shares": 10403876,
+          "times": 1.61,
+          "demand_cr": 158.14
         },
         {
           "category": "Total",
           "offered_shares": 12950000,
-          "applied_shares": 21061278,
-          "times": 1.63,
-          "demand_cr": 320.13
+          "applied_shares": 21988456,
+          "times": 1.7,
+          "demand_cr": 334.22
         }
       ],
       "is_new_sme": false,
@@ -6093,23 +6093,23 @@
           "min_amount": 1012928.0
         }
       },
-      "ai_score": 51,
-      "probability_band": "41-61%",
+      "ai_score": 50,
+      "probability_band": "40-60%",
       "ai_drivers": [
         {
           "factor": "NII subscription",
           "impact": "positive",
-          "weight": 0.224
+          "weight": 0.229
+        },
+        {
+          "factor": "Retail subscription",
+          "impact": "positive",
+          "weight": 0.211
         },
         {
           "factor": "Fresh issue %",
           "impact": "positive",
           "weight": 0.211
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.202
         },
         {
           "factor": "QIB subscription",
@@ -6118,6 +6118,15 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/gujarat-victory-forgings-limited-rhp_80600.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796200663505.pdf",
+        "kind": "rhp",
+        "facts": {},
+        "facts_v": 2
+      },
+      "logo": "logos/gujarat_victory_forging.png",
       "checks": [
         {
           "id": "ofs",
@@ -6155,15 +6164,6 @@
           "text": "Promoters go from 99.9% to 74.9% after the IPO."
         }
       ],
-      "logo": "logos/gujarat_victory_forging.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/gujarat-victory-forgings-limited-rhp_80600.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796200663505.pdf",
-        "kind": "rhp",
-        "facts": {},
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is a 27% annual income growth to ₹834 million (FY26). The main worry is promoter holding falling to 74.93% after the issue.",
@@ -6282,10 +6282,10 @@
       "lot_size": 2000,
       "issue_size_cr": 40.4,
       "subscription": {
-        "retail": 0.86,
-        "nii": 6.93,
+        "retail": 0.99,
+        "nii": 7.2,
         "qib": 3.52,
-        "total": 2.92
+        "total": 3.04
       },
       "dates": {
         "open": "2026-12-07",
@@ -6300,17 +6300,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -6322,7 +6322,7 @@
       "aggregator_url": "https://www.investorgain.com/gmp/shreyas-fabtech-ipo/1797/",
       "gmp_inr": 3.0,
       "gmp_pct": 4.29,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 02",
@@ -6517,13 +6517,13 @@
         },
         {
           "day": "Day 3",
-          "date": "9th Dec 2026 11:11",
+          "date": "9th Dec 2026 11:42",
           "qib": 3.52,
-          "nii": 6.93,
-          "snii": 3.62,
-          "bnii": 8.58,
-          "retail": 0.86,
-          "total": 2.92
+          "nii": 7.2,
+          "snii": 4.03,
+          "bnii": 8.78,
+          "retail": 0.99,
+          "total": 3.04
         }
       ],
       "subscription_final": false,
@@ -6538,37 +6538,37 @@
         {
           "category": "HNI (total)",
           "offered_shares": 828000,
-          "applied_shares": 5734000,
-          "times": 6.93,
-          "demand_cr": 40.14
+          "applied_shares": 5960000,
+          "times": 7.2,
+          "demand_cr": 41.72
         },
         {
           "category": "HNI 2-10 lakh",
           "offered_shares": 276000,
-          "applied_shares": 998000,
-          "times": 3.62,
-          "demand_cr": 6.99
+          "applied_shares": 1112000,
+          "times": 4.03,
+          "demand_cr": 7.78
         },
         {
           "category": "HNI 10 lakh+",
           "offered_shares": 552000,
-          "applied_shares": 4736000,
-          "times": 8.58,
-          "demand_cr": 33.15
+          "applied_shares": 4848000,
+          "times": 8.78,
+          "demand_cr": 33.94
         },
         {
           "category": "Retail",
           "offered_shares": 1924000,
-          "applied_shares": 1660000,
-          "times": 0.86,
-          "demand_cr": 11.62
+          "applied_shares": 1900000,
+          "times": 0.99,
+          "demand_cr": 13.3
         },
         {
           "category": "Total",
           "offered_shares": 3844000,
-          "applied_shares": 11238000,
-          "times": 2.92,
-          "demand_cr": 78.67
+          "applied_shares": 11704000,
+          "times": 3.04,
+          "demand_cr": 81.93
         }
       ],
       "is_new_sme": false,
@@ -6593,8 +6593,8 @@
           "min_amount": 1120000.0
         }
       },
-      "ai_score": 70,
-      "probability_band": "60-80%",
+      "ai_score": 71,
+      "probability_band": "61-81%",
       "ai_drivers": [
         {
           "factor": "Fresh issue %",
@@ -6609,7 +6609,7 @@
         {
           "factor": "NII subscription",
           "impact": "positive",
-          "weight": 0.331
+          "weight": 0.337
         },
         {
           "factor": "GMP %",
@@ -6618,6 +6618,20 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "pdf": "https://www.chittorgarh.net/reports/ipo_notes/rhp-shreyasfabtechlimited.pdf",
+        "kind": "rhp",
+        "page": "https://www.chittorgarh.net/reports/ipo_notes/rhp-shreyasfabtechlimited.pdf",
+        "facts": {
+          "promoter_cost": {
+            "average": 7.83,
+            "page": 102
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/shreyas_fabtech.png",
       "checks": [
         {
           "id": "ofs",
@@ -6660,20 +6674,6 @@
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.40 lakh."
         }
       ],
-      "logo": "logos/shreyas_fabtech.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "pdf": "https://www.chittorgarh.net/reports/ipo_notes/rhp-shreyasfabtechlimited.pdf",
-        "kind": "rhp",
-        "page": "https://www.chittorgarh.net/reports/ipo_notes/rhp-shreyasfabtechlimited.pdf",
-        "facts": {
-          "promoter_cost": {
-            "average": 7.83,
-            "page": 102
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is income grew about 37% a year (FY24 to FY26: ₹36 Cr to ₹67 Cr). The main worry is SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.40 lakh.",
@@ -6834,10 +6834,10 @@
       "lot_size": 1600,
       "issue_size_cr": 52.73,
       "subscription": {
-        "retail": 1.8,
-        "nii": 0.21,
+        "retail": 1.94,
+        "nii": 0.35,
         "qib": 0.0,
-        "total": 1.0
+        "total": 1.15
       },
       "dates": {
         "open": "2026-12-07",
@@ -6852,17 +6852,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -6872,9 +6872,9 @@
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/yogiraj-powertech-ipo/2258/",
-      "gmp_inr": 6.0,
-      "gmp_pct": 7.41,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_inr": 1.0,
+      "gmp_pct": 1.23,
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Dec 04",
@@ -6903,8 +6903,8 @@
         },
         {
           "date": "Dec 09",
-          "gmp_inr": 6.0,
-          "gmp_pct": 7.41
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
         }
       ],
       "profile": {
@@ -7032,10 +7032,10 @@
         },
         {
           "day": "Day 3",
-          "date": "9th Dec 2026 11:12",
-          "nii": 0.21,
-          "retail": 1.8,
-          "total": 1.0
+          "date": "9th Dec 2026 11:42",
+          "nii": 0.35,
+          "retail": 1.94,
+          "total": 1.15
         }
       ],
       "subscription_final": false,
@@ -7043,23 +7043,23 @@
         {
           "category": "HNI (total)",
           "offered_shares": 3088000,
-          "applied_shares": 638400,
-          "times": 0.21,
-          "demand_cr": 5.17
+          "applied_shares": 1091200,
+          "times": 0.35,
+          "demand_cr": 8.84
         },
         {
           "category": "Retail",
           "offered_shares": 3088000,
-          "applied_shares": 5555200,
-          "times": 1.8,
-          "demand_cr": 45.0
+          "applied_shares": 5987200,
+          "times": 1.94,
+          "demand_cr": 48.5
         },
         {
           "category": "Total",
           "offered_shares": 6176000,
-          "applied_shares": 6193600,
-          "times": 1.0,
-          "demand_cr": 50.17
+          "applied_shares": 7078400,
+          "times": 1.15,
+          "demand_cr": 57.34
         }
       ],
       "is_new_sme": false,
@@ -7084,8 +7084,8 @@
           "min_amount": 1036800.0
         }
       },
-      "ai_score": 58,
-      "probability_band": "48-68%",
+      "ai_score": 52,
+      "probability_band": "42-62%",
       "ai_drivers": [
         {
           "factor": "Fresh issue %",
@@ -7093,22 +7093,26 @@
           "weight": 0.6
         },
         {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.333
-        },
-        {
           "factor": "Retail subscription",
           "impact": "positive",
-          "weight": 0.227
+          "weight": 0.237
+        },
+        {
+          "factor": "GMP %",
+          "impact": "positive",
+          "weight": 0.055
         },
         {
           "factor": "NII subscription",
           "impact": "positive",
-          "weight": 0.03
+          "weight": 0.048
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-09"
+      },
+      "logo": "logos/yogiraj_powertech.jpg",
       "checks": [
         {
           "id": "ofs",
@@ -7151,10 +7155,6 @@
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.30 lakh."
         }
       ],
-      "logo": "logos/yogiraj_powertech.jpg",
-      "prospectus": {
-        "checked_on": "2026-12-09"
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is that 100% of the ₹53 million issue is fresh money for the company. The main worry is the high borrowing level of 1.21 times owners' money.",
@@ -7282,12 +7282,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -7559,7 +7559,7 @@
           "demand_cr": 348.82
         }
       ],
-      "gmp_updated_at": "2026-12-09T06:18:10Z",
+      "gmp_updated_at": "2026-12-09T06:25:03Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796022174989.pdf",
@@ -7607,6 +7607,27 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/travelstack-tech-limited-rhp_103325.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796022174989.pdf",
+        "kind": "rhp",
+        "facts": {
+          "promoter_cost": {
+            "average": 0.18,
+            "page": 140
+          },
+          "money_use": {
+            "shares": {
+              "working_capital": 75,
+              "loans": 25
+            },
+            "page": 150
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/travelstack_tech.jpg",
       "checks": [
         {
           "id": "ofs",
@@ -7659,27 +7680,6 @@
           "text": "Fresh money (stated amounts, p. 150): 75% day-to-day running (working capital), 25% repaying loans."
         }
       ],
-      "logo": "logos/travelstack_tech.jpg",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/travelstack-tech-limited-rhp_103325.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796022174989.pdf",
-        "kind": "rhp",
-        "facts": {
-          "promoter_cost": {
-            "average": 0.18,
-            "page": 140
-          },
-          "money_use": {
-            "shares": {
-              "working_capital": 75,
-              "loans": 25
-            },
-            "page": 150
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is income growth of about 32% per year. The main worry is the post‑issue P/E of 233.3 times earnings.",
@@ -7807,7 +7807,7 @@
         "listing": "2026-12-11"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [
         "aggregator_allotted_badge"
       ],
@@ -7815,12 +7815,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -8002,7 +8002,7 @@
           "demand_cr": 40.92
         }
       ],
-      "gmp_updated_at": "2026-12-09T06:18:10Z",
+      "gmp_updated_at": "2026-12-09T06:25:03Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -8050,6 +8050,10 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-09"
+      },
+      "logo": "logos/shree_balajee_tapes_packaging.png",
       "checks": [
         {
           "id": "ofs",
@@ -8092,10 +8096,6 @@
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.37 lakh."
         }
       ],
-      "logo": "logos/shree_balajee_tapes_packaging.png",
-      "prospectus": {
-        "checked_on": "2026-12-09"
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is 100% fresh money of ₹17 million going to the company. The main worry is thin trading on the SME platform.",
@@ -8232,17 +8232,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -8254,7 +8254,7 @@
       "aggregator_url": "https://www.investorgain.com/gmp/integris-medtech-ipo/2029/",
       "gmp_inr": 4.0,
       "gmp_pct": 0.85,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Nov 30",
@@ -8602,6 +8602,32 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/integris-medtech-limited-rhp_98912.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796106339237.PDF",
+        "kind": "rhp",
+        "facts": {
+          "peer_pe": {
+            "high": 51.55,
+            "low": 36.06,
+            "average": 43.81,
+            "page": 172
+          },
+          "promoter_cost": {
+            "average": 350.07,
+            "page": 77
+          },
+          "money_use": {
+            "shares": {
+              "loans": 100
+            },
+            "page": 141
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/integris_medtech.png",
       "checks": [
         {
           "id": "ofs",
@@ -8654,32 +8680,6 @@
           "text": "Fresh money (stated amounts, p. 141): 100% repaying loans. Repaying loans cuts interest but does not add new capacity."
         }
       ],
-      "logo": "logos/integris_medtech.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/integris-medtech-limited-rhp_98912.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796106339237.PDF",
-        "kind": "rhp",
-        "facts": {
-          "peer_pe": {
-            "high": 51.55,
-            "low": 36.06,
-            "average": 43.81,
-            "page": 172
-          },
-          "promoter_cost": {
-            "average": 350.07,
-            "page": 77
-          },
-          "money_use": {
-            "shares": {
-              "loans": 100
-            },
-            "page": 141
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is income growth of about 30% a year (FY24 to FY26: ₹1,582 Cr to ₹2,657 Cr). The main worry is that profit jumped 4.1 times in the year before the IPO (FY25 ₹70.7 Cr to FY26 ₹291.6 Cr), which may not repeat.",
@@ -8870,17 +8870,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -8892,7 +8892,7 @@
       "aggregator_url": "https://www.investorgain.com/gmp/tmc-transformers-india-ipo/2332/",
       "gmp_inr": 5.0,
       "gmp_pct": 0.78,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Nov 30",
@@ -9231,6 +9231,35 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/tmc-transformers-india-limited-rhp_103902.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796015464544.pdf",
+        "kind": "rhp",
+        "facts": {
+          "peer_pe": {
+            "high": 61.51,
+            "low": 24.61,
+            "average": 40.21,
+            "page": 158,
+            "high_name": "Kanohar Electricals Ltd",
+            "low_name": "Shilchar Technologies Ltd"
+          },
+          "promoter_cost": {
+            "average": 3.13,
+            "page": 128
+          },
+          "money_use": {
+            "shares": {
+              "factory": 59,
+              "working_capital": 41
+            },
+            "page": 132
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/tmc_transformers_india.png",
       "checks": [
         {
           "id": "ofs",
@@ -9278,35 +9307,6 @@
           "text": "Fresh money (stated amounts, p. 132): 59% factory, machines or buildings, 41% day-to-day running (working capital)."
         }
       ],
-      "logo": "logos/tmc_transformers_india.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/tmc-transformers-india-limited-rhp_103902.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796015464544.pdf",
-        "kind": "rhp",
-        "facts": {
-          "peer_pe": {
-            "high": 61.51,
-            "low": 24.61,
-            "average": 40.21,
-            "page": 158,
-            "high_name": "Kanohar Electricals Ltd",
-            "low_name": "Shilchar Technologies Ltd"
-          },
-          "promoter_cost": {
-            "average": 3.13,
-            "page": 128
-          },
-          "money_use": {
-            "shares": {
-              "factory": 59,
-              "working_capital": 41
-            },
-            "page": 132
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is 30% annual revenue growth (₹248 Cr to ₹420 Cr). The main worry is a negative PAT margin of -4.22% and a high P/E of 47.52.",
@@ -9443,7 +9443,7 @@
         "listing": "2026-12-10"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [
         "aggregator_allotted_badge"
       ],
@@ -9451,17 +9451,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -9471,9 +9471,9 @@
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/encube-ethicals-ipo/2365/",
-      "gmp_inr": 230.0,
-      "gmp_pct": 35.01,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_inr": 228.0,
+      "gmp_pct": 34.7,
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Nov 30",
@@ -9522,8 +9522,8 @@
         },
         {
           "date": "Dec 09",
-          "gmp_inr": 230.0,
-          "gmp_pct": 35.01
+          "gmp_inr": 228.0,
+          "gmp_pct": 34.7
         }
       ],
       "profile": {
@@ -9871,7 +9871,7 @@
         {
           "factor": "GMP %",
           "impact": "positive",
-          "weight": 1.575
+          "weight": 1.562
         },
         {
           "factor": "NII subscription",
@@ -9885,6 +9885,15 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/encube-ethicals-limited-rhp_103861.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/Encube%20Ethicals%20Limited-Abridged%20Prospec_p.pdf",
+        "kind": "abridged",
+        "facts": {},
+        "facts_v": 2
+      },
+      "logo": "logos/encube_ethicals.png",
       "checks": [
         {
           "id": "ofs",
@@ -9922,15 +9931,6 @@
           "text": "Promoters go from 80.6% to 71.5% after the IPO."
         }
       ],
-      "logo": "logos/encube_ethicals.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/encube-ethicals-limited-rhp_103861.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/Encube%20Ethicals%20Limited-Abridged%20Prospec_p.pdf",
-        "kind": "abridged",
-        "facts": {},
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is income grew about 32% a year (FY24 to FY26: ₹1,098 Cr to ₹1,912 Cr). The main worry is 100% of the ₹2,831 Cr issue is an offer for sale: that money goes to existing shareholders, not into the company.",
@@ -10087,7 +10087,7 @@
         "listing": "2026-12-10"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [
         "aggregator_allotted_badge"
       ],
@@ -10095,17 +10095,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
           "official": false,
-          "at": "2026-12-09T05:07:00Z"
+          "at": "2026-12-09T06:07:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -10117,7 +10117,7 @@
       "aggregator_url": "https://www.investorgain.com/gmp/vishwas-refoils-consumer-ipo/2384/",
       "gmp_inr": 1.0,
       "gmp_pct": 1.11,
-      "gmp_updated_at": "2026-12-09T05:07:00Z",
+      "gmp_updated_at": "2026-12-09T06:07:00Z",
       "gmp_history": [
         {
           "date": "Nov 28",
@@ -10436,6 +10436,10 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-08"
+      },
+      "logo": "logos/vishwas_refoils_consumer.png",
       "checks": [
         {
           "id": "ofs",
@@ -10483,10 +10487,6 @@
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.44 lakh."
         }
       ],
-      "logo": "logos/vishwas_refoils_consumer.png",
-      "prospectus": {
-        "checked_on": "2026-12-08"
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is income growth of about 97% a year. The main worry is high borrowing at 2.79 times equity.",
@@ -10617,18 +10617,18 @@
         "listing": "2026-12-09"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -10940,6 +10940,15 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/monomark-engineering-india-limited-rhp_105932.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795410085057.pdf",
+        "kind": "rhp",
+        "facts": {},
+        "facts_v": 2
+      },
+      "logo": "logos/monomark_engineering.png",
       "checks": [
         {
           "id": "ofs",
@@ -10977,15 +10986,6 @@
           "text": "Promoters go from 91.4% to 65.7% after the IPO."
         }
       ],
-      "logo": "logos/monomark_engineering.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/monomark-engineering-india-limited-rhp_105932.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795410085057.pdf",
-        "kind": "rhp",
-        "facts": {},
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is that 100% of the ₹176 million issue is fresh money for the company. The main worry is that promoter holding falls to 65.7% after the IPO.",
@@ -11104,18 +11104,18 @@
         "listing": "2026-12-09"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -11427,6 +11427,27 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/swara-baby-products-limited-rhp_103317.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796010336388.pdf",
+        "kind": "rhp",
+        "facts": {
+          "promoter_cost": {
+            "average": 22.23,
+            "page": 128
+          },
+          "money_use": {
+            "shares": {
+              "factory": 61,
+              "loans": 39
+            },
+            "page": 140
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/swara_baby_products.png",
       "checks": [
         {
           "id": "ofs",
@@ -11474,27 +11495,6 @@
           "text": "Fresh money (stated amounts, p. 140): 61% factory, machines or buildings, 39% repaying loans."
         }
       ],
-      "logo": "logos/swara_baby_products.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/swara-baby-products-limited-rhp_103317.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796010336388.pdf",
-        "kind": "rhp",
-        "facts": {
-          "promoter_cost": {
-            "average": 22.23,
-            "page": 128
-          },
-          "money_use": {
-            "shares": {
-              "factory": 61,
-              "loans": 39
-            },
-            "page": 140
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is a 26% annual income growth to ₹1,212 Cr. The main worry is a post‑issue P/E of 48.3 x.",
@@ -11625,18 +11625,18 @@
         "listing": "2026-12-08"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -11860,6 +11860,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/a_j_packaging.png",
       "checks": [
         {
           "id": "ofs",
@@ -11902,7 +11903,6 @@
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.44 lakh."
         }
       ],
-      "logo": "logos/a_j_packaging.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the strong return on equity 17.8% in FY26, so the company earns well on shareholders' money. The main worry is high borrowing: debt is 1.69 times the owners' money (debt/equity).",
@@ -12018,18 +12018,18 @@
         "listing": "2026-12-08"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -12350,6 +12350,27 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "prospectus": {
+        "checked_on": "2026-12-06",
+        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/matangi-rubber-limited-rhp_105931.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795409658818.pdf",
+        "kind": "rhp",
+        "facts": {
+          "promoter_cost": {
+            "average": 10.59,
+            "page": 65
+          },
+          "money_use": {
+            "shares": {
+              "loans": 62,
+              "factory": 38
+            },
+            "page": 118
+          }
+        },
+        "facts_v": 2
+      },
+      "logo": "logos/matangi_rubber.png",
       "checks": [
         {
           "id": "ofs",
@@ -12397,27 +12418,6 @@
           "text": "Fresh money (stated amounts, p. 118): 62% repaying loans, 38% factory, machines or buildings. Repaying loans cuts interest but does not add new capacity."
         }
       ],
-      "logo": "logos/matangi_rubber.png",
-      "prospectus": {
-        "checked_on": "2026-12-06",
-        "page": "https://www.sebi.gov.in/filings/public-issues/nov-2026/matangi-rubber-limited-rhp_105931.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795409658818.pdf",
-        "kind": "rhp",
-        "facts": {
-          "promoter_cost": {
-            "average": 10.59,
-            "page": 65
-          },
-          "money_use": {
-            "shares": {
-              "loans": 62,
-              "factory": 38
-            },
-            "page": 118
-          }
-        },
-        "facts_v": 2
-      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is that 79% of the ₹125.16 million issue is fresh money that goes into the company. The main worry is that promoter holding falls to 60.01% after the IPO.",
@@ -12557,18 +12557,18 @@
         "listing": "2026-12-04"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -12686,7 +12686,7 @@
       },
       "face_value": 10.0,
       "listing_exchanges": "NSE SME",
-      "gmp_updated_at": "2026-12-09T06:18:10Z",
+      "gmp_updated_at": "2026-12-09T06:25:03Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -12735,6 +12735,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/airpro_technology.png",
       "checks": [
         {
           "id": "ofs",
@@ -12776,8 +12777,7 @@
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.19 lakh."
         }
-      ],
-      "logo": "logos/airpro_technology.png"
+      ]
     },
     {
       "id": "foodlink_f_b_holdings",
@@ -12807,18 +12807,18 @@
         "listing": "2026-12-03"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -13035,6 +13035,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/foodlink_f_b_holdings.jpg",
       "checks": [
         {
           "id": "ofs",
@@ -13061,8 +13062,7 @@
           "tone": "watch",
           "text": "Promoters keep only 49.5% after the IPO (from 63.4%)."
         }
-      ],
-      "logo": "logos/foodlink_f_b_holdings.jpg"
+      ]
     },
     {
       "id": "shree_siddhivinayak_greentech_industries",
@@ -13092,18 +13092,18 @@
         "listing": "2026-12-02"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -13290,6 +13290,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/shree_siddhivinayak_greentech_industries.png",
       "checks": [
         {
           "id": "ofs",
@@ -13331,8 +13332,7 @@
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.42 lakh."
         }
-      ],
-      "logo": "logos/shree_siddhivinayak_greentech_industries.png"
+      ]
     },
     {
       "id": "watrana_rentals",
@@ -13362,18 +13362,18 @@
         "listing": "2026-11-27"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -13586,6 +13586,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/watrana_rentals.png",
       "checks": [
         {
           "id": "ofs",
@@ -13627,8 +13628,7 @@
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.47 lakh."
         }
-      ],
-      "logo": "logos/watrana_rentals.png"
+      ]
     },
     {
       "id": "mahanadi_coalfields",
@@ -13658,18 +13658,18 @@
         "listing": "2026-11-27"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -13926,6 +13926,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/mahanadi_coalfields.png",
       "checks": [
         {
           "id": "ofs",
@@ -13962,8 +13963,7 @@
           "tone": "info",
           "text": "Promoters go from 100.0% to 90.0% after the IPO."
         }
-      ],
-      "logo": "logos/mahanadi_coalfields.png"
+      ]
     },
     {
       "id": "crystal_crop_protection",
@@ -13993,18 +13993,18 @@
         "listing": "2026-11-26"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -14230,6 +14230,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/crystal_crop_protection.png",
       "checks": [
         {
           "id": "ofs",
@@ -14266,8 +14267,7 @@
           "tone": "info",
           "text": "Promoters go from 84.9% to 75.8% after the IPO."
         }
-      ],
-      "logo": "logos/crystal_crop_protection.png"
+      ]
     },
     {
       "id": "antala_industries",
@@ -14297,18 +14297,18 @@
         "listing": "2026-11-11"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -14427,7 +14427,7 @@
       },
       "face_value": 10.0,
       "listing_exchanges": "BSE SME",
-      "gmp_updated_at": "2026-12-09T06:18:10Z",
+      "gmp_updated_at": "2026-12-09T06:25:03Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -14476,6 +14476,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/antala_industries.png",
       "checks": [
         {
           "id": "ofs",
@@ -14517,8 +14518,7 @@
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.32 lakh."
         }
-      ],
-      "logo": "logos/antala_industries.png"
+      ]
     },
     {
       "id": "vedant_poly_fabs",
@@ -14548,18 +14548,18 @@
         "listing": "2026-11-09"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -14747,6 +14747,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/vedant_poly_fabs.png",
       "checks": [
         {
           "id": "ofs",
@@ -14788,8 +14789,7 @@
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.13 lakh."
         }
-      ],
-      "logo": "logos/vedant_poly_fabs.png"
+      ]
     },
     {
       "id": "vectras_enprocon",
@@ -14819,18 +14819,18 @@
         "listing": "2026-11-06"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -14971,7 +14971,7 @@
       "face_value": 10.0,
       "listing_exchanges": "BSE SME",
       "registrar_company_id": "11971",
-      "gmp_updated_at": "2026-12-09T06:18:10Z",
+      "gmp_updated_at": "2026-12-09T06:25:03Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -15020,6 +15020,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/vectras_enprocon.png",
       "checks": [
         {
           "id": "ofs",
@@ -15061,8 +15062,7 @@
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.26 lakh."
         }
-      ],
-      "logo": "logos/vectras_enprocon.png"
+      ]
     },
     {
       "id": "maxwell_engineering_solutions",
@@ -15092,18 +15092,18 @@
         "listing": "2026-11-06"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -15309,6 +15309,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/maxwell_engineering_solutions.png",
       "checks": [
         {
           "id": "ofs",
@@ -15350,8 +15351,7 @@
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.26 lakh."
         }
-      ],
-      "logo": "logos/maxwell_engineering_solutions.png"
+      ]
     },
     {
       "id": "hgs_india",
@@ -15381,18 +15381,18 @@
         "listing": "2026-11-06"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -15590,6 +15590,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/hgs_india.png",
       "checks": [
         {
           "id": "ofs",
@@ -15621,8 +15622,7 @@
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.44 lakh."
         }
-      ],
-      "logo": "logos/hgs_india.png"
+      ]
     },
     {
       "id": "johnsoncab_electricals",
@@ -15652,18 +15652,18 @@
         "listing": "2026-11-06"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -15870,6 +15870,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/johnsoncab_electricals.png",
       "checks": [
         {
           "id": "ofs",
@@ -15911,8 +15912,7 @@
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.20 lakh."
         }
-      ],
-      "logo": "logos/johnsoncab_electricals.png"
+      ]
     },
     {
       "id": "bombay_coated_and_special_steels",
@@ -15942,18 +15942,18 @@
         "listing": "2026-11-05"
       },
       "allotment_live": true,
-      "detected_at": "2026-12-09T06:18:10Z",
+      "detected_at": "2026-12-09T06:25:03Z",
       "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-09T06:18:10Z"
+          "at": "2026-12-09T06:25:03Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -16160,6 +16160,7 @@
         }
       ],
       "ai_label": "historical-pattern estimate",
+      "logo": "logos/bombay_coated_and_special_steels.png",
       "checks": [
         {
           "id": "ofs",
@@ -16201,8 +16202,7 @@
           "tone": "info",
           "text": "Promoters go from 97.8% to 63.0% after the IPO."
         }
-      ],
-      "logo": "logos/bombay_coated_and_special_steels.png"
+      ]
     }
   ]
 }
