@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T20:36:48Z",
+  "generated_at": "2026-12-09T22:46:20Z",
   "items": {
     "airpro_technology": {
       "tried_on": "2026-12-08",
@@ -3761,10 +3761,304 @@
       }
     },
     "vishal_nirmiti": {
-      "lockin_tried_on": "2026-12-09"
+      "tried_on": "2026-12-09",
+      "prospectus": {},
+      "lockin": {},
+      "checks": [
+        {
+          "id": "ofs",
+          "tone": "strong",
+          "text": "81% of the ₹178 Cr issue is fresh money that goes into the company."
+        },
+        {
+          "id": "revenue",
+          "tone": "strong",
+          "text": "Income grew about 18% a year (FY24 to FY26: ₹248 Cr to ₹344 Cr)."
+        },
+        {
+          "id": "profit",
+          "tone": "strong",
+          "text": "Profit rose from ₹23.6 Cr (FY25) to ₹25.0 Cr (FY26)."
+        },
+        {
+          "id": "debt",
+          "tone": "watch",
+          "text": "High borrowing: debt is 1.01 times the owners' money (debt/equity)."
+        },
+        {
+          "id": "roe",
+          "tone": "strong",
+          "text": "Return on equity 28.9% in FY26: earns well on shareholders' money."
+        },
+        {
+          "id": "pe",
+          "tone": "info",
+          "text": "Priced at 23.3 times earnings after the issue (P/E), 17.4 before it. Compare with listed companies in the same business."
+        },
+        {
+          "id": "promoter",
+          "tone": "watch",
+          "text": "Promoters keep only 49.4% after the IPO (from 73.4%)."
+        }
+      ],
+      "ai": {
+        "en": {
+          "bottom_line": "The main attraction is the return on equity of 28.9% in FY26 alongside 81% of the issue being fresh capital. The main worry is the debt at 1.01 times owners' money with total borrowing at ₹87.42 Cr.",
+          "summary": "This is a mainboard IPO of ₹178.0 Cr with an upper price band of ₹220.0 per share. It comprises a fresh issue of ₹145.0 Cr and an offer for sale of ₹33.0 Cr.",
+          "business": "Vishal Nirmiti manufactures Pre-Stressed Concrete sleepers for railways and other pre-cast concrete products. It also fabricates mild steel pipes and penstock pipes for Pumped Storage Projects. In addition, the company provides engineering, procurement, and construction services for railway and irrigation infrastructure.",
+          "strengths": [
+            "₹145.0 Cr of the ₹178.0 Cr issue (81%) is fresh money coming directly into the company.",
+            "Return on equity reached 28.9% in FY26, showing strong returns on shareholder equity.",
+            "Total income grew about 18% a year from ₹247.93 Cr in FY24 to ₹344.13 Cr in FY26.",
+            "Profit after tax increased from ₹23.64 Cr in FY25 to ₹24.98 Cr in FY26."
+          ],
+          "risks": [
+            "Total borrowing stood at ₹87.42 Cr in FY26, making debt 1.01 times owners' money and requiring regular interest service.",
+            "Promoters keep only 49.4% after the IPO (down from 73.42%), reducing their ownership stake.",
+            "₹33.0 Cr of the issue is an offer for sale, which goes to selling shareholders rather than into the company."
+          ],
+          "beginner_note": "Debt-to-equity ratio compares how much money a business has borrowed against the capital invested by its owners. A ratio of 1.01 means the company has slightly more borrowed money than its total net worth.",
+          "hidden_points": [],
+          "moat": [],
+          "long_term_positives": [
+            "Fresh capital of ₹145.0 Cr enters the company to fund business operations.",
+            "Total income grew steadily from ₹247.93 Cr in FY24 to ₹344.13 Cr in FY26.",
+            "Return on equity was 28.9% in FY26, indicating healthy profitability on invested capital."
+          ],
+          "long_term_concerns": [
+            "Total borrowing remained at ₹87.42 Cr in FY26 with a debt-to-equity ratio of 1.01.",
+            "Promoter holding drops from 73.42% to 49.4% after the issue.",
+            "Existing owners are taking ₹33.0 Cr out through an offer for sale."
+          ],
+          "study": {
+            "product": "The company produces pre-stressed concrete sleepers, pre-cast concrete items, and mild steel penstock pipes, while offering EPC services for railways and irrigation.",
+            "promoters": "Promoters hold 73.42% before the issue, which decreases to 49.4% after the IPO."
+          }
+        },
+        "hi": {
+          "bottom_line": "मुख्य आकर्षण वित्त वर्ष 2026 में 28.9% का रिटर्न ऑन इक्विटी है, साथ ही ₹178.0 Cr के इश्यू में से 81% नई पूंजी कंपनी में आ रही है। मुख्य चिंता यह है कि कर्ज मालिकों के पैसे का 1.01 गुना है और कुल उधारी ₹87.42 Cr है।",
+          "summary": "यह ₹178.0 Cr का मेनबोर्ड आईपीओ है, जिसका ऊपरी प्राइस बैंड ₹220.0 प्रति शेयर तय किया गया है। इसमें ₹145.0 Cr का फ्रेश इश्यू और ₹33.0 Cr का ऑफर फॉर सेल शामिल है।",
+          "business": "विशाल निर्मिति रेलवे के लिए प्री-स्ट्रेस्ड कंक्रीट स्लीपर्स और प्री-कास्ट कंक्रीट उत्पादों का निर्माण करती है। यह पंप स्टोरेज प्रोजेक्ट्स के लिए माइल्ड स्टील पाइप और पेनस्टॉक पाइप भी तैयार करती है। इसके अलावा, कंपनी रेलवे और सिंचाई परियोजनाओं के लिए ईपीसी और सिविल इंजीनियरिंग सेवाएं प्रदान करती है।",
+          "strengths": [
+            "₹178.0 Cr के इश्यू में से ₹145.0 Cr (81%) फ्रेश इश्यू है, जिससे यह पैसा सीधे कंपनी के पास जाएगा।",
+            "वित्त वर्ष 2026 में रिटर्न ऑन इक्विटी 28.9% रहा, जो शेयरधारकों के पैसे पर मजबूत कमाई दर्शाता है।",
+            "कुल आय वित्त वर्ष 2024 के ₹247.93 Cr से बढ़कर वित्त वर्ष 2026 में ₹344.13 Cr हो गई, जो सालाना लगभग 18% की वृद्धि है।",
+            "टैक्स के बाद का मुनाफा वित्त वर्ष 2025 के ₹23.64 Cr से बढ़कर वित्त वर्ष 2026 में ₹24.98 Cr हो गया।"
+          ],
+          "risks": [
+            "कुल उधारी वित्त वर्ष 2026 में ₹87.42 Cr है और कर्ज मालिकों की पूंजी का 1.01 गुना है, जिससे नियमित ब्याज चुकाना पड़ता है।",
+            "प्रमोटर की हिस्सेदारी आईपीओ के बाद 73.42% से घटकर 49.4% रह जाएगी, जिससे उनका स्वामित्व कम होगा।",
+            "₹178.0 Cr के इश्यू में से ₹33.0 Cr ऑफर फॉर सेल है, यानी यह पैसा कंपनी के बजाय शेयर बेचने वाले शेयरधारकों को मिलेगा।"
+          ],
+          "beginner_note": "डेट-टू-इक्विटी अनुपात यह बताता है कि कंपनी पर मालिकों की पूंजी के मुकाबले कितना कर्ज है। 1.01 अनुपात का मतलब है कि कंपनी पर उसकी नेट वर्थ से थोड़ा अधिक कर्ज है।",
+          "hidden_points": [],
+          "moat": [],
+          "long_term_positives": [
+            "₹145.0 Cr का फ्रेश इश्यू कंपनी के पास आएगा, जिससे कामकाज को समर्थन मिलेगा।",
+            "कुल आय वित्त वर्ष 2024 में ₹247.93 Cr से बढ़कर वित्त वर्ष 2026 में ₹344.13 Cr हो गई।",
+            "वित्त वर्ष 2026 में रिटर्न ऑन इक्विटी 28.9% रही, जो नेट वर्थ पर मजबूत रिटर्न दिखाती है।"
+          ],
+          "long_term_concerns": [
+            "वित्त वर्ष 2026 में कुल उधारी ₹87.42 Cr रही, जिससे कर्ज इक्विटी का 1.01 गुना बना हुआ है।",
+            "आईपीओ के बाद प्रमोटर की हिस्सेदारी 73.42% से घटकर 49.4% रह जाएगी।",
+            "मौजूदा शेयरधारक ऑफर फॉर सेल के जरिए ₹33.0 Cr की पूंजी निकाल रहे हैं।"
+          ],
+          "study": {
+            "product": "कंपनी रेलवे स्लीपर्स, प्री-कास्ट कंक्रीट उत्पाद और माइल्ड स्टील पेनस्टॉक पाइप बनाती है, साथ ही रेलवे और सिंचाई परियोजनाओं के लिए ईपीसी सेवाएं देती है।",
+            "promoters": "इश्यू से पहले प्रमोटरों की हिस्सेदारी 73.42% है, जो इश्यू के बाद घटकर 49.4% रह जाएगी।"
+          }
+        },
+        "gu": {
+          "bottom_line": "મુખ્ય આકર્ષણ નાણાકીય વર્ષ 2026માં 28.9% નું રિટર્ન ઓન ઇક્વિટી છે અને ₹178.0 Cr ના ઇશ્યૂમાંથી 81% નવી મૂડી કંપનીમાં આવી રહી છે. મુખ્ય ચિંતા એ છે કે દેવું માલિકોના નાણાં કરતાં 1.01 ગણું છે અને કુલ ઉધાર ₹87.42 Cr છે.",
+          "summary": "આ ₹178.0 Cr નો મેઈનબોર્ડ આઈપીઓ છે, જેની ઉપલી પ્રાઇસ બેન્ડ પ્રતિ શેર ₹220.0 છે. તેમાં ₹145.0 Cr નો ફ્રેશ ઇશ્યૂ અને ₹33.0 Cr નો ઑફર ફોર સેલ સામેલ છે.",
+          "business": "વિશાલ નિર્મિતિ રેલવે માટે પ્રી-સ્ટ્રેસ્ડ કોંક્રિટ સ્લીપર્સ અને પ્રી-કાસ્ટ કોંક્રિટ પ્રોડક્ટ્સનું ઉત્પાદન કરે છે. તે પમ્પ્ડ સ્ટોરેજ પ્રોજેક્ટ્સ માટે માઇલ્ડ સ્ટીલ પાઇપ્સ અને પેનસ્ટોક પાઇપ્સ પણ બનાવે છે. આ ઉપરાંત, કંપની રેલવે અને સિંચાઈ ઇન્ફ્રાસ્ટ્રક્ચર માટે સિવિલ એન્જિનિયરિંગ અને ઇપીસી સેવાઓ પૂરી પાડે છે.",
+          "strengths": [
+            "₹178.0 Cr ના ઇશ્યૂમાંથી ₹145.0 Cr (81%) ફ્રેશ ઇશ્યૂ છે, જેથી આ નાણાં સીધા કંપનીમાં જશે.",
+            "નાણાકીય વર્ષ 2026 માં રિટર્ન ઓન ઇક્વિટી 28.9% રહ્યું, જે શેરધારકોના નાણાં પર સારી કમાણી દર્શાવે છે.",
+            "કુલ આવક નાણાકીય વર્ષ 2024 માં ₹247.93 Cr થી વધીને નાણાકીય વર્ષ 2026 માં ₹344.13 Cr થઈ છે, જે વાર્ષિક આશરે 18% નો વધારો છે.",
+            "કર પછીનો નફો નાણાકીય વર્ષ 2025 ના ₹23.64 Cr થી વધીને નાણાકીય વર્ષ 2026 માં ₹24.98 Cr થયો છે."
+          ],
+          "risks": [
+            "કુલ ઉધાર નાણાકીય વર્ષ 2026 માં ₹87.42 Cr છે અને દેવું માલિકોની મૂડી કરતાં 1.01 ગણું છે, જેથી નિયમિત વ્યાજ ચૂકવવું પડે છે.",
+            "આઈપીઓ પછી પ્રમોટરોનો હિસ્સો 73.42% થી ઘટીને 49.4% થઈ જશે, જેનાથી તેમનું નિયંત્રણ ઘટશે.",
+            "₹178.0 Cr ના ઇશ્યૂમાંથી ₹33.0 Cr ઑફર ફોર સેલ છે, એટલે કે આ રકમ કંપનીને બદલે શેર વેચનારા શેરધારકો પાસે જશે."
+          ],
+          "beginner_note": "ડેટ-ટુ-ઇક્વિટી રેશિયો દર્શાવે છે કે માલિકોની મૂડી સામે કંપની પર કેટલું દેવું છે. 1.01 રેશિયોનો અર્થ એ છે કે કંપની પર તેની નેટવર્થ કરતાં થોડું વધારે દેવું છે.",
+          "hidden_points": [],
+          "moat": [],
+          "long_term_positives": [
+            "₹145.0 Cr નો ફ્રેશ ઇશ્યૂ કંપનીને મળશે, જે તેના વ્યવસાયિક કામકાજને ટેકો આપશે.",
+            "કુલ આવક નાણાકીય વર્ષ 2024 માં ₹247.93 Cr થી વધીને નાણાકીય વર્ષ 2026 માં ₹344.13 Cr થઈ છે.",
+            "નાણાકીય વર્ષ 2026 માં રિટર્ન ઓન ઇક્વિટી 28.9% રહી, જે સારી નફાકારકતા દર્શાવે છે."
+          ],
+          "long_term_concerns": [
+            "નાણાકીય વર્ષ 2026 માં કુલ ઉધાર ₹87.42 Cr રહી, જેથી દેવું ઇક્વિટી કરતાં 1.01 ગણું છે.",
+            "આઈપીઓ પછી પ્રમોટર્સનું હોલ્ડિંગ 73.42% થી ઘટીને 49.4% થઈ જશે.",
+            "વેચનાર શેરધારકો ઑફર ફોર સેલ દ્વારા ₹33.0 Cr મેળવી રહ્યા છે."
+          ],
+          "study": {
+            "product": "કંપની રેલવે સ્લીપર્સ, પ્રી-કાસ્ટ કોંક્રિટ પ્રોડક્ટ્સ અને સ્ટીલ પેનસ્ટોક પાઇપ્સ બનાવે છે, તેમજ રેલવે અને સિંચાઈ પ્રોજેક્ટ્સ માટે ઇપીસી સેવાઓ આપે છે.",
+            "promoters": "ઇશ્યૂ પહેલાં પ્રમોટરોનું હોલ્ડિંગ 73.42% છે અને ઇશ્યૂ પછી તે ઘટીને 49.4% થશે."
+          }
+        },
+        "model": "gemini-3.8-flash",
+        "generated_at": "2026-12-09T22:46:20Z",
+        "facts_hash": "e2325e524ce3e5b8"
+      }
     },
     "sollfege_smart_electronics": {
-      "lockin_tried_on": "2026-12-09"
+      "tried_on": "2026-12-09",
+      "prospectus": {},
+      "lockin": {},
+      "checks": [
+        {
+          "id": "ofs",
+          "tone": "strong",
+          "text": "100% of the ₹22 Cr issue is fresh money that goes into the company."
+        },
+        {
+          "id": "revenue",
+          "tone": "info",
+          "text": "Income grew about 6% a year (FY24 to FY26: ₹20 Cr to ₹22 Cr)."
+        },
+        {
+          "id": "profit",
+          "tone": "strong",
+          "text": "Profit rose from ₹2.1 Cr (FY25) to ₹2.2 Cr (FY26)."
+        },
+        {
+          "id": "debt",
+          "tone": "info",
+          "text": "Debt/equity 0.60."
+        },
+        {
+          "id": "roe",
+          "tone": "strong",
+          "text": "Return on equity 18.8% in FY26: earns well on shareholders' money."
+        },
+        {
+          "id": "pe",
+          "tone": "info",
+          "text": "Priced at 25.1 times earnings after the issue (P/E), 15.2 before it. Compare with listed companies in the same business."
+        },
+        {
+          "id": "promoter",
+          "tone": "info",
+          "text": "Promoters go from 100.0% to 60.4% after the IPO."
+        },
+        {
+          "id": "sme",
+          "tone": "watch",
+          "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days)."
+        }
+      ],
+      "ai": {
+        "en": {
+          "bottom_line": "The main attraction is the return on equity of 18.86% in FY26, showing solid returns on shareholder capital. The main worry is that it is an SME issue, which carries exchange-only oversight and a risk of thin trading liquidity after listing.",
+          "summary": "Sollfege Smart Electronics is raising ₹21.78 Cr, which includes a fresh issue of ₹20.68 Cr, at an issue price of ₹55.0 per share. The shares will be listed on the BSE SME platform.",
+          "business": "Incorporated in 2012, Sollfege Smart Electronics provides audio-visual equipment, home automation, home theatres, and smart living solutions. It caters to residential and commercial clients through experience centres and showrooms in Kolkata, Gurgaon, and Bhubaneswar.",
+          "strengths": [
+            "Return on equity was 18.86% in FY26, reflecting healthy profits generated on equity funds.",
+            "Almost the entire ₹21.78 Cr issue consists of ₹20.68 Cr in fresh capital, bringing money directly into the company.",
+            "Net profit increased from ₹1.76 Cr in FY24 to ₹2.13 Cr in FY25 and ₹2.19 Cr in FY26.",
+            "ROCE stood at 23.57% in FY26, indicating sound operational efficiency on the capital employed."
+          ],
+          "risks": [
+            "SME platform listing means lighter regulatory checks than the mainboard, so trading volume can be thin on some days.",
+            "Total borrowings increased from ₹2.87 Cr in FY24 to ₹6.98 Cr in FY26, which increases debt servicing obligations.",
+            "Promoter holding drops from 99.97% before the IPO to 60.38% after it, reducing their equity stake.",
+            "Revenue growth has been moderate, increasing by about 6% annually from ₹19.84 Cr in FY24 to ₹22.22 Cr in FY26."
+          ],
+          "beginner_note": "P/E (Price-to-Earnings) ratio measures how much investors pay for each rupee of profit. Sollfege is priced at 25.11 times its post-issue earnings.",
+          "hidden_points": [],
+          "moat": [],
+          "long_term_positives": [
+            "Fresh issue funds of ₹20.68 Cr will be available for internal business growth.",
+            "The business has delivered a ROCE of 23.57% and a RoNW of 18.86% in FY26.",
+            "Net profit grew steadily from ₹1.76 Cr in FY24 to ₹2.19 Cr in FY26."
+          ],
+          "long_term_concerns": [
+            "Total borrowings have expanded from ₹2.87 Cr in FY24 to ₹6.98 Cr in FY26.",
+            "Annual revenue growth was around 6% between FY24 and FY26, which is relatively slow.",
+            "As an SME stock, lower liquidity may make it difficult to trade large quantities smoothly."
+          ],
+          "study": {
+            "product": "The company provides premium audio-visual systems, home automation, home theatres, intelligent lighting, and climate control solutions to residential and commercial customers.",
+            "promoters": "The promoters held 99.97% of the equity before the issue, which will reduce to 60.38% after the issue."
+          }
+        },
+        "hi": {
+          "bottom_line": "मुख्य आकर्षण वित्त वर्ष 2026 में 18.86% का रिटर्न ऑन इक्विटी है, जो शेयरधारकों के पैसे पर मजबूत कमाई दर्शाता है। मुख्य चिंता इसका एसएमई आईपीओ होना है, जहां लिस्टिंग के बाद सीमित ट्रेडिंग वॉल्यूम का जोखिम रहता है।",
+          "summary": "सोल्फ़ेज स्मार्ट इलेक्ट्रॉनिक्स ₹55.0 प्रति शेयर के भाव पर ₹21.78 Cr जुटा रही है, जिसमें ₹20.68 Cr का फ्रेश इश्यू शामिल है। यह शेयर बीएसई एसएमई प्लेटफॉर्म पर लिस्ट होंगे।",
+          "business": "2012 में स्थापित सोल्फ़ेज स्मार्ट इलेक्ट्रॉनिक्स ऑडियो-विजुअल, होम ऑटोमेशन, होम थिएटर और स्मार्ट लिविंग सॉल्यूशंस प्रदान करती है। यह कोलकाता, गुड़गांव और भुवनेश्वर में अपने एक्सपीरियंस सेंटर्स और शोरूम्स के जरिए आवासीय और व्यावसायिक ग्राहकों को सेवाएं देती है।",
+          "strengths": [
+            "वित्त वर्ष 2026 में रिटर्न ऑन इक्विटी 18.86% रहा, जिससे पता चलता है कि कंपनी शेयरधारकों की पूंजी पर अच्छा मुनाफा कमा रही है।",
+            "कुल ₹21.78 Cr के इश्यू में से ₹20.68 Cr फ्रेश इश्यू है, यानी अधिकांश पैसा सीधे कंपनी के पास जाएगा।",
+            "कंपनी का शुद्ध लाभ वित्त वर्ष 2024 में ₹1.76 Cr से बढ़कर वित्त वर्ष 2025 में ₹2.13 Cr और वित्त वर्ष 2026 में ₹2.19 Cr हो गया।",
+            "वित्त वर्ष 2026 में ROCE 23.57% रहा, जो उपयोग की गई पूंजी पर अच्छी दक्षता दर्शाता है।"
+          ],
+          "risks": [
+            "एसएमई प्लेटफॉर्म का इश्यू होने के कारण मेनबोर्ड की तुलना में नियम कम कड़े होते हैं और लिस्टिंग के बाद ट्रेडिंग लिक्विडिटी कम रह सकती है।",
+            "कुल उधारी वित्त वर्ष 2024 के ₹2.87 Cr से बढ़कर वित्त वर्ष 2026 में ₹6.98 Cr हो गई है, जिससे कर्ज अदायगी का दबाव बढ़ सकता है।",
+            "प्रमोटर की हिस्सेदारी आईपीओ से पहले के 99.97% से घटकर आईपीओ के बाद 60.38% रह जाएगी।",
+            "कंपनी की कुल आय वृद्धि मध्यम रही है, जो वित्त वर्ष 2024 में ₹19.84 Cr से लगभग 6% प्रति वर्ष बढ़कर वित्त वर्ष 2026 में ₹22.22 Cr हुई है।"
+          ],
+          "beginner_note": "पी/ई (P/E) अनुपात यह बताता है कि कंपनी के एक रुपये के मुनाफे के लिए निवेशक कितना मूल्य चुका रहे हैं। सोल्फ़ेज का पोस्ट-इश्यू पी/ई 25.11 गुना है।",
+          "hidden_points": [],
+          "moat": [],
+          "long_term_positives": [
+            "फ्रेश इश्यू के जरिए मिलने वाले ₹20.68 Cr कंपनी के पास कारोबार विस्तार के लिए आएंगे।",
+            "कंपनी ने वित्त वर्ष 2026 में 23.57% का ROCE और 18.86% का RoNW दर्ज किया है।",
+            "शुद्ध लाभ वित्त वर्ष 2024 के ₹1.76 Cr से बढ़कर वित्त वर्ष 2026 में ₹2.19 Cr पर पहुंच गया।"
+          ],
+          "long_term_concerns": [
+            "कुल उधारी वित्त वर्ष 2024 के ₹2.87 Cr से बढ़कर वित्त वर्ष 2026 में ₹6.98 Cr हो गई है।",
+            "वित्त वर्ष 2024 से 2026 के बीच आय में लगभग 6% सालाना की सामान्य दर से ही वृद्धि हुई है।",
+            "एसएमई स्टॉक होने के कारण लंबी अवधि में कभी-कभी शेयरों को बेचने में कम लिक्विडिटी की समस्या हो सकती है।"
+          ],
+          "study": {
+            "product": "कंपनी आवासीय और व्यावसायिक ग्राहकों को प्रीमियम ऑडियो-विजुअल उपकरण, होम ऑटोमेशन, होम थिएटर, स्मार्ट लाइटिंग और क्लाइमेट कंट्रोल समाधान प्रदान करती है।",
+            "promoters": "आईपीओ से पहले प्रमोटरों के पास 99.97% हिस्सेदारी थी, जो इश्यू के बाद घटकर 60.38% रह जाएगी।"
+          }
+        },
+        "gu": {
+          "bottom_line": "મુખ્ય આકર્ષણ નાણાકીય વર્ષ 2026 માં 18.86% નું રિટર્ન ઓન ઇક્વિટી છે, જે શેરધારકોના નાણાં પર સારી કમાણી દર્શાવે છે. મુખ્ય ચિંતા એ છે કે આ એસએમઇ આઇપીઓ છે, જ્યાં લિસ્ટિંગ પછી ટ્રેડિંગ વોલ્યુમ ઓછું રહેવાનું જોખમ રહેલું છે.",
+          "summary": "સોલ્ફેજ સ્માર્ટ ઇલેક્ટ્રોનિક્સ ₹55.0 પ્રતિ શેરના ભાવે ₹21.78 Cr એકત્ર કરી રહી છે, જેમાં ₹20.68 Cr નો ફ્રેશ ઇશ્યૂ સામેલ છે. આ શેર બીએસઇ એસએમઇ પ્લેટફોર્મ પર લિસ્ટ થશે.",
+          "business": "2012 માં સ્થપાયેલી સોલ્ફેજ સ્માર્ટ ઇલેક્ટ્રોનિક્સ ઓડિયો-વિઝ્યુઅલ, હોમ ઓટોમેશન, હોમ થિયેટર અને સ્માર્ટ લિવિંગ સોલ્યુશન્સ પૂરા પાડે છે. તે કોલકાતા, ગુડગાંવ અને ભુવનેશ્વરમાં પોતાના શોરૂમ અને એક્સપિરિયન્સ સેન્ટર્સ દ્વારા રેસિડેન્શિયલ અને કોમર્શિયલ ગ્રાહકોને સેવા આપે છે.",
+          "strengths": [
+            "નાણાકીય વર્ષ 2026 માં રિટર્ન ઓન ઇક્વિટી 18.86% રહ્યું હતું, જે ઇક્વિટી મૂડી પર સારો નફો દર્શાવે છે.",
+            "કુલ ₹21.78 Cr ના ઇશ્યૂમાંથી ₹20.68 Cr ફ્રેશ ઇશ્યૂ છે, એટલે કે મોટાભાગના નાણાં સીધા કંપનીના વિકાસમાં જશે.",
+            "ચોખ્ખો નફો નાણાકીય વર્ષ 2024 માં ₹1.76 Cr થી વધીને નાણાકીય વર્ષ 2025 માં ₹2.13 Cr અને નાણાકીય વર્ષ 2026 માં ₹2.19 Cr થયો છે.",
+            "નાણાકીય વર્ષ 2026 માં ROCE 23.57% રહ્યું હતું, જે વ્યવસાયમાં વપરાયેલી મૂડી પર સારી કાર્યક્ષમતા દર્શાવે છે."
+          ],
+          "risks": [
+            "એસએમઇ પ્લેટફોર્મ હોવાથી મેઇનબોર્ડ કરતાં નિયમો હળવા હોય છે અને લિસ્ટિંગ પછી શેરનું ટ્રેડિંગ ઓછું રહેવાની શક્યતા રહે છે.",
+            "કુલ ઉધાર નાણાકીય વર્ષ 2024 માં ₹2.87 Cr થી વધીને નાણાકીય વર્ષ 2026 માં ₹6.98 Cr થયું છે, જે દેવાની જવાબદારી વધારે છે.",
+            "પ્રમોટર્સનું શેરહોલ્ડિંગ આઇપીઓ પહેલાંના 99.97% થી ઘટીને આઇપીઓ પછી 60.38% થઈ જશે.",
+            "કંપનીની આવક વૃદ્ધિ સામાન્ય રહી છે, જે નાણાકીય વર્ષ 2024 માં ₹19.84 Cr થી વાર્ષિક આશરે 6% વધીને નાણાકીય વર્ષ 2026 માં ₹22.22 Cr થઈ છે."
+          ],
+          "beginner_note": "પી/ઇ (P/E) રેશિયો દર્શાવે છે કે કંપનીના એક રૂપિયાના નફા માટે રોકાણકારો કેટલો ભાવ ચૂકવી રહ્યા છે. સોલ્ફેજનો પોસ્ટ-ઇશ્યૂ પી/ઇ 25.11 ગણો છે.",
+          "hidden_points": [],
+          "moat": [],
+          "long_term_positives": [
+            "ફ્રેશ ઇશ્યૂના ₹20.68 Cr કંપનીને બિઝનેસના વિસ્તરણ માટે મળશે.",
+            "કંપનીએ નાણાકીય વર્ષ 2026 માં 23.57% ROCE અને 18.86% RoNW હાંસલ કર્યો છે.",
+            "ચોખ્ખો નફો નાણાકીય વર્ષ 2024 ના ₹1.76 Cr થી વધીને નાણાકીય વર્ષ 2026 માં ₹2.19 Cr થયો છે."
+          ],
+          "long_term_concerns": [
+            "કુલ દેવું નાણાકીય વર્ષ 2024 માં ₹2.87 Cr થી વધીને નાણાકીય વર્ષ 2026 માં ₹6.98 Cr થયું છે.",
+            "નાણાકીય વર્ષ 2024 થી 2026 વચ્ચે આવક વૃદ્ધિ દર વાર્ષિક આશરે 6% જેટલો જ રહ્યો છે.",
+            "એસએમઇ શેર હોવાથી લાંબા ગાળે શેર વેચતી વખતે ઓછી લિક્વિડિટીની સમસ્યા આવી શકે છે."
+          ],
+          "study": {
+            "product": "કંપની પ્રીમિયમ ઓડિયો-વિઝ્યુઅલ પ્રોડક્ટ્સ, હોમ ઓટોમેશન, હોમ થિયેટર્સ, ઇન્ટેલિજન્ટ લાઇટિંગ અને ક્લાઇમેટ કંટ્રોલ સોલ્યુશન્સ રેસિડેન્શિયલ અને કોમર્શિયલ ગ્રાહકોને વેચે છે.",
+            "promoters": "ઇશ્યૂ પહેલાં પ્રમોટર્સ પાસે 99.97% હિસ્સો હતો, જે ઇશ્યૂ પછી ઘટીને 60.38% થશે."
+          }
+        },
+        "model": "gemini-3.8-flash",
+        "generated_at": "2026-12-09T22:46:20Z",
+        "facts_hash": "b1fe3544f03c78e4"
+      }
     },
     "shree_tnb_polymers": {
       "lockin": {
@@ -4534,6 +4828,21 @@
         "half": "2026-10-27",
         "rest": "2026-12-26"
       }
+    },
+    "s_k_offset": {
+      "lockin": {
+        "half": "2026-10-29",
+        "rest": "2026-12-28"
+      }
+    },
+    "pooja_logistics": {
+      "lockin": {
+        "half": "2026-10-28",
+        "rest": "2026-12-27"
+      }
+    },
+    "liqvd_digital": {
+      "lockin_tried_on": "2026-12-09"
     }
   }
 }
