@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T20:31:36Z",
-  "full_run_at": "2026-12-09T18:35:49Z",
+  "generated_at": "2026-12-09T20:36:48Z",
+  "full_run_at": "2026-12-09T20:36:48Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
@@ -13,12 +13,12 @@
     },
     "listed_ai": {
       "ok": true,
-      "analysed": 26,
+      "analysed": 28,
       "warnings": []
     },
     "ai_quality": {
-      "checked": 51,
-      "clean": 46,
+      "checked": 53,
+      "clean": 48,
       "issues": {
         "mother_agri_food": [
           "hidden point without page: Promoters paid ₹5.00 a share on average (bonus shares includ",
@@ -53,39 +53,47 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-09T20:31:36Z",
+      "last_success_at": "2026-12-09T20:36:48Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
         "bigshare: HTTP Error 403: Forbidden",
         "kfintech: Expecting value: line 1 column 1 (char 0)",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
+        "Logo fx_multitech: too large (> 300000 bytes)",
+        "Logo ss_retail: too large (> 300000 bytes)",
+        "Logo lcc_projects: too large (> 300000 bytes)",
+        "Logo credent_connect: too large (> 300000 bytes)",
+        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
+        "Logo speciality_medicines: too large (> 300000 bytes)",
+        "Logo central_mine_planning: too large (> 300000 bytes)",
+        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-09T20:31:36Z"
+          "at": "2026-12-09T20:36:48Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP Error 403: Forbidden",
-          "at": "2026-12-09T20:31:36Z"
+          "at": "2026-12-09T20:36:48Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-09T20:31:36Z"
+          "at": "2026-12-09T20:36:48Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "Expecting value: line 1 column 1 (char 0)",
-          "at": "2026-12-09T20:31:36Z"
+          "at": "2026-12-09T20:36:48Z"
         }
       },
       "count": 39
@@ -102,28 +110,28 @@
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-09T18:40:34Z",
+      "last_success_at": "2026-12-09T20:42:19Z",
       "warnings": [],
       "count": 167
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-09T18:35:49Z",
+      "last_success_at": "2026-12-09T20:36:48Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-09T18:35:49Z",
+      "last_success_at": "2026-12-09T20:36:48Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-09T18:35:49Z",
+      "last_success_at": "2026-12-09T20:36:48Z",
       "errors": []
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-09T20:31:36Z",
+      "last_success_at": "2026-12-09T20:36:48Z",
       "errors": []
     }
   }
