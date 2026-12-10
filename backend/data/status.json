@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T12:47:44Z",
+  "generated_at": "2026-12-10T12:52:50Z",
   "full_run_at": "2026-12-10T11:03:57Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -59,7 +59,7 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-10T12:47:44Z",
+      "last_success_at": "2026-12-10T12:52:50Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -73,39 +73,37 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-10T12:47:44Z"
+          "at": "2026-12-10T12:52:50Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP Error 403: Forbidden",
-          "at": "2026-12-10T12:47:44Z"
+          "at": "2026-12-10T12:52:50Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-10T12:47:44Z"
+          "at": "2026-12-10T12:52:50Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "Expecting value: line 1 column 1 (char 0)",
-          "at": "2026-12-10T12:47:44Z"
+          "at": "2026-12-10T12:52:50Z"
         }
       },
       "count": 39
     },
     "flows": {
       "ok": true,
-      "latest": "2026-12-10",
-      "last_success_at": "2026-12-10T12:48:31Z",
-      "warnings": []
+      "skipped": "not due"
     },
     "push": {
       "configured": true,
-      "events": 1,
-      "sent": 1,
+      "events": 0,
+      "sent": 0,
       "errors": []
     },
     "news": {
@@ -131,7 +129,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-10T12:47:44Z",
+      "last_success_at": "2026-12-10T12:52:50Z",
       "errors": []
     }
   }
