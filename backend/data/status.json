@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T21:17:09Z",
+  "generated_at": "2026-12-10T21:32:17Z",
   "full_run_at": "2026-12-10T21:17:09Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -53,7 +53,7 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-10T21:17:09Z",
+      "last_success_at": "2026-12-10T21:32:17Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -61,40 +61,32 @@
         "mufg_intime: HTTP Error 401: Unauthorized",
         "bigshare: HTTP Error 403: Forbidden",
         "kfintech: Expecting value: line 1 column 1 (char 0)",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
-        "Logo fx_multitech: too large (> 300000 bytes)",
-        "Logo ss_retail: too large (> 300000 bytes)",
-        "Logo lcc_projects: too large (> 300000 bytes)",
-        "Logo credent_connect: too large (> 300000 bytes)",
-        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
-        "Logo speciality_medicines: too large (> 300000 bytes)",
-        "Logo central_mine_planning: too large (> 300000 bytes)",
-        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)"
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": false,
           "error": "HTTP Error 401: Unauthorized",
-          "at": "2026-12-10T21:17:09Z"
+          "at": "2026-12-10T21:32:17Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP Error 403: Forbidden",
-          "at": "2026-12-10T21:17:09Z"
+          "at": "2026-12-10T21:32:17Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-10T21:17:09Z"
+          "at": "2026-12-10T21:32:17Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "Expecting value: line 1 column 1 (char 0)",
-          "at": "2026-12-10T21:17:09Z"
+          "at": "2026-12-10T21:32:17Z"
         }
       },
       "count": 39
@@ -132,7 +124,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-10T21:17:09Z",
+      "last_success_at": "2026-12-10T21:32:17Z",
       "errors": []
     }
   }
