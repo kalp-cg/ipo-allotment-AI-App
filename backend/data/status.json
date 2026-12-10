@@ -1,22 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T10:58:45Z",
-  "full_run_at": "2026-12-10T08:59:15Z",
+  "generated_at": "2026-12-10T11:03:57Z",
+  "full_run_at": "2026-12-10T11:03:57Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
-      "ok": true,
+      "ok": false,
       "summaries": 25,
       "waiting": 0,
-      "warnings": []
+      "warnings": [
+        "AI tmc_transformers_india: prospectus not read: PdfStreamError: Stream has ended unexpectedly",
+        "AI tmc_transformers_india: RuntimeError: gemini: HTTP Error 503: Service Unavailable: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand"
+      ]
     },
     "listed_ai": {
       "ok": false,
       "analysed": 32,
       "warnings": [
-        "listed wiscon_industries: ValueError: no company profile on the IPO page",
-        "listed zetwerk: ValueError: no company profile on the IPO page"
+        "listed tonbo_imaging_india: ValueError: no company profile on the IPO page",
+        "AI fusion_cx: RuntimeError: gemini: HTTP Error 503: Service Unavailable: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
       ]
     },
     "ai_quality": {
@@ -51,13 +54,12 @@
     "history": {
       "ok": true,
       "count": 359,
-      "last_success_at": "2026-12-10T09:00:02Z",
-      "errors": [],
+      "fresh_until": "2026-12-10T09:00:02Z",
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-10T10:58:45Z",
+      "last_success_at": "2026-12-10T11:03:57Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -65,39 +67,49 @@
         "mufg_intime: HTTP Error 401: Unauthorized",
         "bigshare: HTTP Error 403: Forbidden",
         "kfintech: Expecting value: line 1 column 1 (char 0)",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
+        "Logo fx_multitech: too large (> 300000 bytes)",
+        "Logo ss_retail: too large (> 300000 bytes)",
+        "Logo lcc_projects: too large (> 300000 bytes)",
+        "Logo credent_connect: too large (> 300000 bytes)",
+        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
+        "Logo speciality_medicines: too large (> 300000 bytes)",
+        "Logo central_mine_planning: too large (> 300000 bytes)",
+        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": false,
           "error": "HTTP Error 401: Unauthorized",
-          "at": "2026-12-10T10:58:45Z"
+          "at": "2026-12-10T11:03:57Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP Error 403: Forbidden",
-          "at": "2026-12-10T10:58:45Z"
+          "at": "2026-12-10T11:03:57Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-10T10:58:45Z"
+          "at": "2026-12-10T11:03:57Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "Expecting value: line 1 column 1 (char 0)",
-          "at": "2026-12-10T10:58:45Z"
+          "at": "2026-12-10T11:03:57Z"
         }
       },
       "count": 39
     },
     "flows": {
       "ok": true,
-      "skipped": "not due"
+      "latest": "2026-12-09",
+      "last_success_at": "2026-12-10T11:06:03Z",
+      "warnings": []
     },
     "push": {
       "configured": true,
@@ -107,28 +119,28 @@
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-10T09:00:22Z",
+      "last_success_at": "2026-12-10T11:06:07Z",
       "warnings": [],
-      "count": 137
+      "count": 148
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-10T08:59:15Z",
+      "last_success_at": "2026-12-10T11:03:57Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-10T08:59:15Z",
+      "last_success_at": "2026-12-10T11:03:57Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-10T08:59:15Z",
+      "last_success_at": "2026-12-10T11:03:57Z",
       "errors": []
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-10T10:58:45Z",
+      "last_success_at": "2026-12-10T11:03:57Z",
       "errors": []
     }
   }
