@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T14:50:25Z",
+  "generated_at": "2026-12-10T14:55:40Z",
   "full_run_at": "2026-12-10T13:08:23Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -58,13 +58,11 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-10T14:50:25Z",
+      "last_success_at": "2026-12-10T14:55:40Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
-        "bigshare: HTTP Error 403: Forbidden",
-        "kfintech: Expecting value: line 1 column 1 (char 0)",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
       "registrar_health": {
@@ -72,25 +70,25 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-10T14:50:25Z"
+          "at": "2026-12-10T14:55:40Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
-          "ok": false,
-          "error": "HTTP Error 403: Forbidden",
-          "at": "2026-12-10T14:50:25Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-10T14:55:40Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-10T14:50:25Z"
+          "at": "2026-12-10T14:55:40Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
-          "ok": false,
-          "error": "Expecting value: line 1 column 1 (char 0)",
-          "at": "2026-12-10T14:50:25Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-10T14:55:40Z"
         }
       },
       "count": 39
@@ -128,7 +126,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-10T14:50:25Z",
+      "last_success_at": "2026-12-10T14:55:40Z",
       "errors": []
     }
   }
