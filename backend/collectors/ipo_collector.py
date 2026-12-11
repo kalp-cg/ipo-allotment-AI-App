@@ -295,7 +295,12 @@ def collect_ipos(
         _attach_profiles(ipos, r, lim, ts, live_errors, previous_by_id, now_utc=now_utc, budget=profile_cap, force=backfill)
         _backfill_gmp_history(ipos, r, lim, live_errors, previous_by_id, now_utc or datetime.now(timezone.utc), budget=gmp_cap, force=backfill)
         attach_subscriptions(
-            ipos, lambda u: polite_fetch(u, robots=r, limiter=lim, timeout=10.0), previous_by_id, live_errors, ts
+            ipos,
+            lambda u: polite_fetch(u, robots=r, limiter=lim, timeout=10.0),
+            previous_by_id,
+            live_errors,
+            ts,
+            groww_fetch=lambda u: polite_fetch(u, robots=r, limiter=lim, timeout=10.0),
         )
         _sync_live_registrar_dropdowns(ipos, ts, registrar_health, live_errors, now_utc=now_utc)
         _check_bse_allotment_notices(ipos, r, lim, ts, live_errors)

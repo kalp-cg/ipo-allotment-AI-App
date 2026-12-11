@@ -1,24 +1,31 @@
 """Category-wise, day-by-day IPO subscription (QIB / NII / Retail).
 
-The aggregator's subscription page for each IPO (robots.txt allows it; fetched politely) has
-a day-wise table refreshed while bidding is open. Open IPOs are read every run; a closed IPO
-is read once more so its final numbers are kept. Unofficial; labelled as such.
+Reads InvestorGain's day-wise table plus Groww's consolidated subscription endpoint
+(`robots.txt` allowed; fetched politely) and keeps whichever snapshot has the fresher
+exchange timestamp. Unofficial; labelled as such.
 """
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
 
 from .base import FetchResult, make_source
 from .ipo_profile import _next_text, _text
+from .ipo_registrar_sync import _registrar_tokens, _score_registrar_match
 
 IST = timezone(timedelta(hours=5, minutes=30))
 PER_RUN = 20
 FINAL_AFTER_HOUR = 19  # IST on the close date: the exchanges' last numbers are in by then
 SOURCE_NAME = "InvestorGain subscription (unofficial)"
+GROWW_IPO_URL = "https://groww.in/ipo"
+GROWW_SOURCE_NAME = "Groww subscription (unofficial)"
 _COLUMNS = {"QIB": "qib", "NII": "nii", "S-NII": "snii", "B-NII": "bnii", "RII": "retail", "EMP": "employee", "Total": "total"}
+_GROWW_CATS = {"QIB": "qib", "NII": "nii", "RETAIL": "retail", "EMPLOYEES": "employee", "TOTAL": "total"}
+_ORDINAL_DAY_RE = re.compile(r"^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{4})\s+(\d{1,2}):(\d{2})$")
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 def subscription_url(aggregator_url: str | None) -> str | None:
@@ -74,15 +81,140 @@ def parse_bid_table(page: str) -> list[dict[str, Any]]:
     return []
 
 
+def _next_data_props(page: str) -> dict[str, Any]:
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+    if not m:
+        return {}
+    try:
+        payload = json.loads(m.group(1))
+    except (ValueError, TypeError):
+        return {}
+    props = payload.get("props")
+    return props.get("pageProps") if isinstance(props, dict) and isinstance(props.get("pageProps"), dict) else {}
+
+
+def _parse_investorgain_time(raw_date: str | None) -> datetime | None:
+    if not raw_date:
+        return None
+    m = _ORDINAL_DAY_RE.match(raw_date.strip())
+    if not m:
+        return None
+    mon_name = m.group(2).title()
+    if mon_name not in _MONTHS:
+        return None
+    try:
+        return datetime(
+            int(m.group(3)), _MONTHS.index(mon_name) + 1, int(m.group(1)),
+            int(m.group(4)), int(m.group(5)), tzinfo=IST,
+        )
+    except ValueError:
+        return None
+
+
+def _parse_groww_time(raw: Any) -> datetime | None:
+    text = str(raw or "").strip()
+    if not text:
+        return None
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return dt.replace(tzinfo=IST) if dt.tzinfo is None else dt.astimezone(IST)
+
+
+def _format_subscription_stamp(dt: datetime) -> str:
+    ist = dt.astimezone(IST)
+    day = ist.day
+    suffix = "th" if 11 <= day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+    return f"{day}{suffix} {_MONTHS[ist.month - 1]} {ist.year} {ist.hour:02d}:{ist.minute:02d}"
+
+
+def parse_groww_index(page: str) -> list[dict[str, Any]]:
+    """Extracts open and closed Groww IPO stubs with searchId, symbol, and overallSubscription."""
+    pp = _next_data_props(page)
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for bucket in ("openDataList", "closedDataList"):
+        rows = pp.get(bucket)
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            sid = str(row.get("searchId") or "").strip()
+            cname = str(row.get("companyName") or "").strip()
+            if not sid or not cname or sid in seen:
+                continue
+            seen.add(sid)
+            out.append({
+                "searchId": sid,
+                "symbol": str(row.get("symbol") or "").strip(),
+                "companyName": cname,
+                "isSme": bool(row.get("isSme")),
+                "overallSubscription": row.get("overallSubscription"),
+            })
+    return out
+
+
+def parse_groww_detail(page: str) -> dict[str, Any] | None:
+    """Extracts Groww subscriptionUpdatedAt and category rates from an IPO detail page."""
+    pp = _next_data_props(page)
+    ipo_data = pp.get("ipoData")
+    if not isinstance(ipo_data, dict):
+        return None
+    raw_rates = ipo_data.get("subscriptionRates")
+    if not isinstance(raw_rates, list):
+        return None
+    rates: dict[str, float] = {}
+    for entry in raw_rates:
+        if not isinstance(entry, dict):
+            continue
+        key = _GROWW_CATS.get(str(entry.get("category") or "").strip().upper())
+        val = entry.get("subscriptionRate")
+        if key and isinstance(val, (int, float)) and val >= 0:
+            rates[key] = round(float(val), 2)
+    if not any(k in rates for k in ("qib", "nii", "retail", "total")):
+        return None
+    if "total" not in rates:
+        return None
+    return {
+        "symbol": str(ipo_data.get("symbol") or "").strip(),
+        "updated_at": _parse_groww_time(ipo_data.get("subscriptionUpdatedAt")),
+        "rates": rates,
+    }
+
+
+def _match_groww_item(ipo: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    sym = str(ipo.get("symbol") or "").strip().upper()
+    if sym:
+        for row in rows:
+            if str(row.get("symbol") or "").strip().upper() == sym:
+                return row
+    candidates = [str(ipo.get("name") or ""), *(str(a) for a in (ipo.get("aliases") or []) if len(str(a).strip()) >= 5)]
+    best_score, best_row = 0, None
+    for cand in candidates:
+        cand_tokens = _registrar_tokens(cand)
+        if not cand_tokens:
+            continue
+        for row in rows:
+            score = _score_registrar_match(cand_tokens, _registrar_tokens(row["companyName"]))
+            if score > best_score:
+                best_score, best_row = score, row
+    return best_row
+
+
 def attach_subscriptions(
     ipos: list[dict[str, Any]],
     fetch_page: Callable[[str], FetchResult],
     previous_by_id: dict[str, dict[str, Any]],
     errors: list[str],
     ts: str,
+    groww_fetch: Callable[[str], FetchResult] | None = None,
 ) -> None:
     budget = PER_RUN
     now = datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(IST)
+    groww_loaded = False
+    groww_rows: list[dict[str, Any]] = []
     for ipo in sorted(ipos, key=lambda i: (i.get("dates") or {}).get("close") or "9999"):  # closing soonest first
         prev = previous_by_id.get(ipo["id"], {})
         if prev.get("day_wise_subscription") and not ipo.get("day_wise_subscription"):
@@ -92,32 +224,89 @@ def attach_subscriptions(
                 ipo["subscription_detail"] = prev["subscription_detail"]
             last = prev["day_wise_subscription"][-1]
             sub = ipo.setdefault("subscription", {})
-            for k in ("retail", "nii", "qib"):
-                if k in last and not sub.get(k):
+            restored_final = bool(prev.get("subscription_final"))
+            for k in ("retail", "nii", "qib", "total"):
+                if k in last and (restored_final or not sub.get(k)):
                     sub[k] = last[k]
+            prev_sub_src = (prev.get("sources") or {}).get("subscription")
+            if isinstance(prev_sub_src, dict):
+                sources = ipo.setdefault("sources", {})
+                if restored_final or not sources.get("subscription"):
+                    sources["subscription"] = dict(prev_sub_src)
+        if prev.get("symbol") and not ipo.get("symbol"):
+            ipo["symbol"] = prev["symbol"]
         due = ipo.get("status") == "open" or (
             ipo.get("status") == "allotment_pending" and not ipo.get("subscription_final")
         )
         url = subscription_url(ipo.get("aggregator_url"))
-        if not due or not url or budget <= 0:
+        if not due or budget <= 0 or (not url and groww_fetch is None):
             continue
         budget -= 1
-        res = fetch_page(url)
-        days = parse_day_wise(res.text) if res.ok else []
-        if not days:
-            if not res.ok:
+
+        days: list[dict[str, Any]] = []
+        ig_dt: datetime | None = None
+        if url:
+            res = fetch_page(url)
+            days = parse_day_wise(res.text) if res.ok else []
+            if days:
+                last = days[-1]
+                ig_dt = _parse_investorgain_time(str(last.get("date") or ""))
+                ipo["day_wise_subscription"] = days
+                if detail := parse_bid_table(res.text):
+                    ipo["subscription_detail"] = detail
+                ipo["subscription"] = {
+                    **ipo.get("subscription", {}),
+                    **{k: last[k] for k in ("retail", "nii", "qib", "total") if k in last},
+                }
+                ipo.setdefault("sources", {})["subscription"] = make_source(SOURCE_NAME, False, ts)
+            elif not res.ok:
                 errors.append(f"Subscription {ipo['id']}: {res.error}")
-            continue
-        last = days[-1]
-        ipo["day_wise_subscription"] = days
-        if detail := parse_bid_table(res.text):
-            ipo["subscription_detail"] = detail
-        ipo["subscription"] = {
-            **ipo.get("subscription", {}),
-            **{k: last[k] for k in ("retail", "nii", "qib", "total") if k in last},
-        }
-        ipo.setdefault("sources", {})["subscription"] = make_source(SOURCE_NAME, False, ts)
-        close = (ipo.get("dates") or {}).get("close", "")[:10]
-        ipo["subscription_final"] = ipo.get("status") != "open" and (
-            now.date().isoformat() > close or now.hour >= FINAL_AFTER_HOUR
-        )
+
+        updated = bool(days)
+        if groww_fetch is not None:
+            if not groww_loaded:
+                groww_loaded = True
+                g_idx = groww_fetch(GROWW_IPO_URL)
+                if g_idx.ok:
+                    groww_rows = parse_groww_index(g_idx.text)
+                else:
+                    errors.append(f"Subscription Groww index: {g_idx.error}")
+            matched = _match_groww_item(ipo, groww_rows)
+            if matched is not None:
+                if matched.get("symbol") and not ipo.get("symbol"):
+                    ipo["symbol"] = matched["symbol"]
+                g_res = groww_fetch(f"{GROWW_IPO_URL}/{matched['searchId']}")
+                g_detail = parse_groww_detail(g_res.text) if g_res.ok else None
+                if g_detail is not None:
+                    if g_detail.get("symbol") and not ipo.get("symbol"):
+                        ipo["symbol"] = g_detail["symbol"]
+                    g_dt = g_detail.get("updated_at")
+                    groww_newer = (not days) or (
+                        g_dt is not None and (ig_dt is None or g_dt - ig_dt > timedelta(seconds=60))
+                    )
+                    if groww_newer:
+                        rates = g_detail["rates"]
+                        ipo["subscription"] = {
+                            **ipo.get("subscription", {}),
+                            **{k: rates[k] for k in ("retail", "nii", "qib", "total") if k in rates},
+                        }
+                        if g_dt is not None:
+                            stamp = _format_subscription_stamp(g_dt)
+                            existing_days = list(ipo.get("day_wise_subscription") or [])
+                            if existing_days and (ig_dt is None or ig_dt.date() == g_dt.date()):
+                                existing_days[-1] = {**existing_days[-1], "date": stamp, **rates}
+                            else:
+                                day_label = f"Day {len(existing_days) + 1}" if existing_days else "Latest"
+                                existing_days.append({"day": day_label, "date": stamp, **rates})
+                            ipo["day_wise_subscription"] = existing_days
+                            src_at = g_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                        else:
+                            src_at = ts
+                        ipo.setdefault("sources", {})["subscription"] = make_source(GROWW_SOURCE_NAME, False, src_at)
+                        updated = True
+
+        if updated:
+            close = (ipo.get("dates") or {}).get("close", "")[:10]
+            ipo["subscription_final"] = ipo.get("status") != "open" and (
+                now.date().isoformat() > close or now.hour >= FINAL_AFTER_HOUR
+            )
