@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T16:42:02Z",
+  "generated_at": "2026-12-11T16:49:07Z",
   "full_run_at": "2026-12-11T16:42:02Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -55,58 +55,61 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-11T16:42:02Z",
+      "last_success_at": "2026-12-11T16:49:07Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
+        "GMP report: The read operation timed out",
+        "anjali_labtech: not on the source page, kept as last seen",
+        "ndr_invit_trust_invit: not on the source page, kept as last seen",
+        "oyo: not on the source page, kept as last seen",
+        "social_worth_technologies: not on the source page, kept as last seen",
+        "mehta_hitech: not on the source page, kept as last seen",
+        "mother_agri_food: not on the source page, kept as last seen",
+        "milestone_gears: not on the source page, kept as last seen",
+        "gujarat_victory_forging: not on the source page, kept as last seen",
+        "yogiraj_powertech: not on the source page, kept as last seen",
+        "shreyas_fabtech: not on the source page, kept as last seen",
+        "cloud_interiors: not on the source page, kept as last seen",
         "mufg_intime: The read operation timed out",
         "bigshare: HTTP 403: Forbidden",
         "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
-        "Logo sillverton_industries: too large (> 300000 bytes)",
-        "Logo fx_multitech: too large (> 300000 bytes)",
-        "Logo ss_retail: too large (> 300000 bytes)",
-        "Logo lcc_projects: too large (> 300000 bytes)",
-        "Logo credent_connect: too large (> 300000 bytes)",
-        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
-        "Logo speciality_medicines: too large (> 300000 bytes)",
-        "Logo central_mine_planning: too large (> 300000 bytes)",
-        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)"
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": false,
           "error": "The read operation timed out",
-          "at": "2026-12-11T16:42:02Z"
+          "at": "2026-12-11T16:49:07Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-11T16:42:02Z"
+          "at": "2026-12-11T16:49:07Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-11T16:42:02Z"
+          "at": "2026-12-11T16:49:07Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-11T16:42:02Z"
+          "at": "2026-12-11T16:49:07Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-11T16:42:02Z"
+          "at": "2026-12-11T16:49:07Z"
         }
       },
-      "count": 41
+      "count": 27
     },
     "flows": {
       "ok": true,
@@ -141,16 +144,16 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-11T16:42:02Z",
+      "last_success_at": "2026-12-11T16:49:07Z",
       "errors": []
     },
     "data_health": {
-      "live_count": 41,
-      "quotas_pct": 83,
-      "financials_pct": 95,
-      "rhp_facts_pct": 27,
-      "ai_pct": 73,
-      "ai_study_pct": 13,
+      "live_count": 27,
+      "quotas_pct": 74,
+      "financials_pct": 93,
+      "rhp_facts_pct": 41,
+      "ai_pct": 74,
+      "ai_study_pct": 10,
       "registrars_ok": 2,
       "registrars_total": 5,
       "ok": true,
