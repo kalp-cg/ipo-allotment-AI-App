@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T15:15:37Z",
+  "generated_at": "2026-12-11T15:20:42Z",
   "alerts": [
+    {
+      "id": "allot_mother_agri_food",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "mother_agri_food",
+      "ipo_name": "Mother Agri Food",
+      "category": "SME",
+      "title": "Mother Agri Food (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-11T15:19:42Z",
+      "event_date": "2026-12-11",
+      "action": "open_queue"
+    },
     {
       "id": "allot_mehta_hitech",
       "type": "allotment_out",
