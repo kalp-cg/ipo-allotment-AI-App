@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T15:05:08Z",
+  "generated_at": "2026-12-11T15:10:15Z",
   "alerts": [
+    {
+      "id": "allot_mehta_hitech",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "mehta_hitech",
+      "ipo_name": "Mehta Hitech",
+      "category": "MAINBOARD",
+      "title": "Mehta Hitech (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-11T15:09:36Z",
+      "event_date": "2026-12-11",
+      "action": "open_queue"
+    },
     {
       "id": "flows_2026-12-11",
       "type": "market_flows",
