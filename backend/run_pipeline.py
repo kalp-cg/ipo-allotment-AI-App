@@ -39,14 +39,18 @@ RHP_TABLES_S = 150  # time for downloading offer documents just to read their ta
 IST = timezone(timedelta(hours=5, minutes=30))
 AI_WAITING_EVERY = timedelta(hours=1)  # sooner while open or upcoming IPOs wait for their AI analysis
 FULL_RUN_EVERY = timedelta(hours=2)
+EVENING_RUSH = ((17, 50), (18, 46))  # keep slow RHP/AI work out of FII/DII watch window (+CI buffer)
 
 
 def should_run_quick(status: dict[str, Any], now_utc: datetime) -> bool:
-    """Whenever the last full run is recent: runs follow each other day and night."""
+    """Whenever the last full run is recent, or during peak evening flow release (IST)."""
     try:
         last_full = datetime.fromisoformat(str(status.get("full_run_at")).replace("Z", "+00:00"))
     except ValueError:
         return False
+    ist = now_utc.astimezone(IST)
+    if ist.weekday() < 5 and EVENING_RUSH[0] <= (ist.hour, ist.minute) <= EVENING_RUSH[1]:
+        return True
     waiting = ((status.get("collectors") or {}).get("ai") or {}).get("waiting")
     return now_utc - last_full < (AI_WAITING_EVERY if waiting else FULL_RUN_EVERY)
 

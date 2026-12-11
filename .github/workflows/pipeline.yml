@@ -14,6 +14,10 @@ on:
         description: "Started by the previous run (same code, so its tests are skipped)"
         type: boolean
         default: false
+      backfill:
+        description: "Force a full backfill pass (profiles, RHP facts, AI)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,16 +48,26 @@ jobs:
         with:
           python-version: "3.11"
 
-      # A failing test is a code bug, not a data outage: stop before publishing anything.
-      - name: Unit tests
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-3.11-${{ hashFiles('.github/workflows/pipeline.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-3.11-
+
+      # Syntax check + failing test is a code bug, not a data outage: stop before publishing anything.
+      - name: Compile check & unit tests
         if: ${{ !inputs.chained }}
         working-directory: backend
-        run: python3 -m unittest discover -s tests -v
+        run: |
+          python3 -m py_compile collectors/*.py run_pipeline.py watch_now.py
+          python3 -m unittest discover -s tests -v
 
-      # Optional extras: AI summaries (GEMINI_API_KEY / GROQ_API_KEY, free tiers) and Firebase pushes
-      # (FCM_SERVICE_ACCOUNT_JSON). Each is skipped cleanly when its secret is absent.
+      # Optional extras: AI summaries (GEMINI_API_KEY / GROQ_API_KEY, free tiers), Firebase pushes
+      # (FCM_SERVICE_ACCOUNT_JSON), and Upstox Market API (UPSTOX_ANALYTICS_TOKEN). Skipped cleanly when absent.
       - name: Install optional SDKs
-        run: pip install "anthropic>=2,<3" "google-auth[requests]>=2,<3" "pypdf>=6,<7"
+        run: pip install -q "anthropic>=2,<3" "google-auth[requests]>=2,<3" "pypdf>=6,<7"
 
       # Collector failures are expected (sites down, blocked, changed). The pipeline keeps the
       # previous valid file per collector and records the failure in status.json.
@@ -66,7 +80,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
-        run: python3 run_pipeline.py --live --auto --output-dir data
+          UPSTOX_ANALYTICS_TOKEN: ${{ secrets.UPSTOX_ANALYTICS_TOKEN }}
+        run: python3 run_pipeline.py --live --output-dir data ${{ inputs.backfill && '--backfill' || '--auto' }}
 
       # Always publish, so status.json tells the app "data may be delayed" instead of going silent.
       - name: Publish static JSONs
@@ -165,6 +180,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      UPSTOX_ANALYTICS_TOKEN: ${{ secrets.UPSTOX_ANALYTICS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         continue-on-error: true  # without the code it just waits

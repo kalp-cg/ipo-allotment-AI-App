@@ -176,7 +176,7 @@ class TestPush(unittest.TestCase):
         prev, cur = {"days": days[1:]}, {"days": days}
         [event] = flows_event(prev, cur)
         self.assertEqual(event["title"], "FII / DII today (04 Dec)")
-        self.assertEqual(event["body"], "🌍 FII sold ₹456 Cr · 🇮🇳 DII bought ₹743 Cr")
+        self.assertEqual(event["body"], "🌍 FII sold ₹456 Cr · 🇮🇳 DII bought ₹743 Cr · Net +₹287 Cr")
         self.assertEqual(build_message(event)["topic"], FLOWS_TOPIC)
         self.assertEqual(flows_event(cur, cur), [])
         self.assertEqual(flows_event(None, cur), [])  # first run

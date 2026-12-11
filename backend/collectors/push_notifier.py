@@ -114,6 +114,9 @@ def flows_event(previous: dict[str, Any] | None, current: dict[str, Any]) -> lis
     if not days or not before or days[0]["date"] <= before[0]["date"]:
         return []
     d = days[0]
+    fii_net, dii_net = d["fii"]["net"], d["dii"]["net"]
+    combined = round(fii_net + dii_net, 2)
+    sign = "+" if combined >= 0 else "−"
     def side(label: str, net: float) -> str:
         return f"{label} {'bought' if net >= 0 else 'sold'} {_money(net)}"
     return [{
@@ -122,7 +125,7 @@ def flows_event(previous: dict[str, Any] | None, current: dict[str, Any]) -> lis
         "id": d["date"],
         "topics": [FLOWS_TOPIC],
         "title": f"FII / DII today ({datetime.fromisoformat(d['date']).strftime('%d %b')})",
-        "body": f"🌍 {side('FII', d['fii']['net'])} · 🇮🇳 {side('DII', d['dii']['net'])}",
+        "body": f"🌍 {side('FII', fii_net)} · 🇮🇳 {side('DII', dii_net)} · Net {sign}{_money(combined)}",
     }]
 
 

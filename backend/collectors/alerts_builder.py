@@ -128,7 +128,20 @@ def build_alerts_payload(
 
     latest = ((flows or {}).get("days") or [None])[0]
     if latest:
-        fii, dii = latest["fii"]["net"], latest["dii"]["net"]
+        fii_row, dii_row = latest["fii"], latest["dii"]
+        fii, dii = fii_row["net"], dii_row["net"]
+        combined = round(fii + dii, 2)
+        sign = "+" if combined >= 0 else "−"
+        flows_meta: dict[str, Any] = {
+            "date": latest["date"],
+            "fii_net": fii,
+            "dii_net": dii,
+            "combined_net": combined,
+        }
+        for side_key, row in (("fii", fii_row), ("dii", dii_row)):
+            if isinstance(row.get("buy"), (int, float)) and isinstance(row.get("sell"), (int, float)):
+                flows_meta[f"{side_key}_buy"] = row["buy"]
+                flows_meta[f"{side_key}_sell"] = row["sell"]
         alerts.append(
             {
                 "id": f"flows_{latest['date']}",
@@ -139,8 +152,9 @@ def build_alerts_payload(
                 "category": "MARKET",
                 "title": f"FII / DII cash flows — {datetime.fromisoformat(latest['date']).strftime('%d %b')}",
                 "body": f"🌍 FII {'bought' if fii >= 0 else 'sold'} ₹{abs(fii):,.0f} Cr net · "
-                f"🇮🇳 DII {'bought' if dii >= 0 else 'sold'} ₹{abs(dii):,.0f} Cr net (provisional).",
-                "flows": {"date": latest["date"], "fii_net": fii, "dii_net": dii},
+                f"🇮🇳 DII {'bought' if dii >= 0 else 'sold'} ₹{abs(dii):,.0f} Cr net · "
+                f"Net {sign}₹{abs(combined):,.0f} Cr (provisional).",
+                "flows": flows_meta,
                 "detected_at": (flows or {}).get("generated_at") or ts,
                 "action": "none",
             }
