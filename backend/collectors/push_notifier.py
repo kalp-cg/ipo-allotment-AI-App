@@ -206,6 +206,7 @@ def push_events(
     log: dict[str, str],
     ts: str,
     include_wake: bool = False,
+    delivery_details: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Sends events not in `log` (event key -> when sent) and adds each one sent to it.
 
@@ -216,19 +217,37 @@ def push_events(
     events = list({event_key(e): e for e in events
                    if event_key(e) not in log and e.get("since", ts)[:10] == ts[:10]}.values())
     for event in events:
+        key = event_key(event)
         if sender is None:
+            if delivery_details is not None:
+                delivery_details[key] = {"status": "dry_run", "wake_sent": False, "error": None, "event": event}
             continue
         try:
             sender(build_message(event))
             sent += 1
-            log[event_key(event)] = ts
+            log[key] = ts
+            wake_ok = False
+            wake_err: str | None = None
             if include_wake and event.get("type") == "allotment_live":
                 try:
                     sender(build_wake_message(event))
+                    wake_ok = True
                 except Exception as exc:
-                    errors.append(str(exc)[:200])
+                    wake_err = str(exc)[:200]
+                    errors.append(wake_err)
+            if delivery_details is not None:
+                delivery_details[key] = {
+                    "status": "sent",
+                    "pushed_at": ts,
+                    "wake_sent": wake_ok,
+                    "error": wake_err,
+                    "event": event,
+                }
         except Exception as exc:
-            errors.append(str(exc)[:200])
+            err_msg = str(exc)[:200]
+            errors.append(err_msg)
             retry.append({"since": ts, **event})
+            if delivery_details is not None:
+                delivery_details[key] = {"status": "failed", "wake_sent": False, "error": err_msg, "event": event}
     return {"configured": sender is not None, "events": len(events), "sent": sent, "errors": errors,
             **({"retry": retry} if retry else {})}

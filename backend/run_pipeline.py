@@ -31,6 +31,7 @@ from collectors.listed_analysis import analyse_listed, validate_listed_payload
 from collectors.prospectus_reader import FACTS_PER_RUN, MAX_PDF_BYTES, attach_prospectus_links, load_excerpt, read_rhp_tables
 from collectors.prediction_scorer import build_predictions_payload, score_ipo, validate_predictions_payload
 from collectors.market_flows import collect_flows, validate_flows_payload
+from collectors.notification_audit import record_audit_run, validate_notification_audit
 from collectors.push_notifier import announcement_events, detect_events, fcm_sender, flows_event, push_events
 
 
@@ -236,14 +237,36 @@ def run_pipeline(
         events += flows_event(previous_flows, flows_payload)
     push_log_path = output_dir / "push_log.json"
     push_log = load_previous_json(push_log_path, {})
+    delivery_details: dict[str, dict[str, Any]] = {}
     collectors_status["push"] = push_events(
         events,
         fcm_sender() if use_live_network else None,
         push_log,
         ts,
         include_wake=True,
+        delivery_details=delivery_details,
     )
     write_json_failsafe(push_log_path, push_log, lambda d: [] if isinstance(d, dict) else ["invalid push log"])
+    audit_path = output_dir / "notification_audit.json"
+    previous_audit = load_previous_json(audit_path, {})
+    audit_payload = record_audit_run(
+        previous_audit,
+        ts,
+        events,
+        delivery_details,
+        push_log,
+        ipos_payload=ipos_payload,
+        flows_payload=flows_payload,
+        ipos_status=ipos_status,
+        flows_status=flows_status,
+    )
+    ok_audit, audit_errs = write_json_failsafe(audit_path, audit_payload, validate_notification_audit)
+    collectors_status["notification_audit"] = {
+        "ok": ok_audit,
+        "last_success_at": ts if ok_audit else None,
+        "errors": audit_errs,
+        "events_tracked": len(audit_payload.get("events", [])),
+    }
 
     if not quick:
         # 2. News
