@@ -1,7 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T05:18:55Z",
+  "generated_at": "2026-12-11T05:29:34Z",
   "alerts": [
+    {
+      "id": "new_paptech_corp",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "paptech_corp",
+      "ipo_name": "Paptech Corp",
+      "category": "SME",
+      "title": "New IPO: Paptech Corp (SME)",
+      "body": "Open 15 Dec to 17 Dec. Tap for details.",
+      "detected_at": "2026-12-11T05:23:25Z",
+      "action": "open_detail"
+    },
     {
       "id": "new_appl_containers",
       "type": "new_ipo",
@@ -231,19 +243,6 @@
       "action": "open_queue"
     },
     {
-      "id": "allot_encube_ethicals",
-      "type": "allotment_out",
-      "severity": "high",
-      "ipo_id": "encube_ethicals",
-      "ipo_name": "Encube Ethicals",
-      "category": "MAINBOARD",
-      "title": "Encube Ethicals (Mainboard)",
-      "body": "Allotment is out. Tap to check all your PANs.",
-      "detected_at": "2026-12-08T17:38:35Z",
-      "event_date": "2026-12-08",
-      "action": "open_queue"
-    },
-    {
       "id": "allot_vishwas_refoils_consumer",
       "type": "allotment_out",
       "severity": "high",
@@ -251,6 +250,19 @@
       "ipo_name": "Vishwas Refoils & Consumer",
       "category": "SME",
       "title": "Vishwas Refoils & Consumer (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-08T17:38:35Z",
+      "event_date": "2026-12-08",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_encube_ethicals",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "encube_ethicals",
+      "ipo_name": "Encube Ethicals",
+      "category": "MAINBOARD",
+      "title": "Encube Ethicals (Mainboard)",
       "body": "Allotment is out. Tap to check all your PANs.",
       "detected_at": "2026-12-08T17:38:35Z",
       "event_date": "2026-12-08",
@@ -368,18 +380,6 @@
       "action": "open_detail"
     },
     {
-      "id": "new_social_worth_technologies",
-      "type": "new_ipo",
-      "severity": "info",
-      "ipo_id": "social_worth_technologies",
-      "ipo_name": "Social Worth Technologies",
-      "category": "MAINBOARD",
-      "title": "New IPO: Social Worth Technologies (Mainboard)",
-      "body": "Open 10 Dec to 14 Dec. Tap for details.",
-      "detected_at": "2026-12-07T05:12:14Z",
-      "action": "open_detail"
-    },
-    {
       "id": "new_lalbaba_engineering",
       "type": "new_ipo",
       "severity": "info",
@@ -387,6 +387,18 @@
       "ipo_name": "Lalbaba Engineering",
       "category": "MAINBOARD",
       "title": "New IPO: Lalbaba Engineering (Mainboard)",
+      "body": "Open 10 Dec to 14 Dec. Tap for details.",
+      "detected_at": "2026-12-07T05:12:14Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "new_social_worth_technologies",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "social_worth_technologies",
+      "ipo_name": "Social Worth Technologies",
+      "category": "MAINBOARD",
+      "title": "New IPO: Social Worth Technologies (Mainboard)",
       "body": "Open 10 Dec to 14 Dec. Tap for details.",
       "detected_at": "2026-12-07T05:12:14Z",
       "action": "open_detail"
