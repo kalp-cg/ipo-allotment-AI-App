@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T15:45:51Z",
+  "generated_at": "2026-12-11T15:49:33Z",
   "alerts": [
+    {
+      "id": "allot_milestone_gears",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "milestone_gears",
+      "ipo_name": "Milestone Gears",
+      "category": "MAINBOARD",
+      "title": "Milestone Gears (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-11T15:48:57Z",
+      "event_date": "2026-12-11",
+      "action": "open_queue"
+    },
     {
       "id": "allot_mother_agri_food",
       "type": "allotment_out",
