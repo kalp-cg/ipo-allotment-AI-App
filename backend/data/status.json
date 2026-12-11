@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T10:30:48Z",
+  "generated_at": "2026-12-11T10:35:55Z",
   "full_run_at": "2026-12-11T09:24:30Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -57,43 +57,49 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-11T10:30:48Z",
+      "last_success_at": "2026-12-11T10:35:55Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
-        "mufg_intime: HTTP Error 401: Unauthorized",
-        "bigshare: HTTP Error 403: Forbidden",
-        "kfintech: Expecting value: line 1 column 1 (char 0)",
+        "mufg_intime: HTTP 401: Unauthorized",
+        "bigshare: HTTP 403: Forbidden",
+        "kfintech: HTTP 404: Not Found",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": false,
-          "error": "HTTP Error 401: Unauthorized",
-          "at": "2026-12-11T10:30:48Z"
+          "error": "HTTP 401: Unauthorized",
+          "at": "2026-12-11T10:35:55Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
-          "error": "HTTP Error 403: Forbidden",
-          "at": "2026-12-11T10:30:48Z"
+          "error": "HTTP 403: Forbidden",
+          "at": "2026-12-11T10:35:55Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-11T10:30:48Z"
+          "at": "2026-12-11T10:35:55Z"
+        },
+        "integrated": {
+          "name": "Integrated Registry",
+          "ok": true,
+          "error": null,
+          "at": "2026-12-11T10:35:55Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
-          "error": "Expecting value: line 1 column 1 (char 0)",
-          "at": "2026-12-11T10:30:48Z"
+          "error": "HTTP 404: Not Found",
+          "at": "2026-12-11T10:35:55Z"
         }
       },
-      "count": 39
+      "count": 41
     },
     "flows": {
       "ok": true,
@@ -101,8 +107,8 @@
     },
     "push": {
       "configured": true,
-      "events": 0,
-      "sent": 0,
+      "events": 3,
+      "sent": 3,
       "errors": []
     },
     "news": {
@@ -128,8 +134,20 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-11T10:30:48Z",
+      "last_success_at": "2026-12-11T10:35:55Z",
       "errors": []
+    },
+    "data_health": {
+      "live_count": 41,
+      "quotas_pct": 24,
+      "financials_pct": 95,
+      "rhp_facts_pct": 44,
+      "ai_pct": 68,
+      "ai_study_pct": 14,
+      "registrars_ok": 2,
+      "registrars_total": 5,
+      "ok": true,
+      "warnings": []
     }
   }
 }
