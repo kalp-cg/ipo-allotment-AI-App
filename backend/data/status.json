@@ -1,31 +1,36 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T11:21:58Z",
-  "full_run_at": "2026-12-11T09:24:30Z",
+  "generated_at": "2026-12-11T11:27:00Z",
+  "full_run_at": "2026-12-11T11:27:00Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
       "ok": true,
       "summaries": 28,
-      "waiting": 0,
+      "waiting": 12,
       "warnings": []
     },
     "listed_ai": {
-      "ok": true,
+      "ok": false,
       "analysed": 45,
-      "warnings": []
+      "warnings": [
+        "listed wiscon_industries: ValueError: no company profile on the IPO page",
+        "listed zetwerk: ValueError: no company profile on the IPO page"
+      ]
     },
     "ai_quality": {
       "checked": 73,
       "clean": 67,
       "issues": {
-        "appl_containers": [
-          "hidden point without page: Promoters paid ₹14.07 a share on average (bonus shares inclu"
+        "sobo_films_holdings": [
+          "hard-to-copy point looks generic: The company says it has built long-term relationships with c"
         ],
-        "mother_agri_food": [
-          "hidden point without page: Promoters paid ₹5.00 a share on average (bonus shares includ",
-          "hidden point without page: Fresh money use (stated amounts, p. 23): 58% factory, machin"
+        "veritas_finance": [
+          "hi long_term_positives: 3 points, English has 4",
+          "hi long_term_concerns: 2 points, English has 3",
+          "gu long_term_positives: 3 points, English has 4",
+          "gu long_term_concerns: 2 points, English has 3"
         ],
         "shreyas_fabtech": [
           "hard-to-copy point looks generic: The company has established longstanding relationships with "
@@ -51,13 +56,12 @@
     "history": {
       "ok": true,
       "count": 359,
-      "last_success_at": "2026-12-11T09:25:24Z",
-      "errors": [],
+      "fresh_until": "2026-12-11T09:25:24Z",
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-11T11:21:58Z",
+      "last_success_at": "2026-12-11T11:27:00Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -65,38 +69,47 @@
         "mufg_intime: HTTP 401: Unauthorized",
         "bigshare: HTTP 403: Forbidden",
         "kfintech: HTTP 404: Not Found",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
+        "Logo sillverton_industries: too large (> 300000 bytes)",
+        "Logo fx_multitech: too large (> 300000 bytes)",
+        "Logo ss_retail: too large (> 300000 bytes)",
+        "Logo lcc_projects: too large (> 300000 bytes)",
+        "Logo credent_connect: too large (> 300000 bytes)",
+        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
+        "Logo speciality_medicines: too large (> 300000 bytes)",
+        "Logo central_mine_planning: too large (> 300000 bytes)",
+        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": false,
           "error": "HTTP 401: Unauthorized",
-          "at": "2026-12-11T11:21:58Z"
+          "at": "2026-12-11T11:27:00Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-11T11:21:58Z"
+          "at": "2026-12-11T11:27:00Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-11T11:21:58Z"
+          "at": "2026-12-11T11:27:00Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-11T11:21:58Z"
+          "at": "2026-12-11T11:27:00Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "HTTP 404: Not Found",
-          "at": "2026-12-11T11:21:58Z"
+          "at": "2026-12-11T11:27:00Z"
         }
       },
       "count": 41
@@ -104,7 +117,7 @@
     "flows": {
       "ok": true,
       "latest": "2026-12-10",
-      "last_success_at": "2026-12-11T11:22:43Z",
+      "last_success_at": "2026-12-11T11:35:40Z",
       "warnings": []
     },
     "push": {
@@ -115,35 +128,35 @@
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-11T09:28:31Z",
+      "last_success_at": "2026-12-11T11:35:44Z",
       "warnings": [],
-      "count": 136
+      "count": 142
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-11T09:24:30Z",
+      "last_success_at": "2026-12-11T11:27:00Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-11T09:24:30Z",
+      "last_success_at": "2026-12-11T11:27:00Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-11T09:24:30Z",
+      "last_success_at": "2026-12-11T11:27:00Z",
       "errors": []
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-11T11:21:58Z",
+      "last_success_at": "2026-12-11T11:27:00Z",
       "errors": []
     },
     "data_health": {
       "live_count": 41,
       "quotas_pct": 83,
       "financials_pct": 95,
-      "rhp_facts_pct": 44,
+      "rhp_facts_pct": 15,
       "ai_pct": 68,
       "ai_study_pct": 14,
       "registrars_ok": 2,
