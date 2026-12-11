@@ -13,6 +13,7 @@ from collectors.base import FetchResult
 from collectors.ipo_history import (
     backfill_logo_urls,
     build_archive,
+    carry_registrar_metadata,
     collect_history,
     parse_history_records,
     validate_history_payload,
@@ -134,6 +135,35 @@ class TestPriceRefresh(unittest.TestCase):
             fetch.reset_mock()
             collect_history(prev, True, robots=mock.Mock(), limiter=mock.Mock(), now_utc=evening)
             fetch.assert_not_called()
+
+    def test_carry_registrar_metadata_and_rebuild_retention(self) -> None:
+        archive = build_archive([PAGE], NOW, "t")
+        live = [{
+            "id": "bharat_coking_coal",
+            "name": "Bharat Coking Coal",
+            "registrar": "MUFG Intime India",
+            "adapter_id": "mufg_intime",
+            "registrar_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+            "registrar_company_id": "90123",
+            "lot_size": 65,
+        }]
+        carry_registrar_metadata(archive, live)
+        bccl = next(i for i in archive if i["id"] == "bharat_coking_coal")
+        self.assertEqual((bccl["adapter_id"], bccl["registrar_company_id"], bccl["lot_size"]), ("mufg_intime", "90123", 65))
+
+        stale = {"generated_at": "2026-12-04T01:00:00Z", "ipos": archive}
+        with mock.patch.object(ipo_history, "polite_fetch", return_value=FetchResult(ok=True, text=PAGE)):
+            rebuilt, _ = collect_history(stale, True, robots=mock.Mock(), limiter=mock.Mock(), now_utc=NOW)
+        bccl2 = next(i for i in rebuilt["ipos"] if i["id"] == "bharat_coking_coal")
+        self.assertEqual((bccl2["adapter_id"], bccl2["registrar_company_id"], bccl2["lot_size"]), ("mufg_intime", "90123", 65))
+
+        # Upgrading from generic_manual placeholder URL replaces mismatched exchange registrar_url cleanly.
+        bccl2["adapter_id"] = "generic_manual"
+        bccl2["registrar"] = "Check RHP / Exchange"
+        bccl2["registrar_url"] = "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx"
+        carry_registrar_metadata([bccl2], live)
+        self.assertEqual(bccl2["adapter_id"], "mufg_intime")
+        self.assertEqual(bccl2["registrar_url"], "https://in.mpms.mufg.com/Initial_Offer/public-issues.html")
 
 
 if __name__ == "__main__":

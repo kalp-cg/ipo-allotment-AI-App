@@ -1,9 +1,10 @@
 """Hard numbers read straight from an offer document's text (no AI).
 
-Three tables that research analysts read in every RHP:
+Four tables that research analysts read in every RHP:
 - rivals' P/E ("Industry Peer Group P/E": highest / lowest / average), in Basis for Offer Price;
 - what the promoters paid per share ("average cost of acquisition"), in the offer summary;
-- what the fresh money is for ("Objects of the Issue": factory, working capital, loans...).
+- what the fresh money is for ("Objects of the Issue": factory, working capital, loans...);
+- operating cash flow ("Net cash flow from operating activities"), in Restated Cash Flows.
 
 Each finder returns None when the table is missing or unclear: a wrong number is worse than none.
 """
@@ -36,7 +37,7 @@ def peer_pe(pages: list[str]) -> dict[str, Any] | None:
             continue
         out: dict[str, Any] = {"high": hi, "low": lo, "average": avg, "page": n}
         for key, rest in (("high_name", m.group(2)), ("low_name", m.group(4))):
-            name = rest.strip()
+            name = re.sub(r"\s{2,}.*$|\s+\d[\d,]*\.\d+\s*$", "", rest.strip()).strip()
             if re.search(r"[A-Za-z]{3}", name):
                 out[key] = name
         return out
@@ -105,9 +106,106 @@ def money_use(pages: list[str]) -> dict[str, Any] | None:
     return None
 
 
+_UNIT_CUES = (
+    (1.0, re.compile(r"(?:₹|Rs\.?|INR|\bin)\s*(?:in\s+)?crores?\b", re.I)),
+    (10.0, re.compile(r"(?:₹|Rs\.?|INR|\bin)\s*(?:in\s+)?millions?\b", re.I)),
+    (100.0, re.compile(r"(?:₹|Rs\.?|INR|\bin)\s*(?:in\s+)?(?:lakhs?|lacs?)\b", re.I)),
+)
+_COL_TOKEN = re.compile(
+    r"(?P<stub>(?:June|Jun|September|Sep|Sept|December|Dec)\s+\d{1,2},?\s*(?:20)?\d{2}"
+    r"|(?:31|30|29|28)[./-](?:06|09|12)[./-](?:20)?\d{2}"
+    r"|\b(?:3M|6M|9M|Three|Six|Nine)\s+(?:months?|FY\s*\d{2,4})\b)"
+    r"|(?P<mar>(?:March|Mar)\s+31,?\s*(?:20)?\d{2}|31[./-]03[./-](?:20)?\d{2})"
+    r"|(?P<fy>(?:FY|Fiscal(?:\s+Year)?)\s*(?:\d{4}-)?(?P<y>\d{2,4}))",
+    re.I,
+)
+_CF_ROW = re.compile(
+    r"Net\s+cash\s+(?:flows?\s+)?(?:generated\s+)?(?:from|used\s+in|/\s*\(?used\s+in\)?)"
+    r"[\s\S]{0,80}?operating\s+activities(?:\s*\([A-Z]\))?",
+    re.I,
+)
+_CF_NUM = re.compile(r"\(\s*\d[\d,]*(?:\.\d+)?\s*\)|[-−]?\d[\d,]*(?:\.\d+)?")
+
+
+def _unit_divisor(header_window: str, page_head: str) -> float | None:
+    for region in (header_window, page_head[:2200]):
+        for divisor, pat in _UNIT_CUES:
+            if pat.search(region):
+                return divisor
+    return None
+
+
+def _parse_columns(header_window: str) -> list[tuple[str, bool]]:
+    """Extracts column headers as ('FY26', True) for full years and ('STUB', False) for interim periods."""
+    part = re.search(r"Particulars\b", header_window, re.I)
+    region = header_window[part.start():] if part else header_window[-1400:]
+    stop = re.search(r"(?:Cash\s+flows?\s+from\s+operating|Profit\s+before\s+tax)", region, re.I)
+    if stop:
+        region = region[: stop.start()]
+    cols: list[tuple[str, bool]] = []
+    for m in _COL_TOKEN.finditer(region):
+        if m.group("stub"):
+            cols.append(("STUB", False))
+        elif m.group("mar"):
+            yr = re.findall(r"\d{2,4}", m.group("mar"))[-1]
+            cols.append((f"FY{yr[-2:]}", True))
+        elif m.group("fy"):
+            yr = m.group("y")
+            cols.append((f"FY{yr[-2:]}", True))
+    if not cols and re.search(r"year(?:s)?\s+ended\s+March\s+31", region, re.I):
+        for yr in re.findall(r"\b(20[12]\d)\b", region):
+            cols.append((f"FY{yr[-2:]}", True))
+    return cols
+
+
+def _signed_number(token: str) -> float:
+    clean = token.strip()
+    if clean.startswith("(") and clean.endswith(")"):
+        return -float(clean[1:-1].replace(",", "").strip())
+    return float(clean.replace("−", "-").replace(",", ""))
+
+
+def operating_cash_flow(pages: list[str]) -> dict[str, Any] | None:
+    """Latest annual Net Cash from Operating Activities in Rs Cr from Restated Cash Flows."""
+    for n, text in enumerate(pages, 1):
+        if re.search(r"\.{8,}", text):
+            continue
+        if not re.search(r"cash\s+flows?\s+from\s+operating\s+activities", text, re.I):
+            continue
+        m_row = _CF_ROW.search(text)
+        if not m_row:
+            continue
+        header_window = text[max(0, m_row.start() - 2500): m_row.start()]
+        divisor = _unit_divisor(header_window, text)
+        if not divisor:
+            continue
+        cols = _parse_columns(header_window)
+        if not any(is_fy for _, is_fy in cols):
+            continue
+        tail = text[m_row.end(): m_row.end() + 260].split("\n")
+        num_line = tail[0].strip() or (tail[1].strip() if len(tail) > 1 else "")
+        raw_vals = _CF_NUM.findall(num_line)
+        if len(raw_vals) != len(cols):
+            continue
+        series: dict[str, float] = {}
+        for (fy, is_fy), raw in zip(cols, raw_vals):
+            if is_fy and fy not in series:
+                series[fy] = round(_signed_number(raw) / divisor, 2)
+        if not series:
+            continue
+        latest_fy = max(series)
+        return {"year": latest_fy, "ocf_cr": series[latest_fy], "series": series, "page": n}
+    return None
+
+
 def rhp_facts(pages: list[str]) -> dict[str, Any]:
     out: dict[str, Any] = {}
-    for key, finder in (("peer_pe", peer_pe), ("promoter_cost", promoter_cost), ("money_use", money_use)):
+    for key, finder in (
+        ("peer_pe", peer_pe),
+        ("promoter_cost", promoter_cost),
+        ("money_use", money_use),
+        ("cash_flow", operating_cash_flow),
+    ):
         try:
             if found := finder(pages):
                 out[key] = found

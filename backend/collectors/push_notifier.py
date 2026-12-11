@@ -186,7 +186,24 @@ def build_message(event: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def push_events(events: list[dict[str, Any]], sender: Sender | None, log: dict[str, str], ts: str) -> dict[str, Any]:
+def build_wake_message(event: dict[str, Any]) -> dict[str, Any]:
+    """High-priority data-only wake push for allotment_live so Android runs onBackgroundMessage."""
+    topics = event["topics"]
+    target = {"topic": topics[0]} if len(topics) == 1 else {"condition": " || ".join(f"'{t}' in topics" for t in topics)}
+    return {
+        **target,
+        "data": {"type": "allotment_check", "ipo_id": event["ipo_id"]},
+        "android": {"priority": "high"},
+    }
+
+
+def push_events(
+    events: list[dict[str, Any]],
+    sender: Sender | None,
+    log: dict[str, str],
+    ts: str,
+    include_wake: bool = False,
+) -> dict[str, Any]:
     """Sends events not in `log` (event key -> when sent) and adds each one sent to it.
 
     An event is only detected once, so one that could not be sent is returned under "retry" for the
@@ -202,6 +219,11 @@ def push_events(events: list[dict[str, Any]], sender: Sender | None, log: dict[s
             sender(build_message(event))
             sent += 1
             log[event_key(event)] = ts
+            if include_wake and event.get("type") == "allotment_live":
+                try:
+                    sender(build_wake_message(event))
+                except Exception as exc:
+                    errors.append(str(exc)[:200])
         except Exception as exc:
             errors.append(str(exc)[:200])
             retry.append({"since": ts, **event})

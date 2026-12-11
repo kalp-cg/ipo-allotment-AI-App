@@ -1,0 +1,328 @@
+"""LLM provider selection, transient retry with backoff, and per-run circuit breaking."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+from typing import Any, Callable
+
+from .ai_prompts import Caller, GROQ_EXCERPT_CHARS, LANGS, MODEL, SCHEMA, SYSTEM
+
+PostJsonFn = Callable[..., Any]
+GROQ_FALLBACK_EXCERPT_CHARS = 9_000
+
+_EXCERPT_SIGNAL = re.compile(
+    r"\b(market\s*share|order\s*book|capacity|our\s+business|industry\s+overview|cagr|"
+    r"our\s+promoter|cost\s+of\s+acquisition|risk\s+factors|litigation|contingent|customers?)\b",
+    re.I,
+)
+
+
+def _trim_word_safe(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    if limit <= 0:
+        return ""
+    cut = text[:limit]
+    if text[limit].isspace():
+        return cut.rstrip()
+    m = re.match(r"^(.*)\s+\S*$", cut, re.S)
+    return m.group(1).rstrip() if m else cut.rstrip()
+
+
+def sample_excerpt_blocks(excerpt: str, limit: int = GROQ_EXCERPT_CHARS) -> str:
+    """Balances [page N] excerpt blocks inside `limit` so Business/Market-Share pages aren't starved."""
+    if len(excerpt) <= limit or limit <= 0:
+        return excerpt[:max(0, limit)]
+    blocks = [b.strip() for b in re.split(r"(?=^\[page \d+\]\s*)", excerpt.strip(), flags=re.M) if b.strip()]
+    if not any(b.startswith("[page ") for b in blocks):
+        return _trim_word_safe(excerpt.strip(), limit)
+
+    scored: list[tuple[int, int]] = []
+    for idx, b in enumerate(blocks):
+        lower = b.lower()
+        hits = len(_EXCERPT_SIGNAL.findall(b))
+        bonus = (3 if "market share" in lower else 0) + (2 if "our business" in lower else 0) + (1 if "order book" in lower else 0)
+        scored.append((hits + bonus, idx))
+
+    chosen_indices: list[int] = []
+    est_used = 0
+    for _, idx in sorted(scored, key=lambda item: (-item[0], item[1])):
+        block_cost = max(240, min(len(blocks[idx]), 1400))
+        if chosen_indices and est_used + block_cost + 2 > limit:
+            continue
+        chosen_indices.append(idx)
+        est_used += block_cost + (2 if len(chosen_indices) > 1 else 0)
+        if est_used >= limit:
+            break
+    chosen_indices.sort()
+
+    selected_chunks: list[str] = []
+    used = 0
+    for pos, idx in enumerate(chosen_indices):
+        remaining_budget = limit - used - (2 if selected_chunks else 0)
+        blocks_left = len(chosen_indices) - pos
+        share = max(200, remaining_budget // blocks_left) if remaining_budget > 0 else 0
+        block = blocks[idx]
+        nl = block.find("\n")
+        if nl == -1:
+            continue
+        header, body = block[: nl + 1], block[nl + 1 :].strip()
+        avail_body = share - len(header)
+        if avail_body <= 40:
+            continue
+        trimmed_body = _trim_word_safe(body, avail_body)
+        if not trimmed_body:
+            continue
+        piece = f"{header}{trimmed_body}"
+        sep = "\n\n" if selected_chunks else ""
+        if used + len(sep) + len(piece) > limit:
+            continue
+        selected_chunks.append(piece)
+        used += len(sep) + len(piece)
+
+    return "\n\n".join(selected_chunks) if selected_chunks else _trim_word_safe(excerpt.strip(), limit)
+
+
+def _post_json(url: str, body: dict[str, Any] | None, headers: dict[str, str], timeout: float = 90) -> Any:
+    data = None if body is None else json.dumps(body).encode()
+    # Groq's edge refuses Python's default User-Agent with 403.
+    req = urllib.request.Request(
+        url, data=data, headers={"Content-Type": "application/json", "User-Agent": "allotly-pipeline/1.0", **headers}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode())
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode(errors="replace")[:300]
+        raise urllib.error.HTTPError(exc.url, exc.code, f"{exc.reason}: {detail}", exc.headers, None) from None
+
+
+def _version(name: str) -> tuple[float, ...]:
+    return tuple(float(x) for x in re.findall(r"\d+(?:\.\d+)?", name)[:1]) or (0.0,)
+
+
+def pick_gemini_model(names: list[str]) -> str | None:
+    """Newest plain 'gemini-X-flash' (stable, not lite/preview/image/tts); any flash otherwise."""
+    plain = [n for n in names if re.fullmatch(r"gemini-\d+(\.\d+)?-flash", n)]
+    if plain:
+        return max(plain, key=_version)
+    flash = [n for n in names if "flash" in n and not re.search(r"image|tts|audio|live|embed|thinking", n)]
+    return max(flash, key=_version) if flash else None
+
+
+def pick_groq_model(names: list[str]) -> str | None:
+    for want in ("gpt-oss-120b", "llama-4", "70b", "qwen"):
+        hits = sorted(n for n in names if want in n and "guard" not in n and "whisper" not in n)
+        if hits:
+            return hits[-1]
+    return None
+
+
+def gemini_caller(
+    post_json_fn: PostJsonFn = _post_json,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> Caller | None:
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return None
+    base = "https://generativelanguage.googleapis.com/v1beta"
+    headers = {"x-goog-api-key": key}
+    listed = post_json_fn(f"{base}/models?pageSize=200", None, headers, timeout=30)
+    names = [
+        m["name"].removeprefix("models/")
+        for m in listed.get("models", [])
+        if "generateContent" in m.get("supportedGenerationMethods", [])
+    ]
+    model = pick_gemini_model(names)
+    if not model:
+        return None
+    lite = [n for n in names if re.fullmatch(r"gemini-\d+(\.\d+)?-flash-lite", n)]
+    models = [model] + ([max(lite, key=_version)] if lite else [])
+
+    def call_model(target: str, facts: dict[str, Any]) -> dict[str, Any] | None:
+        body = {
+            "systemInstruction": {"parts": [{"text": SYSTEM}]},
+            "contents": [{"role": "user", "parts": [{"text": json.dumps(facts, ensure_ascii=False)}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "responseJsonSchema": SCHEMA,
+                "temperature": 0.2,
+                "maxOutputTokens": 8192,
+            },
+        }
+        try:
+            out = post_json_fn(f"{base}/models/{target}:generateContent", body, headers)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 400:
+                raise
+            body["generationConfig"].pop("responseJsonSchema")
+            body["systemInstruction"]["parts"][0]["text"] += f"\nReturn JSON matching: {json.dumps(SCHEMA)}"
+            out = post_json_fn(f"{base}/models/{target}:generateContent", body, headers)
+        cand = (out.get("candidates") or [{}])[0]
+        if cand.get("finishReason") not in (None, "STOP"):
+            return None
+        text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
+        return {**json.loads(text), "_model": target}
+
+    def call(facts: dict[str, Any]) -> dict[str, Any] | None:
+        last: Exception | None = None
+        for attempt, m in enumerate(models):
+            if attempt:
+                sleep_fn(5)
+            try:
+                return call_model(m, facts)
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (429, 500, 503):
+                    raise
+                last = exc
+        if last is not None:
+            raise last
+        return None
+
+    return call
+
+
+def groq_caller(
+    post_json_fn: PostJsonFn = _post_json,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> Caller | None:
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        return None
+    base = "https://api.groq.com/openai/v1"
+    headers = {"Authorization": f"Bearer {key}"}
+    model = pick_groq_model([m["id"] for m in post_json_fn(f"{base}/models", None, headers, timeout=30).get("data", [])])
+    if not model:
+        return None
+    shape = json.dumps(SCHEMA)
+
+    def call_once(facts: dict[str, Any]) -> dict[str, Any] | None:
+        raw_excerpt = facts.get("prospectus_excerpt", "")
+
+        def send_with_limit(excerpt_limit: int) -> Any:
+            trimmed = (
+                {**facts, "prospectus_excerpt": sample_excerpt_blocks(raw_excerpt, excerpt_limit)}
+                if len(raw_excerpt) > excerpt_limit
+                else facts
+            )
+            body: dict[str, Any] = {
+                "model": model,
+                "temperature": 0.2,
+                "response_format": {"type": "json_object"},
+                "max_completion_tokens": 6000,
+                **({"reasoning_effort": "low"} if "gpt-oss" in model else {}),
+                "messages": [
+                    {"role": "system", "content": f"{SYSTEM}\nReturn a JSON object matching this JSON Schema: {shape}"},
+                    {"role": "user", "content": json.dumps(trimmed, ensure_ascii=False)},
+                ],
+            }
+            try:
+                return post_json_fn(f"{base}/chat/completions", body, headers)
+            except urllib.error.HTTPError as exc:
+                if exc.code != 400:
+                    raise
+                body.pop("response_format", None)
+                body.pop("max_completion_tokens", None)
+                return post_json_fn(f"{base}/chat/completions", body, headers)
+
+        try:
+            out = send_with_limit(GROQ_EXCERPT_CHARS)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 413 or len(raw_excerpt) <= GROQ_FALLBACK_EXCERPT_CHARS:
+                raise
+            out = send_with_limit(GROQ_FALLBACK_EXCERPT_CHARS)
+        choice = out["choices"][0]
+        if choice.get("finish_reason") != "stop":
+            return None
+        text = choice["message"]["content"] or ""
+        return {**json.loads(text[text.find("{") : text.rfind("}") + 1]), "_model": model}
+
+    def call(facts: dict[str, Any]) -> dict[str, Any] | None:
+        last: Exception | None = None
+        for attempt, delay in enumerate((0.0, 2.0, 5.0)):
+            if attempt:
+                sleep_fn(delay)
+            try:
+                return call_once(facts)
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (429, 500, 503):
+                    raise
+                last = exc
+        if last is not None:
+            raise last
+        return None
+
+    return call
+
+
+def claude_caller() -> Caller | None:
+    """Real Messages API call via the official SDK; None when not configured."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return None
+    try:
+        import anthropic
+    except ImportError:
+        return None
+    client = anthropic.Anthropic(timeout=90.0, max_retries=2)
+
+    def call(facts: dict[str, Any]) -> dict[str, Any] | None:
+        response = client.messages.create(
+            model=MODEL,
+            max_tokens=8000,
+            system=SYSTEM,
+            messages=[{"role": "user", "content": json.dumps(facts, ensure_ascii=False)}],
+            output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
+        )
+        if response.stop_reason != "end_turn":
+            return None
+        text = next((b.text for b in response.content if b.type == "text"), "")
+        return {**json.loads(text), "_model": MODEL}
+
+    return call
+
+
+def free_caller(
+    *,
+    gemini_factory: Callable[[], Caller | None] = gemini_caller,
+    groq_factory: Callable[[], Caller | None] = groq_caller,
+    claude_factory: Callable[[], Caller | None] = claude_caller,
+    trip_threshold: int = 3,
+) -> Caller | None:
+    """Gemini, falling back to Groq/Claude with per-run circuit breaking on repeated provider errors."""
+    callers: list[tuple[str, Caller]] = []
+    setup_errors: list[str] = []
+    for label, make in (("gemini", gemini_factory), ("groq", groq_factory), ("claude", claude_factory)):
+        try:
+            if c := make():
+                callers.append((label, c))
+        except Exception as exc:
+            setup_errors.append(f"{label} setup: {exc}")
+    if not callers:
+        return None
+
+    consecutive_failures: dict[str, int] = {name: 0 for name, _ in callers}
+
+    def call(facts: dict[str, Any]) -> dict[str, Any] | None:
+        errors = list(setup_errors)
+        for name, c in callers:
+            if consecutive_failures[name] >= trip_threshold:
+                errors.append(f"{name}: circuit open after {trip_threshold} consecutive failures")
+                continue
+            try:
+                if (result := c(facts)) and all(isinstance(result.get(l), dict) for l in LANGS):
+                    consecutive_failures[name] = 0
+                    return result
+                consecutive_failures[name] += 1
+                errors.append(f"{name}: incomplete answer")
+            except Exception as exc:
+                consecutive_failures[name] += 1
+                errors.append(f"{name}: {exc}")
+        raise RuntimeError("; ".join(errors))
+
+    return call
+

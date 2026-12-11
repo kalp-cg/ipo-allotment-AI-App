@@ -23,8 +23,8 @@ from collectors.ipo_collector import (
 )
 
 LOOK_EVERY = 60  # IPO pages
-REGISTRARS_EVERY = 120  # the registrars' own lists
-FAST_REGISTRARS = {"mufg_intime", "skyline"}  # those that answer us; Bigshare and KFintech refuse, so are not pressed
+REGISTRARS_EVERY = 120  # fast registrar lists
+FAST_REGISTRARS = {"mufg_intime", "skyline", "integrated"}
 
 
 def due_now(ipos: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:
@@ -45,7 +45,7 @@ def is_out(ipo: dict[str, Any], robots: RobotsChecker, limiter: DomainRateLimite
 
 
 def out_at_registrar(waiting: list[dict[str, Any]]) -> list[str]:
-    """IPOs whose result can now be checked at their registrar: one request per registrar, for all of them."""
+    """Checks fast registrars directly (one list request per registrar for all pending IPOs)."""
     probes = [dict(i, sources=dict(i.get("sources") or {})) for i in waiting if i["status"] == "allotment_pending"]
     only = {i.get("adapter_id") for i in probes} & FAST_REGISTRARS
     if only:

@@ -22,8 +22,8 @@ from collectors.rhp_facts import rhp_facts
 PER_RUN = 6  # IPO pages looked at per run for a missing link
 MAX_PDF_BYTES = 40_000_000
 MAX_SCAN_PAGES = 700
-EXCERPT_CHARS = 58_000
-FACTS_VERSION = 2  # bump to re-read every document's tables after a reader fix
+EXCERPT_CHARS = 75_000
+FACTS_VERSION = 4  # bump to re-read every document's tables after a reader fix
 FACTS_PER_RUN = 3  # offer documents downloaded per run just to read their tables
 _PAGES: dict[str, list[str]] = {}  # pdf url -> page texts, so one run downloads a document once
 
@@ -100,9 +100,11 @@ SECTIONS = (
     (("SUMMARY OF THE OFFER DOCUMENT", "SUMMARY OF OFFER DOCUMENT", "OFFER DOCUMENT SUMMARY",
       "SUMMARY OF THE ISSUE DOCUMENT", "SUMMARY OF ISSUE DOCUMENT", "PROSPECTUS SUMMARY"), 10, 8000),
     (("RISK FACTORS",), 6, 8000),
-    # What numbers miss: own technology, patents, approvals, order book, market position, peers.
-    (("OUR BUSINESS",), 4, 10000),
-    (("INDUSTRY OVERVIEW",), 2, 4000),
+    # What numbers miss: own technology, patents, approvals, capacity, customer concentration, order book, peers.
+    (("OUR BUSINESS",), 8, 16000),
+    (("INDUSTRY OVERVIEW",), 3, 6000),
+    (("MANAGEMENT'S DISCUSSION", "MANAGEMENT\u2019S DISCUSSION", "MANAGEMENTS DISCUSSION", "FINANCIAL CONDITION AND RESULTS OF OPERATIONS"), 3, 6500),
+    (("KEY PERFORMANCE INDICATORS",), 1, 2500),
     (("OUTSTANDING LITIGATION",), 3, 4000),
     (("OBJECTS OF THE OFFER", "OBJECTS OF THE ISSUE"), 3, 3000),
     (("CONTINGENT LIABILITIES",), 1, 2000),
@@ -223,7 +225,7 @@ def _load_pages(url: str, fetch_bytes: FetchBytes) -> list[str]:
 def read_rhp_tables(
     ipos: list[dict[str, Any]], fetch_bytes: FetchBytes, deadline: float, per_run: int = FACTS_PER_RUN
 ) -> list[str]:
-    """Fills ipo['prospectus']['facts'] (rivals' P/E, promoters' cost, use of money) once per document.
+    """Fills ipo['prospectus']['facts'] (rivals' P/E, promoters' cost, use of money, cash flow) once per document.
 
     Open IPOs first. A document that cannot be read gets an empty result and is not retried; a new
     document link (the RHP replacing a draft) starts over because the prospectus entry is replaced.

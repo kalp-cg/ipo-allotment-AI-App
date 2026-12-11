@@ -68,6 +68,16 @@ class TestExcerpt(unittest.TestCase):
         self.assertIn("[page 4]", ex)
         self.assertNotIn("[page 1]", ex)
 
+    def test_full_rhp_reads_extended_business_and_mda_chapters(self):
+        pages = ["Cover", "OUR BUSINESS\nProducts"] + [f"Business detail page {i}" for i in range(2, 8)]
+        pages.append("MANAGEMENT'S DISCUSSION AND ANALYSIS\nEBITDA margin expanded from 11.2% to 15.8% in FY26.")
+        pages.append("KEY PERFORMANCE INDICATORS\nReturn on Capital Employed was 24.5% in FY26.")
+        ex = excerpt_from_pages(pages, "rhp")
+        self.assertIn("[page 7]\nBusiness detail page 6", ex)
+        self.assertIn("[page 8]\nBusiness detail page 7", ex)
+        self.assertIn("[page 9]\nMANAGEMENT'S DISCUSSION AND ANALYSIS", ex)
+        self.assertIn("[page 10]\nKEY PERFORMANCE INDICATORS", ex)
+
 
 class TestWriterUsesExcerpt(unittest.TestCase):
     def test_excerpt_sent_only_when_calling_and_numbers_checked(self):
@@ -77,7 +87,7 @@ class TestWriterUsesExcerpt(unittest.TestCase):
 
         def caller(facts):
             got.update(facts)
-            block = {"summary": "s", "business": "b", "strengths": [], "risks": [], "beginner_note": "n",
+            block = {"bottom_line": "bl", "summary": "s", "business": "b", "strengths": [], "risks": [], "beginner_note": "n",
                      "hidden_points": ["Top 10 customers give 60.35% of revenue (p. 16)."]}
             return {"en": block, "hi": block, "gu": block}
 

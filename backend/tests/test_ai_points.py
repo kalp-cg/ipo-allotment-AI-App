@@ -82,6 +82,33 @@ class AiPointsTest(unittest.TestCase):
         kpis = ai_facts(ipo(kpis={"Debt / Equity": 0.66, "EBITDA Margin": 9.0}))["kpis"]
         self.assertEqual(kpis, {"EBITDA Margin": 9.0})
 
+    def test_missing_bottom_line_triggers_retry_and_drops_when_unresolved(self):
+        from collectors.ai_guardrails import problems
+
+        omitted = {
+            "en": {"bottom_line": "", "summary": "s", "hidden_points": []},
+            "hi": {"bottom_line": "ok", "summary": "s"},
+            "gu": {"summary": "s"},
+        }
+        msg = " ".join(problems(omitted, {}))
+        self.assertIn("en", msg)
+        self.assertIn("gu", msg)
+        self.assertNotIn("hi", msg)
+
+        all_omitted = {"en": {"summary": "s"}, "hi": {"summary": "s"}, "gu": {"summary": "s"}}
+        calls = 0
+
+        def always_omits(_facts):
+            nonlocal calls
+            calls += 1
+            return all_omitted
+
+        ipos = [ipo()]
+        warnings = write_ai_summaries(ipos, {}, "t", caller=always_omits)
+        self.assertEqual(calls, 2)
+        self.assertNotIn("ai", ipos[0])
+        self.assertTrue(any("bottom_line" in w for w in warnings))
+
 
 if __name__ == "__main__":
     unittest.main()

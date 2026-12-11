@@ -16,8 +16,8 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable
 
 from .base import DomainRateLimiter, FetchResult, RobotsChecker, make_source, polite_fetch, utc_now_iso
-from .gmp_collector import _num, _text
-from .ipo_profile import _logo, detail_url_for
+from .gmp_collector import _num, _text, normalize_name
+from .ipo_profile import _logo, detail_url_for, parse_ipo_detail
 
 HISTORY_URL = "https://www.investorgain.com/report/ipo-gmp-performance-tracker/377/?year={year}"
 SOURCE_NAME = "InvestorGain IPO performance (unofficial)"
@@ -30,7 +30,17 @@ def _market_hours(now: datetime) -> bool:
     ist = now.astimezone(timezone(timedelta(hours=5, minutes=30)))
     return ist.weekday() < 5 and (9, 15) <= (ist.hour, ist.minute) <= (16, 0)
 LOGO_LOOKUPS_PER_RUN = 20  # detail pages per run: ~360 past IPOs get logos within a few hours, politely
-_CARRIED = ("profile", "logo", "logo_lookup_failed")
+_CARRIED = (
+    "profile",
+    "logo",
+    "logo_lookup_failed",
+    "registrar",
+    "adapter_id",
+    "registrar_url",
+    "registrar_company_id",
+    "lot_size",
+)
+_REGISTRAR_FIELDS = ("registrar", "adapter_id", "registrar_url", "registrar_company_id", "lot_size")
 _MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
@@ -114,7 +124,7 @@ def collect_history(
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Returns (archive_payload, status). Keeps the previous archive when fresh or on failure."""
     now = now_utc or datetime.now(timezone.utc)
-    ts = utc_now_iso()
+    ts = utc_now_iso(now)
     previous = previous if isinstance(previous, dict) and isinstance(previous.get("ipos"), list) else None
     if not use_live_network:
         return previous or {"schema_version": 1, "generated_at": ts, "ipos": []}, {"ok": True, "skipped": "offline"}
@@ -172,13 +182,63 @@ def backfill_logo_urls(
         budget -= 1
         res = fetch_page(url)
         logo = _logo(res.text) if res.ok else None
+        reg_name = parse_ipo_detail(res.text).get("registrar_name") if res.ok else None
         if logo:
-            ipo["profile"] = {"logo_url": logo}
+            ipo["profile"] = {**(ipo.get("profile") or {}), "logo_url": logo, **({"registrar_name": reg_name} if reg_name else {})}
+            if reg_name:
+                _apply_registrar_name(ipo, reg_name)
+        elif reg_name:
+            _apply_registrar_name(ipo, reg_name)
+            ipo["logo_lookup_failed"] = True
         elif res.ok:
             ipo["logo_lookup_failed"] = True
         else:
             warnings.append(f"History logo {ipo['id']}: {res.error}")
     return warnings
+
+
+def _apply_registrar_name(ipo: dict[str, Any], registrar_name: str) -> None:
+    from .ipo_collector import _apply_profile_facts
+
+    _apply_profile_facts(ipo, {"registrar_name": registrar_name})
+
+
+def carry_registrar_metadata(
+    archive_ipos: list[dict[str, Any]],
+    *catalogs: list[dict[str, Any]],
+) -> None:
+    """Preserves registrar & company IDs from live/previous IPOs and profile registrar names."""
+    by_id: dict[str, dict[str, Any]] = {}
+    by_norm: dict[str, dict[str, Any]] = {}
+    for cat in catalogs:
+        for item in cat:
+            if not isinstance(item, dict) or item.get("data_origin") == "sample":
+                continue
+            iid = item.get("id")
+            if iid:
+                by_id.setdefault(iid, item)
+            norm = normalize_name(item.get("name", ""))
+            if len(norm) >= 5:
+                by_norm.setdefault(norm, item)
+
+    for ipo in archive_ipos:
+        src = by_id.get(ipo.get("id", "")) or by_norm.get(normalize_name(ipo.get("name", "")))
+        if src:
+            upgrading_adapter = (
+                ipo.get("adapter_id") in (None, "", "generic_manual")
+                and src.get("adapter_id") not in (None, "", "generic_manual")
+            )
+            for field in _REGISTRAR_FIELDS:
+                val = src.get(field)
+                if val is None or val == "" or (field == "lot_size" and val == 0):
+                    continue
+                if ipo.get(field) in (None, "", 0, "generic_manual") or (
+                    upgrading_adapter and field in ("registrar", "registrar_url", "registrar_company_id")
+                ):
+                    ipo[field] = val
+        reg_name = (ipo.get("profile") or {}).get("registrar_name")
+        if reg_name:
+            _apply_registrar_name(ipo, reg_name)
 
 
 def validate_history_payload(data: Any) -> list[str]:

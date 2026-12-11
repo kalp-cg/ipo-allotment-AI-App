@@ -3,7 +3,7 @@
 The exchanges publish provisional FII/DII cash figures after the close, usually by about
 6 PM IST. NSE serves them only through an internal API, so we read a public page that
 republishes them (robots.txt allows it; fetched politely) and label it unofficial.
-Checked only on weekdays after the close until today's row appears, at most every CHECK_EVERY.
+Checked only on weekday evenings until today's row appears, at most every CHECK_EVERY.
 """
 
 from __future__ import annotations
@@ -92,7 +92,7 @@ def collect_flows(
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Returns (market_flows payload, status). Keeps the previous payload when not due or on failure."""
     now = now_utc or datetime.now(timezone.utc)
-    ts = utc_now_iso()
+    ts = utc_now_iso(now)
     previous = previous if isinstance(previous, dict) and isinstance(previous.get("days"), list) else None
     empty = {"schema_version": 1, "generated_at": ts, "days": []}
     if not use_live_network or not _due(previous, now):

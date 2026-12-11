@@ -70,7 +70,10 @@ class TestFlows(unittest.TestCase):
 
         monday = ("2026-12-07", 683.64, 3344.6)
         nifty = page(monday, ("2026-12-08", -10230.39, 14879.4))
-        fetch = lambda url, *a, **k: FetchResult(ok=True, text=nifty if "niftytrader" in url else PAGE)  # noqa: E731
+
+        def fetch(url, *args, **kwargs):
+            return FetchResult(ok=True, text=nifty if "niftytrader" in url else PAGE)
+
         prev = {"days": [{"date": "2026-12-07", "fii": {"net": 683.6}, "dii": {"net": 3344.6}}], "checked_at": "2026-12-08T12:40:00Z"}
         with mock.patch.object(market_flows, "polite_fetch", side_effect=fetch):
             payload, _ = collect_flows(prev, True, robots=mock.Mock(), limiter=mock.Mock(), now_utc=utc(2026, 12, 8, 12, 52))
@@ -142,6 +145,39 @@ class NewIpoInBellTest(unittest.TestCase):
         [a] = payload["alerts"]
         self.assertEqual((a["id"], a["title"], a["body"], a["detected_at"], a["action"]),
                          ("new_atomberg", "New IPO: Atomberg (Mainboard)", "Open 11 Dec to 15 Dec. Tap for details.", log["new_ipo_atomberg"], "open_detail"))
+        self.assertEqual(validate_alerts_payload(payload), [])
+
+    def test_new_ipo_alert_includes_price_and_lot_when_available(self) -> None:
+        sill = {
+            "id": "sillverton_industries",
+            "name": "Sillverton Industries",
+            "category": "mainboard",
+            "status": "upcoming",
+            "price_min": 68,
+            "price_max": 72,
+            "lot_size": 208,
+            "dates": {"open": "2026-12-16", "close": "2026-12-18"},
+        }
+        single = {
+            "id": "single_price",
+            "name": "Single Price",
+            "category": "sme",
+            "status": "open",
+            "price_min": 0,
+            "price_max": 100,
+            "lot_size": 0,
+            "dates": {"open": "2026-12-16"},
+        }
+        now = datetime.now(timezone.utc)
+        now_s = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        payload = build_alerts_payload(
+            [sill, single],
+            push_log={"new_ipo_sillverton_industries": now_s, "new_ipo_single_price": now_s},
+            now_utc=now,
+        )
+        by_id = {a["id"]: a for a in payload["alerts"]}
+        self.assertEqual(by_id["new_sillverton_industries"]["body"], "₹68 – ₹72/share · 208 shares/lot\nOpen 16 Dec to 18 Dec")
+        self.assertEqual(by_id["new_single_price"]["body"], "₹100/share\nOpens 16 Dec")
         self.assertEqual(validate_alerts_payload(payload), [])
 
 

@@ -35,13 +35,36 @@ class ProfileFactsTest(unittest.TestCase):
 
     def test_applied(self):
         i = ipo()
-        _apply_profile_facts(i, {"registrar_name": "MUFG Intime India Pvt.Ltd.", "price_low": 625.0, "face_value": 1.0, "listing_at": "BSE SME"})
+        res_rows = [
+            {"category": "Anchor Investor", "shares": 1000, "pct": 30.0, "is_sub": True},
+            {"category": "Retail", "shares": 1166, "pct": 35.0},
+        ]
+        _apply_profile_facts(
+            i,
+            {
+                "registrar_name": "MUFG Intime India Pvt.Ltd.",
+                "price_low": 625.0,
+                "face_value": 1.0,
+                "listing_at": "BSE SME",
+                "reservation": res_rows,
+            },
+        )
         self.assertEqual((i["adapter_id"], i["price_min"], i["face_value"], i["listing_exchanges"]), ("mufg_intime", 625.0, 1.0, "BSE SME"))
+        self.assertEqual(i["reservation"], res_rows)
 
     def test_unknown_registrar_keeps_manual_and_odd_price_is_ignored(self):
         i = ipo()
-        _apply_profile_facts(i, {"registrar_name": "Maashitla Securities", "price_low": 6.0})
-        self.assertEqual((i["adapter_id"], i["registrar"], i["price_min"]), ("generic_manual", "Maashitla Securities", 657.0))
+        _apply_profile_facts(i, {"registrar_name": "Unknown Share Registry Pvt Ltd", "price_low": 6.0})
+        self.assertEqual((i["adapter_id"], i["registrar"], i["price_min"]), ("generic_manual", "Unknown Share Registry Pvt Ltd", 657.0))
+        m = ipo()
+        _apply_profile_facts(m, {"registrar_name": "Maashitla Securities", "price_low": 6.0})
+        self.assertEqual((m["adapter_id"], m["registrar"], m["price_min"]), ("maashitla", "Maashitla Securities", 657.0))
+        p = ipo()
+        _apply_profile_facts(p, {"registrar_name": "Purva Sharegistry (India) Pvt. Ltd."})
+        self.assertEqual(p["adapter_id"], "purva")
+        integ = ipo()
+        _apply_profile_facts(integ, {"registrar_name": "Integrated Registry Management Services"})
+        self.assertEqual(integ["adapter_id"], "integrated")
         j = ipo(adapter_id="kfintech")
         _apply_profile_facts(j, {"registrar_name": "Bigshare"})
         self.assertEqual(j["adapter_id"], "kfintech")

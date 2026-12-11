@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-_PAGE = re.compile(r"\(p+\.\s*\d")
+_PAGE = re.compile(r"(?:\(|,\s*)p+\.\s*\d")
 GENERIC_MOAT = re.compile(
     r"\b(employ(?:s|ees?)?|headcount|workforce|brand portfolio|portfolio of brands|integrated (business )?model|"
     r"diversified|experienced (management|team|promoters)|relationships?|quality (focus|products)|"

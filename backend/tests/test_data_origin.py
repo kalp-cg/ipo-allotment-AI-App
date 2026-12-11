@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import ExitStack
 import json
 import tempfile
 import unittest
@@ -10,6 +11,7 @@ from typing import Any
 from unittest import mock
 
 from collectors import ipo_collector
+from collectors.base import FetchResult
 from collectors.ipo_collector import collect_ipos
 from collectors.news_collector import collect_news
 from run_pipeline import run_pipeline
@@ -45,11 +47,17 @@ def _no_op(*_args: Any, **_kwargs: Any) -> None:
     return None
 
 
+def _empty_list(*_args: Any, **_kwargs: Any) -> list[Any]:
+    return []
+
+
 LIVE_PATCHES = (
     mock.patch.object(ipo_collector, "_append_live_exchange_ipos", _fake_live_row),
     mock.patch.object(ipo_collector, "_sync_live_registrar_dropdowns", _no_op),
     mock.patch.object(ipo_collector, "_check_bse_allotment_notices", _no_op),
     mock.patch.object(ipo_collector, "_merge_live_gmp", _no_op),
+    mock.patch.object(ipo_collector, "_append_ipoji_ipos", _empty_list),
+    mock.patch.object(ipo_collector, "polite_fetch", lambda *_a, **_kw: FetchResult(ok=False, error="offline test")),
 )
 
 
@@ -63,14 +71,18 @@ class TestDataOrigin(unittest.TestCase):
                 self.assertTrue(src.get("sample"), f"{ipo['id']}.{field} not flagged sample")
 
     def test_live_run_excludes_sample_fixtures_by_default(self) -> None:
-        with LIVE_PATCHES[0], LIVE_PATCHES[1], LIVE_PATCHES[2], LIVE_PATCHES[3]:
+        with ExitStack() as stack:
+            for p in LIVE_PATCHES:
+                stack.enter_context(p)
             payload, _ = collect_ipos(use_live_network=True)
         self.assertEqual(payload["data_mode"], "live")
         self.assertEqual([i["id"] for i in payload["ipos"]], ["real_exchange_co"])
         self.assertEqual(payload["ipos"][0]["data_origin"], "live")
 
     def test_live_run_can_opt_into_samples_for_demos(self) -> None:
-        with LIVE_PATCHES[0], LIVE_PATCHES[1], LIVE_PATCHES[2], LIVE_PATCHES[3]:
+        with ExitStack() as stack:
+            for p in LIVE_PATCHES:
+                stack.enter_context(p)
             payload, _ = collect_ipos(use_live_network=True, include_samples=True)
         self.assertEqual(payload["data_mode"], "mixed")
         origins = {i["data_origin"] for i in payload["ipos"]}
@@ -116,6 +128,10 @@ class TestDataOrigin(unittest.TestCase):
                 LIVE_PATCHES[1],
                 LIVE_PATCHES[2],
                 LIVE_PATCHES[3],
+                LIVE_PATCHES[4],
+                LIVE_PATCHES[5],
+                mock.patch("urllib.request.urlopen", side_effect=OSError("offline test")),
+                mock.patch("run_pipeline.free_caller", return_value=None),
                 mock.patch("collectors.news_collector.polite_fetch") as fetch,
             ):
                 fetch.return_value = mock.Mock(ok=False, error="blocked", text="")

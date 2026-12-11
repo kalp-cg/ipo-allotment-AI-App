@@ -7,10 +7,28 @@ from typing import Any
 from .base import utc_now_iso
 
 
+def _manual_adapter(name: str, hosts: list[str]) -> dict[str, Any]:
+    """Declarative manual/guided WebView adapter without executable JS."""
+    return {
+        "name": name,
+        "hosts": hosts,
+        "mode": "pan",
+        "supported_modes": ["pan", "app_no", "dp_id"],
+        "fields": {},
+        "result": {
+            "container": "",
+            "allotted_regex": r"(?i)allot(?:ted)?\s*[:-]?\s*(\d+)",
+            "not_allotted_regex": r"(?i)not\s+allot|no\s+record",
+        },
+        "min_app_version": "1.0.0",
+        "needs_manual_default": True,
+    }
+
+
 def build_adapters_payload() -> dict[str, Any]:
     """Returns declarative CSS-selector + regex configs for Indian IPO registrars."""
     return {
-        "version": 7,
+        "version": 9,
         "generated_at": utc_now_iso(),
         "adapters": {
             "kfintech": {
@@ -40,7 +58,7 @@ def build_adapters_payload() -> dict[str, Any]:
             },
             "mufg_intime": {
                 "name": "MUFG Intime India (formerly Link Intime)",
-                "hosts": ["in.mpms.mufg.com", "linkintime.co.in"],
+                "hosts": ["in.mpms.mufg.com", "webnew.in.mpms.mufg.com", "linkintime.co.in"],
                 "mode": "pan",
                 "supported_modes": ["pan", "app_no", "dp_id"],
                 "fields": {
@@ -120,24 +138,24 @@ def build_adapters_payload() -> dict[str, Any]:
                 "min_app_version": "1.0.0",
                 "needs_manual_default": False,
             },
-            "generic_manual": {
-                "name": "Generic Manual Fallback",
-                "hosts": [
+            "purva": _manual_adapter("Purva Sharegistry", ["www.purvashare.com", "purvashare.com"]),
+            "maashitla": _manual_adapter("Maashitla Securities", ["maashitla.com", "www.maashitla.com"]),
+            "integrated": _manual_adapter(
+                "Integrated Registry",
+                ["www.integratedregistry.in", "integratedregistry.in", "ipostatus.integratedregistry.in"],
+            ),
+            "generic_manual": _manual_adapter(
+                "Generic Manual Fallback",
+                [
                     "www.purvashare.com",
+                    "purvashare.com",
                     "maashitla.com",
+                    "www.maashitla.com",
                     "www.integratedregistry.in",
+                    "integratedregistry.in",
+                    "ipostatus.integratedregistry.in",
                 ],
-                "mode": "pan",
-                "supported_modes": ["pan", "app_no", "dp_id"],
-                "fields": {},
-                "result": {
-                    "container": "",
-                    "allotted_regex": r"(?i)allot(?:ted)?\s*[:-]?\s*(\d+)",
-                    "not_allotted_regex": r"(?i)not\s+allot|no\s+record",
-                },
-                "min_app_version": "1.0.0",
-                "needs_manual_default": True,
-            },
+            ),
         },
     }
 

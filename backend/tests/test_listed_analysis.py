@@ -8,7 +8,7 @@ FIXTURE = (Path(__file__).parent / "fixtures" / "ipo_detail.html").read_text(enc
 
 
 def _block():
-    return {"summary": "s", "business": "b", "strengths": [], "risks": [], "beginner_note": "n",
+    return {"bottom_line": "bl", "summary": "s", "business": "b", "strengths": [], "risks": [], "beginner_note": "n",
             "hidden_points": [], "moat": [], "long_term_positives": [], "long_term_concerns": []}
 
 

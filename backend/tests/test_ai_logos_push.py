@@ -19,6 +19,7 @@ from collectors.push_notifier import (
     NEW_IPO_TOPIC,
     announcement_events,
     build_message,
+    build_wake_message,
     detect_events,
     flows_event,
     push_events,
@@ -40,7 +41,7 @@ def _ipo(**kw):
 
 
 def _summary(text="Neutral fact."):
-    block = {"summary": text, "business": text, "strengths": [text], "risks": [text], "beginner_note": text}
+    block = {"bottom_line": text, "summary": text, "business": text, "strengths": [text], "risks": [text], "beginner_note": text}
     return {"en": block, "hi": block, "gu": block}
 
 
@@ -213,6 +214,18 @@ class TestPush(unittest.TestCase):
             push_events(events, out.append, log, "t")
         self.assertEqual(len(out), 1)
         self.assertEqual(log, {"allotment_live_encube": "t"})
+
+    def test_wake_message_is_data_only_and_opt_in(self) -> None:
+        events = detect_events({"ipos": [_ipo(allotment_live=False)]}, {"ipos": [_ipo(allotment_live=True)]})
+        wake = build_wake_message(events[0])
+        self.assertNotIn("notification", wake)
+        self.assertEqual(wake["data"], {"type": "allotment_check", "ipo_id": "encube"})
+        self.assertEqual(wake["android"]["priority"], "high")
+        out, log = [], {}
+        push_events(events, out.append, log, "t", include_wake=True)
+        self.assertEqual(len(out), 2)
+        self.assertIn("notification", out[0])
+        self.assertNotIn("notification", out[1])
 
     def test_allotment_stays_out_when_registrar_stops_answering(self) -> None:
         prev = {"encube": _ipo(status="allotment_out", allotment_live=True, detected_at="t", allotment_sources=["x"])}

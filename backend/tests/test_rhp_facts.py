@@ -5,7 +5,7 @@ from collectors.ipo_checks import analyst_checks
 from collectors.ipo_profile import parse_ipo_detail
 from collectors.listed_analysis import _backfill_lockin
 from collectors.prospectus_reader import read_rhp_tables
-from collectors.rhp_facts import money_use, peer_pe, promoter_cost, rhp_facts
+from collectors.rhp_facts import money_use, operating_cash_flow, peer_pe, promoter_cost, rhp_facts
 
 # Shortened from real RHPs (TMC Transformers, Mother Agri Food, 2026).
 PEERS = """3. Industry Peer Group P/ E ratio
@@ -54,6 +54,25 @@ class RhpFactsTest(unittest.TestCase):
         )
         self.assertEqual(peer_pe([PEERS_NO_NAMES]), {"high": 34.93, "low": 12.79, "average": 23.86, "page": 1})
 
+    def test_peer_pe_strips_trailing_face_value_columns(self):
+        raw = (
+            "Highest 70.36   Jyoti CNC Automation Limited   2.00\n"
+            "Lowest 61.90 MacPower CNC Machines Limited 10.00\n"
+            "Average 66.13\n"
+            "P/E Ratio"
+        )
+        self.assertEqual(
+            peer_pe([raw]),
+            {
+                "high": 70.36,
+                "low": 61.90,
+                "average": 66.13,
+                "page": 1,
+                "high_name": "Jyoti CNC Automation Limited",
+                "low_name": "MacPower CNC Machines Limited",
+            },
+        )
+
     def test_promoter_cost_is_share_weighted(self):
         got = promoter_cost([PROMOTERS])
         self.assertEqual(got["page"], 1)
@@ -65,10 +84,60 @@ class RhpFactsTest(unittest.TestCase):
     def test_missing_tables_give_nothing(self):
         self.assertEqual(rhp_facts(["Risk factors only.", "Highest 5 Lowest"]), {})
 
+    def test_operating_cash_flow_with_stub_and_units(self):
+        cf_page = (
+            "RESTATED STATEMENT OF CASH FLOWS\n"
+            "(₹ in million, except otherwise stated)\n"
+            "Particulars  June 30, 2026  March 31, 2026  March 31, 2025  March 31, 2024\n"
+            "Cash flow from operating activities\n"
+            "Profit before tax  40.00  320.00  210.00  150.00\n"
+            "Net cash flow from / (used in) operating activities (A)  (125.00)  425.50  (92.00)  180.00\n"
+        )
+        got = operating_cash_flow(["Contents ..... 201", cf_page])
+        self.assertEqual(
+            got,
+            {"year": "FY26", "ocf_cr": 42.55, "series": {"FY26": 42.55, "FY25": -9.2, "FY24": 18.0}, "page": 2},
+        )
+        # Missing unit cue or column mismatch must return None rather than guessing.
+        self.assertIsNone(operating_cash_flow(["Cash flow from operating activities\nParticulars FY26 FY25\nNet cash flow from operating activities 100 50"]))
+        self.assertIsNone(operating_cash_flow(["(₹ in crore)\nParticulars FY26 FY25\nCash flow from operating activities\nNet cash flow from operating activities 100"]))
+
 
 class RhpChecksTest(unittest.TestCase):
     def ipo(self, pe_post, **facts):
         return {"price_max": 42, "profile": {"pe_post": pe_post}, "prospectus": {"facts": facts}}
+
+    def test_rhp_cash_flow_check_uses_matching_pat_year(self):
+        ipo = {
+            "price_max": 100,
+            "profile": {
+                "pe_post": 20,
+                "financials": {
+                    "periods": ["31 Mar 2026", "31 Mar 2025"],
+                    "rows": [{"label": "Profit After Tax", "values": [31.0, 20.0]}],
+                },
+            },
+            "prospectus": {
+                "facts": {"cash_flow": {"year": "FY26", "ocf_cr": 42.5, "series": {"FY26": 42.5, "FY25": -5.0}, "page": 214}},
+            },
+        }
+        checks = {c["id"]: c for c in analyst_checks(ipo)}
+        self.assertEqual(checks["cash_flow"]["tone"], "strong")
+        self.assertIn("p. 214", checks["cash_flow"]["text"])
+        self.assertIn("42.5 Cr", checks["cash_flow"]["text"])
+
+        ipo["prospectus"]["facts"]["cash_flow"] = {"year": "FY26", "ocf_cr": 15.0, "series": {"FY26": 15.0}, "page": 214}
+        checks_mid = {c["id"]: c for c in analyst_checks(ipo)}
+        self.assertEqual(checks_mid["cash_flow"]["tone"], "info")
+
+        ipo["prospectus"]["facts"]["cash_flow"] = {"year": "FY26", "ocf_cr": -8.5, "series": {"FY26": -8.5}, "page": 214}
+        checks_neg = {c["id"]: c for c in analyst_checks(ipo)}
+        self.assertEqual(checks_neg["cash_flow"]["tone"], "watch")
+
+        # Unit outlier (> 5x matching annual revenue) must be suppressed cleanly.
+        ipo["profile"]["financials"]["rows"].append({"label": "Total Income", "values": [120.0, 100.0]})
+        ipo["prospectus"]["facts"]["cash_flow"] = {"year": "FY26", "ocf_cr": 950.0, "series": {"FY26": 950.0}, "page": 214}
+        self.assertNotIn("cash_flow", {c["id"]: c for c in analyst_checks(ipo)})
 
     def test_pe_against_rivals(self):
         peers = {"high": 34.93, "low": 12.79, "average": 23.86, "page": 113}
@@ -125,7 +194,12 @@ class ReadTablesTest(unittest.TestCase):
 
 class QualityTest(unittest.TestCase):
     def test_flags_generic_moat_missing_pages_and_dropped_translations(self):
-        good = {"bottom_line": "b", "summary": "s", "moat": ["Designs its own thermal imaging chips (p. 12)."], "hidden_points": ["Top client 60% (p. 3)."]}
+        good = {
+            "bottom_line": "b",
+            "summary": "s",
+            "moat": ["Designs its own thermal imaging chips (p. 12)."],
+            "hidden_points": ["Top client 60% (p. 3).", "Fresh money use (stated amounts, p. 23): 58% factory."],
+        }
         bad = {"bottom_line": "b", "summary": "s", "moat": ["Employs 1,481 people (p. 40)."], "hidden_points": ["No page here."]}
         ipos = [{"id": "g", "ai": {"en": good, "hi": good, "gu": good}},
                 {"id": "b", "ai": {"en": bad, "hi": {"summary": "s", "moat": []}, "gu": bad}}]

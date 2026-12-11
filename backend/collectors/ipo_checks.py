@@ -131,16 +131,41 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
         if 0 <= margin < 3:
             add("margin", "watch", f"Thin profit margin: {margin:.1f}% of income was left as profit in {year}.")
 
+    rhp = (ipo.get("prospectus") or {}).get("facts") or {}
     ocf = _annual(periods, _find(rows, "operating cash flow", "cash from operating", "cash flow from operating", "net cash from operating"))
-    if ocf and pat and ocf[-1][0] == pat[-1][0]:
-        year, ocf_val, pat_val = ocf[-1][0], ocf[-1][1], pat[-1][1]
-        if pat_val > 0 and ocf_val < 0:
-            add("cash_flow", "watch", f"Reported ₹{pat_val:,.1f} Cr profit in {year}, but operating cash flow was negative (₹{ocf_val:,.1f} Cr).")
-        elif pat_val > 0 and ocf_val >= pat_val:
-            add("cash_flow", "strong", f"Cash-backed profit in {year}: operating cash flow (₹{ocf_val:,.1f} Cr) covered net profit (₹{pat_val:,.1f} Cr).")
+    ocf_page: int | None = None
+    if not ocf and isinstance(rhp.get("cash_flow"), dict):
+        cf = rhp["cash_flow"]
+        cf_page = cf.get("page")
+        series = cf.get("series") if isinstance(cf.get("series"), dict) else {}
+        if series:
+            ocf = sorted(
+                ((str(y), float(v)) for y, v in series.items() if isinstance(v, (int, float))),
+                key=lambda kv: kv[0],
+            )
+            ocf_page = int(cf_page) if isinstance(cf_page, int) else None
+        elif cf.get("year") and isinstance(cf.get("ocf_cr"), (int, float)):
+            ocf = [(str(cf["year"]), float(cf["ocf_cr"]))]
+            ocf_page = int(cf_page) if isinstance(cf_page, int) else None
+
+    if ocf and pat:
+        pat_by_year = dict(pat)
+        rev_by_year = dict(revenue)
+        matched = [(y, v, pat_by_year[y]) for y, v in ocf if y in pat_by_year]
+        if matched:
+            year, ocf_val, pat_val = matched[-1]
+            rev_val = rev_by_year.get(year)
+            unit_outlier = ocf_page is not None and rev_val is not None and rev_val > 0 and abs(ocf_val) > 5.0 * rev_val
+            cite = f", p. {ocf_page}" if ocf_page else ""
+            if not unit_outlier:
+                if pat_val > 0 and ocf_val < 0:
+                    add("cash_flow", "watch", f"Reported ₹{pat_val:,.1f} Cr profit in {year}, but operating cash flow was negative (₹{ocf_val:,.1f} Cr{cite}).")
+                elif pat_val > 0 and ocf_val >= pat_val:
+                    add("cash_flow", "strong", f"Cash-backed profit in {year}: operating cash flow (₹{ocf_val:,.1f} Cr{cite}) covered net profit (₹{pat_val:,.1f} Cr).")
+                elif pat_val > 0:
+                    add("cash_flow", "info", f"Operating cash flow in {year} was ₹{ocf_val:,.1f} Cr{cite} against net profit of ₹{pat_val:,.1f} Cr.")
 
     # 6. Price, against the listed rivals the company itself names in its RHP
-    rhp = (ipo.get("prospectus") or {}).get("facts") or {}
     peers = rhp.get("peer_pe")
     pe_pre, pe_post = profile.get("pe_pre"), profile.get("pe_post")
     if isinstance(pe_post, (int, float)) and pe_post > 0:

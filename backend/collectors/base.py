@@ -25,8 +25,11 @@ PAN_PATTERN = re.compile(r"\b[A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z]\b")
 DEFAULT_USER_AGENT = "AllotlyBot/1.0 (+https://github.com/kalp-cg/ipo-allotment-AI-App)"
 
 
-def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+def utc_now_iso(now_utc: datetime | None = None) -> str:
+    dt = now_utc or datetime.now(timezone.utc)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def make_source(name: str, official: bool, fetched_at: str | None = None) -> dict[str, Any]:

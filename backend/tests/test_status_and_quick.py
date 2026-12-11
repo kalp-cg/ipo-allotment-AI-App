@@ -183,7 +183,10 @@ class TestWatchNow(unittest.TestCase):
         page = "https://www.ipopremium.in/view/ipo/1468/aditya-creative-ornaments-ltd"
         pdf = "https://assets.ipopremium.in/images/ipo/aditya_creative_ornaments_ltd_nse_sme_anchor_1796735398.pdf"
         site = {ipo_collector.IPOPREMIUM_HOME: f'<a href="{page}">', page: f'<a href="{pdf}" class="ip-btn">Anchor List</a>'}
-        fetch = lambda url, **k: FetchResult(ok=True, text=site.get(url, ""))  # noqa: E731
+
+        def fetch(url, **_kwargs):
+            return FetchResult(ok=True, text=site.get(url, ""))
+
         with mock.patch.object(ipo_collector, "polite_fetch", side_effect=fetch):
             self.assertEqual(ipo_collector.find_anchor_file({"id": "aditya_creative_ornaments"}, None, None), pdf)
             self.assertIsNone(ipo_collector.find_anchor_file({"id": "aditya_birla"}, None, None))

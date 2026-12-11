@@ -22,11 +22,53 @@ NEW_IPO_DAYS = 7  # how long a new IPO stays in the bell
 LISTED_DAYS = 7  # how long after its push an allotment stays in the bell once the IPO is listed
 
 
+def _fmt_price(value: Any) -> str:
+    try:
+        num = float(value or 0)
+    except (TypeError, ValueError):
+        return ""
+    if num <= 0:
+        return ""
+    return f"{int(num)}" if num.is_integer() else f"{num:.2f}".rstrip("0").rstrip(".")
+
+
 def _new_ipo_dates(dates: dict[str, Any]) -> str:
-    day = lambda k: datetime.fromisoformat(dates[k][:10]).strftime("%d %b")  # noqa: E731
+    def day(k: str) -> str:
+        return datetime.fromisoformat(dates[k][:10]).strftime("%d %b")
+
     if dates.get("open") and dates.get("close"):
         return f"Open {day('open')} to {day('close')}. Tap for details."
     return f"Opens {day('open')}. Tap for details." if dates.get("open") else "Tap for details."
+
+
+def _new_ipo_body(ipo: dict[str, Any]) -> str:
+    dates = ipo.get("dates") or {}
+    pmax_s = _fmt_price(ipo.get("price_max"))
+    pmin_s = _fmt_price(ipo.get("price_min"))
+    try:
+        lot_val = int(ipo.get("lot_size") or 0)
+    except (TypeError, ValueError):
+        lot_val = 0
+    if not pmax_s and lot_val <= 0:
+        return _new_ipo_dates(dates)
+
+    top_parts: list[str] = []
+    if pmax_s:
+        band = f"₹{pmin_s} – ₹{pmax_s}" if pmin_s and pmin_s != pmax_s else f"₹{pmax_s}"
+        top_parts.append(f"{band}/share")
+    if lot_val > 0:
+        top_parts.append(f"{lot_val} shares/lot")
+
+    def day(k: str) -> str:
+        return datetime.fromisoformat(dates[k][:10]).strftime("%d %b")
+
+    if dates.get("open") and dates.get("close"):
+        date_line = f"Open {day('open')} to {day('close')}"
+    elif dates.get("open"):
+        date_line = f"Opens {day('open')}"
+    else:
+        date_line = "Tap for details."
+    return f"{' · '.join(top_parts)}\n{date_line}"
 
 
 def _epoch_secs(raw_ts: Any) -> float:
@@ -64,7 +106,7 @@ def build_alerts_payload(
     push_log: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """The bell: what the phone was notified about (allotment out, new IPO, anchor list, FII/DII, important updates)."""
-    ts = utc_now_iso()
+    ts = utc_now_iso(now_utc)
     today_ist = _ist_date_str(now_utc)
     alerts: list[dict[str, Any]] = []
 
@@ -124,7 +166,7 @@ def build_alerts_payload(
                     "ipo_name": name,
                     "category": cat,
                     "title": f"New IPO: {heading}",
-                    "body": _new_ipo_dates(dates),
+                    "body": _new_ipo_body(ipo),
                     "detected_at": announced_at,
                     "action": "open_detail",
                 }

@@ -1,0 +1,155 @@
+"""SEBI advisory-phrase and numerical grounding guardrails for generated IPO explainers."""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Any
+
+from .ai_prompts import LANGS, STUDY, _STUDY_CITED
+
+# Mirrors AiGuardrailsPipeline.bannedPhraseRegex in the app.
+BANNED = re.compile(
+    r"(\b(buy|sell|apply|avoid|guaranteed|sure\s*shot|must\s*apply|hold\s*long\s*term|subscribe\s+to\s+this|book\s*profits?|exit\s*now)\b|"
+    r"खरीदें|बेचें|अप्लाई\s*करें|बचें|गारंटीड|(?:गारंटी|पक्का|पक्की)\s*(?:रिटर्न|मुनाफा|मुनाफ़ा|लाभ|कमाई)|ज़रूर\s*लगाएं|"
+    r"ખરીદો|વેચો|અરજી\s*કરો|ટાળો|ગેરંટીડ|(?:ગેરંટી|ચોક્કસ|પાક્કો|પાક્કું)\s*(?:રિટર્ન|નફો|વળતર|લાભ|કમાણી)|જરૂર\s*લગાવો)",
+    re.IGNORECASE,
+)
+
+_NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_CITED = re.compile(r"\((?:p+|pages?|पृ|पेज|પૃ|પેજ)\.?\s*([\d,\s\-–&and]+)\)", re.I)
+_POINTS = ("strengths", "risks", "hidden_points", "moat", "long_term_positives", "long_term_concerns")
+_CRORE = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(?:Cr\b|crore|करोड़|करोड|કરોડ)", re.I)
+
+
+def violations(result: dict[str, Any]) -> list[str]:
+    found = []
+    for lang in LANGS:
+        block = result.get(lang) or {}
+        texts = [
+            block.get("bottom_line", ""),
+            block.get("summary", ""),
+            block.get("business", ""),
+            block.get("beginner_note", ""),
+        ]
+        texts += [t for k in _POINTS for t in block.get(k, [])]
+        texts += (block.get("study") or {}).values()
+        for text in texts:
+            if m := BANNED.search(str(text)):
+                found.append(f"{lang}: '{m.group(0)}'")
+    return found
+
+
+def _numbers(text: str) -> set[float]:
+    out = set()
+    for m in _NUM.findall(text):
+        try:
+            out.add(float(m.replace(",", "")))
+        except ValueError:
+            pass
+    return out
+
+
+def invented_numbers(result: dict[str, Any], facts: dict[str, Any]) -> list[float]:
+    """Numbers in the answer that are not in the facts (small counts and years are allowed)."""
+    known = _numbers(json.dumps(facts, ensure_ascii=False))
+
+    def ok(n: float) -> bool:
+        if n <= 12 or 2000 <= n <= 2100 or n == 100:
+            return True
+        return any(abs(n - k) <= max(0.051, 0.01 * k) for k in known)
+
+    bad = []
+    for lang in LANGS:
+        block = result.get(lang) or {}
+        texts = [
+            block.get("bottom_line", ""),
+            block.get("summary", ""),
+            block.get("business", ""),
+            block.get("beginner_note", ""),
+        ]
+        texts += [t for k in _POINTS for t in block.get(k, [])]
+        bad += [n for t in texts for n in _numbers(str(t)) if not ok(n)]
+    return bad
+
+
+def _drop_advice(result: dict[str, Any]) -> None:
+    """Removes a single point with advice wording across all languages."""
+    blocks = [b for lang in LANGS if isinstance(b := result.get(lang), dict)]
+    for key in _POINTS:
+        lists = [b[key] for b in blocks if isinstance(b.get(key), list)]
+        if len({len(x) for x in lists}) == 1:
+            bad = {i for x in lists for i, t in enumerate(x) if BANNED.search(str(t))}
+            for x in lists:
+                x[:] = [t for i, t in enumerate(x) if i not in bad]
+    if any(BANNED.search(str(b.get("beginner_note", ""))) for b in blocks):
+        for b in blocks:
+            b["beginner_note"] = ""
+
+
+def clean_study(result: dict[str, Any], facts: dict[str, Any]) -> dict[str, Any]:
+    """Keeps a study answer only if every number in it is on the page it cites (or in our own facts)."""
+    parts = re.split(r"^\[page (\d+)\]$", facts.get("prospectus_excerpt", ""), flags=re.M)
+    pages = {int(n): _numbers(text) for n, text in zip(parts[1::2], parts[2::2])}
+    base = _numbers(json.dumps({k: v for k, v in facts.items() if k != "prospectus_excerpt"}, ensure_ascii=False))
+
+    def supported(key: str, text: str) -> bool:
+        cited = {int(n) for group in _CITED.findall(text) for n in re.findall(r"\d+", group)}
+        if not cited <= pages.keys() or (key in _STUDY_CITED and not cited):
+            return False
+        known = set().union(*(pages[n] for n in cited), () if key in _STUDY_CITED else base)
+        said = _numbers(re.sub(r"\bFY\s?\d\d\b", "", _CITED.sub("", text)))
+        return all(2000 <= n <= 2100 or any(abs(n - k) <= 0.051 for k in known) for n in said)
+
+    _drop_advice(result)
+    english: dict[str, str] | None = None
+    for lang in LANGS:
+        block = result.get(lang)
+        if not isinstance(block, dict):
+            continue
+        study = block.get("study") if isinstance(block.get("study"), dict) else {}
+        kept = {
+            k: t
+            for k in STUDY
+            if isinstance(t := study.get(k), str) and (t := t.strip()) and not BANNED.search(t) and supported(k, t)
+        }
+        block["study"] = kept if english is None else {k: t for k, t in kept.items() if k in english}
+        english = kept if english is None else english
+    return result
+
+
+def wrong_units(result: dict[str, Any], facts: dict[str, Any]) -> list[str]:
+    """Amounts written in Cr that the sources do not give in Cr (a document's Rs million is 10x less)."""
+    base = {k: v for k, v in facts.items() if k != "prospectus_excerpt"}
+    known = _numbers(json.dumps(base, ensure_ascii=False))
+    known |= {n for m in _CRORE.findall(facts.get("prospectus_excerpt", "")) for n in _numbers(m)}
+    said = _CRORE.findall(json.dumps({lang: result.get(lang) for lang in LANGS}, ensure_ascii=False))
+    return [m for m in said for n in _numbers(m) if not any(abs(n - k) <= max(0.51, 0.01 * k) for k in known)]
+
+
+def problems(result: dict[str, Any], facts: dict[str, Any]) -> list[str]:
+    """Reasons an answer must not be published."""
+    out = []
+    if bad := violations(result):
+        out.append(f"advice wording {bad[:3]}")
+    if made_up := invented_numbers(result, facts):
+        out.append(f"numbers not in the facts {made_up[:3]}")
+    if units := wrong_units(result, facts):
+        out.append(f"amounts not given in Cr {units[:3]}")
+    missing_bl = [
+        lang for lang in LANGS
+        if not isinstance(result.get(lang), dict) or not str((result.get(lang) or {}).get("bottom_line") or "").strip()
+    ]
+    if missing_bl:
+        out.append(f"missing non-empty bottom_line in {', '.join(missing_bl)}")
+    return out
+
+
+def thin(result: dict[str, Any]) -> list[str]:
+    """Publishable, but worth asking for once more."""
+    notes: list[str] = []
+    en = result.get("en") or {}
+    if len(en.get("risks") or []) < 3 and en.get("long_term_concerns"):
+        notes.append("fewer than 3 risks although long_term_concerns lists more: move the most serious into risks")
+    return notes
+

@@ -168,13 +168,18 @@ def deduplicate_and_cluster(items: list[dict[str, Any]]) -> list[dict[str, Any]]
     return list(clusters.values())
 
 
-def parse_rss_items(xml_text: str, source_name: str, official: bool) -> list[dict[str, Any]]:
+def parse_rss_items(
+    xml_text: str,
+    source_name: str,
+    official: bool,
+    fallback_ts: str | None = None,
+) -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = []
     root = ET.fromstring(xml_text)
     for node in root.findall(".//item"):
         title = html.unescape(html.unescape((node.findtext("title") or "").strip()))
         link = (node.findtext("link") or "").strip()
-        pub_date = (node.findtext("pubDate") or utc_now_iso()).strip()
+        pub_date = (node.findtext("pubDate") or fallback_ts or utc_now_iso()).strip()
         if not title or not link:
             continue
         item_id = hashlib.sha256(f"{source_name}:{link}".encode("utf-8")).hexdigest()[:12]
@@ -284,8 +289,9 @@ def collect_news(
     robots: RobotsChecker | None = None,
     limiter: DomainRateLimiter | None = None,
     include_samples: bool | None = None,
+    now_utc: datetime | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    ts = utc_now_iso()
+    ts = utc_now_iso(now_utc)
     if include_samples is None:
         include_samples = not use_live_network
     items = seed_news(ts) if include_samples else []
@@ -304,7 +310,7 @@ def collect_news(
                 warnings.append(f"{source_name}: {res.error}")
                 continue
             try:
-                parsed = parse_rss_items(res.text, source_name, official)
+                parsed = parse_rss_items(res.text, source_name, official, fallback_ts=ts)
             except Exception as exc:
                 warnings.append(f"{source_name} XML parse error: {exc}")
                 continue

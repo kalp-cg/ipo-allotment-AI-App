@@ -10,7 +10,7 @@ from typing import Any
 
 from collectors.adapters_builder import build_adapters_payload, validate_adapters_payload
 from collectors.ai_quality import quality_report
-from collectors.ai_writer import ai_facts, facts_hash, free_caller, write_ai_summaries
+from collectors.ai_writer import MAX_CALLS_PER_RUN, ai_facts, facts_hash, free_caller, write_ai_summaries
 from collectors.alerts_builder import active_announcements, build_alerts_payload, validate_alerts_payload
 from collectors.base import (
     DomainRateLimiter,
@@ -23,12 +23,12 @@ from collectors.base import (
 )
 from collectors.glossary_builder import build_glossary_payload, validate_glossary_payload
 from collectors.ipo_checks import analyst_checks
-from collectors.ipo_collector import collect_ipos, keep_allotment_out, validate_ipos_payload
-from collectors.ipo_history import backfill_logo_urls, collect_history, validate_history_payload
+from collectors.ipo_collector import collect_ipos, compute_data_health, keep_allotment_out, validate_ipos_payload
+from collectors.ipo_history import backfill_logo_urls, carry_registrar_metadata, collect_history, validate_history_payload
 from collectors.logo_mirror import mirror_logos
 from collectors.news_collector import collect_news, validate_news_payload
 from collectors.listed_analysis import analyse_listed, validate_listed_payload
-from collectors.prospectus_reader import MAX_PDF_BYTES, attach_prospectus_links, load_excerpt, read_rhp_tables
+from collectors.prospectus_reader import FACTS_PER_RUN, MAX_PDF_BYTES, attach_prospectus_links, load_excerpt, read_rhp_tables
 from collectors.prediction_scorer import build_predictions_payload, score_ipo, validate_predictions_payload
 from collectors.market_flows import collect_flows, validate_flows_payload
 from collectors.push_notifier import announcement_events, detect_events, fcm_sender, flows_event, push_events
@@ -59,6 +59,7 @@ def _slow_work(
     collectors_status: dict[str, Any],
     use_live_network: bool,
     ts: str,
+    backfill: bool = False,
 ) -> None:
     """History, logos, offer documents and AI: minutes of work that changes slowly."""
     # One year of listed IPOs (searchable history; rebuilt at most daily, logos filled in a few per run)
@@ -73,6 +74,7 @@ def _slow_work(
         ipos_status.setdefault("warnings", []).extend(
             mirror_logos(ipos_payload.get("ipos", []) + archive_payload["ipos"], output_dir)
         )
+    carry_registrar_metadata(archive_payload["ipos"], ipos_payload.get("ipos", []), list(previous_by_id.values()))
     excerpt_loader = None
     if use_live_network:
         # Offer-document links (once a day per IPO until found); the PDF itself is read only
@@ -88,9 +90,14 @@ def _slow_work(
         )
         fetch_pdf = lambda u: polite_fetch_bytes(u, robots, limiter, max_bytes=MAX_PDF_BYTES, timeout=120.0)[0]  # noqa: E731
         excerpt_loader = lambda ipo: load_excerpt(ipo, fetch_pdf)  # noqa: E731
-        # Rivals' P/E, promoters' cost and use of money, read from the offer document's own tables.
+        # Rivals' P/E, promoters' cost, use of money and cash flow read from offer document tables.
         ipos_status.setdefault("warnings", []).extend(
-            read_rhp_tables(ipos_payload.get("ipos", []), fetch_pdf, deadline=time.monotonic() + RHP_TABLES_S)
+            read_rhp_tables(
+                ipos_payload.get("ipos", []),
+                fetch_pdf,
+                deadline=time.monotonic() + RHP_TABLES_S,
+                per_run=100 if backfill else FACTS_PER_RUN,
+            )
         )
         for ipo in ipos_payload.get("ipos", []):
             ipo["checks"] = analyst_checks(ipo)
@@ -101,6 +108,7 @@ def _slow_work(
         previous_by_id,
         ts,
         caller=caller,
+        max_calls=100 if backfill else MAX_CALLS_PER_RUN,
         excerpt_loader=excerpt_loader,
     )
     collectors_status["ai"] = {
@@ -123,6 +131,7 @@ def _slow_work(
         excerpt_loader,
         ts,
         deadline=ai_deadline,
+        per_run=20 if backfill else 2,
     )
     ok_listed, listed_errs = write_json_failsafe(listed_path, listed_payload, validate_listed_payload)
     collectors_status["listed_ai"] = {
@@ -147,11 +156,14 @@ def run_pipeline(
     use_live_network: bool = False,
     include_samples: bool | None = None,
     quick: bool = False,
+    backfill: bool = False,
 ) -> tuple[bool, dict[str, Any]]:
     """quick: status, GMP, subscription and alerts only (about 1 minute instead of 7).
 
     AI, offer documents, history, logos and news keep their last published state.
     """
+    if backfill:
+        quick = False
     output_dir.mkdir(parents=True, exist_ok=True)
     ts = utc_now_iso()
     previous_status = load_previous_json(output_dir / "status.json", {})
@@ -166,6 +178,7 @@ def run_pipeline(
         use_live_network=use_live_network,
         include_samples=include_samples,
         previous_payload=previous_ipos,
+        backfill=backfill,
     )
     keep_allotment_out(ipos_payload.get("ipos", []), previous_by_id, datetime.now(IST).date())
     for ipo in ipos_payload.get("ipos", []):
@@ -181,7 +194,7 @@ def run_pipeline(
     if quick:
         write_ai_summaries(ipos_payload.get("ipos", []), previous_by_id, ts)  # no caller: reuses what is published
     else:
-        _slow_work(output_dir, ipos_payload, ipos_status, previous_by_id, collectors_status, use_live_network, ts)
+        _slow_work(output_dir, ipos_payload, ipos_status, previous_by_id, collectors_status, use_live_network, ts, backfill=backfill)
     for ipo in ipos_payload.get("ipos", []):
         if pdf := (ipo.get("prospectus") or {}).get("pdf"):
             ipo["rhp_url"] = pdf  # this IPO's own document, not SEBI's general list
@@ -219,7 +232,13 @@ def run_pipeline(
         events += flows_event(previous_flows, flows_payload)
     push_log_path = output_dir / "push_log.json"
     push_log = load_previous_json(push_log_path, {})
-    collectors_status["push"] = push_events(events, fcm_sender() if use_live_network else None, push_log, ts)
+    collectors_status["push"] = push_events(
+        events,
+        fcm_sender() if use_live_network else None,
+        push_log,
+        ts,
+        include_wake=True,
+    )
     write_json_failsafe(push_log_path, push_log, lambda d: [] if isinstance(d, dict) else ["invalid push log"])
 
     if not quick:
@@ -272,6 +291,9 @@ def run_pipeline(
     if not ok_alerts:
         all_ok = False
     collectors_status["alerts"] = {"ok": ok_alerts, "last_success_at": ts if ok_alerts else None, "errors": alerts_errs}
+    collectors_status["data_health"] = compute_data_health(
+        ipos_payload.get("ipos", []), ipos_status.get("registrar_health")
+    )
 
     # 7. Status health file
     status_payload = {
@@ -297,13 +319,22 @@ def main() -> int:
         help="Also publish the labelled sample fixtures (default: only when not --live)",
     )
     parser.add_argument("--auto", action="store_true", help="Quick run when a full run is recent")
+    parser.add_argument(
+        "--backfill",
+        action="store_true",
+        help="Bypass cooldown and expand per-run caps to refresh profiles, RHP facts, and AI summaries",
+    )
     args = parser.parse_args()
 
-    quick = args.auto and should_run_quick(
+    quick = (not args.backfill) and args.auto and should_run_quick(
         load_previous_json(args.output_dir / "status.json", {}), datetime.now(timezone.utc)
     )
     ok, _ = run_pipeline(
-        args.output_dir, use_live_network=args.live, include_samples=args.include_samples, quick=quick
+        args.output_dir,
+        use_live_network=args.live,
+        include_samples=args.include_samples,
+        quick=quick,
+        backfill=args.backfill,
     )
     return 0 if ok else 1
 

@@ -110,12 +110,76 @@ def anchor_file_url(page: str) -> str | None:
     return m.group(0) if m else None
 
 
+def parse_reservation(page: str) -> list[dict[str, Any]]:
+    """Parses InvestorGain's IPO Reservation HTML table (shares, % of total/net issue, max allottees)."""
+    card = re.search(r'<table[^>]*class="[^"]*\brsv-table\b[^"]*"[^>]*>(.*?)</table>', page, re.S | re.I)
+    if not card:
+        return []
+    table_html = card.group(1)
+    heads = [_text(h).lower() for h in re.findall(r"<th[^>]*>(.*?)</th>", table_html, re.S | re.I)]
+    shares_idx = next((i for i, h in enumerate(heads) if "shares" in h or "offered" in h), 1 if not heads else None)
+    max_idx = next((i for i, h in enumerate(heads) if "allottee" in h), None)
+    net_idx = next((i for i, h in enumerate(heads) if "% of net" in h), 2 if not heads else None)
+    total_idx = next(
+        (
+            i
+            for i, h in enumerate(heads)
+            if "% of total" in h or (("%" in h or "pct" in h) and i != net_idx and i != max_idx and i != shares_idx)
+        ),
+        3 if not heads else None,
+    )
+    if shares_idx is None:
+        return []
+
+    rows: list[dict[str, Any]] = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, re.S | re.I):
+        cells = [_text(td) for td in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        if len(cells) <= shares_idx:
+            continue
+        raw_cat = cells[0].strip()
+        if not raw_cat:
+            continue
+        is_sub = raw_cat.startswith(("−", "-", "–"))
+        category = re.sub(r"^[−–-]+\s*", "", raw_cat).strip()
+        if not category:
+            continue
+        shares_val = _num(cells[shares_idx])
+        if shares_val is None or shares_val <= 0:
+            continue
+
+        net_pct = _num(cells[net_idx]) if net_idx is not None and net_idx < len(cells) else None
+        total_pct = _num(cells[total_idx]) if total_idx is not None and total_idx < len(cells) else None
+        pct = total_pct if total_pct is not None else net_pct
+        if pct is None:
+            continue
+
+        entry: dict[str, Any] = {
+            "category": category,
+            "shares": int(round(shares_val)),
+            "pct": round(float(pct), 2),
+        }
+        if net_pct is not None:
+            entry["net_pct"] = round(float(net_pct), 2)
+        if is_sub:
+            entry["is_sub"] = True
+        if category.lower() == "total":
+            entry["is_total"] = True
+        if max_idx is not None and max_idx < len(cells):
+            max_val = _num(cells[max_idx])
+            if max_val is not None and max_val > 0:
+                entry["max_allottees"] = int(round(max_val))
+        rows.append(entry)
+    return rows
+
+
 def parse_ipo_detail(page: str) -> dict[str, Any]:
     profile: dict[str, Any] = {}
     if logo := _logo(page):
         profile["logo_url"] = logo
     if anchor := parse_anchor(page):
         profile["anchor"] = anchor
+    if reservation := parse_reservation(page):
+        profile["reservation"] = reservation
     # Anchor investors may trade half their shares after the first date, the rest after the second.
     lockin = re.findall(r'timetable_anchor_lockin_end_dt_([12])\\?"\s*:\s*\\?"(\d{4}-\d{2}-\d{2})', page)
     if lockin:
@@ -130,8 +194,11 @@ def parse_ipo_detail(page: str) -> dict[str, Any]:
             profile["incorporated"] = _text(m.group(1))
         prose = re.search(r'<div class="ipo-acc-prose">(.*?)(?:<strong>|</div>)', block, re.S)
         if prose:
-            paragraphs = [_text(p) for p in re.findall(r"<p>(.*?)</p>", prose.group(1), re.S)]
-            profile["about"] = " ".join(p for p in paragraphs if p)
+            paragraphs = [
+                re.sub(r"\s*\\+\s*", " ", _text(p)).strip()
+                for p in re.findall(r"<p>(.*?)</p>", prose.group(1), re.S)
+            ]
+            profile["about"] = "\n".join(p for p in paragraphs if p)
         strengths = re.search(r"Strengths</strong>\s*<ul>(.*?)</ul>", block, re.S)
         if strengths:
             profile["strengths"] = [_text(li) for li in re.findall(r"<li>(.*?)</li>", strengths.group(1), re.S)]
