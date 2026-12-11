@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T15:39:52Z",
+  "generated_at": "2026-12-11T15:45:06Z",
   "full_run_at": "2026-12-11T15:39:52Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -66,55 +66,44 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-11T15:39:52Z",
+      "last_success_at": "2026-12-11T15:45:06Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
         "mufg_intime: HTTP 401: Unauthorized",
-        "bigshare: HTTP 403: Forbidden",
-        "kfintech: HTTP 404: Not Found",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
-        "Logo sillverton_industries: too large (> 300000 bytes)",
-        "Logo fx_multitech: too large (> 300000 bytes)",
-        "Logo ss_retail: too large (> 300000 bytes)",
-        "Logo lcc_projects: too large (> 300000 bytes)",
-        "Logo credent_connect: too large (> 300000 bytes)",
-        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
-        "Logo speciality_medicines: too large (> 300000 bytes)",
-        "Logo central_mine_planning: too large (> 300000 bytes)",
-        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)"
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": false,
           "error": "HTTP 401: Unauthorized",
-          "at": "2026-12-11T15:39:52Z"
+          "at": "2026-12-11T15:45:06Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
-          "ok": false,
-          "error": "HTTP 403: Forbidden",
-          "at": "2026-12-11T15:39:52Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-11T15:45:06Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-11T15:39:52Z"
+          "at": "2026-12-11T15:45:06Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-11T15:39:52Z"
+          "at": "2026-12-11T15:45:06Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
-          "ok": false,
-          "error": "HTTP 404: Not Found",
-          "at": "2026-12-11T15:39:52Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-11T15:45:06Z"
         }
       },
       "count": 41
@@ -152,7 +141,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-11T15:39:52Z",
+      "last_success_at": "2026-12-11T15:45:06Z",
       "errors": []
     },
     "data_health": {
@@ -162,7 +151,7 @@
       "rhp_facts_pct": 27,
       "ai_pct": 71,
       "ai_study_pct": 10,
-      "registrars_ok": 2,
+      "registrars_ok": 4,
       "registrars_total": 5,
       "ok": true,
       "warnings": []
