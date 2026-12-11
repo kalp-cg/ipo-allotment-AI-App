@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T09:35:41Z",
+  "generated_at": "2026-12-11T09:40:50Z",
   "full_run_at": "2026-12-11T09:24:30Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -57,13 +57,11 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-11T09:35:42Z",
+      "last_success_at": "2026-12-11T09:40:50Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
-        "Subscription veritas_finance: The read operation timed out",
-        "Subscription lalbaba_engineering: The read operation timed out",
         "mufg_intime: HTTP Error 401: Unauthorized",
         "bigshare: HTTP Error 403: Forbidden",
         "kfintech: Expecting value: line 1 column 1 (char 0)",
@@ -74,25 +72,25 @@
           "name": "MUFG Intime India",
           "ok": false,
           "error": "HTTP Error 401: Unauthorized",
-          "at": "2026-12-11T09:35:42Z"
+          "at": "2026-12-11T09:40:50Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP Error 403: Forbidden",
-          "at": "2026-12-11T09:35:42Z"
+          "at": "2026-12-11T09:40:50Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-11T09:35:42Z"
+          "at": "2026-12-11T09:40:50Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "Expecting value: line 1 column 1 (char 0)",
-          "at": "2026-12-11T09:35:42Z"
+          "at": "2026-12-11T09:40:50Z"
         }
       },
       "count": 40
@@ -130,7 +128,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-11T09:35:41Z",
+      "last_success_at": "2026-12-11T09:40:50Z",
       "errors": []
     }
   }
