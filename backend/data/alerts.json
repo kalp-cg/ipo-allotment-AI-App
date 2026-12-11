@@ -1,7 +1,24 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T12:43:43Z",
+  "generated_at": "2026-12-11T12:49:11Z",
   "alerts": [
+    {
+      "id": "flows_2026-12-11",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 11 Dec",
+      "body": "🌍 FII sold ₹444 Cr net · 🇮🇳 DII bought ₹1,272 Cr net (provisional).",
+      "flows": {
+        "date": "2026-12-11",
+        "fii_net": -444.45,
+        "dii_net": 1272.32
+      },
+      "detected_at": "2026-12-11T12:49:06Z",
+      "action": "none"
+    },
     {
       "id": "allot_yogiraj_powertech",
       "type": "allotment_out",
@@ -173,23 +190,6 @@
       "detected_at": "2026-12-10T13:48:32Z",
       "event_date": "2026-12-10",
       "action": "open_queue"
-    },
-    {
-      "id": "flows_2026-12-10",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 10 Dec",
-      "body": "🌍 FII bought ₹4,986 Cr net · 🇮🇳 DII bought ₹3,944 Cr net (provisional).",
-      "flows": {
-        "date": "2026-12-10",
-        "fii_net": 4985.6,
-        "dii_net": 3944.4
-      },
-      "detected_at": "2026-12-10T12:48:31Z",
-      "action": "none"
     },
     {
       "id": "new_dasra_healthcare",
