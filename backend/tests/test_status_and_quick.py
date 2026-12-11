@@ -107,6 +107,12 @@ class TestQuickRun(unittest.TestCase):
         saturday = {"full_run_at": "2026-12-05T05:00:00Z"}  # 10:30 AM IST
         self.assertTrue(rp.should_run_quick(saturday, ist(5, 11)))
         self.assertFalse(rp.should_run_quick(saturday, ist(5, 13)))
+        # Weekday 17:50–18:46 IST stays quick even if full_run_at is >2h old; resumes full at 18:47.
+        morning = {"full_run_at": "2026-12-07T04:30:00Z", "collectors": {"ai": {"waiting": 2}}}  # 10:00 IST
+        self.assertTrue(rp.should_run_quick(morning, ist(7, 18, 5)))
+        self.assertTrue(rp.should_run_quick(morning, ist(7, 18, 37)))
+        self.assertFalse(rp.should_run_quick(morning, ist(7, 18, 47)))
+        self.assertFalse(rp.should_run_quick(morning, ist(12, 18, 5)))  # Saturday evening: not rush
 
     def test_quick_run_keeps_slow_work_and_refreshes_ipos(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -175,6 +181,15 @@ class TestWatchNow(unittest.TestCase):
         self.assertEqual(encube["status"], "allotment_pending")
         self.assertEqual(out(dict(encube, adapter_id="bigshare"), []), ([], 0))  # refuses us: left alone
 
+        mehta = {"id": "mehta_hitech", "name": "Mehta Hitech", "status": "allotment_pending", "adapter_id": "kfintech", "dates": {"allotment": today}}
+        kfin_js = "JSON.parse('[{\"clientId\":\"89811721760\",\"name\":\"MEHTA HITECH INDUSTRIES LIMITED\"}]')"
+        def fake_kfin_open(req, timeout=8):
+            url = req.full_url if hasattr(req, "full_url") else str(req)
+            body = json.dumps({"files": {"main.js": "./static/js/main.js"}}) if "asset-manifest.json" in url else kfin_js
+            return io.BytesIO(body.encode())
+        with mock.patch("urllib.request.urlopen", side_effect=fake_kfin_open):
+            self.assertEqual(watch_now.out_at_registrar([mehta]), ["mehta_hitech"])
+
     def test_anchor_list_on_ipo_premium(self) -> None:
         from unittest import mock
         from collectors import ipo_collector
@@ -192,6 +207,24 @@ class TestWatchNow(unittest.TestCase):
             self.assertIsNone(ipo_collector.find_anchor_file({"id": "aditya_birla"}, None, None))
             site[page] = "<td>Anchor</td>"
             self.assertIsNone(ipo_collector.find_anchor_file({"id": "aditya_creative_ornaments"}, None, None))
+
+    def test_watches_flows_in_evening_window(self) -> None:
+        from collectors import market_flows
+        from collectors.base import FetchResult
+        import watch_now
+
+        # Fri 11 Dec 2026 18:05 IST, flows still on Dec 10
+        fri_1805 = ist(11, 18, 5)
+        stale_flows = {"days": [{"date": "2026-12-10", "fii": {"net": -100}, "dii": {"net": 200}}], "checked_at": "2026-12-11T12:34:55Z"}
+        self.assertTrue(watch_now.flows_due_now(stale_flows, fri_1805))
+        self.assertFalse(watch_now.flows_due_now({"days": [{"date": "2026-12-11", "fii": {"net": 1}, "dii": {"net": 2}}]}, fri_1805))
+        self.assertFalse(watch_now.flows_due_now(stale_flows, ist(11, 17, 0)))
+        self.assertFalse(watch_now.flows_due_now(stale_flows, ist(12, 18, 5)))  # Saturday
+
+        row = "<tr><th>11 Dec 2026</th>" + "".join(f"<td>{n}</td>" for n in ("13,120.6", "13,565.1", "-444.4", "15,314.1", "14,041.8", "1,272.3")) + "</tr>"
+        with mock.patch.object(market_flows, "polite_fetch", return_value=FetchResult(ok=True, text=row)):
+            with mock.patch.dict("os.environ", {"UPSTOX_ANALYTICS_TOKEN": ""}):
+                self.assertTrue(watch_now.is_flows_out(stale_flows, mock.Mock(), mock.Mock(), now=fri_1805))
 
 
 if __name__ == "__main__":

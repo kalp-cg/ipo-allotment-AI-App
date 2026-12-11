@@ -91,6 +91,67 @@ class TestCollectorFacadeAndSyncContracts(unittest.TestCase):
         self.assertFalse(health["kfintech"]["ok"])
         self.assertIn("clientId list not found", str(health["kfintech"]["error"]))
 
+    def test_kfintech_html_script_fallback_and_corporate_token_matching(self) -> None:
+        from datetime import datetime, timezone
+        from collectors.ipo_registrar_sync import _sync_live_registrar_dropdowns
+
+        ipos = [
+            {"id": "mehta_hitech", "name": "Mehta Hitech", "status": "allotment_pending", "adapter_id": "kfintech", "dates": {"allotment": "2026-12-11"}},
+            {"id": "gujarat_victory_forging", "name": "Gujarat Victory Forging", "status": "allotment_pending", "adapter_id": "kfintech", "dates": {"allotment": "2026-12-11"}},
+            {"id": "aditya_birla", "name": "Aditya Birla", "status": "allotment_pending", "adapter_id": "kfintech", "dates": {"allotment": "2026-12-11"}},
+        ]
+        health: dict[str, dict[str, object]] = {}
+        errors: list[str] = []
+
+        def fake_get(url: str, headers=None, _data=None) -> str:
+            if "asset-manifest.json" in url:
+                self.assertEqual((headers or {}).get("Accept"), "*/*")
+                return '<html><script defer="defer" src="./static/js/main.e2346476.js"></script></html>'
+            if "static/js/main.e2346476.js" in url:
+                rows = [
+                    {"clientId": "89811721760", "name": "MEHTA HITECH INDUSTRIES LIMITED"},
+                    {"clientId": "98290530980", "name": "GUJARAT VICTORY FORGINGS LIMITED"},
+                    {"clientId": "111", "name": "ADITYA CREATIVE ORNAMENTS LIMITED"},
+                ]
+                return f"const rf=JSON.parse('{json.dumps(rows)}')"
+            raise RuntimeError("offline")
+
+        now = datetime(2026, 12, 11, 15, 6, tzinfo=timezone.utc)
+        _sync_live_registrar_dropdowns(ipos, "2026-12-11T15:06:00Z", health, errors, now_utc=now, fetch_fn=fake_get, only={"kfintech"})
+        self.assertTrue(health["kfintech"]["ok"])
+        self.assertEqual((ipos[0]["status"], ipos[0]["registrar_company_id"]), ("allotment_out", "89811721760"))
+        self.assertEqual((ipos[1]["status"], ipos[1]["registrar_company_id"]), ("allotment_out", "98290530980"))
+        self.assertEqual(ipos[2]["status"], "allotment_pending")  # Aditya Birla must not match Aditya Creative
+
+    def test_single_token_long_name_binds_without_false_positive(self) -> None:
+        ipos = [
+            {"id": "wakefit", "name": "Wakefit", "status": "allotment_pending", "adapter_id": "kfintech", "dates": {"allotment": "2026-12-11"}},
+            {"id": "sagility", "name": "Sagility India", "status": "allotment_pending", "adapter_id": "kfintech", "dates": {"allotment": "2026-12-11"}},
+            {"id": "zenith", "name": "Zenith", "status": "allotment_pending", "adapter_id": "kfintech", "dates": {"allotment": "2026-12-11"}},
+        ]
+        health: dict[str, dict[str, object]] = {}
+        errors: list[str] = []
+
+        def fake_get(url: str, _headers=None, _data=None) -> str:
+            if url.endswith("asset-manifest.json"):
+                return json.dumps({"files": {"main.js": "main.js"}})
+            if url.endswith("main.js"):
+                rows = [
+                    {"clientId": "111", "name": "WAKEFIT INNOVATIONS LIMITED"},
+                    {"clientId": "222", "name": "SAGILITYX CORP"},
+                    {"clientId": "333", "name": "SAGILITY HEALTHCARE LIMITED"},
+                    {"clientId": "444", "name": "ZENITH CAPITAL SERVICES"},
+                ]
+                return f"JSON.parse('{json.dumps(rows)}')"
+            raise RuntimeError("offline")
+
+        now = datetime(2026, 12, 11, 15, 6, tzinfo=timezone.utc)
+        _sync_live_registrar_dropdowns(ipos, "2026-12-11T15:06:00Z", health, errors, now_utc=now, fetch_fn=fake_get, only={"kfintech"})
+        self.assertTrue(health["kfintech"]["ok"])
+        self.assertEqual((ipos[0]["status"], ipos[0]["registrar_company_id"]), ("allotment_out", "111"))
+        self.assertEqual((ipos[1]["status"], ipos[1]["registrar_company_id"]), ("allotment_out", "333"))
+        self.assertEqual(ipos[2]["status"], "allotment_pending")  # 6-char single token must not match Zenith Capital
+
 
 class TestAiProviderReliabilityAndGuardrails(unittest.TestCase):
     def test_groq_retries_transient_429_then_succeeds(self) -> None:

@@ -28,6 +28,12 @@ _REGISTRAR_BROWSER_UA = (
     "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36"
 )
+_REGISTRAR_NOISE = frozenset({
+    "ltd", "limited", "pvt", "private", "india", "industries", "industry",
+    "infra", "technologies", "technology", "tech", "services", "service",
+    "solutions", "projects", "products", "enterprises", "enterprise",
+    "holdings", "holding", "ipo", "sme", "ncd", "the", "and", "co", "corp",
+})
 
 
 def _ipoji_url(ipo: dict[str, Any]) -> str:
@@ -178,6 +184,38 @@ def _check_bse_allotment_notices(
                 break
 
 
+def _registrar_tokens(raw: str) -> list[str]:
+    cleaned = html.unescape(raw).lower().replace("&", " ")
+    cleaned = re.sub(r"\s*-\s*sme\s*ipo$", "", cleaned)
+    cleaned = re.sub(r"\([^)]*\)", " ", cleaned)
+    return [t for t in re.findall(r"[a-z0-9]+", cleaned) if t not in _REGISTRAR_NOISE]
+
+
+def _token_match(a: str, b: str) -> bool:
+    return a == b or (min(len(a), len(b)) >= 5 and (a + "s" == b or b + "s" == a))
+
+
+def _score_registrar_match(cand_tokens: list[str], opt_tokens: list[str]) -> int:
+    if not cand_tokens or not opt_tokens:
+        return -1
+    if len(cand_tokens) == len(opt_tokens) and all(_token_match(a, b) for a, b in zip(cand_tokens, opt_tokens)):
+        return 1000
+    cand_compact, opt_compact = "".join(cand_tokens), "".join(opt_tokens)
+    if cand_compact == opt_compact:
+        return 1000
+    hits = sum(1 for ct in cand_tokens if any(_token_match(ct, ot) for ot in opt_tokens))
+    if hits == len(cand_tokens) and (hits >= 2 or len(cand_compact) >= 7):
+        return 300 + hits * 50 - min(49, max(0, len(opt_tokens) - hits) * 5)
+    if (
+        len(cand_compact) >= 8
+        and len(opt_compact) >= 8
+        and min(len(cand_compact), len(opt_compact)) * 10 >= max(len(cand_compact), len(opt_compact)) * 6
+        and (opt_compact.startswith(cand_compact) or cand_compact.startswith(opt_compact))
+    ):
+        return 250
+    return -1
+
+
 def _bind_registrar_matches(
     ipos: list[dict[str, Any]],
     live_by_adapter: dict[str, list[tuple[str, str]]],
@@ -190,17 +228,36 @@ def _bind_registrar_matches(
         aid: {normalize_name(re.sub(r"\s*-\s*sme\s*ipo$", "", html.unescape(cname), flags=re.I)): cid for cid, cname in opts}
         for aid, opts in live_by_adapter.items()
     }
+    tokenized = {
+        aid: [(cid, _registrar_tokens(cname)) for cid, cname in opts]
+        for aid, opts in live_by_adapter.items()
+    }
     for ipo in ipos:
-        target = normalize_name(ipo.get("name", ""))
+        raw_name = ipo.get("name", "")
+        target = normalize_name(raw_name)
         if len(target) < 5:
             continue
         known = ipo.get("adapter_id", "")
         candidates = [known] if known in index else list(index)
         aid = next((a for a in candidates if target in index[a]), None)
+        matched_cid = index[aid][target] if aid is not None else ""
         if aid is None:
-            continue
-        if index[aid][target]:
-            ipo["registrar_company_id"] = index[aid][target]
+            best_score, best_aid, best_cid = -1, None, ""
+            name_pool = [raw_name, *(str(a) for a in (ipo.get("aliases") or []) if len(str(a).strip()) >= 5)]
+            for cand in name_pool:
+                cand_tokens = _registrar_tokens(cand)
+                if not cand_tokens:
+                    continue
+                for a in candidates:
+                    for cid, opt_tokens in tokenized.get(a, ()):
+                        score = _score_registrar_match(cand_tokens, opt_tokens)
+                        if score > best_score:
+                            best_score, best_aid, best_cid = score, a, cid
+            if best_score <= 0 or best_aid is None:
+                continue
+            aid, matched_cid = best_aid, best_cid
+        if matched_cid:
+            ipo["registrar_company_id"] = matched_cid
         if known not in REGISTRAR_LIST_ENDPOINTS:
             ipo["adapter_id"] = aid
             ipo["registrar"] = REGISTRAR_LIST_ENDPOINTS[aid]["name"]
@@ -287,14 +344,25 @@ def _sync_live_registrar_dropdowns(
             live_errors.append(f"{aid}: {exc}")
 
     if only is None or "kfintech" in only:
-        kfin_err: str | None = None
+        kfin_errors: list[str] = []
         parsed_kfin = False
         for kfin_base in ("https://ipostatus.kfintech.com", "https://ris.kfintech.com/ipostatus"):
+            kfin_headers = {"Referer": f"{kfin_base}/", "Accept": "*/*"}
             try:
-                manifest = json.loads(get_fn(f"{kfin_base}/asset-manifest.json", {"Referer": f"{kfin_base}/"}, None))
-                main_js = manifest.get("files", {}).get("main.js", "").lstrip("./")
+                main_js = ""
+                raw_manifest = get_fn(f"{kfin_base}/asset-manifest.json", kfin_headers, None)
+                try:
+                    manifest = json.loads(raw_manifest)
+                    main_js = str((manifest.get("files") or {}).get("main.js") or "").lstrip("./")
+                except ValueError:
+                    main_js = ""
+                if not main_js:
+                    index_html = raw_manifest if "<script" in raw_manifest else get_fn(f"{kfin_base}/", kfin_headers, None)
+                    js_match = re.search(r'<script[^>]+src=["\']([^"\']*main[^"\']*\.js)["\']', index_html, re.I)
+                    main_js = js_match.group(1).lstrip("./") if js_match else ""
                 if main_js:
-                    js = get_fn(f"{kfin_base}/{main_js}", {"Referer": f"{kfin_base}/"}, None)
+                    js_url = main_js if main_js.startswith("http") else f"{kfin_base}/{main_js}"
+                    js = get_fn(js_url, kfin_headers, None)
                     m = re.search(r"""JSON\.parse\('(\[\{"clientId".*?\])'\)""", js)
                     if m:
                         rows = json.loads(m.group(1))
@@ -302,11 +370,11 @@ def _sync_live_registrar_dropdowns(
                         registrar_health["kfintech"] = {"name": REGISTRAR_LIST_ENDPOINTS["kfintech"]["name"], "ok": True, "error": None, "at": ts}
                         parsed_kfin = True
                         break
-                kfin_err = "clientId list not found in main bundle"
+                kfin_errors.append(f"{kfin_base}: clientId list not found in main bundle")
             except Exception as exc:
-                kfin_err = str(exc)
+                kfin_errors.append(f"{kfin_base}: {exc}")
         if not parsed_kfin:
-            msg = kfin_err or "clientId list not found in main bundle"
+            msg = " | ".join(kfin_errors) or "clientId list not found in main bundle"
             registrar_health["kfintech"] = {"name": REGISTRAR_LIST_ENDPOINTS["kfintech"]["name"], "ok": False, "error": msg, "at": ts}
             live_errors.append(f"kfintech: {msg}")
 
