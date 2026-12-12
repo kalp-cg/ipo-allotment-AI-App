@@ -1,7 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T00:34:46Z",
+  "generated_at": "2026-12-12T00:54:06Z",
   "alerts": [
+    {
+      "id": "new_hotel_polo_towers",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "hotel_polo_towers",
+      "ipo_name": "Hotel Polo Towers",
+      "category": "MAINBOARD",
+      "title": "New IPO: Hotel Polo Towers (Mainboard)",
+      "body": "Open 17 Dec to 21 Dec. Tap for details.",
+      "detected_at": "2026-12-12T00:49:04Z",
+      "action": "open_detail"
+    },
     {
       "id": "allot_travelstack_tech",
       "type": "allotment_out",

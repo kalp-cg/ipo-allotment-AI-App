@@ -1,38 +1,63 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T00:34:05Z",
-  "generated_ist": "12 Dec 2026, 06:04:05 AM IST",
-  "events": [],
+  "generated_at": "2026-12-12T00:49:04Z",
+  "generated_ist": "12 Dec 2026, 06:19:04 AM IST",
+  "events": [
+    {
+      "key": "new_ipo_hotel_polo_towers",
+      "type": "new_ipo",
+      "ipo_id": "hotel_polo_towers",
+      "title": "New IPO: Hotel Polo Towers",
+      "body": "Mainboard · opens 17 Dec",
+      "ist_date": "2026-12-12",
+      "detected_at": "2026-12-12T00:49:04Z",
+      "detected_ist": "12 Dec 2026, 06:19:04 AM IST",
+      "pushed_at": "2026-12-12T00:49:04Z",
+      "pushed_ist": "12 Dec 2026, 06:19:04 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji Calendar (unofficial)",
+        "category": "mainboard",
+        "open_date": "2026-12-17",
+        "close_date": "2026-12-21"
+      }
+    }
+  ],
   "daily_runs": {
     "2026-12-12": {
-      "runs": 44,
+      "runs": 45,
       "first_run_at": "2026-12-11T18:32:24Z",
       "first_run_ist": "12 Dec 2026, 12:02:24 AM IST",
-      "last_run_at": "2026-12-12T00:34:05Z",
-      "last_run_ist": "12 Dec 2026, 06:04:05 AM IST",
+      "last_run_at": "2026-12-12T00:49:04Z",
+      "last_run_ist": "12 Dec 2026, 06:19:04 AM IST",
       "registrar_ok_runs": {
-        "skyline": 44,
-        "integrated": 44,
+        "skyline": 45,
+        "integrated": 45,
         "bigshare": 10,
         "kfintech": 10
       },
       "registrar_total_runs": {
-        "mufg_intime": 44,
-        "bigshare": 44,
-        "skyline": 44,
-        "integrated": 44,
-        "kfintech": 44
+        "mufg_intime": 45,
+        "bigshare": 45,
+        "skyline": 45,
+        "integrated": 45,
+        "kfintech": 45
       },
       "flows_checks": {
-        "runs": 44,
+        "runs": 45,
         "ok": 0,
-        "skipped": 44,
+        "skipped": 45,
         "sources": [
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "new_ipo": 1
+      },
+      "sent_count": 1,
       "failed_count": 0
     },
     "2026-12-11": {
