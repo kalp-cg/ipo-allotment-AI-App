@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T05:35:25Z",
+  "generated_at": "2026-12-12T05:50:35Z",
   "alerts": [
     {
       "id": "new_ndr_invit_trust_invit_details",
@@ -39,13 +39,13 @@
       "action": "open_detail"
     },
     {
-      "id": "allot_travelstack_tech",
+      "id": "allot_integris_medtech",
       "type": "allotment_out",
       "severity": "high",
-      "ipo_id": "travelstack_tech",
-      "ipo_name": "Travelstack Tech",
+      "ipo_id": "integris_medtech",
+      "ipo_name": "Integris Medtech",
       "category": "MAINBOARD",
-      "title": "Travelstack Tech (Mainboard)",
+      "title": "Integris Medtech (Mainboard)",
       "body": "Allotment is out. Tap to check all your PANs.",
       "detected_at": "2026-12-11T16:54:11Z",
       "event_date": "2026-12-09",
@@ -78,29 +78,16 @@
       "action": "open_queue"
     },
     {
-      "id": "allot_integris_medtech",
+      "id": "allot_travelstack_tech",
       "type": "allotment_out",
       "severity": "high",
-      "ipo_id": "integris_medtech",
-      "ipo_name": "Integris Medtech",
+      "ipo_id": "travelstack_tech",
+      "ipo_name": "Travelstack Tech",
       "category": "MAINBOARD",
-      "title": "Integris Medtech (Mainboard)",
+      "title": "Travelstack Tech (Mainboard)",
       "body": "Allotment is out. Tap to check all your PANs.",
       "detected_at": "2026-12-11T16:54:11Z",
       "event_date": "2026-12-09",
-      "action": "open_queue"
-    },
-    {
-      "id": "allot_encube_ethicals",
-      "type": "allotment_out",
-      "severity": "high",
-      "ipo_id": "encube_ethicals",
-      "ipo_name": "Encube Ethicals",
-      "category": "MAINBOARD",
-      "title": "Encube Ethicals (Mainboard)",
-      "body": "Allotment is out. Tap to check all your PANs.",
-      "detected_at": "2026-12-11T16:54:11Z",
-      "event_date": "2026-12-08",
       "action": "open_queue"
     },
     {
@@ -111,6 +98,19 @@
       "ipo_name": "Vishwas Refoils & Consumer",
       "category": "SME",
       "title": "Vishwas Refoils & Consumer (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-11T16:54:11Z",
+      "event_date": "2026-12-08",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_encube_ethicals",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "encube_ethicals",
+      "ipo_name": "Encube Ethicals",
+      "category": "MAINBOARD",
+      "title": "Encube Ethicals (Mainboard)",
       "body": "Allotment is out. Tap to check all your PANs.",
       "detected_at": "2026-12-11T16:54:11Z",
       "event_date": "2026-12-08",
@@ -143,19 +143,6 @@
       "action": "open_queue"
     },
     {
-      "id": "allot_a_j_packaging",
-      "type": "allotment_out",
-      "severity": "high",
-      "ipo_id": "a_j_packaging",
-      "ipo_name": "A J Packaging",
-      "category": "SME",
-      "title": "A J Packaging (SME)",
-      "body": "Allotment is out. Tap to check all your PANs.",
-      "detected_at": "2026-12-11T16:54:11Z",
-      "event_date": "2026-12-04",
-      "action": "open_queue"
-    },
-    {
       "id": "allot_matangi_rubber",
       "type": "allotment_out",
       "severity": "high",
@@ -163,6 +150,19 @@
       "ipo_name": "Matangi Rubber",
       "category": "MAINBOARD",
       "title": "Matangi Rubber (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-11T16:54:11Z",
+      "event_date": "2026-12-04",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_a_j_packaging",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "a_j_packaging",
+      "ipo_name": "A J Packaging",
+      "category": "SME",
+      "title": "A J Packaging (SME)",
       "body": "Allotment is out. Tap to check all your PANs.",
       "detected_at": "2026-12-11T16:54:11Z",
       "event_date": "2026-12-04",
@@ -494,18 +494,6 @@
       "action": "open_detail"
     },
     {
-      "id": "new_lalbaba_engineering",
-      "type": "new_ipo",
-      "severity": "info",
-      "ipo_id": "lalbaba_engineering",
-      "ipo_name": "Lalbaba Engineering",
-      "category": "MAINBOARD",
-      "title": "New IPO: Lalbaba Engineering (Mainboard)",
-      "body": "₹400 – ₹422/share · 35 shares/lot\nOpen 10 Dec to 14 Dec",
-      "detected_at": "2026-12-07T05:12:14Z",
-      "action": "open_detail"
-    },
-    {
       "id": "new_social_worth_technologies",
       "type": "new_ipo",
       "severity": "info",
@@ -514,6 +502,18 @@
       "category": "MAINBOARD",
       "title": "New IPO: Social Worth Technologies (Mainboard)",
       "body": "₹170 – ₹179/share · 83 shares/lot\nOpen 10 Dec to 14 Dec",
+      "detected_at": "2026-12-07T05:12:14Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "new_lalbaba_engineering",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "lalbaba_engineering",
+      "ipo_name": "Lalbaba Engineering",
+      "category": "MAINBOARD",
+      "title": "New IPO: Lalbaba Engineering (Mainboard)",
+      "body": "₹400 – ₹422/share · 35 shares/lot\nOpen 10 Dec to 14 Dec",
       "detected_at": "2026-12-07T05:12:14Z",
       "action": "open_detail"
     }
