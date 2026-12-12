@@ -25,7 +25,7 @@ BSE_LIVE_ENDPOINT = "https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w"
 MISSING_KEEP = timedelta(hours=48)
 PROFILE_MAX_FETCHES_PER_RUN = 10
 PROFILE_MAX_AGE = timedelta(hours=24)
-PROFILE_VERSION = 4  # bump to re-read every IPO page after the parser learns something new
+PROFILE_VERSION = 5  # bump to re-read every IPO page after the parser learns something new
 GMP_BACKFILL_PER_RUN = 6
 
 
