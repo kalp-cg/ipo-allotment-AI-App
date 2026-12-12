@@ -1,92 +1,43 @@
-"""Analyses of already-listed IPOs, written from their pre-IPO documents only.
+"""Keeps every IPO's analysis after it lists (listed_analysis.json), as it was written before listing.
 
-Lets the app compare what the analysis said (hard to copy, checklist) with how the stock did.
-A few IPOs per run, newest listing first, within the time the job has left. An analysis is
-written once; an IPO whose page or AI call fails is retried the next day. The model never sees
-listing or market prices: facts come from the IPO page and the prospectus, as for live IPOs.
+Lets the app compare what the analysis said with how the stock did. No AI is used here: nobody can apply for
+a listed IPO, so the free quota goes to the ones people can. It also brings an analysis back when its IPO
+was missing from the source for a run.
 """
 
 from __future__ import annotations
 
-import time
 from datetime import date, timedelta
 from typing import Any, Callable
 
-from collectors.ai_writer import Caller, write_ai_summaries
-from collectors.ipo_checks import analyst_checks
 from collectors.ipo_profile import detail_url_for, parse_ipo_detail
-from collectors.prospectus_reader import pdf_from_sebi_page, rhp_link
 
-PER_RUN = 2
-MIN_SECONDS = 90  # time one analysis needs (page, PDF, model)
 LOCKIN_PER_RUN = 3  # IPO pages read per run only for anchor lock-in dates
 LOCKIN_WINDOW_DAYS = 100  # anchors' last lock-in ends about 90 days after allotment
 
 FetchText = Callable[[str], str | None]
 
 
-def _prospectus(page_html: str, fetch_text: FetchText) -> dict[str, Any]:
-    link = rhp_link(page_html)
-    if link and link.lower().split("?")[0].endswith(".pdf"):
-        return {"pdf": link, "kind": "rhp", "page": link}
-    if link and "sebi.gov.in" in link:
-        pdf, kind = pdf_from_sebi_page(fetch_text(link) or "")
-        return {"pdf": pdf, "kind": kind, "page": link} if pdf else {"page": link}
-    return {}
-
-
-def analyse_listed(
+def keep_analyses(
+    live_ipos: list[dict[str, Any]],
     archive_ipos: list[dict[str, Any]],
     previous: dict[str, Any] | None,
-    fetch_text: FetchText,
-    caller: Caller | None,
-    excerpt_loader: Callable[[dict[str, Any]], str] | None,
+    fetch_text: FetchText | None,
     ts: str,
-    deadline: float,
-    per_run: int = PER_RUN,
 ) -> tuple[dict[str, Any], list[str]]:
     """Returns (listed_analysis payload, warnings)."""
     items: dict[str, Any] = dict((previous or {}).get("items") or {})
-    warnings: list[str] = []
-    today = ts[:10]
-    todo = [
-        a for a in sorted(archive_ipos, key=lambda a: (a.get("dates") or {}).get("listing", ""), reverse=True)
-        if a.get("id") and not (items.get(a["id"]) or {}).get("ai")
-        and (items.get(a["id"]) or {}).get("tried_on") != today
-        and detail_url_for(a.get("aggregator_url"))
-    ]
-    if caller is None:
-        return {"schema_version": 1, "generated_at": ts, "items": items}, warnings
-
-    for a in todo[:per_run]:
-        left = deadline - time.monotonic()
-        if left < MIN_SECONDS:  # out of AI time this run; the rest wait for the next one
-            break
-        entry: dict[str, Any] = {"tried_on": today}
-        try:
-            html = fetch_text(detail_url_for(a["aggregator_url"])) or ""
-            profile = parse_ipo_detail(html)
-            if not profile.get("about"):
-                raise ValueError("no company profile on the IPO page")
-            ipo = {
-                "id": a["id"], "name": a["name"], "category": a.get("category"),
-                "price_max": a.get("price_max"), "issue_size_cr": a.get("issue_size_cr"),
-                "status": "pre_listing",  # analysed as it stood before listing
-                "data_origin": "live", "profile": profile,
-                "prospectus": _prospectus(html, fetch_text),
+    for ipo in live_ipos:
+        if ipo.get("ai"):
+            lockin = (ipo.get("profile") or {}).get("anchor_lockin")
+            items[ipo["id"]] = {
+                **(items.get(ipo["id"]) or {}),
+                "ai": ipo["ai"],
+                "checks": ipo.get("checks") or [],
+                "prospectus": ipo.get("prospectus") or {},
+                **({"lockin": lockin} if lockin else {}),
             }
-            entry["prospectus"] = ipo["prospectus"]
-            entry["lockin"] = profile.get("anchor_lockin") or {}
-            warnings += write_ai_summaries(
-                [ipo], {}, ts, caller=caller, max_calls=1, excerpt_loader=excerpt_loader, budget_s=left
-            )
-            entry["checks"] = analyst_checks(ipo)  # after the document was read: its tables add checks
-            if ipo.get("ai"):
-                entry["ai"] = ipo["ai"]
-        except Exception as exc:  # one IPO must not stop the run
-            warnings.append(f"listed {a['id']}: {type(exc).__name__}: {exc}"[:200])
-        items[a["id"]] = entry
-    warnings += _backfill_lockin(archive_ipos, items, fetch_text, today)
+    warnings = _backfill_lockin(archive_ipos, items, fetch_text, ts[:10]) if fetch_text else []
     return {"schema_version": 1, "generated_at": ts, "items": items}, warnings
 
 

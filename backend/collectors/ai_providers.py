@@ -8,12 +8,40 @@ import re
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
+from zoneinfo import ZoneInfo
 
 from .ai_prompts import Caller, GROQ_EXCERPT_CHARS, LANGS, MODEL, SCHEMA, SYSTEM
 
 PostJsonFn = Callable[..., Any]
 GROQ_FALLBACK_EXCERPT_CHARS = 9_000
+GEMINI_TIMEOUT_S = 120  # a whole RHP excerpt in, three languages out
+
+
+class GeminiDown(RuntimeError):
+    """No Gemini model answered. `why`: daily_limit, minute_limit, busy, slow, incomplete or error."""
+
+    def __init__(self, why: str, detail: object):
+        super().__init__(f"{why}: {detail}")
+        self.why = why
+
+
+def failure_reason(exc: Exception) -> str:
+    if isinstance(exc, urllib.error.HTTPError):
+        if exc.code == 429:
+            return "daily_limit" if "PerDay" in str(exc.msg) else "minute_limit"
+        return "busy" if exc.code >= 500 else "error"
+    if isinstance(exc, TimeoutError) or "timed out" in str(exc):
+        return "slow"
+    return "incomplete" if isinstance(exc, ValueError) else "error"
+
+
+def next_gemini_reset(now: datetime) -> str:
+    """Google starts a new day's quota at midnight Pacific time (1:30 PM in India, 12:30 PM in summer)."""
+    day = now.astimezone(ZoneInfo("America/Los_Angeles")).date() + timedelta(days=1)
+    midnight = datetime(day.year, day.month, day.day, tzinfo=ZoneInfo("America/Los_Angeles"))
+    return midnight.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 _EXCERPT_SIGNAL = re.compile(
     r"\b(market\s*share|order\s*book|capacity|our\s+business|industry\s+overview|cagr|"
@@ -98,7 +126,10 @@ def _post_json(url: str, body: dict[str, Any] | None, headers: dict[str, str], t
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode())
     except urllib.error.HTTPError as exc:
-        detail = exc.read().decode(errors="replace")[:300]
+        full = exc.read().decode(errors="replace")
+        # Which limit was hit and how long to wait stand far down in Google's answer.
+        limits = " ".join(re.findall(r'"(?:quotaId|retryDelay)":\s*"[^"]+"', full))
+        detail = f"{full[:300]} {limits}".strip()
         raise urllib.error.HTTPError(exc.url, exc.code, f"{exc.reason}: {detail}", exc.headers, None) from None
 
 
@@ -126,7 +157,11 @@ def pick_groq_model(names: list[str]) -> str | None:
 def gemini_caller(
     post_json_fn: PostJsonFn = _post_json,
     sleep_fn: Callable[[float], None] = time.sleep,
+    blocked: dict[str, str] | None = None,
+    now_fn: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
 ) -> Caller | None:
+    """`blocked` (model -> time its daily quota returns) is read, and added to when a daily limit is hit."""
+    blocked = {} if blocked is None else blocked
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
@@ -144,7 +179,7 @@ def gemini_caller(
     lite = [n for n in names if re.fullmatch(r"gemini-\d+(\.\d+)?-flash-lite", n)]
     models = [model] + ([max(lite, key=_version)] if lite else [])
 
-    def call_model(target: str, facts: dict[str, Any]) -> dict[str, Any] | None:
+    def call_model(target: str, facts: dict[str, Any]) -> dict[str, Any]:
         body = {
             "systemInstruction": {"parts": [{"text": SYSTEM}]},
             "contents": [{"role": "user", "parts": [{"text": json.dumps(facts, ensure_ascii=False)}]}],
@@ -156,33 +191,41 @@ def gemini_caller(
             },
         }
         try:
-            out = post_json_fn(f"{base}/models/{target}:generateContent", body, headers)
+            out = post_json_fn(f"{base}/models/{target}:generateContent", body, headers, timeout=GEMINI_TIMEOUT_S)
         except urllib.error.HTTPError as exc:
             if exc.code != 400:
                 raise
             body["generationConfig"].pop("responseJsonSchema")
             body["systemInstruction"]["parts"][0]["text"] += f"\nReturn JSON matching: {json.dumps(SCHEMA)}"
-            out = post_json_fn(f"{base}/models/{target}:generateContent", body, headers)
+            out = post_json_fn(f"{base}/models/{target}:generateContent", body, headers, timeout=GEMINI_TIMEOUT_S)
         cand = (out.get("candidates") or [{}])[0]
         if cand.get("finishReason") not in (None, "STOP"):
-            return None
+            raise ValueError(f"stopped early: {cand['finishReason']}")
         text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
         return {**json.loads(text), "_model": target}
 
     def call(facts: dict[str, Any]) -> dict[str, Any] | None:
-        last: Exception | None = None
-        for attempt, m in enumerate(models):
-            if attempt:
-                sleep_fn(5)
-            try:
-                return call_model(m, facts)
-            except urllib.error.HTTPError as exc:
-                if exc.code not in (429, 500, 503):
-                    raise
-                last = exc
-        if last is not None:
-            raise last
-        return None
+        why, last = "", None  # why the first (best) model did not answer
+        for m in models:
+            if blocked.get(m, "") > now_fn().strftime("%Y-%m-%dT%H:%M:%SZ"):
+                why = why or "daily_limit"
+                continue
+            for attempt in (1, 2):
+                try:
+                    return {**call_model(m, facts), **({"_why": why} if why else {})}
+                except Exception as exc:
+                    if isinstance(exc, urllib.error.HTTPError) and exc.code not in (429, 500, 502, 503, 504):
+                        raise
+                    last, reason = exc, failure_reason(exc)
+                if reason == "daily_limit":
+                    blocked[m] = next_gemini_reset(now_fn())
+                if attempt == 2 or reason not in ("minute_limit", "busy"):
+                    break
+                # A short wait for the best model beats a weaker model's answer.
+                asked = re.search(r'retryDelay":\s*"(\d+)', str(last))
+                sleep_fn(min(int(asked.group(1)) + 1 if asked else 30, 45) if reason == "minute_limit" else 10)
+            why = why or reason
+        raise GeminiDown(why, last or "daily quota used up")
 
     return call
 
@@ -306,8 +349,10 @@ def free_caller(
         return None
 
     consecutive_failures: dict[str, int] = {name: 0 for name, _ in callers}
+    gemini_why = ""
 
     def call(facts: dict[str, Any]) -> dict[str, Any] | None:
+        nonlocal gemini_why
         errors = list(setup_errors)
         for name, c in callers:
             if consecutive_failures[name] >= trip_threshold:
@@ -316,11 +361,15 @@ def free_caller(
             try:
                 if (result := c(facts)) and all(isinstance(result.get(l), dict) for l in LANGS):
                     consecutive_failures[name] = 0
+                    if name != "gemini" and gemini_why:
+                        result.setdefault("_why", gemini_why)
                     return result
                 consecutive_failures[name] += 1
                 errors.append(f"{name}: incomplete answer")
             except Exception as exc:
                 consecutive_failures[name] += 1
+                if name == "gemini":
+                    gemini_why = getattr(exc, "why", "error")
                 errors.append(f"{name}: {exc}")
         raise RuntimeError("; ".join(errors))
 

@@ -26,6 +26,17 @@ class TestIpoProfile(unittest.TestCase):
         self.assertIn("Strong presence in the US topical generics market.", self.p["strengths"])
         self.assertEqual(len(self.p["strengths"]), 7)
 
+    def test_bold_words_do_not_cut_the_company_text(self) -> None:
+        def about(prose: str) -> dict:
+            return parse_ipo_detail(f'<div id="about-company"><div><div><div class="ipo-acc-prose">{prose}</div></div></div></div>')
+
+        p = about("<p><strong>Govindah Nutrition Limited</strong> sells milk.</p>\n<p>It has a <b>large</b> plant.</p>\n"
+                  "<p><strong>Competitive Strengths</strong></p>\n<ul>\n<li>\n<p>Own plant.</p>\n</li>\n"
+                  "<li><strong>Reach:</strong> 90 distributors.</li>\n</ul>")
+        self.assertEqual(p["about"], "Govindah Nutrition Limited sells milk.\nIt has a large plant.")
+        self.assertEqual(p["strengths"], ["Own plant.", "Reach: 90 distributors."])
+        self.assertNotIn("about", about("<p></p>"))  # empty is missing, not a text
+
     def test_financials_table(self) -> None:
         fin = self.p["financials"]
         self.assertEqual(len(fin["periods"]), 4)

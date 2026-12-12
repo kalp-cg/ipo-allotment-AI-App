@@ -192,16 +192,20 @@ def parse_ipo_detail(page: str) -> dict[str, Any]:
             profile["sector"] = _text(m.group(1))
         if m := re.search(r'Incorporated</span><span class="ipo-acc-chip-val">(.*?)</span>', block, re.S):
             profile["incorporated"] = _text(m.group(1))
-        prose = re.search(r'<div class="ipo-acc-prose">(.*?)(?:<strong>|</div>)', block, re.S)
+        prose = re.search(r'<div class="ipo-acc-prose">(.*?)</div>', block, re.S)
         if prose:
+            # Up to the first heading: a paragraph or line that is only bold. Bold words inside a sentence
+            # (often the company's own name) are part of the text.
+            text = re.split(r"(?:<p[^>]*>|</p>|</ul>)\s*<strong>[^<]*</strong>\s*(?:</p>|<ul)", prose.group(1), maxsplit=1)[0]
             paragraphs = [
-                re.sub(r"\s*\\+\s*", " ", _text(p)).strip()
-                for p in re.findall(r"<p>(.*?)</p>", prose.group(1), re.S)
+                re.sub(r"\s*\\+\s*", " ", _text(re.sub(r"</?(?:strong|b|em)>", "", p))).strip()
+                for p in re.findall(r"<p[^>]*>(.*?)</p>", text + "</p>", re.S)
             ]
-            profile["about"] = "\n".join(p for p in paragraphs if p)
-        strengths = re.search(r"Strengths</strong>\s*<ul>(.*?)</ul>", block, re.S)
+            if about_text := "\n".join(p for p in paragraphs if p):
+                profile["about"] = about_text
+        strengths = re.search(r"Strengths:?\s*</strong>\s*(?:</p>)?\s*<ul[^>]*>(.*?)</ul>", block, re.S)
         if strengths:
-            profile["strengths"] = [_text(li) for li in re.findall(r"<li>(.*?)</li>", strengths.group(1), re.S)]
+            profile["strengths"] = [_text(re.sub(r"</?(?:strong|b|em)>", "", li)) for li in re.findall(r"<li[^>]*>(.*?)</li>", strengths.group(1), re.S)]
 
     fin = re.search(r'<table class="table fin-table-new">(.*?)</table>', page, re.S)
     if fin:

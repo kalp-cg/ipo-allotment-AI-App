@@ -69,44 +69,55 @@ __all__ = [
     "groq_caller",
     "free_caller",
     "claude_caller",
+    "can_analyse",
     "write_ai_summaries",
 ]
 
 
-def gemini_caller() -> Caller | None:
-    return _impl_gemini_caller(post_json_fn=_post_json)
+def gemini_caller(blocked: dict[str, str] | None = None) -> Caller | None:
+    return _impl_gemini_caller(post_json_fn=_post_json, blocked=blocked)
 
 
 def groq_caller(sleep_fn: Callable[[float], None] = time.sleep) -> Caller | None:
     return _impl_groq_caller(post_json_fn=_post_json, sleep_fn=sleep_fn)
 
 
-def free_caller() -> Caller | None:
+def free_caller(blocked: dict[str, str] | None = None) -> Caller | None:
     return _impl_free_caller(
-        gemini_factory=gemini_caller,
+        gemini_factory=lambda: gemini_caller(blocked),
         groq_factory=groq_caller,
         claude_factory=claude_caller,
     )
 
 
 DRAFT_RETRY_H = 5  # hours before a draft is tried again
+DRAFT_RETRY_SOON_H = 2  # when Gemini was only busy
 DRAFT_TRIES = 6
+_MAIN_MODEL = re.compile(r"gemini-[\d.]+-flash|claude-.*")
+
+
+def can_analyse(ipo: dict[str, Any]) -> bool:
+    """There is something to write from: the company's description, or its offer document, already read once."""
+    return bool((ipo.get("profile") or {}).get("about")) or "facts" in (ipo.get("prospectus") or {})
 
 
 def _is_draft(model: str, has_document: bool, read_document: bool) -> bool:
     """Written by a backup model, or without the offer document that exists: publish it, but try for better."""
-    main_model = bool(re.fullmatch(r"(gemini-[\d.]+-flash|claude-.*)", model))
-    return not main_model or (has_document and not read_document)
+    return not _MAIN_MODEL.fullmatch(model) or (has_document and not read_document)
 
 
-def _retry_draft(ai: dict[str, Any], ts: str) -> bool:
-    if not ai.get("draft") or ai.get("tries", 1) >= DRAFT_TRIES:
+def _retry_draft(ai: dict[str, Any], ts: str, main_blocked: bool) -> bool:
+    if not ai.get("draft") or main_blocked:  # no quota: another try would only give another draft
+        return False
+    if ai.get("why") == "daily_limit":  # the quota is back
+        return True
+    if ai.get("tries", 1) >= DRAFT_TRIES:
         return False
     try:
         hours = (datetime.fromisoformat(ts) - datetime.fromisoformat(ai.get("tried_at") or ai["generated_at"])).total_seconds() / 3600
     except (KeyError, ValueError):
         return False
-    return hours >= DRAFT_RETRY_H
+    return hours >= (DRAFT_RETRY_SOON_H if ai.get("why") in ("busy", "minute_limit", "slow") else DRAFT_RETRY_H)
 
 
 def write_ai_summaries(
@@ -117,31 +128,44 @@ def write_ai_summaries(
     max_calls: int = MAX_CALLS_PER_RUN,
     excerpt_loader: Callable[[dict[str, Any]], str] | None = None,
     budget_s: float = AI_BUDGET_S,
+    blocked: dict[str, str] | None = None,
 ) -> list[str]:
-    """Attaches ipo["ai"]; reuses the previous summary while facts are unchanged. Returns warnings."""
+    """Attaches ipo["ai"]; reuses the previous summary while facts are unchanged. Returns warnings.
+
+    `blocked`: Gemini models out of daily quota, and until when (shared with the caller, which adds to it).
+    """
     warnings: list[str] = []
     calls = 0
     started = time.monotonic()
-    # Open IPOs first (people are deciding now, soonest close first), then upcoming, then the rest.
+
+    def main_blocked() -> bool:
+        return any(until > ts and _MAIN_MODEL.fullmatch(m) for m, until in (blocked or {}).items())
+
+    # IPOs people can still apply for come first: those without an analysis, then open ones (soonest close
+    # first), then upcoming. The rest get what is left.
     order = {"open": 0, "upcoming": 1, "allotment_pending": 2}
-    for ipo in sorted(ipos, key=lambda i: (order.get(i.get("status", ""), 3), (i.get("dates") or {}).get("close") or "")):
-        if ipo.get("data_origin") == "sample" or not (ipo.get("profile") or {}).get("about"):
+
+    def turn(i: dict[str, Any]) -> tuple[Any, ...]:
+        rank = order.get(i.get("status", ""), 3)
+        missing = rank < 2 and not (previous_by_id.get(i["id"]) or {}).get("ai")
+        return (not missing, rank, (i.get("dates") or {}).get("close") or "9999")
+
+    for ipo in sorted(ipos, key=turn):
+        if ipo.get("data_origin") == "sample":
             continue
         facts = ai_facts(ipo)
         digest = facts_hash(facts)
         prev = (previous_by_id.get(ipo["id"]) or {}).get("ai")
         same_facts = bool(prev) and prev.get("facts_hash") == digest
-        if same_facts and (caller is None or not _retry_draft(prev, ts)):
+        can_apply = ipo.get("status") in ("open", "upcoming")
+        if same_facts and (caller is None or not can_apply or not _retry_draft(prev, ts, main_blocked())):
             ipo["ai"] = prev
             continue
         out_of_time = time.monotonic() - started > budget_s
-        if caller is None or calls >= max_calls or out_of_time or ipo.get("status") == "listed":
+        if caller is None or calls >= max_calls or out_of_time or ipo.get("status") == "listed" or not can_analyse(ipo):
             if prev:
                 ipo["ai"] = prev
             continue
-        calls += 1
-        if same_facts:  # a draft: counted even if this try fails
-            prev = {**prev, "tries": prev.get("tries", 1) + 1, "tried_at": ts}
         call_facts = facts
         if excerpt_loader and facts.get("prospectus_pdf"):
             try:
@@ -149,11 +173,19 @@ def write_ai_summaries(
                     call_facts = {**facts, "prospectus_excerpt": excerpt}
             except Exception as exc:
                 warnings.append(f"AI {ipo['id']}: prospectus not read: {type(exc).__name__}: {exc}"[:200])
+        if "about" not in facts and "prospectus_excerpt" not in call_facts:  # nothing to write from this time
+            if prev:
+                ipo["ai"] = prev
+            continue
+        calls += 1
         try:
             result = caller(call_facts)
         except Exception as exc:
-            warnings.append(f"AI {ipo['id']}: {type(exc).__name__}: {exc}"[:200])
+            warnings.append(f"AI {ipo['id']}: {type(exc).__name__}: {exc}"[:400])
             result = None
+        why = "daily_limit" if main_blocked() else (result or {}).get("_why", "")
+        if same_facts:  # a draft: counted even if this try fails, except when there was no quota to try with
+            prev = {**prev, "tries": prev.get("tries", 1) + (why != "daily_limit"), "tried_at": ts, "why": why}
         if result:
             clean_study(result, call_facts)
         if not result:
@@ -179,8 +211,10 @@ def write_ai_summaries(
             continue
         read_document = "prospectus_excerpt" in call_facts
         draft = _is_draft(model, bool(facts.get("prospectus_pdf")), read_document)
-        if same_facts and draft and prev.get("read_document") and not read_document:
-            ipo["ai"] = prev  # the new one knows less
+        knows_less = prev and prev.get("read_document") and not read_document
+        weaker = prev and "gemini" in prev.get("model", "") and "gemini" not in model
+        if same_facts and draft and (knows_less or weaker):
+            ipo["ai"] = prev
             continue
         ipo["ai"] = {
             **{lang: millions_to_crore(result[lang]) for lang in LANGS},
@@ -188,7 +222,7 @@ def write_ai_summaries(
             "generated_at": ts,
             "facts_hash": digest,
             "read_document": read_document,
-            **({"draft": True, "tries": prev["tries"] if same_facts else 1} if draft else {}),
+            **({"draft": True, "why": why, "tries": prev["tries"] if same_facts else 1} if draft else {}),
         }
         ipo.setdefault("sources", {})["ai"] = {
             "name": f"AI summary ({model}) of the sources above",

@@ -396,7 +396,7 @@ class TestHealthBackfillAndSmallerRegistrars(unittest.TestCase):
             seen_max_calls: list[int] = []
             seen_per_run: list[int] = []
 
-            def fake_write(ipos, prev, ts, caller=None, max_calls=4, excerpt_loader=None, budget_s=200):
+            def fake_write(ipos, prev, ts, caller=None, max_calls=4, excerpt_loader=None, blocked=None):
                 seen_max_calls.append(max_calls)
                 return []
 
@@ -409,7 +409,8 @@ class TestHealthBackfillAndSmallerRegistrars(unittest.TestCase):
                 self.assertTrue(ok)
                 self.assertEqual(seen_max_calls, [100])
                 self.assertIn("data_health", status["collectors"])
-                rp._slow_work(out, {"ipos": []}, {}, {}, {}, use_live_network=False, ts="2026-12-08T12:00:00Z", backfill=True)
+                rp._slow_work(out, {"ipos": []}, {}, {}, {}, use_live_network=False, ts="2026-12-08T12:00:00Z",
+                              analysed_by_id={}, blocked={}, backfill=True)
                 self.assertEqual(seen_max_calls, [100, 100])
 
     def test_ipoji_discovery_parses_dates_and_skips_tba(self) -> None:

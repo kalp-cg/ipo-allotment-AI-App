@@ -12,7 +12,7 @@ from collectors.ipo_checks import analyst_checks
 MODEL = "claude-haiku-5-5"
 MAX_CALLS_PER_RUN = 4
 GROQ_EXCERPT_CHARS = 14_000
-AI_BUDGET_S = 200  # no new AI call starts after this (leaves time for listed IPOs); the rest wait
+AI_BUDGET_S = 240  # no new AI call starts after this (the job is cancelled at 15 minutes); the rest wait
 LANGS = ("en", "hi", "gu")
 
 # What experienced investors look at in the business itself (the numbers they also check, such as anchor

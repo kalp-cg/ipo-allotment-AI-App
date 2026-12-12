@@ -10,7 +10,7 @@ from typing import Any
 
 from collectors.adapters_builder import build_adapters_payload, validate_adapters_payload
 from collectors.ai_quality import quality_report
-from collectors.ai_writer import MAX_CALLS_PER_RUN, ai_facts, facts_hash, free_caller, write_ai_summaries
+from collectors.ai_writer import MAX_CALLS_PER_RUN, ai_facts, can_analyse, facts_hash, free_caller, write_ai_summaries
 from collectors.alerts_builder import active_announcements, build_alerts_payload, validate_alerts_payload
 from collectors.base import (
     DomainRateLimiter,
@@ -27,7 +27,7 @@ from collectors.ipo_collector import collect_ipos, compute_data_health, keep_all
 from collectors.ipo_history import backfill_logo_urls, carry_registrar_metadata, collect_history, validate_history_payload
 from collectors.logo_mirror import mirror_logos
 from collectors.news_collector import collect_news, validate_news_payload
-from collectors.listed_analysis import analyse_listed, validate_listed_payload
+from collectors.listed_analysis import keep_analyses, validate_listed_payload
 from collectors.prospectus_reader import FACTS_PER_RUN, MAX_PDF_BYTES, attach_prospectus_links, load_excerpt, read_rhp_tables
 from collectors.prediction_scorer import build_predictions_payload, score_ipo, validate_predictions_payload
 from collectors.market_flows import collect_flows, validate_flows_payload
@@ -35,7 +35,6 @@ from collectors.notification_audit import record_audit_run, validate_notificatio
 from collectors.push_notifier import announcement_events, detect_events, fcm_sender, flows_event, push_events
 
 
-AI_TOTAL_S = 330  # live + listed analyses; the job is cancelled at 15 minutes
 RHP_TABLES_S = 150  # time for downloading offer documents just to read their tables
 IST = timezone(timedelta(hours=5, minutes=30))
 AI_WAITING_EVERY = timedelta(hours=1)  # sooner while open or upcoming IPOs wait for their AI analysis
@@ -52,7 +51,10 @@ def should_run_quick(status: dict[str, Any], now_utc: datetime) -> bool:
     ist = now_utc.astimezone(IST)
     if ist.weekday() < 5 and EVENING_RUSH[0] <= (ist.hour, ist.minute) <= EVENING_RUSH[1]:
         return True
-    waiting = ((status.get("collectors") or {}).get("ai") or {}).get("waiting")
+    ai = (status.get("collectors") or {}).get("ai") or {}
+    waiting = ai.get("waiting")
+    if any(last_full < datetime.fromisoformat(t) <= now_utc for t in (ai.get("gemini_blocked") or {}).values()):
+        return False  # Gemini's daily quota just came back: rewrite what the backup models wrote
     return now_utc - last_full < (AI_WAITING_EVERY if waiting else FULL_RUN_EVERY)
 
 
@@ -64,6 +66,8 @@ def _slow_work(
     collectors_status: dict[str, Any],
     use_live_network: bool,
     ts: str,
+    analysed_by_id: dict[str, dict[str, Any]],
+    blocked: dict[str, str],
     backfill: bool = False,
 ) -> None:
     """History, logos, offer documents and AI: minutes of work that changes slowly."""
@@ -106,37 +110,35 @@ def _slow_work(
         )
         for ipo in ipos_payload.get("ipos", []):
             ipo["checks"] = analyst_checks(ipo)
-    caller = free_caller() if use_live_network else None
-    ai_deadline = time.monotonic() + AI_TOTAL_S
+    caller = free_caller(blocked) if use_live_network else None
     ai_warnings = write_ai_summaries(
         ipos_payload.get("ipos", []),
-        previous_by_id,
+        analysed_by_id,
         ts,
         caller=caller,
         max_calls=100 if backfill else MAX_CALLS_PER_RUN,
         excerpt_loader=excerpt_loader,
+        blocked=blocked,
     )
     collectors_status["ai"] = {
         "ok": not ai_warnings,
         "summaries": sum(1 for i in ipos_payload.get("ipos", []) if i.get("ai")),
         "waiting": sum(
             1 for i in ipos_payload.get("ipos", [])
-            if i.get("status") in ("open", "upcoming") and (i.get("profile") or {}).get("about")
+            if i.get("status") in ("open", "upcoming") and can_analyse(i)
             and (i.get("ai") or {}).get("facts_hash") != facts_hash(ai_facts(i))
         ),
+        "drafts": {i["id"]: i["ai"].get("why") or "" for i in ipos_payload.get("ipos", []) if (i.get("ai") or {}).get("draft")},
+        "gemini_blocked": blocked,
         "warnings": ai_warnings,
     }
-    # Listed IPOs, analysed from their pre-IPO documents, with whatever AI time is left.
     listed_path = output_dir / "listed_analysis.json"
-    listed_payload, listed_warnings = analyse_listed(
+    listed_payload, listed_warnings = keep_analyses(
+        ipos_payload.get("ipos", []),
         archive_payload.get("ipos", []),
         load_previous_json(listed_path, None),
-        (lambda u: polite_fetch(u, robots, limiter, timeout=20.0).text) if use_live_network else (lambda u: None),
-        caller,
-        excerpt_loader,
+        (lambda u: polite_fetch(u, robots, limiter, timeout=20.0).text) if use_live_network else None,
         ts,
-        deadline=ai_deadline,
-        per_run=20 if backfill else 2,
     )
     ok_listed, listed_errs = write_json_failsafe(listed_path, listed_payload, validate_listed_payload)
     collectors_status["listed_ai"] = {
@@ -196,10 +198,15 @@ def run_pipeline(
             old = previous_by_id.get(ipo["id"], {})
             ipo.update({k: old[k] for k in ("prospectus", "logo") if k in old})
         ipo["checks"] = analyst_checks(ipo)
+    # An IPO missing from the source for one run must not lose its analysis.
+    kept = load_previous_json(output_dir / "listed_analysis.json", {}).get("items") or {}
+    analysed_by_id = {**kept, **{k: v for k, v in previous_by_id.items() if v.get("ai")}}
+    blocked = ((previous_status.get("collectors") or {}).get("ai") or {}).get("gemini_blocked") or {}
+    blocked = {m: until for m, until in blocked.items() if until > ts}
     if quick:
-        write_ai_summaries(ipos_payload.get("ipos", []), previous_by_id, ts)  # no caller: reuses what is published
+        write_ai_summaries(ipos_payload.get("ipos", []), analysed_by_id, ts)  # no caller: reuses what is published
     else:
-        _slow_work(output_dir, ipos_payload, ipos_status, previous_by_id, collectors_status, use_live_network, ts, backfill=backfill)
+        _slow_work(output_dir, ipos_payload, ipos_status, previous_by_id, collectors_status, use_live_network, ts, analysed_by_id, blocked, backfill=backfill)
     for ipo in ipos_payload.get("ipos", []):
         if pdf := (ipo.get("prospectus") or {}).get("pdf"):
             ipo["rhp_url"] = pdf  # this IPO's own document, not SEBI's general list
