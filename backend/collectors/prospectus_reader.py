@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import gzip
 import io
 import logging
 import re
@@ -21,10 +22,11 @@ from collectors.rhp_facts import rhp_facts
 
 PER_RUN = 6  # IPO pages looked at per run for a missing link
 MAX_PDF_BYTES = 40_000_000
-MAX_SCAN_PAGES = 700
-EXCERPT_CHARS = 75_000
-FACTS_VERSION = 4  # bump to re-read every document's tables after a reader fix
+MAX_SCAN_PAGES = 1000
+EXCERPT_CHARS = 150_000
+FACTS_VERSION = 5  # bump to re-read every document's tables after a reader fix
 FACTS_PER_RUN = 3  # offer documents downloaded per run just to read their tables
+MAX_READ_FAILS = 5  # then stop asking for a document that never downloads
 _PAGES: dict[str, list[str]] = {}  # pdf url -> page texts, so one run downloads a document once
 
 _RHP_FIELD = re.compile(r'prospectus_rhp\\?"\s*:\s*\\?"([^"\\]+)')
@@ -99,14 +101,14 @@ def _heading(text: str) -> str:
 SECTIONS = (
     (("SUMMARY OF THE OFFER DOCUMENT", "SUMMARY OF OFFER DOCUMENT", "OFFER DOCUMENT SUMMARY",
       "SUMMARY OF THE ISSUE DOCUMENT", "SUMMARY OF ISSUE DOCUMENT", "PROSPECTUS SUMMARY"), 10, 8000),
-    (("RISK FACTORS",), 6, 8000),
+    (("RISK FACTORS",), 12, 24000),
     # What numbers miss: own technology, patents, approvals, capacity, customer concentration, order book, peers.
-    (("OUR BUSINESS",), 8, 16000),
+    (("OUR BUSINESS", "BUSINESS OVERVIEW"), 20, 48000),
     (("INDUSTRY OVERVIEW",), 3, 6000),
     (("MANAGEMENT'S DISCUSSION", "MANAGEMENT\u2019S DISCUSSION", "MANAGEMENTS DISCUSSION", "FINANCIAL CONDITION AND RESULTS OF OPERATIONS"), 3, 6500),
     (("KEY PERFORMANCE INDICATORS",), 1, 2500),
     (("OUTSTANDING LITIGATION",), 3, 4000),
-    (("OBJECTS OF THE OFFER", "OBJECTS OF THE ISSUE"), 3, 3000),
+    (("OBJECTS OF THE OFFER", "OBJECTS OF THE ISSUE"), 3, 8000),
     (("CONTINGENT LIABILITIES",), 1, 2000),
     (("RELATED PARTY TRANSACTIONS",), 1, 2000),
 )
@@ -119,6 +121,11 @@ _KEYWORDS = ("TOP 10", "TOP TEN", "CUSTOMER", "LITIGATION", "CRIMINAL", "WEIGHTE
              "OBJECTS", "CONTINGENT", "RELATED PART", "AUDITOR", "REPAYMENT", "PLEDGE", "PROMOTER",
              "PROPRIETARY", "PATENT", "IN-HOUSE", "ORDER BOOK", "MARKET SHARE", "DEFENCE", "CERTIFI",
              "STRENGTHS", "PEER", "INDUSTRY")
+
+
+# A numbered risk: "2. 57.55% of our loans are personal loans. Any fall ...". Its first lines say what it is.
+_RISK_TITLE = re.compile(r"^[ \t]*\d{1,3}\.[ \t]+[A-Z\d\u201c\"(][^\n]{30,}(?:\n[^\n]{20,}){0,3}", re.M)
+RISK_PAGES = 70
 
 
 def _blocks(pages: list[str], chosen: dict[int, int]) -> str:
@@ -147,11 +154,19 @@ def excerpt_from_pages(pages: list[str], kind: str) -> str:
         return _blocks(pages, chosen)
 
     def start_of(names: tuple[str, ...]) -> int | None:
+        # The chapter itself: its title alone on a line, in capitals. Risk pages only mention "Our Business".
+        for i, text in enumerate(pages):
+            if "CONTENTS" in flat[i][:400]:
+                continue
+            for line in [x for x in text.split("\n") if x.strip()][:6]:
+                title = re.sub(r"^\s*(?:SECTION\s+[IVXL]+\s*[:\-\u2013]*\s*)?", "", line)
+                if title == title.upper() and re.sub(r"\s+", " ", title).strip(" :").startswith(names):
+                    return i
         for i, text in enumerate(flat):
             # A heading sits at the very top of its page (after the page number).
             head = text[:160]
             # "Risks relating to our business" is a risk page, not the business chapter.
-            if names == ("OUR BUSINESS",) and "RISK" in head:
+            if "OUR BUSINESS" in names and "RISK" in head:
                 continue
             if "CONTENTS" not in text[:400] and any(n in head for n in names):
                 return i
@@ -160,7 +175,7 @@ def excerpt_from_pages(pages: list[str], kind: str) -> str:
     has_summary = start_of(SECTIONS[0][0]) is not None
     for names, take, budget in SECTIONS:
         if names == ("RISK FACTORS",) and not has_summary:
-            take, budget = 5, 14000  # the summary's share goes to risks
+            budget += 8000  # the summary's share goes to risks
         start = start_of(names)
         if start is None:
             continue
@@ -170,6 +185,17 @@ def excerpt_from_pages(pages: list[str], kind: str) -> str:
             if i not in chosen:
                 chosen[i] = min(len(pages[i]), budget)
                 budget -= chosen[i]
+    # Risks go on for 40 pages and more: past the pages taken whole, keep each risk's opening lines.
+    risks = start_of(("RISK FACTORS",))
+    if risks is not None:
+        pages = list(pages)
+        for i in range(risks, min(risks + RISK_PAGES, len(pages))):
+            if i > risks and re.match(r"\s*(?:\d+\s+)?SECTION [IVXL]+\b", flat[i]):
+                break  # the next section
+            titles = "\n".join(m[:450] for m in _RISK_TITLE.findall(pages[i])) if i not in chosen else ""
+            if titles:
+                pages[i] = titles
+                chosen[i] = len(titles)
     # What promoters paid per share sits inside "Basis for Offer Price".
     basis = start_of(_BASIS)
     if basis is not None:
@@ -218,6 +244,8 @@ def load_excerpt(ipo: dict[str, Any], fetch_bytes: FetchBytes) -> str:
 def _load_pages(url: str, fetch_bytes: FetchBytes) -> list[str]:
     if url not in _PAGES:
         data = fetch_bytes(url)
+        if data and data.startswith(b"\x1f\x8b"):  # some sites always send it compressed
+            data = gzip.decompress(data)
         _PAGES[url] = pdf_pages(data) if data and data.startswith(b"%PDF") else []
     return _PAGES[url]
 
@@ -227,14 +255,14 @@ def read_rhp_tables(
 ) -> list[str]:
     """Fills ipo['prospectus']['facts'] (rivals' P/E, promoters' cost, use of money, cash flow) once per document.
 
-    Open IPOs first. A document that cannot be read gets an empty result and is not retried; a new
+    Open IPOs first. A document that does not download is tried again on later runs, MAX_READ_FAILS times; a new
     document link (the RHP replacing a draft) starts over because the prospectus entry is replaced.
     """
     order = {"open": 0, "upcoming": 1, "allotment_pending": 2}
     todo = [
         i for i in sorted(ipos, key=lambda i: order.get(i.get("status", ""), 3))
         if (i.get("prospectus") or {}).get("pdf") and "facts" not in i["prospectus"]
-        and i.get("status") in order
+        and i.get("status") in order and i["prospectus"].get("read_fails", 0) < MAX_READ_FAILS
     ]
     warnings: list[str] = []
     for ipo in todo[:per_run]:
@@ -242,8 +270,12 @@ def read_rhp_tables(
             break
         info = ipo["prospectus"]
         try:
-            info.update(facts=rhp_facts(_load_pages(info["pdf"], fetch_bytes)), facts_v=FACTS_VERSION)
+            if pages := _load_pages(info["pdf"], fetch_bytes):
+                info.update(facts=rhp_facts(pages), facts_v=FACTS_VERSION)
+                continue
+            why = "document did not download"
         except Exception as exc:  # one bad PDF must not stop the run
-            info.update(facts={}, facts_v=FACTS_VERSION)
-            warnings.append(f"rhp tables {ipo.get('id')}: {type(exc).__name__}: {exc}"[:200])
+            why = f"{type(exc).__name__}: {exc}"
+        info["read_fails"] = info.get("read_fails", 0) + 1
+        warnings.append(f"rhp tables {ipo.get('id')}: {why}"[:200])
     return warnings

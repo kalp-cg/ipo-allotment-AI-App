@@ -18,6 +18,9 @@ BANNED = re.compile(
 
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _CITED = re.compile(r"\((?:p+|pages?|पृ|पेज|પૃ|પેજ)\.?\s*([\d,\s\-–&and]+)\)", re.I)
+_MILLION = re.compile(r"((?:₹|Rs\.?|INR)\s*)(\d[\d,]*(?:\.\d+)?)(\s*)(?:millions?|mn|मिलियन|મિલિયન)(?![A-Za-z])", re.I)
+# Scripts that never belong in English, Hindi or Gujarati (a model sometimes slips into Chinese).
+_FOREIGN = re.compile(r"[\u0400-\u04ff\u0600-\u06ff\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
 _POINTS = ("strengths", "risks", "hidden_points", "moat", "long_term_positives", "long_term_concerns")
 _CRORE = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(?:Cr\b|crore|करोड़|करोड|કરોડ)", re.I)
 
@@ -127,6 +130,31 @@ def wrong_units(result: dict[str, Any], facts: dict[str, Any]) -> list[str]:
     return [m for m in said for n in _numbers(m) if not any(abs(n - k) <= max(0.51, 0.01 * k) for k in known)]
 
 
+def wrong_millions(result: dict[str, Any], facts: dict[str, Any]) -> list[str]:
+    """Amounts the sources give in Cr but the answer calls million (10x too small)."""
+    base = {k: v for k, v in facts.items() if k != "prospectus_excerpt"}
+    in_cr, in_doc = _numbers(json.dumps(base, ensure_ascii=False)), _numbers(facts.get("prospectus_excerpt", ""))
+    near = lambda n, known: any(abs(n - k) <= max(0.51, 0.001 * k) for k in known)  # noqa: E731
+    said = [m[1] for m in _MILLION.findall(json.dumps({lang: result.get(lang) for lang in LANGS}, ensure_ascii=False))]
+    return [m for m in said for n in _numbers(m) if near(n, in_cr) and not near(n, in_doc)]
+
+
+def millions_to_crore(value: Any) -> Any:
+    """₹7,500 million -> ₹750 Cr everywhere in a checked answer: Indian readers think in crores."""
+    if isinstance(value, dict):
+        return {k: millions_to_crore(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [millions_to_crore(v) for v in value]
+    if not isinstance(value, str):
+        return value
+
+    def swap(m: re.Match[str]) -> str:
+        crore = float(m.group(2).replace(",", "")) / 10
+        return f"{m.group(1)}{crore:,.0f} Cr" if crore >= 100 else f"{m.group(1)}{crore:,.2f}".rstrip("0").rstrip(".") + " Cr"
+
+    return _MILLION.sub(swap, value)
+
+
 def problems(result: dict[str, Any], facts: dict[str, Any]) -> list[str]:
     """Reasons an answer must not be published."""
     out = []
@@ -136,6 +164,10 @@ def problems(result: dict[str, Any], facts: dict[str, Any]) -> list[str]:
         out.append(f"numbers not in the facts {made_up[:3]}")
     if units := wrong_units(result, facts):
         out.append(f"amounts not given in Cr {units[:3]}")
+    if small := wrong_millions(result, facts):
+        out.append(f"amounts given in Cr but written as million {small[:3]}")
+    if odd := _FOREIGN.findall(json.dumps({lang: result.get(lang) for lang in LANGS}, ensure_ascii=False)):
+        out.append(f"letters from another language {''.join(odd[:8])}")
     missing_bl = [
         lang for lang in LANGS
         if not isinstance(result.get(lang), dict) or not str((result.get(lang) or {}).get("bottom_line") or "").strip()

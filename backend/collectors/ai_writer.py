@@ -6,13 +6,16 @@ to single-responsibility submodules while preserving public & test-patch exports
 
 from __future__ import annotations
 
+import re
 import time
+from datetime import datetime
 from typing import Any, Callable
 
 from .ai_guardrails import (
     BANNED,
     clean_study,
     invented_numbers,
+    millions_to_crore,
     problems,
     thin,
     violations,
@@ -86,6 +89,26 @@ def free_caller() -> Caller | None:
     )
 
 
+DRAFT_RETRY_H = 5  # hours before a draft is tried again
+DRAFT_TRIES = 6
+
+
+def _is_draft(model: str, has_document: bool, read_document: bool) -> bool:
+    """Written by a backup model, or without the offer document that exists: publish it, but try for better."""
+    main_model = bool(re.fullmatch(r"(gemini-[\d.]+-flash|claude-.*)", model))
+    return not main_model or (has_document and not read_document)
+
+
+def _retry_draft(ai: dict[str, Any], ts: str) -> bool:
+    if not ai.get("draft") or ai.get("tries", 1) >= DRAFT_TRIES:
+        return False
+    try:
+        hours = (datetime.fromisoformat(ts) - datetime.fromisoformat(ai.get("tried_at") or ai["generated_at"])).total_seconds() / 3600
+    except (KeyError, ValueError):
+        return False
+    return hours >= DRAFT_RETRY_H
+
+
 def write_ai_summaries(
     ipos: list[dict[str, Any]],
     previous_by_id: dict[str, dict[str, Any]],
@@ -107,7 +130,8 @@ def write_ai_summaries(
         facts = ai_facts(ipo)
         digest = facts_hash(facts)
         prev = (previous_by_id.get(ipo["id"]) or {}).get("ai")
-        if prev and prev.get("facts_hash") == digest:
+        same_facts = bool(prev) and prev.get("facts_hash") == digest
+        if same_facts and (caller is None or not _retry_draft(prev, ts)):
             ipo["ai"] = prev
             continue
         out_of_time = time.monotonic() - started > budget_s
@@ -116,6 +140,8 @@ def write_ai_summaries(
                 ipo["ai"] = prev
             continue
         calls += 1
+        if same_facts:  # a draft: counted even if this try fails
+            prev = {**prev, "tries": prev.get("tries", 1) + 1, "tried_at": ts}
         call_facts = facts
         if excerpt_loader and facts.get("prospectus_pdf"):
             try:
@@ -151,11 +177,18 @@ def write_ai_summaries(
             if prev:
                 ipo["ai"] = prev
             continue
+        read_document = "prospectus_excerpt" in call_facts
+        draft = _is_draft(model, bool(facts.get("prospectus_pdf")), read_document)
+        if same_facts and draft and prev.get("read_document") and not read_document:
+            ipo["ai"] = prev  # the new one knows less
+            continue
         ipo["ai"] = {
-            **{lang: result[lang] for lang in LANGS},
+            **{lang: millions_to_crore(result[lang]) for lang in LANGS},
             "model": model,
             "generated_at": ts,
             "facts_hash": digest,
+            "read_document": read_document,
+            **({"draft": True, "tries": prev["tries"] if same_facts else 1} if draft else {}),
         }
         ipo.setdefault("sources", {})["ai"] = {
             "name": f"AI summary ({model}) of the sources above",

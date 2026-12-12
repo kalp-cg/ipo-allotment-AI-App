@@ -188,7 +188,7 @@ class ReadTablesTest(unittest.TestCase):
         fetched = []
         read_rhp_tables(ipos, lambda u: fetched.append(u) or None, deadline=float("inf"), per_run=1)
         self.assertEqual(fetched, ["o.pdf"])
-        self.assertEqual(ipos[1]["prospectus"]["facts"], {})
+        self.assertEqual(ipos[1]["prospectus"]["read_fails"], 1)  # tried again on a later run
         self.assertNotIn("facts", ipos[0]["prospectus"])
 
 

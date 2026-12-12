@@ -17,7 +17,7 @@ LANGS = ("en", "hi", "gu")
 
 # What experienced investors look at in the business itself (the numbers they also check, such as anchor
 # investors, QIB bids and past growth, come from data, not from the AI).
-STUDY = ("product", "demand", "market_share", "future_growth", "promoters")
+STUDY = ("money_use", "product", "demand", "market_share", "future_growth", "promoters")
 _STUDY_CITED = ("demand", "market_share", "future_growth")  # easy to make up: a page number or nothing
 
 _LANG_SCHEMA = {
@@ -76,10 +76,10 @@ SYSTEM = (
     "- strengths and risks are shown as 'Points in favour' and 'Points against', side by side. Order each by "
     "how much it should matter to someone deciding today, most important first. Each point: the fact with its "
     "number, then in plain words why it matters (e.g. 'so one bad season there hits most of the income'). "
-    "One clear idea per point, at least 3 in each when the facts allow. Never call a number high or low unless its "
+    "One clear idea per point, at least 5 in each when the facts allow. Never call a number high or low unless its "
     "check says so: a check tagged info is neither a strength nor a risk.\n"
-    "- strengths: up to 5 points from the facts or the excerpt.\n"
-    "- risks: up to 5 points, the most serious anywhere in the facts or the excerpt, even if also listed under "
+    "- strengths: up to 8 points from the facts or the excerpt.\n"
+    "- risks: up to 8 points, the most serious anywhere in the facts or the excerpt, even if also listed under "
     "hidden_points or long_term_concerns. Most of the income from one plant, customer or country, and large court "
     "or tax cases, come before price or offer-for-sale points. (E.g. offer-for-sale only, high P/E, "
     "one customer, plant or country bringing most of the income, large court or tax cases, "
@@ -110,6 +110,9 @@ SYSTEM = (
     "string when the facts and excerpt do not say: an empty string is right far more often than a guess. "
     "Text from the excerpt ends with its page as (p. N), where N is always the number in the [page N] marker "
     "above that text.\n"
+    "  money_use: what the company will do with the fresh money, named exactly as 'Objects of the Offer' says (which "
+    "subsidiary, plant, loan or purpose, and how much), and what that should change in the business. Say plainly "
+    "that offer-for-sale money goes to the selling shareholders. If the amount is blank [●], say it is not stated.\n"
     "  product: the main products or services, who pays for them, and each one's share of income if given.\n"
     "  demand: evidence that customers want this company's products: order book, sales volumes, capacity use, "
     "repeat customers, or how fast its own industry sells. Not clinical studies. Must cite (p. N).\n"
@@ -120,6 +123,12 @@ SYSTEM = (
     "forecast of its own industry. Never GDP, population or the world economy. Worded as plans or forecasts, never as certain. Must cite (p. N).\n"
     "  promoters: who they are, years of experience, holding before and after the issue, and any court, "
     "regulatory or tax case against them. Facts only; never call their reputation good or bad.\n"
+    "Promoter holding always falls in an IPO, so a small fall is never a risk by itself; a large cut, or promoters "
+    "offering most of their shares, is. For a lender (bank, NBFC, microfinance) do not call debt a risk by itself: "
+    "look for bad loans (gross and net NPA or Stage 3), credit cost, capital adequacy (CRAR), cost of borrowing, "
+    "unsecured share of loans and loan growth, each with its trend over the years given. For every other company look "
+    "for margins, customer concentration, capacity use, working capital and cash flow. Never guess why anchor "
+    "investors or institutions applied: only who did and how much is known.\n"
     "Positives and concerns use the facts or the excerpt (cite (p. N) for the excerpt). Never say whether to "
     "hold, keep, exit or book profit. Never use the words buy or sell, not even for facts: write 'offer for "
     "sale', 'selling shareholders' or 'purchased' instead."
@@ -143,7 +152,7 @@ def ai_facts(ipo: dict[str, Any]) -> dict[str, Any]:
         "listing_exchanges": ipo.get("listing_exchanges") or profile.get("listing_at"),
         "prospectus_pdf": (ipo.get("prospectus") or {}).get("pdf"),
         "rhp_tables": (ipo.get("prospectus") or {}).get("facts") or None,
-        "analysis_version": 8,  # bump to rewrite every analysis after a prompt or sampler change
+        "analysis_version": 9,  # bump to rewrite every analysis after a prompt or sampler change
     }
     for key in (
         "sector", "incorporated", "about", "strengths", "financials", "kpis", "pe_pre", "pe_post",

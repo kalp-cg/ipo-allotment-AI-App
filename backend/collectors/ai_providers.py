@@ -152,7 +152,7 @@ def gemini_caller(
                 "responseMimeType": "application/json",
                 "responseJsonSchema": SCHEMA,
                 "temperature": 0.2,
-                "maxOutputTokens": 8192,
+                "maxOutputTokens": 24576,  # three languages
             },
         }
         try:
@@ -217,7 +217,7 @@ def groq_caller(
                 "max_completion_tokens": 6000,
                 **({"reasoning_effort": "low"} if "gpt-oss" in model else {}),
                 "messages": [
-                    {"role": "system", "content": f"{SYSTEM}\nReturn a JSON object matching this JSON Schema: {shape}"},
+                    {"role": "system", "content": f"{SYSTEM}\nAt most 5 points in every list.\nReturn a JSON object matching this JSON Schema: {shape}"},
                     {"role": "user", "content": json.dumps(trimmed, ensure_ascii=False)},
                 ],
             }

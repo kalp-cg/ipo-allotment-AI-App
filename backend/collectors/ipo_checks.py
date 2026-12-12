@@ -10,6 +10,7 @@ buy, sell, apply or avoid.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 
@@ -39,6 +40,12 @@ def _find(rows: dict[str, list[float | None]], *names: str) -> list[float | None
         if n in rows:
             return rows[n]
     return []
+
+
+def is_lender(profile: dict[str, Any]) -> bool:
+    """Banks, NBFCs and microfinance: borrowing is their raw material, so debt is judged differently."""
+    text = f"{profile.get('sector', '')} {profile.get('about', '')}".lower()
+    return bool(re.search(r"\bnbfc\b|non-banking financ|microfinance|\blending\b|housing finance|small finance bank", text))
 
 
 def _pct(x: float) -> str:
@@ -109,7 +116,10 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
     last_worth = worth[-1][1] if worth and worth[-1][1] > 0 else None
     de = debt[-1][1] / last_worth if debt and last_worth else kpis.get("Debt / Equity")
     if isinstance(de, (int, float)):
-        if de > 1:
+        if is_lender(profile):
+            add("debt", "info", f"Debt is {de:.2f} times the owners' money. That is how a lender works (it borrows "
+                "to lend), so bad loans, cost of funds and capital adequacy tell you more.")
+        elif de > 1:
             add("debt", "watch", f"High borrowing: debt is {de:.2f} times the owners' money (debt/equity).")
         elif de <= 0.3:
             add("debt", "strong", f"Low borrowing: debt/equity {de:.2f}.")
@@ -189,8 +199,13 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
     pre, post = profile.get("promoter_holding_pre"), profile.get("promoter_holding_post")
     if isinstance(post, (int, float)) and 0 < post <= 100 and (not isinstance(pre, (int, float)) or post <= pre):
         if post < 50:
-            add("promoter", "watch", f"Promoters keep only {post:.1f}% after the IPO"
-                + (f" (from {pre:.1f}%)" if isinstance(pre, (int, float)) else "") + ".")
+            known = isinstance(pre, (int, float))
+            # A fall at the IPO is normal: new shares and the offer for sale both lower it.
+            add("promoter", "watch" if known and pre - post > 15 else "info",
+                f"Promoters hold {post:.1f}% after the IPO" + (f" (from {pre:.1f}%)" if known else "")
+                + ". Some fall is normal in an IPO, because new shares are issued or existing ones are offered"
+                + (". Promoters were already below 50% before it, so other shareholders hold the majority."
+                   if known and pre < 50 else "."))
         elif isinstance(pre, (int, float)):
             add("promoter", "info", f"Promoters go from {pre:.1f}% to {post:.1f}% after the IPO.")
 
