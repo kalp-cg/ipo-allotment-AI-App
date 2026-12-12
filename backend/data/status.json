@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T07:35:08Z",
+  "generated_at": "2026-12-12T07:50:12Z",
   "full_run_at": "2026-12-12T06:49:56Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -59,10 +59,10 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-12T07:35:08Z",
+      "last_success_at": "2026-12-12T07:50:12Z",
       "warnings": [
-        "Exchange https://www.nseindia.com/api/ipo-current-issue: Disallowed or unreachable robots.txt for https://www.nseindia.com/api/ipo-current-issue",
-        "Exchange https://www.nseindia.com/api/ipo-upcoming: Disallowed or unreachable robots.txt for https://www.nseindia.com/api/ipo-upcoming",
+        "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
+        "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
         "mufg_intime: HTTP 401: Unauthorized",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
@@ -72,31 +72,31 @@
           "name": "MUFG Intime India",
           "ok": false,
           "error": "HTTP 401: Unauthorized",
-          "at": "2026-12-12T07:35:08Z"
+          "at": "2026-12-12T07:50:12Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-12T07:35:08Z"
+          "at": "2026-12-12T07:50:12Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-12T07:35:08Z"
+          "at": "2026-12-12T07:50:12Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-12T07:35:08Z"
+          "at": "2026-12-12T07:50:12Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": true,
           "error": null,
-          "at": "2026-12-12T07:35:08Z"
+          "at": "2026-12-12T07:50:12Z"
         }
       },
       "count": 43
@@ -113,7 +113,7 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-12T07:35:08Z",
+      "last_success_at": "2026-12-12T07:50:12Z",
       "errors": [],
       "events_tracked": 3
     },
@@ -140,7 +140,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-12T07:35:08Z",
+      "last_success_at": "2026-12-12T07:50:12Z",
       "errors": []
     },
     "data_health": {
