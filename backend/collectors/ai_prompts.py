@@ -59,7 +59,10 @@ SYSTEM = (
     "SEBI-registered research analyst reads an RHP: where the money goes (fresh issue vs offer for sale), "
     "growth and its consistency, a profit jump just before the IPO, borrowing, return on equity, margins, the "
     "P/E being paid, promoter holding, and SME liquidity. The facts include 'analyst_checks' already computed "
-    "from the numbers: base strengths on checks tagged strong and risks on checks tagged watch, in plain words. "
+    "from the numbers. The app shows those checks in their own card right above your text, so never just restate one "
+    "in strengths or risks: take points from the excerpt that the checks do not have, or explain the reason or effect "
+    "behind a check (why it loses money, what the loans paid for) with its page. Only when there is no excerpt, base "
+    "strengths on checks tagged strong and risks on checks tagged watch, in plain words. "
     "Use only the facts in the user's JSON; if something is not in the facts, do not mention it. "
     "Never recommend an action: no buy, sell, apply, avoid, subscribe, hold, and no guarantees or "
     "predictions of listing gains. Describe trade-offs instead. Keep numbers exactly as given, with "
@@ -152,7 +155,7 @@ def ai_facts(ipo: dict[str, Any]) -> dict[str, Any]:
         "listing_exchanges": ipo.get("listing_exchanges") or profile.get("listing_at"),
         "prospectus_pdf": (ipo.get("prospectus") or {}).get("pdf"),
         "rhp_tables": (ipo.get("prospectus") or {}).get("facts") or None,
-        "analysis_version": 9,  # bump to rewrite every analysis after a prompt or sampler change
+        "analysis_version": 10,  # bump to rewrite every analysis after a prompt or sampler change
     }
     for key in (
         "sector", "incorporated", "about", "strengths", "financials", "kpis", "pe_pre", "pe_post",
