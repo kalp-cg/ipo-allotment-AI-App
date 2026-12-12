@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import html as html_lib
 import re
 from datetime import date, datetime, timezone
@@ -162,6 +163,53 @@ def fetch_ipoji_cards(
     return parse_ipoji_list_cards(res.text)
 
 
+def _name_keys(name: str) -> list[str]:
+    """Every way one company is written: "Oravel Stays (OYO IPO)" is also "Oravel Stays" and "OYO"."""
+    base = re.sub(r"\s+details$", "", name.strip(), flags=re.I)
+    parts = [name, base, re.sub(r"\([^)]*\)", " ", base), *re.findall(r"\(([^)]*)\)", base)]
+    return [k for k in dict.fromkeys(normalize_name(p) for p in parts) if len(k) >= 3 and k != "india"]
+
+
+def _index_by_name(ipos: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Normalized name -> IPO. An IPO's own name always wins over another one's alias."""
+    index: dict[str, dict[str, Any]] = {}
+    for names in (lambda i: [i.get("name")], lambda i: i.get("aliases") or []):
+        for ipo in ipos:
+            for name in names(ipo):
+                for key in _name_keys(str(name or "")):
+                    index.setdefault(key, ipo)
+    return index
+
+
+def _match_cards(ipos: list[dict[str, Any]], cards: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Card slug -> the IPO we already have, by name, else by the same board, dates and price (Fibe is Social Worth)."""
+    index = _index_by_name(ipos)
+    found = {}
+    for card in cards:
+        if hit := next((index[k] for k in _name_keys(card["name"]) if k in index), None):
+            found[card["slug"]] = hit
+
+    def facts(category: Any, opens: Any, closes: Any, price: Any) -> tuple[Any, ...] | None:
+        return (category, opens, closes, float(price)) if opens and closes and price else None
+
+    taken = {id(i) for i in found.values()}
+    free_ipos: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    for ipo in ipos:
+        dates = ipo.get("dates") or {}
+        key = facts(ipo.get("category"), dates.get("open"), dates.get("close"), ipo.get("price_max"))
+        if key and id(ipo) not in taken:
+            free_ipos.setdefault(key, []).append(ipo)
+    free_cards: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    for card in cards:
+        key = facts(card["category"], card["open"], card["close"], card["price_max"])
+        if key and card["slug"] not in found:
+            free_cards.setdefault(key, []).append(card)
+    for key, left in free_cards.items():
+        if len(left) == 1 and len(free_ipos.get(key, [])) == 1:  # two of a kind: do not guess
+            found[left[0]["slug"]] = free_ipos[key][0]
+    return found
+
+
 def merge_ipoji_cards(
     ipos: list[dict[str, Any]],
     cards: list[dict[str, Any]],
@@ -171,12 +219,8 @@ def merge_ipoji_cards(
 ) -> None:
     """Adds date-verified upcoming/open IPOs from IPOji and enriches existing entries without duplicating."""
     today_ist = (now_utc or datetime.now(timezone.utc)).astimezone(IST).date().isoformat()
-    by_norm = {normalize_name(i["name"]): i for i in ipos if i.get("name")}
-    prev_id_by_norm = {
-        normalize_name(str(p.get("name") or "")): pid
-        for pid, p in (previous_by_id or {}).items()
-        if isinstance(p, dict) and p.get("name")
-    }
+    matched = _match_cards(ipos, cards)
+    prev_index = _index_by_name([dict(p, id=pid) for pid, p in (previous_by_id or {}).items() if isinstance(p, dict)])
     existing_ids = {i["id"] for i in ipos if i.get("id")}
     src = make_source("IPOji Calendar (unofficial)", False, ts)
 
@@ -184,9 +228,11 @@ def merge_ipoji_cards(
         norm = normalize_name(card["name"])
         if len(norm) < 3:
             continue
-        existing = by_norm.get(norm)
+        existing = matched.get(card["slug"])
         if existing is not None:
             existing["ipoji_url"] = card["detail_url"]
+            if card["name"] not in existing.setdefault("aliases", []):
+                existing["aliases"].append(card["name"])  # registrars may list it under this name
             dates = existing.setdefault("dates", {})
             dates.setdefault("open", card["open"])
             dates.setdefault("close", card["close"])
@@ -210,7 +256,8 @@ def merge_ipoji_cards(
         # Only create brand-new records for upcoming or currently open IPOs with known dates.
         if card["close"] < today_ist:
             continue
-        ipo_id = prev_id_by_norm.get(norm) or re.sub(r"[^a-z0-9]+", "_", _normalize_company_name(card["name"])).strip("_")
+        prev = next((prev_index[k] for k in _name_keys(card["name"]) if k in prev_index), {})
+        ipo_id = prev.get("id") or re.sub(r"[^a-z0-9]+", "_", _normalize_company_name(card["name"])).strip("_")
         if not ipo_id or ipo_id in existing_ids:
             continue
         existing_ids.add(ipo_id)
@@ -246,8 +293,18 @@ def merge_ipoji_cards(
                 "allotment_live": dict(src),
             },
         }
+        if prev:  # the main source missed it this time: keep its registrar, allotment date and profile
+            entry = {
+                **entry,
+                **copy.deepcopy(prev),
+                "status": entry["status"],
+                "dates": {**(prev.get("dates") or {}), **entry["dates"]},
+                "ipoji_url": card["detail_url"],
+            }
+            if pmax and not prev.get("price_max"):
+                entry.update(price_min=pmin, price_max=pmax)
+            entry.pop("missing_since", None)
         ipos.append(entry)
-        by_norm[norm] = entry
 
 
 def apply_ipoji_list_badges(
@@ -257,16 +314,15 @@ def apply_ipoji_list_badges(
     now_utc: datetime | None = None,
 ) -> int:
     """Marks due allotment_pending IPOs whose IPOji list card badge already says 'Allotment Out'."""
-    out_norms = {normalize_name(c["name"]) for c in cards if c.get("allotment_out")}
-    if not out_norms:
-        return 0
+    matched = _match_cards(ipos, cards)
+    out_ids = {id(matched[c["slug"]]) for c in cards if c.get("allotment_out") and c["slug"] in matched}
     today = (now_utc or datetime.now(timezone.utc)).astimezone(IST).date().isoformat()
     updated = 0
     for ipo in ipos:
         due = str((ipo.get("dates") or {}).get("allotment") or "9999")[:10] <= today
         if ipo.get("status") != "allotment_pending" or not due or ipo.get("allotment_live"):
             continue
-        if normalize_name(ipo.get("name", "")) in out_norms:
+        if id(ipo) in out_ids:
             ipo["allotment_live"] = True
             ipo["status"] = "allotment_out"
             ipo["detected_at"] = ipo.get("detected_at") or ts

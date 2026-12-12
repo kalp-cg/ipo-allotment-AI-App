@@ -151,6 +151,11 @@ def _append_ipoji_ipos(
     now_utc: datetime | None = None,
     previous_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
+    for ipo in ipos:  # names and page found on earlier runs, for when IPOji does not answer
+        prev = (previous_by_id or {}).get(ipo["id"], {})
+        ipo["aliases"] = list(dict.fromkeys([*(ipo.get("aliases") or []), *(prev.get("aliases") or [])]))
+        if prev.get("ipoji_url"):
+            ipo["ipoji_url"] = prev["ipoji_url"]
     cards = fetch_ipoji_cards(robots, limiter, live_errors=live_errors, fetch_fn=polite_fetch)
     if cards:
         merge_ipoji_cards(ipos, cards, ts, now_utc=now_utc, previous_by_id=previous_by_id)

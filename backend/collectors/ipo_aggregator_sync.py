@@ -148,7 +148,8 @@ def _keep_missing(
     """Keeps an IPO that temporarily drops off the source page before listing for MISSING_KEEP."""
     if not ipos:
         return  # the whole source is down: the run fails and the last file stays
-    ids, names = {i["id"] for i in ipos}, {normalize_name(i["name"]) for i in ipos}
+    ids = {i["id"] for i in ipos}
+    names = {normalize_name(n) for i in ipos for n in [i["name"], *(i.get("aliases") or [])]}
     today = now.astimezone(IST).date().isoformat()
     for old in previous_by_id.values():
         if (

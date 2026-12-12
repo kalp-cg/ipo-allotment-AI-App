@@ -169,8 +169,9 @@ jobs:
         if: ${{ steps.deploy.outcome == 'failure' }}
         uses: actions/deploy-pages@v4
 
-  # Start the next run, day and night: about 5 minutes after this one started on weekdays 8:30 AM to
-  # 2:30 AM IST (bids, then allotment results), 15 minutes otherwise. Cron only restarts a broken chain.
+  # Start the next run, day and night: about 5 minutes after this one started on weekdays 7:30 AM to
+  # 2:30 AM IST (new IPOs, bids, then allotment results) and weekend mornings 7:30 to 11:30 AM IST (new
+  # IPOs), 15 minutes otherwise. Cron only restarts a broken chain.
   # To stop the chain: disable this workflow in the Actions tab.
   next:
     needs: [collect, pages]
@@ -189,7 +190,7 @@ jobs:
       - run: |
           now=$(date -u +%H%M); day=$(date -u +%u)
           every=300
-          if [ "$day" -gt 5 ] || [ "$now" -lt 0300 ] || [ "$now" -ge 2100 ]; then every=900; fi
+          if [ "$now" -lt 0200 ] || [ "$now" -ge 2100 ] || { [ "$day" -gt 5 ] && [ "$now" -ge 0600 ]; }; then every=900; fi
           started=$(date -u -d "$(gh api "repos/$GH_REPO/actions/runs/${{ github.run_id }}" --jq .run_started_at)" +%s) || started=$(date -u +%s)
           wait=$(( started + every - $(date -u +%s) ))
           [ "$wait" -lt 60 ] && wait=60

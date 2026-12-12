@@ -108,15 +108,15 @@ class TestAiWriter(unittest.TestCase):
 
 
 class TestPush(unittest.TestCase):
-    def test_allotment_flip_notifies_followers_and_everyone_once(self) -> None:
+    def test_allotment_flip_notifies_once(self) -> None:
         prev = {"ipos": [_ipo(status="allotment_pending", allotment_live=False)]}
         cur = {"ipos": [_ipo(status="allotment_out", allotment_live=True), _ipo(id="new", status="allotment_out", allotment_live=True)]}
         events = detect_events(prev, cur)
         self.assertEqual([e["type"] for e in events], ["allotment_live"])
-        self.assertEqual(events[0]["topics"], ["ipo_encube", ALL_ALLOTMENTS_TOPIC])
+        self.assertEqual(events[0]["topics"], [ALL_ALLOTMENTS_TOPIC])
         self.assertEqual(detect_events(cur, cur), [])  # unchanged republish: silent
         msg = build_message(events[0])
-        self.assertEqual(msg["condition"], "'ipo_encube' in topics || 'allotment_all' in topics")  # one message, one buzz
+        self.assertEqual(msg["topic"], "allotment_all")  # switching "Allotment out" off must silence it
         self.assertEqual(msg["data"], {"type": "allotment_live", "ipo_id": "encube"})
         self.assertEqual(msg["android"]["priority"], "high")
         self.assertEqual(msg["android"]["notification"]["channel_id"], "allotment_out")

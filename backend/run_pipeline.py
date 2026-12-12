@@ -356,6 +356,12 @@ def main() -> int:
     quick = (not args.backfill) and args.auto and should_run_quick(
         load_previous_json(args.output_dir / "status.json", {}), datetime.now(timezone.utc)
     )
+    if args.auto and args.live and not quick and not args.backfill:
+        # A full run takes minutes and would hold back its alerts: look for news first. If something was
+        # sent, publish now and leave the slow work to the next run.
+        ok, status = run_pipeline(args.output_dir, use_live_network=True, include_samples=args.include_samples, quick=True)
+        if ok and status["collectors"]["push"]["sent"]:
+            return 0
     ok, _ = run_pipeline(
         args.output_dir,
         use_live_network=args.live,

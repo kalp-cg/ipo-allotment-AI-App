@@ -208,7 +208,7 @@ def build_alerts_payload(
         pushed_at = (push_log or {}).get(f"allotment_live_{ipo_id}")
         told = bool(pushed_at) and _epoch_secs(ts) - _epoch_secs(pushed_at) < LISTED_DAYS * 86400
         if ipo.get("allotment_live") is True and (st in ("allotment_out", "allotment_pending") or (st == "listed" and told)):
-            detected_at = ipo.get("detected_at") or ts
+            detected_at = pushed_at or ipo.get("detected_at") or ts
             alerts.append(
                 {
                     "id": f"allot_{ipo_id}",
@@ -239,8 +239,9 @@ def build_alerts_payload(
         for a in (previous_alerts or {}).get("alerts", [])
         if isinstance(a, dict) and a.get("detected_at")
     }
+    # One that was pushed already carries the push's own time, which also survives a run that missed the IPO.
     for a in alerts:
-        if first_seen.get(a["id"]):
+        if first_seen.get(a["id"]) and not (a["type"] == "allotment_out" and (push_log or {}).get(f"allotment_live_{a['ipo_id']}")):
             a["detected_at"] = first_seen[a["id"]]
 
     # Sort newest alerts at the top (minute-bucketed descending timestamp),

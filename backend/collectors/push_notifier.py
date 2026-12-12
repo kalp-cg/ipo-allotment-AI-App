@@ -3,7 +3,7 @@
 Events come from comparing newly published data with the previous copy, and data/push_log.json
 remembers what was sent, so nothing is pushed twice even if a source flips back and forth.
 Topics match the app's five notification settings (one Android channel each):
-  * allotment_all    Allotment out           (+ ipo_<id> for people following that IPO)
+  * allotment_all    Allotment out
   * important        Important updates       (hand-written in backend/announcements.json)
   * market_flows     FII / DII daily cash    (around 6 PM IST)
   * new_ipo          New IPO announced
@@ -21,6 +21,8 @@ import json
 import os
 from datetime import datetime
 from typing import Any, Callable
+
+from .gmp_collector import normalize_name
 
 ALL_ALLOTMENTS_TOPIC = "allotment_all"
 IMPORTANT_TOPIC = "important"
@@ -40,6 +42,9 @@ Sender = Callable[[dict[str, Any]], None]
 
 def detect_events(previous: dict[str, Any], current: dict[str, Any]) -> list[dict[str, Any]]:
     before = {i["id"]: i for i in previous.get("ipos", []) if isinstance(i, dict) and i.get("id")}
+    ids = {i["id"] for i in current.get("ipos", [])}
+    replaced = {normalize_name(str(n)) for i in before.values() if i["id"] not in ids
+                for n in [i.get("name") or "", *(i.get("aliases") or [])]}
     events = []
     for ipo in current.get("ipos", []):
         if ipo.get("data_origin") == "sample":
@@ -49,7 +54,9 @@ def detect_events(previous: dict[str, Any], current: dict[str, Any]) -> list[dic
         if old is None:
             # First sighting of an issue that is still ahead: a new IPO. (An empty previous
             # file means a first run, not a dozen new IPOs.)
-            if before and ipo.get("status") in ("upcoming", "open"):
+            # One we had under another name is not new either.
+            renamed = any(normalize_name(str(n)) in replaced for n in [name, *(ipo.get("aliases") or [])])
+            if before and not renamed and ipo.get("status") in ("upcoming", "open"):
                 events.append({
                     "type": "new_ipo",
                     "ipo_id": ipo["id"],
@@ -73,7 +80,8 @@ def detect_events(previous: dict[str, Any], current: dict[str, Any]) -> list[dic
             events.append({
                 "type": "allotment_live",
                 "ipo_id": ipo["id"],
-                "topics": [f"ipo_{ipo['id']}", ALL_ALLOTMENTS_TOPIC],
+                # Not ipo_<id>: phones never leave that topic, so it reached people who switched alerts off.
+                "topics": [ALL_ALLOTMENTS_TOPIC],
                 "title": f"Allotment out: {name}",
                 "body": "Tap to check every saved PAN in one go.",
             })
