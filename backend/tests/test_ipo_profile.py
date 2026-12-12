@@ -37,6 +37,15 @@ class TestIpoProfile(unittest.TestCase):
         self.assertEqual(p["strengths"], ["Own plant.", "Reach: 90 distributors."])
         self.assertNotIn("about", about("<p></p>"))  # empty is missing, not a text
 
+    def test_text_about_another_company_is_dropped(self) -> None:
+        page = ('<div id="about-company"><meta itemProp="name" content="{}"/><div><div><div class="ipo-acc-prose">'
+                "<p>Alps Digital Devices Limited sells phones.</p><p><strong>Competitive Strengths</strong></p>"
+                "<ul><li>Reach.</li></ul></div></div></div></div>")
+        wrong = parse_ipo_detail(page.format("Dasra Healthcare"))
+        self.assertNotIn("about", wrong)
+        self.assertNotIn("strengths", wrong)
+        self.assertIn("about", parse_ipo_detail(page.format("Alps Digital Devices")))
+
     def test_financials_table(self) -> None:
         fin = self.p["financials"]
         self.assertEqual(len(fin["periods"]), 4)

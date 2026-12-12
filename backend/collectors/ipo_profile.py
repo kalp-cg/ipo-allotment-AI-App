@@ -206,6 +206,12 @@ def parse_ipo_detail(page: str) -> dict[str, Any]:
         strengths = re.search(r"Strengths:?\s*</strong>\s*(?:</p>)?\s*<ul[^>]*>(.*?)</ul>", block, re.S)
         if strengths:
             profile["strengths"] = [_text(re.sub(r"</?(?:strong|b|em)>", "", li)) for li in re.findall(r"<li[^>]*>(.*?)</li>", strengths.group(1), re.S)]
+        # The source once put another company's text on an IPO's page: text that never names its company is dropped.
+        named = re.search(r'itemProp="name" content="([^"]+)"', block)
+        words = re.findall(r"\w{3,}", _text(named.group(1)).lower()) if named else []
+        if words and profile.get("about") and words[0] not in profile["about"].lower():
+            del profile["about"]
+            profile.pop("strengths", None)
 
     fin = re.search(r'<table class="table fin-table-new">(.*?)</table>', page, re.S)
     if fin:
