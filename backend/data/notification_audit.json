@@ -1,8 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T00:49:04Z",
-  "generated_ist": "12 Dec 2026, 06:19:04 AM IST",
+  "generated_at": "2026-12-12T01:04:07Z",
+  "generated_ist": "12 Dec 2026, 06:34:07 AM IST",
   "events": [
+    {
+      "key": "new_ipo_ujin_pharma",
+      "type": "new_ipo",
+      "ipo_id": "ujin_pharma",
+      "title": "New IPO: Ujin Pharma",
+      "body": "Mainboard · opens 17 Dec",
+      "ist_date": "2026-12-12",
+      "detected_at": "2026-12-12T01:04:07Z",
+      "detected_ist": "12 Dec 2026, 06:34:07 AM IST",
+      "pushed_at": "2026-12-12T01:04:07Z",
+      "pushed_ist": "12 Dec 2026, 06:34:07 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji Calendar (unofficial)",
+        "category": "mainboard",
+        "open_date": "2026-12-17",
+        "close_date": "2026-12-21"
+      }
+    },
     {
       "key": "new_ipo_hotel_polo_towers",
       "type": "new_ipo",
@@ -28,36 +50,36 @@
   ],
   "daily_runs": {
     "2026-12-12": {
-      "runs": 45,
+      "runs": 46,
       "first_run_at": "2026-12-11T18:32:24Z",
       "first_run_ist": "12 Dec 2026, 12:02:24 AM IST",
-      "last_run_at": "2026-12-12T00:49:04Z",
-      "last_run_ist": "12 Dec 2026, 06:19:04 AM IST",
+      "last_run_at": "2026-12-12T01:04:07Z",
+      "last_run_ist": "12 Dec 2026, 06:34:07 AM IST",
       "registrar_ok_runs": {
-        "skyline": 45,
-        "integrated": 45,
+        "skyline": 46,
+        "integrated": 46,
         "bigshare": 10,
         "kfintech": 10
       },
       "registrar_total_runs": {
-        "mufg_intime": 45,
-        "bigshare": 45,
-        "skyline": 45,
-        "integrated": 45,
-        "kfintech": 45
+        "mufg_intime": 46,
+        "bigshare": 46,
+        "skyline": 46,
+        "integrated": 46,
+        "kfintech": 46
       },
       "flows_checks": {
-        "runs": 45,
+        "runs": 46,
         "ok": 0,
-        "skipped": 45,
+        "skipped": 46,
         "sources": [
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "new_ipo": 1
+        "new_ipo": 2
       },
-      "sent_count": 1,
+      "sent_count": 2,
       "failed_count": 0
     },
     "2026-12-11": {
