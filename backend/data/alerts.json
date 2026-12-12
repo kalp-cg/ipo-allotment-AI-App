@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T15:15:58Z",
+  "generated_at": "2026-12-12T15:31:08Z",
   "alerts": [
     {
       "id": "new_carlsberg_india",
@@ -109,18 +109,6 @@
       "action": "open_queue"
     },
     {
-      "id": "new_anjali_labtech",
-      "type": "new_ipo",
-      "severity": "info",
-      "ipo_id": "anjali_labtech",
-      "ipo_name": "Anjali Labtech",
-      "category": "MAINBOARD",
-      "title": "New IPO: Anjali Labtech (Mainboard)",
-      "body": "Open 18 Dec to 22 Dec. Tap for details.",
-      "detected_at": "2026-12-11T06:48:18Z",
-      "action": "open_detail"
-    },
-    {
       "id": "new_ndr_invit_trust_invit",
       "type": "new_ipo",
       "severity": "info",
@@ -128,6 +116,18 @@
       "ipo_name": "NDR InvIT Trust InvIT",
       "category": "MAINBOARD",
       "title": "New IPO: NDR InvIT Trust InvIT (Mainboard)",
+      "body": "Open 18 Dec to 22 Dec. Tap for details.",
+      "detected_at": "2026-12-11T06:48:18Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "new_anjali_labtech",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "anjali_labtech",
+      "ipo_name": "Anjali Labtech",
+      "category": "MAINBOARD",
+      "title": "New IPO: Anjali Labtech (Mainboard)",
       "body": "Open 18 Dec to 22 Dec. Tap for details.",
       "detected_at": "2026-12-11T06:48:18Z",
       "action": "open_detail"
@@ -432,19 +432,6 @@
       "action": "open_detail"
     },
     {
-      "id": "allot_matangi_rubber",
-      "type": "allotment_out",
-      "severity": "high",
-      "ipo_id": "matangi_rubber",
-      "ipo_name": "Matangi Rubber",
-      "category": "MAINBOARD",
-      "title": "Matangi Rubber (Mainboard)",
-      "body": "Allotment is out. Tap to check all your PANs.",
-      "detected_at": "2026-12-07T06:30:00Z",
-      "event_date": "2026-12-04",
-      "action": "open_queue"
-    },
-    {
       "id": "allot_a_j_packaging",
       "type": "allotment_out",
       "severity": "high",
@@ -452,6 +439,19 @@
       "ipo_name": "A J Packaging",
       "category": "SME",
       "title": "A J Packaging (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-07T06:30:00Z",
+      "event_date": "2026-12-04",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_matangi_rubber",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "matangi_rubber",
+      "ipo_name": "Matangi Rubber",
+      "category": "MAINBOARD",
+      "title": "Matangi Rubber (Mainboard)",
       "body": "Allotment is out. Tap to check all your PANs.",
       "detected_at": "2026-12-07T06:30:00Z",
       "event_date": "2026-12-04",
@@ -470,18 +470,6 @@
       "action": "open_detail"
     },
     {
-      "id": "new_social_worth_technologies",
-      "type": "new_ipo",
-      "severity": "info",
-      "ipo_id": "social_worth_technologies",
-      "ipo_name": "Social Worth Technologies",
-      "category": "MAINBOARD",
-      "title": "New IPO: Social Worth Technologies (Mainboard)",
-      "body": "₹170 – ₹179/share · 83 shares/lot\nOpen 10 Dec to 14 Dec",
-      "detected_at": "2026-12-07T05:12:14Z",
-      "action": "open_detail"
-    },
-    {
       "id": "new_lalbaba_engineering",
       "type": "new_ipo",
       "severity": "info",
@@ -490,6 +478,18 @@
       "category": "MAINBOARD",
       "title": "New IPO: Lalbaba Engineering (Mainboard)",
       "body": "₹400 – ₹422/share · 35 shares/lot\nOpen 10 Dec to 14 Dec",
+      "detected_at": "2026-12-07T05:12:14Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "new_social_worth_technologies",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "social_worth_technologies",
+      "ipo_name": "Social Worth Technologies",
+      "category": "MAINBOARD",
+      "title": "New IPO: Social Worth Technologies (Mainboard)",
+      "body": "₹170 – ₹179/share · 83 shares/lot\nOpen 10 Dec to 14 Dec",
       "detected_at": "2026-12-07T05:12:14Z",
       "action": "open_detail"
     }
