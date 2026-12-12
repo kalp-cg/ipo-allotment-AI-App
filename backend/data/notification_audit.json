@@ -1,8 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T11:51:48Z",
-  "generated_ist": "12 Dec 2026, 05:21:48 PM IST",
+  "generated_at": "2026-12-12T12:06:53Z",
+  "generated_ist": "12 Dec 2026, 05:36:53 PM IST",
   "events": [
+    {
+      "key": "new_ipo_carlsberg_india",
+      "type": "new_ipo",
+      "ipo_id": "carlsberg_india",
+      "title": "New IPO: Carlsberg India",
+      "body": "Mainboard · opens 17 Dec",
+      "ist_date": "2026-12-12",
+      "detected_at": "2026-12-12T12:06:53Z",
+      "detected_ist": "12 Dec 2026, 05:36:53 PM IST",
+      "pushed_at": "2026-12-12T12:06:53Z",
+      "pushed_ist": "12 Dec 2026, 05:36:53 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji Calendar (unofficial)",
+        "category": "mainboard",
+        "open_date": "2026-12-17",
+        "close_date": "2026-12-21"
+      }
+    },
     {
       "key": "new_ipo_ndr_invit_trust_invit_details",
       "type": "new_ipo",
@@ -72,37 +94,37 @@
   ],
   "daily_runs": {
     "2026-12-12": {
-      "runs": 91,
+      "runs": 92,
       "first_run_at": "2026-12-11T18:32:24Z",
       "first_run_ist": "12 Dec 2026, 12:02:24 AM IST",
-      "last_run_at": "2026-12-12T11:51:48Z",
-      "last_run_ist": "12 Dec 2026, 05:21:48 PM IST",
+      "last_run_at": "2026-12-12T12:06:53Z",
+      "last_run_ist": "12 Dec 2026, 05:36:53 PM IST",
       "registrar_ok_runs": {
-        "skyline": 91,
-        "integrated": 91,
+        "skyline": 92,
+        "integrated": 92,
         "bigshare": 17,
         "kfintech": 17,
-        "mufg_intime": 10
+        "mufg_intime": 11
       },
       "registrar_total_runs": {
-        "mufg_intime": 91,
-        "bigshare": 91,
-        "skyline": 91,
-        "integrated": 91,
-        "kfintech": 91
+        "mufg_intime": 92,
+        "bigshare": 92,
+        "skyline": 92,
+        "integrated": 92,
+        "kfintech": 92
       },
       "flows_checks": {
-        "runs": 91,
+        "runs": 92,
         "ok": 0,
-        "skipped": 91,
+        "skipped": 92,
         "sources": [
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "new_ipo": 3
+        "new_ipo": 4
       },
-      "sent_count": 3,
+      "sent_count": 4,
       "failed_count": 0
     },
     "2026-12-11": {
