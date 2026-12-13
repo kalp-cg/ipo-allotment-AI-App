@@ -343,7 +343,12 @@ def parse_integrated_live_options(link_html: str, new_html: str = "") -> list[tu
                 ddl_by_norm[normalize_name(clean_name)] = (clean_id, clean_name)
 
     results: list[tuple[str, str]] = list(ddl_by_norm.values())
-    for img_tag in re.findall(r"<img\b[^>]*wn-slide-img[^>]*>", link_html, re.S | re.I):
+    # A new IPO gets its slide weeks earlier, with an "Offer Document" button; only "Check Allotment" means out.
+    for slide in re.split(r'class="wn-slide[ "]', re.sub(r"<!--.*?-->", "", link_html, flags=re.S))[1:]:
+        img = re.search(r"<img\b[^>]*wn-slide-img[^>]*>", slide, re.S | re.I)
+        if not img or not re.search(r'wn-info-cta"[^>]*>\s*check\s+allotment', slide, re.I):
+            continue
+        img_tag = img.group(0)
         alt_m = re.search(r'\balt=["\']([^"\']+)["\']', img_tag, re.I)
         src_m = re.search(r'\bsrc=["\'][^"\']*?/([^/"\']+)\.(?:jpe?g|png|webp)["\']', img_tag, re.I)
         raw = html_lib.unescape(alt_m.group(1) if alt_m else (src_m.group(1) if src_m else "")).replace("_", " ").strip()

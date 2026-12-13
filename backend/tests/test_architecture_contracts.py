@@ -470,15 +470,23 @@ class TestHealthBackfillAndSmallerRegistrars(unittest.TestCase):
         ipos = [
             {"id": "yogiraj_powertech", "name": "Yogiraj Powertech", "status": "allotment_pending", "adapter_id": "integrated", "dates": {"allotment": "2026-12-10"}},
             {"id": "compliance_dummy", "name": "Compliance Calendar", "status": "allotment_pending", "adapter_id": "integrated", "dates": {"allotment": "2026-12-10"}},
+            # Only advertised so far: announced as out by mistake at midnight on 2026-12-14.
+            {"id": "aditya", "name": "Aditya Creative Ornaments", "status": "allotment_pending", "adapter_id": "integrated", "dates": {"allotment": "2026-12-11"}},
         ]
+
+        def slide(image: str, alt: str, button: str) -> str:
+            return (f'<div class="wn-slide" role="group"><img src="Images/{image}" class="wn-slide-img" alt="{alt}">'
+                    f'<button type="button" class="wn-info-cta" onclick="RedirectoSTA(1)"> {button} <svg></svg></button></div>')
         health: dict[str, dict[str, object]] = {}
         errors: list[str] = []
 
         def fake_get(url: str, _headers=None, _data=None) -> str:
             if "RegistrarsToSTALink.aspx" in url:
                 return (
-                    '<img src="Images/YOGIRAJ_POWERTECH.jpeg" class="wn-slide-img" alt="YOGIRAJ POWERTECH LIMITED">'
-                    '<img src="Images/Compliance_Simp_20260119.jpeg" class="wn-slide-img" alt="Compliance Calendar">'
+                    slide("YOGIRAJ_POWERTECH.jpeg", "YOGIRAJ POWERTECH LIMITED", "<!--Offer Document-->Check Allotment")
+                    + slide("Aditya.jpeg", "Aditya_Creative_Ornaments_limited", "<!--Check Allotment-->Offer Document")
+                    + slide("Compliance_Simp_20260119.jpeg", "Compliance Calendar", "View Calendar")
+                    + '<a href="#">Check Allotment</a>'
                 )
             if "RegistrarsToSTANew.aspx" in url:
                 return '<select id="CompDdl2"><option value="0">--select--</option><option value="DENTA">DENTA WATER</option></select>'
@@ -488,7 +496,7 @@ class TestHealthBackfillAndSmallerRegistrars(unittest.TestCase):
         _sync_live_registrar_dropdowns(ipos, "2026-12-11T04:00:00Z", health, errors, now_utc=now, fetch_fn=fake_get, only={"integrated"})
         self.assertTrue(health["integrated"]["ok"])
         self.assertEqual(ipos[0]["status"], "allotment_out")
-        self.assertEqual(ipos[1]["status"], "allotment_pending")
+        self.assertEqual([i["status"] for i in ipos[1:]], ["allotment_pending"] * 2)
 
         gmp_html = (
             '<table><tr>'

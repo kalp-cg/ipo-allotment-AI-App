@@ -10734,7 +10734,7 @@
         "Aditya Creative Ornaments"
       ],
       "category": "sme",
-      "status": "allotment_out",
+      "status": "allotment_pending",
       "registrar": "Integrated Registry Management Services Pvt.Ltd.",
       "adapter_id": "integrated",
       "registrar_url": "https://www.integratedregistry.in/RegistrarsToSTA.aspx?OD=1",
@@ -10754,11 +10754,9 @@
         "allotment": "2026-12-14",
         "listing": "2026-12-16"
       },
-      "allotment_live": true,
-      "detected_at": "2026-12-13T18:32:40Z",
-      "allotment_sources": [
-        "registrar_api_dropdown"
-      ],
+      "allotment_live": false,
+      "detected_at": null,
+      "allotment_sources": [],
       "sources": {
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
@@ -10779,11 +10777,6 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-13T10:46:43Z"
-        },
-        "allotment_live": {
-          "name": "Integrated Registry IPO list",
-          "official": true,
-          "at": "2026-12-13T18:32:40Z"
         }
       },
       "data_origin": "live",
