@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T19:19:39Z",
+  "generated_at": "2026-12-13T19:50:46Z",
   "items": {
     "airpro_technology": {
       "tried_on": "2026-12-08",
@@ -8484,6 +8484,21 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 96.1% to 71.4% after the IPO."
+        },
+        {
+          "id": "pledge",
+          "tone": "info",
+          "text": "The prospectus says promoters have not pledged their shares for loans (p. 119)."
+        },
+        {
+          "id": "promoter_cost",
+          "tone": "info",
+          "text": "Promoters paid ₹24.25 a share on average (bonus shares included, p. 112); the issue price is ₹819, 33.8 times that."
+        },
+        {
+          "id": "money_use",
+          "tone": "info",
+          "text": "₹71 Cr of the ₹101 Cr fresh money has a stated use (p. 128): 77% day-to-day running (working capital), 23% repaying loans."
         }
       ],
       "prospectus": {
@@ -8491,7 +8506,7 @@
         "pdf": "https://www.applcontainers.com/documents/investors-downloads/offer-documents/APPL_RHP_09.12.26_with_RFS.pdf",
         "kind": "rhp",
         "page": "https://www.applcontainers.com/documents/investors-downloads/offer-documents/APPL_RHP_09.12.26_with_RFS.pdf",
-        "facts_v": 5,
+        "facts_v": 6,
         "facts": {
           "peer_pe": {
             "high": 48.64,
@@ -8500,6 +8515,22 @@
             "page": 153,
             "high_name": "Jupiter Wagons Limited",
             "low_name": "Kalyani Cast-Tech Limited"
+          },
+          "promoter_cost": {
+            "average": 24.25,
+            "page": 112
+          },
+          "money_use": {
+            "shares": {
+              "working_capital": 77,
+              "loans": 23
+            },
+            "page": 128,
+            "stated_cr": 71.0
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 119
           }
         }
       },
@@ -8511,172 +8542,180 @@
     "sillverton_industries": {
       "ai": {
         "en": {
-          "bottom_line": "The main attraction is the company's strong return on equity of 18.9% in FY26 and steady income growth from ₹890 Cr in FY24 to ₹1,048 Cr in FY26. The main worry is the ongoing Competition Commission of India investigation and search proceedings involving its corporate office and top management (p. 32).",
-          "summary": "Sillverton Industries Limited is raising ₹425 Cr through an IPO, comprising a fresh issue of ₹255.8 Cr and an offer for sale of ₹169.2 Cr. The price band is set at ₹68 to ₹72 per equity share with a lot size of 208 shares, resulting in a post-issue market capitalization of ₹2,023.07 Cr.",
-          "business": "Incorporated in 1995, Sillverton Industries Limited manufactures and markets eco-friendly specialty paper, including writing and printing paper, kraft paper, cupstock paper, and other special grade papers, along with packaged drinking water and bottling closures. Its manufacturing operations are integrated and located at a single facility spread across 251,502 square meters in Muzaffarnagar, Uttar Pradesh. The company sells its products across 22 Indian states and exports to countries such as Australia, the UAE, Italy, and Nepal. It serves both B2B and B2C segments through a network of authorized dealers and direct sales.",
+          "bottom_line": "The main attraction is the company's Return on Equity of 18.9% in FY26 and post-issue P/E of 13.38x, which sits below its listed peer average of 20.77x. The main worry is an ongoing Competition Commission of India investigation involving search operations at its registered office and summons to top executives, alongside profit slipping from ₹103.81 Cr in FY25 to ₹101.57 Cr in FY26.",
+          "summary": "Sillverton Industries is raising ₹425.0 Cr, consisting of a ₹255.8 Cr fresh issue and a ₹169.2 Cr offer for sale by existing shareholders. The price band is set at ₹68.0 to ₹72.0 per share with a minimum lot size of 208 shares. At the upper band, the company's post-issue market capitalization is ₹2023.07 Cr.",
+          "business": "The company manufactures and markets eco-friendly specialty paper and packaging paper products across four major categories: writing and printing paper, kraft paper, cupstock paper, and other special grade papers including flexible packaging solutions. For the six months ended September 30, 2026, writing and printing paper contributed 39.32% of operational revenue, followed by other special grade paper at 22.38%, kraft paper at 15.99%, and cupstock paper at 15.65%. Its entire manufacturing base is a 251,502 square-meter facility in Muzaffarnagar, Uttar Pradesh, selling to B2B dealers and direct institutional clients across 22 states.",
           "strengths": [
-            "Return on equity was 18.9% in FY26, so the company earns well on shareholders' money.",
-            "Total income grew about 9% a year from ₹890 Cr in FY24 to ₹1,048 Cr in FY26.",
-            "The post-issue P/E of 13.4 is lower than the average of 20.8 for listed peer companies named in the RHP (p. 166).",
-            "The company operates an integrated manufacturing facility spread over 251,502 square meters in Muzaffarnagar, Uttar Pradesh, which houses customized machinery and systems.",
-            "It maintains a wide distribution network with 221 authorized dealers as of September 30, 2026, reaching customers across 22 states."
+            "Return on Equity reached 18.9% in FY26, showing efficient profit generation on shareholders' invested capital.",
+            "Post-issue P/E of 13.38x is priced below the listed peer average of 20.77x, which ranges from 13.14x to 27.67x (p. 166).",
+            "EBITDA margin expanded steadily from 13.65% in FY24 to 15.85% in FY25, 16.13% in FY26, and 20.42% in the six months ended September 30, 2026 (p. 244).",
+            "Total paper manufacturing capacity increased by 33.33% from 270,000 MTPA to 360,000 MTPA with a new 90,000 MTPA special grade line installed in January 2026 (p. 246).",
+            "Total income grew at an annual rate of about 9% between FY24 and FY26, rising from ₹890.09 Cr to ₹1048.4 Cr.",
+            "High customer retention reflected in repeat orders from top 10 customers worth ₹434 Cr in FY26 and ₹359 Cr in H1 FY27 (p. 251).",
+            "Promoters hold 100.0% equity before the issue and none of their shares are pledged for borrowings (p. 117)."
           ],
           "risks": [
-            "The Competition Commission of India conducted a search operation at the company's registered and corporate office, and ongoing investigation proceedings could lead to penalties up to 10% of average turnover for contraventions (p. 32).",
-            "Profit after tax fell from ₹103.8 Cr in FY25 to ₹101.6 Cr in FY26.",
-            "Writing and printing paper generated between 39.32% and 58.41% of revenue from operations over the periods presented, exposing the company to shifts in demand caused by digitization (p. 33).",
-            "The company is dependent on its subsidiary, Garg Duplex and Paper Mills Private Limited, for leased land and machinery used in cupstock paper manufacturing under an 11-month lease agreement (p. 35).",
-            "Geographic concentration in Uttar Pradesh, New Delhi, and Madhya Pradesh accounted for 83.96%, 71.58%, 63.43%, and 56.42% of revenue from operations in the six months ended September 30, 2026, and Fiscals 2026, 2025, and 2024 respectively (p. 43)."
+            "The Competition Commission of India conducted search operations at the corporate office in November 2025 and issued summons to the Managing Director and GM Marketing, exposing the firm to statutory penalties up to 10% of turnover (p. 32-33).",
+            "All production infrastructure is concentrated in a single location at Muzaffarnagar, Uttar Pradesh, so any local disruption halts operations, as seen during a May 2025 factory fire that destroyed ₹46.64 Cr of raw materials (p. 36).",
+            "High geographical concentration, with Uttar Pradesh, Delhi, and Madhya Pradesh accounting for 83.96% of revenue in H1 FY27 and 71.58% in FY26 (p. 43).",
+            "Total borrowing expanded from ₹186.21 Cr in FY24 to ₹500.70 Cr in FY26, bringing debt-to-equity to 0.93x.",
+            "Profit after tax dropped from ₹103.81 Cr in FY25 to ₹101.57 Cr in FY26 despite higher revenue.",
+            "Writing and printing paper, which accounts for 39.32% to 58.41% of historical revenue, faces structural demand declines due to ongoing digitization across education and media (p. 33-34).",
+            "Cupstock paper manufacturing is conducted on land and machinery leased under an 11-month short-term lease from subsidiary Garg Duplex, with environmental clearances held in the subsidiary's name (p. 34-35).",
+            "Selling shareholders are offloading ₹169.2 Cr in the offer for sale, with promoters having an average acquisition cost of ₹0.52 per share compared to the offer price of ₹72.0 (p. 123)."
           ],
-          "beginner_note": "A Price-to-Earnings (P/E) ratio compares a company's share price to its earnings per share, helping investors see how much they are paying for each rupee of profit.",
+          "beginner_note": "A Price-to-Earnings (P/E) ratio shows how much investors pay for every ₹1 of company profit. Comparing Sillverton's P/E of 13.38x to its peer group average of 20.77x helps investors gauge how the IPO is valued relative to established market competitors.",
           "hidden_points": [
-            "The Competition Commission of India directed an investigation under Section 26(1) of the Competition Act, 2002, and conducted a search and seizure operation at the company's office on November 11 and 12, 2025 (p. 32).",
-            "Promoters paid an average of ₹0.81 per share, including bonus shares, while the issue price is ₹72 per share, which is 88.9 times that average cost (p. 123).",
-            "Outstanding contingent liabilities include ₹1.63 Cr for environmental compensation proposed by the UPPCB regarding fly ash disposal (p. 84).",
-            "The company has outstanding bank guarantees amounting to ₹16.56 Cr as of September 30, 2026 (p. 84).",
-            "Outstanding tax demands include a disputed Goods and Service Tax demand of ₹0.18 Cr as of September 30, 2026 (p. 84).",
-            "The cupstock paper manufacturing facility and machinery are leased from its subsidiary, Garg Duplex, under a short-term lease deed dated May 1, 2026, requiring monthly rentals of ₹0.33 Cr (p. 35).",
-            "The company received an insurance claim settlement of ₹40.03 Cr and salvage value of ₹0.62 Cr following a fire breakout at its manufacturing facility on May 12, 2025 (p. 36).",
-            "Fresh issue proceeds include funding capital expenditure for a 14MW waste-to-energy captive power plant, a compressed biogas plant, capacity enhancements, and warehouse construction, alongside ₹60 Cr for debt repayment (p. 130)."
+            "Promoters acquired their shares at a weighted average cost of ₹0.52 per share, which is 138.5 times lower than the ₹72.0 upper price band (p. 123).",
+            "The CCI search and seizure in November 2025 remains under active investigation, with the company filing a writ petition in the Delhi High Court seeking to quash proceedings (p. 32-33).",
+            "Cupstock manufacturing premises and equipment are operated under an 11-month unregistered lease from subsidiary Garg Duplex at ₹0.33 Cr per month (p. 35).",
+            "A fire breakout on May 12, 2025 caused imported raw material losses of ₹46.64 Cr, settling with insurers for ₹40.03 Cr (p. 36).",
+            "Total contingent liabilities stood at ₹18.37 Cr as of September 30, 2026, including disputed tax demands and bank guarantees (p. 84).",
+            "UPPCB levied environmental compensation notices of ₹1.63 Cr regarding fly ash handling, which the company challenged and paid ₹0.08 Cr under protest (p. 37, 84).",
+            "Related party purchases of raw materials, capital goods, and services included ₹3.85 Cr from Revati Flexibles and ₹1.7 Cr from Accurate Multilayer Papers in FY26 (p. 85)."
           ],
           "moat": [
-            "The company holds ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 accreditations for its manufacturing facility (p. 245).",
-            "The company has been granted FSC Chain-of-Custody certification by SGS Hong Kong Limited for the purchase of reclaimed paper and manufacture of recycled packaging and paper (p. 246).",
-            "The company qualifies as a 'Mega Unit' under the Industrial Investment and Employment Promotion Policy, 2017 of Uttar Pradesh, making it eligible for state-level subsidies and incentives (p. 244).",
-            "The company has manufactured and supplied over 267 active varieties of paper and related products between April 1, 2023, and November 20, 2026, reflecting product adaptability (p. 243).",
-            "The manufacturing facility includes advanced systems such as a double-stage deinking system, twin wire and triple wire facilities, and customized sheeters that generate trim-free sheets (p. 245)."
+            "Holds FSC Chain-of-Custody certification granted by SGS Hong Kong Limited for reclaimed paper sourcing and manufacturing of FSC-certified recycled wrapping and packaging papers (p. 246).",
+            "Captive energy infrastructure comprising an installed 4.5 MW waste-to-energy boiler, a 16 MW coal-fired boiler, and an anaerobic digester producing internal biogas (p. 246-247).",
+            "Long-term on-site partnership with Gulshan Polyols Limited, which established an onsite precipitated calcium carbonate (PCC) plant within the company's premises to supply raw materials directly (p. 245)."
           ],
           "long_term_positives": [
-            "The specialty paper market in India is projected to grow at a CAGR of 5% to 7% from FY26 to FY31, reaching 1.4 to 1.5 million metric tonnes (p. 217).",
-            "The Indian packaging industry reached ₹2,915 billion in FY26 and is expected to grow at a CAGR of 6% to 8% up to FY31 (p. 243).",
-            "The cup stock paper segment is expected to grow at a CAGR of 6% to 8% between FY26 and FY31, maintaining a market share of approximately 38% to 39% (p. 217).",
-            "The company expanded its manufacturing capacity by adding a new production line of 90,000 MT per annum for special grade paper products, increasing total capacity to 360,000 MT per annum (p. 246).",
-            "The fresh issue provides ₹256 Cr to fund sustainability capital expenditure projects and repay borrowings (p. 130)."
+            "Indian specialty paper market is projected to expand at a 5-7% CAGR from 1.1 MMT in FY26 to 1.4-1.5 MMT by FY31, driven by replacement of single-use plastics (p. 217).",
+            "Cup stock paper segment is forecast to grow at a 6-8% CAGR between FY26 and FY31, supported by food and beverage delivery packaging demand (p. 217).",
+            "Proceeds from the fresh issue will fund a new 14 MW waste-to-energy captive power plant and a compressed bio-gas plant to reduce external power expenses (p. 130-131).",
+            "Priced at a post-issue P/E of 13.38x, presenting a discount to the peer average of 20.77x (p. 166)."
           ],
           "long_term_concerns": [
-            "The writing and printing paper segment has faced declining demand shares due to digitization and reduced print media consumption (p. 33).",
-            "The company faces ongoing regulatory proceedings and scrutiny from the Competition Commission of India (p. 33).",
-            "Total borrowings stood at ₹438 Cr as of September 30, 2026, exposing the company to debt servicing obligations (p. 249).",
-            "The company relies on its top ten suppliers for key raw materials like waste paper and pulp without entering into long-term supply agreements (p. 38).",
-            "The company has contingent liabilities amounting to ₹18.37 Cr as of September 30, 2026, which is 3.00% of its net worth (p. 84)."
+            "Structural decrease in consumer demand for writing and printing paper due to ongoing digital adoption in publications and corporate communication (p. 33, 383).",
+            "Total borrowings jumped from ₹186.21 Cr in FY24 to ₹500.70 Cr in FY26, creating elevated financing charges.",
+            "Heavy reliance on a single manufacturing site in Muzaffarnagar, exposing operations to regional supply, regulatory, or environmental disruptions (p. 36).",
+            "Potential adverse legal or financial outcomes from the ongoing Competition Commission of India investigation (p. 32-33)."
           ],
           "study": {
-            "product": "The company's core products include writing and printing paper (39.32% of 6-month revenue ended September 30, 2026), other special grade paper including flexible packaging solutions (22.38%), kraft paper (15.99%), cupstock paper (15.65%), and packaged drinking water/bottling closures (3.48%) (p. 34). These products serve retail, corporate, educational, packaging, FMCG, food and beverage, and pharmaceutical sectors (p. 243).",
-            "demand": "Demand is supported by a repeat order inflow of ₹359 Cr from top 10 customers during the six months ended September 30, 2026 (p. 251), and industry growth forecasts showing the Indian packaging industry expanding at a CAGR of 6% to 8% from FY26 to FY31 (p. 243).",
-            "future_growth": "The company plans to expand its product offerings in high-growth value-added segments, invest in sustainability and captive energy initiatives such as a 14MW waste-to-energy plant and a compressed bio gas plant, and increase direct sales (p. 130, 247). CRISIL forecasts the Indian specialty paper market to grow at a CAGR of 5% to 7% from FY26 to FY31 (p. 217)."
+            "product": "The company produces writing and printing paper (44.58% of FY26 revenue), kraft paper for corrugated packaging (22.19% of FY26 revenue), cupstock paper for food containers and cups (19.30% of FY26 revenue), and other special grade paper (10.76% of FY26 revenue) (p. 34). It also runs a packaged drinking water and bottle closures unit that contributed 3.48% of revenue in H1 FY27 (p. 34).",
+            "demand": "Capacity utilization for cupstock paper was 75.18% in FY26 and 73.50% in H1 FY27, while kraft paper ran at 69.61% and writing paper at 41.08% in FY26 (p. 245-246). Customer demand generated repeat business of ₹434 Cr from top 10 clients in FY26 and ₹359 Cr in H1 FY27 (p. 251).",
+            "market_share": "The company notes that cup stock paper accounted for 37% of the Indian specialty paper segment in FY26 as per the CRISIL Report, but its own overall market share percentage is not stated in the excerpt (p. 383).",
+            "future_growth": "The company is executing capital expenditure to enhance rewinder and sheeter customization capacity and build internal warehouses at Muzaffarnagar (p. 131, 254). At the industry level, CRISIL forecasts the Indian specialty paper market to grow at a CAGR of 5-7% to reach 1.4-1.5 MMT by FY31, with cup stock paper expanding at 6-8% CAGR (p. 217)."
           }
         },
         "hi": {
-          "bottom_line": "मुख्य आकर्षण यह है कि वित्त वर्ष 2026 में कंपनी पर इक्विटी पर रिटर्न 18.9% रहा और वित्त वर्ष 2024 के ₹890 Cr से बढ़कर वित्त वर्ष 2026 में आय ₹1,048 Cr हो गई। मुख्य चिंता यह है कि कंपनी के कॉर्पोरेट कार्यालय और शीर्ष प्रबंधन के खिलाफ भारतीय प्रतिस्पर्धा आयोग की चल रही जांच और खोज कार्यवाही है (पृष्ठ 32)।",
-          "summary": "सिलवर्टन इंडस्ट्रीज लिमिटेड एक आईपीओ के माध्यम से ₹425 Cr जुटा रही है, जिसमें ₹255.8 Cr का ताज़ा इश्यू और ₹169.2 Cr की बिक्री के लिए प्रस्ताव (ओएफएस) शामिल है। मूल्य बैंड ₹68 से ₹72 प्रति शेयर तय किया गया है और लॉट साइज़ 208 शेयरों का है, जिसके परिणामस्वरूप इश्यू के बाद बाजार पूंजीकरण ₹2,023.07 Cr होगा।",
-          "business": "1995 में स्थापित, सिलवर्टन इंडस्ट्रीज लिमिटेड पर्यावरण-अनुकूल विशेष कागज का निर्माण और विपणन करती है, जिसमें लेखन और मुद्रण कागज, क्राफ्ट पेपर, कपस्टॉक पेपर और अन्य विशेष ग्रेड पेपर शामिल हैं, साथ ही पैकेज्ड पीने का पानी और बोतल बंद करने के क्लोजर भी हैं। इसका विनिर्माण संचालन एकीकृत है और उत्तर प्रदेश के मुजफ्फरनगर में 251,502 वर्ग मीटर में फैले एक ही सुविधा में स्थित है। कंपनी अपने उत्पादों को 22 भारतीय राज्यों में बेचती है और ऑस्ट्रेलिया, यूएई, इटली और नेपाल जैसे देशों में निर्यात करती है। यह अधिकृत डीलरों के नेटवर्क और प्रत्यक्ष बिक्री के माध्यम से B2B और B2C दोनों खंडों की सेवा करती है।",
+          "bottom_line": "इस आईपीओ का मुख्य आकर्षण वित्त वर्ष 2026 में 18.9% का रिटर्न ऑन इक्विटी और 13.38x का पोस्ट-इश्यू पी/ई है, जो लिस्टेड प्रतिस्पर्धियों के 20.77x के औसत से कम है। मुख्य चिंता भारतीय प्रतिस्पर्धा आयोग (CCI) द्वारा कंपनी कार्यालय में की गई जांच व शीर्ष अधिकारियों को जारी समन है, साथ ही वित्त वर्ष 2025 में ₹103.81 करोड़ से घटकर वित्त वर्ष 2026 में मुनाफा ₹101.57 करोड़ रह जाना है।",
+          "summary": "सिल्वरटन इंडस्ट्रीज कुल ₹425.0 करोड़ जुटा रही है, जिसमें ₹255.8 करोड़ का फ्रेश इश्यू और मौजूदा शेयरधारकों द्वारा ₹169.2 करोड़ का ऑफर फॉर सेल शामिल है। इसका प्राइस बैंड ₹68.0 से ₹72.0 प्रति शेयर और लॉट साइज 208 शेयर तय किया गया है। ऊपरी प्राइस बैंड पर कंपनी का पोस्ट-इश्यू मार्केट कैप ₹2023.07 करोड़ बनता है।",
+          "business": "कंपनी पर्यावरण-अनुकूल स्पेशियलिटी पेपर और पैकेजिंग पेपर उत्पादों का निर्माण करती है, जिसमें राइटिंग व प्रिंटिंग पेपर, क्राफ्ट पेपर, कपस्टॉक पेपर और फ्लेक्सिबल पैकेजिंग सॉल्यूशंस वाले स्पेशल ग्रेड पेपर शामिल हैं। 30 सितंबर 2026 को समाप्त छह महीनों में इसके कुल राजस्व में राइटिंग और प्रिंटिंग पेपर का हिस्सा 39.32%, स्पेशल ग्रेड पेपर का 22.38%, क्राफ्ट पेपर का 15.99% और कपस्टॉक पेपर का 15.65% था। इसका पूरा विनिर्माण मुजफ्फरनगर, उत्तर प्रदेश में 251,502 वर्ग मीटर के एकल परिसर में स्थित है और यह 22 राज्यों में डीलरों व सीधे ग्राहकों को आपूर्ति करती है।",
           "strengths": [
-            "वित्त वर्ष 2026 में इक्विटी पर रिटर्न 18.9% था, इसलिए कंपनी शेयरधारकों के पैसे पर अच्छा मुनाफा कमाती है।",
-            "वित्त वर्ष 2024 में ₹890 Cr से वित्त वर्ष 2026 में ₹1,048 Cr तक कुल आय में हर साल लगभग 9% की वृद्धि हुई।",
-            "इश्यू के बाद 13.4 का P/E, RHP में नामित सूचीबद्ध सहकर्मी कंपनियों के 20.8 के औसत P/E से कम है (पृष्ठ 166)।",
-            "कंपनी उत्तर प्रदेश के मुजफ्फरनगर में 251,502 वर्ग मीटर में फैली एक एकीकृत विनिर्माण सुविधा का संचालन करती है, जिसमें अनुकूलित मशीनरी और प्रणालियाँ हैं।",
-            "यह 30 सितंबर, 2026 तक 221 अधिकृत डीलरों के साथ एक विस्तृत वितरण नेटवर्क बनाए रखती है, जो 22 राज्यों में ग्राहकों तक पहुँचता है।"
+            "वित्त वर्ष 2026 में 18.9% का रिटर्न ऑन इक्विटी दर्ज किया गया, जो शेयरधारकों की पूंजी पर मजबूत लाभप्रदता दर्शाता है।",
+            "इश्यू के बाद 13.38x का पी/ई रेशियो लिस्टेड प्रतिस्पर्धियों के 20.77x के औसत मूल्यांकन (13.14x से 27.67x) से कम है (p. 166)।",
+            "एबिटा मार्जिन में लगातार सुधार हुआ है, जो वित्त वर्ष 2024 में 13.65% से बढ़कर वित्त वर्ष 2025 में 15.85%, वित्त वर्ष 2026 में 16.13% और 30 सितंबर 2026 को 20.42% पर पहुंच गया (p. 244)।",
+            "जनवरी 2026 में 90,000 MTPA की नई लाइन जुड़ने से कुल पेपर विनिर्माण क्षमता 270,000 MTPA से 33.33% बढ़कर 360,000 MTPA हो गई (p. 246)।",
+            "कुल आय वित्त वर्ष 2024 में ₹890.09 करोड़ से लगभग 9% वार्षिक दर से बढ़कर वित्त वर्ष 2026 में ₹1048.4 करोड़ हो गई।",
+            "शीर्ष 10 ग्राहकों से बार-बार आने वाले ऑर्डर मजबूत रहे, जो वित्त वर्ष 2026 में ₹434 Cr और 30 सितंबर 2026 तक ₹359 Cr रहे (p. 251)।",
+            "आईपीओ से पहले प्रमोटरों की 100.0% हिस्सेदारी है और उनका कोई भी शेयर गिरवी नहीं रखा गया है (p. 117)।"
           ],
           "risks": [
-            "भारतीय प्रतिस्पर्धा आयोग ने कंपनी के पंजीकृत और कॉर्पोरेट कार्यालय में एक खोज अभियान चलाया, और चल रही जांच कार्यवाही के कारण औसत कारोबार का 10% तक जुर्माना हो सकता है (पृष्ठ 32)।",
-            "कर पश्चात लाभ (PAT) वित्त वर्ष 2025 के ₹103.8 Cr से घटकर वित्त वर्ष 2026 में ₹101.6 Cr रह गया।",
-            "प्रस्तुत अवधियों के दौरान लेखन और मुद्रण कागज ने परिचालन से होने वाले राजस्व का 39.32% से 58.41% हिस्सा उत्पन्न किया, जिससे कंपनी डिजिटलीकरण के कारण मांग में बदलाव के प्रति संवेदनशील हो जाती है (पृष्ठ 33)।",
-            "कंपनी कपस्टॉक पेपर निर्माण में उपयोग की जाने वाली पट्टे पर दी गई भूमि और मशीनरी के लिए अपनी सहायक कंपनी, गार्ग डुप्लेक्स एंड पेपर मिल्स प्राइवेट लिमिटेड पर निर्भर है (पृष्ठ 35)।",
-            "उत्तर प्रदेश, नई दिल्ली और मध्य प्रदेश में भौगोलिक एकाग्रता के कारण 30 सितंबर, 2026 को समाप्त छह महीनों और वित्त वर्ष 2026, 2025 तथा 2024 में परिचालन से राजस्व का क्रमशः 83.96%, 71.58%, 63.43% और 56.42% हिस्सा प्राप्त हुआ (पृष्ठ 43)।"
+            "सीसीआई ने नवंबर 2025 में कॉर्पोरेट कार्यालय में तलाशी अभियान चलाया और प्रबंध निदेशक को समन भेजा, जिससे कंपनी पर पिछले 3 वर्षों के औसत टर्नओवर के 10% तक के जुर्माने का जोखिम है (p. 32-33)।",
+            "पूरा उत्पादन ढांचा मुजफ्फरनगर, उत्तर प्रदेश में एक ही स्थान पर केंद्रित है, जिससे स्थानीय व्यवधान पूरे काम को रोक सकता है, जैसे मई 2025 में आग लगने से ₹46.64 Cr का कच्चा माल जल गया था (p. 36)।",
+            "भौगोलिक निर्भरता अधिक है; उत्तर प्रदेश, दिल्ली और मध्य प्रदेश से 30 सितंबर 2026 तक 83.96% और वित्त वर्ष 2026 में 71.58% राजस्व आया (p. 43)।",
+            "कुल उधारी वित्त वर्ष 2024 में ₹186.21 करोड़ से बढ़कर वित्त वर्ष 2026 में ₹500.70 करोड़ हो गई, जिससे ऋण-इक्विटी अनुपात 0.93x हो गया।",
+            "राजस्व बढ़ने के बावजूद कर पश्चात लाभ वित्त वर्ष 2025 के ₹103.81 करोड़ से गिरकर वित्त वर्ष 2026 में ₹101.57 करोड़ रह गया।",
+            "राइटिंग और प्रिंटिंग पेपर श्रेणी, जिससे 39.32% से 58.41% राजस्व मिलता है, डिजिटलीकरण के कारण संरचनात्मक मांग में कमी का सामना कर रही है (p. 33-34)।",
+            "कपस्टॉक पेपर का विनिर्माण सब्सिडियरी गर्ग डुप्लेक्स से ली गई लीज मशीनरी और जमीन पर 11 महीने के अल्पकालिक समझौते के तहत निर्भर है (p. 34-35)।",
+            "ऑफर फॉर सेल के जरिए शेयरधारक ₹169.2 करोड़ निकाल रहे हैं, जबकि प्रमोटरों की औसत शेयर खरीद लागत ₹0.52 है जो ₹72.0 के इश्यू प्राइस की तुलना में बेहद कम है (p. 123)।"
           ],
-          "beginner_note": "मूल्य-से-आय (P/E) अनुपात किसी कंपनी के शेयर मूल्य की तुलना उसके प्रति शेयर आय से करता है, जिससे निवेशकों को यह देखने में मदद मिलती है कि वे लाभ के प्रत्येक रुपये के लिए कितना भुगतान कर रहे हैं।",
+          "beginner_note": "प्राइस-टू-अर्निंग्स (P/E) रेशियो यह बताता है कि कंपनी द्वारा कमाए गए प्रत्येक ₹1 के मुनाफे के लिए निवेशक बाजार में कितना भुगतान कर रहे हैं। सिल्वरटन का 13.38x पी/ई प्रतिस्पर्धियों के 20.77x औसत से सस्ता होने का संकेत देता है।",
           "hidden_points": [
-            "भारतीय प्रतिस्पर्धा आयोग ने प्रतिस्पर्धा अधिनियम, 2002 की धारा 26(1) के तहत जांच का निर्देश दिया, और 11 व 12 नवंबर, 2025 को कंपनी के कार्यालय में खोज और जब्ती की कार्रवाई की (पृष्ठ 32)।",
-            "प्रमोटरों ने बोनस शेयरों सहित प्रति शेयर औसतन ₹0.81 का भुगतान किया, जबकि इश्यू मूल्य ₹72 प्रति शेयर है, जो उस औसत लागत का 88.9 गुना है (पृष्ठ 123)।",
-            "बकाया आकस्मिक देनदारियों में फ्लाई ऐश के निपटान के संबंध में यूपीपीसीबी द्वारा प्रस्तावित पर्यावरणीय मुआवजे के लिए ₹1.63 Cr शामिल हैं (पृष्ठ 84)।",
-            "30 सितंबर, 2026 तक कंपनी के पास ₹16.56 Cr की बकाया बैंक गारंटी है (पृष्ठ 84)।",
-            "बकाया कर मांगों में 30 सितंबर, 2026 तक ₹0.18 Cr की विवादित वस्तु एवं सेवा कर (GST) मांग शामिल है (पृष्ठ 84)।",
-            "कपस्टॉक पेपर निर्माण सुविधा और मशीनरी अपनी सहायक कंपनी गार्ग डुप्लेक्स से 1 मई, 2026 के अल्पकालिक पट्टा विलेख के तहत पट्टे पर ली गई हैं, जिसके लिए ₹0.33 Cr का मासिक किराया देय है (पृष्ठ 35)।",
-            "12 मई, 2025 को अपनी विनिर्माण सुविधा में आग लगने के बाद कंपनी को ₹40.03 Cr का बीमा दावा निपटान और ₹0.62 Cr का साल्वेज मूल्य प्राप्त हुआ (पृष्ठ 36)।",
-            "ताजे इश्यू से प्राप्त आय में 14MW अपशिष्ट-से-ऊर्जा कैप्टिव पावर प्लांट, एक संपीड़ित बायोगैस प्लांट, क्षमता वृद्धि और इन-हाउस गोदामों के निर्माण के लिए पूंजीगत व्यय का वित्तपोषण शामिल है, साथ ही ऋण चुकौती के लिए ₹60 Cr शामिल हैं (पृष्ठ 130)।"
+            "प्रमोटरों की प्रति शेयर औसत अधिग्रहण लागत मात्र ₹0.52 है, जो ₹72.0 के ऑफर प्राइस से 138.5 गुना कम है (p. 123)।",
+            "सीसीआई की जांच प्रक्रिया जारी है और इसके खिलाफ कंपनी ने दिल्ली उच्च न्यायालय में याचिका दायर की है (p. 32-33)।",
+            "कपस्टॉक पेपर यूनिट सहायक कंपनी गर्ग डुप्लेक्स से 11 महीने के गैर-पंजीकृत पट्टे पर ₹0.33 Cr प्रति माह के किराए पर चल रही है (p. 35)।",
+            "12 मई 2025 को कारखाने में आग लगने से ₹46.64 Cr का नुकसान हुआ, जिसका बीमा क्लेम ₹40.03 Cr में निपटा (p. 36)।",
+            "30 सितंबर 2026 तक कंपनी पर कुल ₹18.37 Cr की आकस्मिक देनदारियां (कंटिंजेंट लायबिलिटीज) दर्ज हैं (p. 84)।",
+            "फ्लाई ऐश निस्तारण को लेकर यूपीपीसीबी ने ₹1.63 Cr की पेनल्टी का नोटिस दिया था, जिस पर कंपनी ने ₹0.08 Cr विरोध दर्ज कराते हुए जमा किए (p. 37, 84)।",
+            "संबंधित पक्षों से लेनदेन में वित्त वर्ष 2026 के दौरान रेवती फ्लेक्सिबल्स से ₹3.85 Cr और एक्यूरेट मल्टीलेयर पेपर्स से ₹1.7 Cr की सामग्री खरीदी गई (p. 85)।"
           ],
           "moat": [
-            "कंपनी की विनिर्माण सुविधा को ISO 9001:2015, ISO 14001:2015 और ISO 45001:2018 मान्यताएं प्राप्त हैं (पृष्ठ 245)।",
-            "कंपनी को एसजीएस हांगकांग लिमिटेड द्वारा पुनर्चक्रित कागज की खरीद और पुनर्चक्रित पैकेजिंग तथा कागज के निर्माण के लिए FSC चेन-ऑफ-कस्टडी प्रमाणन प्रदान किया गया है (पृष्ठ 246)।",
-            "कंपनी उत्तर प्रदेश की औद्योगिक निवेश और रोजगार प्रोत्साहन नीति, 2017 के तहत 'मेगा यूनिट' के रूप में अर्हता प्राप्त करती है, जिससे यह राज्य-स्तरीय सब्सिडी और प्रोत्साहन के लिए पात्र है (पृष्ठ 244)।",
-            "कंपनी ने 1 अप्रैल, 2023 से 20 नवंबर, 2026 के बीच कागज और संबंधित उत्पादों की 267 से अधिक सक्रिय किस्मों का निर्माण और आपूर्ति की है (पृष्ठ 243)।",
-            "विनिर्माण सुविधा में डबल-स्टेज डीइंकिंग सिस्टम, ट्विन वायर और ट्रिपल वायर सुविधाएं तथा ट्रिम-मुक्त शीट उत्पन्न करने वाली अनुकूलित शीटर जैसी उन्नत प्रणालियाँ शामिल हैं (पृष्ठ 245)।"
+            "पुनर्चक्रित कागज की खरीद और एफएससी-प्रमाणित पैकेजिंग पेपर उत्पादन के लिए एसजीएस हांगकांग से एफएससी चेन-ऑफ-कस्टडी प्रमाणन प्राप्त है (p. 246)।",
+            "स्वयं का ऊर्जा संयंत्र ढांचा मौजूद है, जिसमें 4.5 MW का वेस्ट-टू-एनर्जी बॉयलर, 16 MW का कोयला बॉयलर और बायोगैस उत्पादक एनारोबिक डाइजेस्टर शामिल है (p. 246-247)।",
+            "गुलशन पॉलीओल्स लिमिटेड के साथ दीर्घकालिक अनुबंध है, जिसने कंपनी परिसर में ही पीसीसी का ऑन-साइट प्लांट लगाया है (p. 245)।"
           ],
           "long_term_positives": [
-            "भारत में विशेष कागज बाजार के वित्त वर्ष 2026 से वित्त वर्ष 2031 के बीच 5% से 7% की CAGR से बढ़कर 1.4 से 1.5 मिलियन मीट्रिक टन तक पहुँचने का अनुमान है (पृष्ठ 217)।",
-            "भारतीय पैकेजिंग उद्योग वित्त वर्ष 2026 में ₹2,915 बिलियन तक पहुँच गया और इसके वित्त वर्ष 2031 तक 6% से 8% की CAGR से बढ़ने की उम्मीद है (पृष्ठ 243)।",
-            "कप स्टॉक पेपर खंड के वित्त वर्ष 2026 और वित्त वर्ष 2031 के बीच 6% से 8% की CAGR से बढ़ने की उम्मीद है, जो लगभग 38% से 39% की बाजार हिस्सेदारी बनाए रखेगा (पृष्ठ 217)।",
-            "कंपनी ने विशेष ग्रेड पेपर उत्पादों के लिए प्रति वर्ष 90,000 मीट्रिक टन की एक नई उत्पादन लाइन जोड़कर अपनी विनिर्माण क्षमता का विस्तार किया, जिससे कुल क्षमता बढ़कर 360,000 मीट्रिक टन प्रति वर्ष हो गई (पृष्ठ 246)।",
-            "ताजा इश्यू स्थिरता पूंजीगत व्यय परियोजनाओं को वित्तपोषित करने और ऋण चुकाने के लिए ₹256 Cr प्रदान करता है (पृष्ठ 130)।"
+            "सिंगल-यूज प्लास्टिक पर प्रतिबंध के कारण भारतीय स्पेशियलिटी पेपर बाजार वित्त वर्ष 2026 से 2031 के बीच 5-7% सीएजीआर से बढ़ने का अनुमान है (p. 217)।",
+            "फूड और बेवरेज डिलीवरी के विस्तार के चलते कप स्टॉक पेपर खंड 6-8% सीएजीआर से बढ़ने की संभावना है (p. 217)।",
+            "नए इश्यू से जुटाए गए फंड से 14 MW वेस्ट-टू-एनर्जी प्लांट और सीबीजी प्लांट स्थापित कर बिजली लागत कम की जाएगी (p. 130-131)।",
+            "पोस्ट-इश्यू पी/ई 13.38x है, जो लिस्टेड प्रतिस्पर्धियों के 20.77x औसत के मुकाबले कम मूल्यांकन पर उपलब्ध है (p. 166)।"
           ],
           "long_term_concerns": [
-            "डिजिटलीकरण और प्रिंट मीडिया की खपत में कमी के कारण लेखन और मुद्रण कागज खंड में मांग का हिस्सा घट रहा है (पृष्ठ 33)।",
-            "कंपनी को भारतीय प्रतिस्पर्धा आयोग से चल रही विनियामक कार्यवाही और जांच का सामना करना पड़ रहा है (पृष्ठ 33)।",
-            "30 सितंबर, 2026 तक कुल उधार ₹438 Cr था, जिससे कंपनी ऋण सेवा दायित्वों के संपर्क में आती है (पृष्ठ 249)।",
-            "कंपनी दीर्घकालिक आपूर्ति समझौतों में प्रवेश किए बिना कचरे के कागज और लुगदी जैसे प्रमुख कच्चे माल के लिए अपने शीर्ष दस आपूर्तिकर्ताओं पर निर्भर है (पृष्ठ 38)।",
-            "30 सितंबर, 2026 तक कंपनी की आकस्मिक देनदारियाँ ₹18.37 Cr थीं, जो इसकी कुल संपत्ति का 3.00% है (पृष्ठ 84)।"
+            "डिजिटलीकरण के बढ़ते प्रभाव के चलते पारंपरिक राइटिंग व प्रिंटिंग पेपर की मांग में लगातार गिरावट आ सकती है (p. 33, 383)।",
+            "कुल उधारी वित्त वर्ष 2024 के ₹186.21 करोड़ से बढ़कर वित्त वर्ष 2026 में ₹500.70 करोड़ पर पहुंच गई, जिससे ब्याज का बोझ बढ़ा है।",
+            "मुजफ्फरनगर स्थित एकमात्र विनिर्माण केंद्र पर निर्भरता किसी भी स्थानीय या नियामक संकट के समय उत्पादन रोक सकती है (p. 36)।",
+            "सीसीआई द्वारा की जा रही जांच का कोई भी प्रतिकूल परिणाम भारी वित्तीय जुर्माना ला सकता है (p. 32-33)।"
           ],
-          "study": {}
+          "study": {
+            "product": "कंपनी राइटिंग व प्रिंटिंग पेपर (वित्त वर्ष 2026 में 44.58% आय), पैकेजिंग बॉक्स के लिए क्राफ्ट पेपर (22.19% आय), कपस्टॉक पेपर (19.30% आय) और अन्य विशेष ग्रेड पेपर बनाती है (p. 34)। इसके साथ ही पैकेज्ड ड्रिंक वाटर और बॉटल कैप्स का व्यवसाय भी शुरू किया गया है, जिसकी हिस्सेदारी 30 सितंबर 2026 को 3.48% थी (p. 34)।",
+            "demand": "वित्त वर्ष 2026 में कपस्टॉक पेपर क्षमता का उपयोग 75.18%, क्राफ्ट पेपर का 69.61% और राइटिंग पेपर का 41.08% रहा (p. 245-246)। कंपनी को शीर्ष 10 ग्राहकों से वित्त वर्ष 2026 में ₹434 Cr के रिपीट ऑर्डर मिले (p. 251)।",
+            "market_share": "क्रिसिल रिपोर्ट के अनुसार वित्त वर्ष 2026 में भारत के स्पेशियलिटी पेपर बाजार में कप स्टॉक पेपर की हिस्सेदारी 37% थी, हालांकि इस बाजार में कंपनी की अपनी हिस्सेदारी का प्रतिशत प्रॉस्पेक्टस में नहीं दिया गया है (p. 383)।",
+            "future_growth": "कंपनी रीवाइंडर और शीटर क्षमता का विस्तार कर रही है ताकि उच्च मूल्य वाले स्पेशल ग्रेड पेपर्स तैयार किए जा सकें (p. 131, 254)। उद्योग स्तर पर क्रिसिल का अनुमान है कि भारत का स्पेशियलिटी पेपर बाजार वित्त वर्ष 2031 तक 5-7% सीएजीआर से बढ़कर 1.4-1.5 MMT तक पहुंचेगा (p. 217)।"
+          }
         },
         "gu": {
-          "bottom_line": "મુખ્ય આકર્ષણ એ છે કે નાણાકીય વર્ષ 2026 માં કંપની પર ઇક્વિટી પરનું વળતર 18.9% હતું અને નાણાકીય વર્ષ 2024 ના ₹890 Cr થી વધીને નાણાકીય વર્ષ 2026 માં કુલ આવક ₹1,048 Cr થઈ ગઈ છે. મુખ્ય ચિંતા એ છે કે કંપનીની કોર્પોરેટ ઓફિસ અને ટોચના મેનેજમેન્ટ સામે ભારતીય સ્પર્ધા પંચની ચાલી રહેલી તપાસ અને શોધ કાર્યવાહી છે (પાના નં. 32).",
-          "summary": "સિલ્વરટન ઇન્ડસ્ટ્રીઝ લિમિટેડ આઈપીઓ દ્વારા ₹425 Cr એકત્ર કરી રહી છે, જેમાં ₹255.8 Cr નો નવો ઇશ્યુ અને ₹169.2 Cr નો વેચાણ માટેનો પ્રસ્તાવ (OFS) સામેલ છે. પ્રાઇસ બેન્ડ ₹68 થી ₹72 પ્રતિ શેર નક્કી કરવામાં આવી છે અને લોટ સાઈઝ 208 શેર છે, જેના પરિણામે ઇશ્યુ પછીનું બજાર મૂડીકરણ ₹2,023.07 Cr થશે.",
-          "business": "1995 માં સ્થાપિત, સિલ્વરટન ઇન્ડસ્ટ્રીઝ લિમિટેડ ઇકો-ફ્રેન્ડલી સ્પેશિયાલ્ટી પેપરનું ઉત્પાદન અને માર્કેટિંગ કરે છે, જેમાં રાઇટિંગ અને પ્રિન્ટિંગ પેપર, ક્રાફ્ટ પેપર, કપસ્ટોક પેપર અને અન્ય સ્પેશિયલ ગ્રેડ પેપર સામેલ છે, સાથે પેકેજ્ડ પીવાનું પાણી અને બોટલ બંધ કરવાના ક્લોઝર પણ છે. તેનું ઉત્પાદન ઓપરેશન સંકલિત છે અને ઉત્તર પ્રદેશના મુઝફ્ફરનગરમાં 251,502 ચોરસ મીટરમાં ફેલાયેલી એક જ સુવિધામાં આવેલું છે. કંપની તેના ઉત્પાદનોને 22 ભારતીય રાજ્યમાં વેચે છે અને ઓસ્ટ્રેલિયા, યુએઈ, ઇટાલી અને નેપાળ જેવા દેશોમાં નિકાસ કરે છે. તે અધિકૃત ડીલરોના નેટવર્ક અને પ્રત્યક્ષ વેચાણ દ્વારા B2B અને B2C બંને સેગમેન્ટની સેવા આપે છે.",
+          "bottom_line": "આ આઈપીઓનું મુખ્ય આકર્ષણ નાણાકીય વર્ષ 2026 માં 18.9% નું રિટર્ન ઓન ઇક્વિટી અને 13.38x નો પી/ઈ ગુણોત્તર છે, જે લિસ્ટેડ હરીફોના સરેરાશ 20.77x કરતાં ઓછો છે. મુખ્ય ચિંતા કોમ્પિટિશન કમિશન ઓફ ઇન્ડિયા (CCI) દ્વારા કંપનીની ઓફિસમાં કરાયેલી તપાસ અને નફો નાણાકીય વર્ષ 2025 ના ₹103.81 કરોડથી ઘટીને નાણાકીય વર્ષ 2026 માં ₹101.57 કરોડ થઈ જવાની છે.",
+          "summary": "સિલ્વરટન ઇન્ડસ્ટ્રીઝ કુલ ₹425.0 કરોડ એકત્ર કરી રહી છે, જેમાં ₹255.8 કરોડનો નવો ઇશ્યૂ અને શેરધારકો દ્વારા ₹169.2 કરોડની ઓફર ફોર સેલ સામેલ છે. શેર દીઠ પ્રાઇસ બેન્ડ ₹68.0 થી ₹72.0 અને લોટ સાઇઝ 208 શેર છે. ઉપલી પ્રાઇસ બેન્ડ પર કંપનીનું માર્કેટ કેપ ₹2023.07 કરોડ થાય છે.",
+          "business": "કંપની ઇકો-ફ્રેન્ડલી સ્પેશિયાલિટી પેપર અને પેકેજિંગ પેપર ઉત્પાદનોનું ઉત્પાદન કરે છે, જેમાં રાઇટિંગ અને પ્રિન્ટિંગ પેપર, ક્રાફ્ટ પેપર, કપસ્ટોક પેપર અને ફ્લેક્સિબલ પેકેજિંગ માટેના સ્પેશિયલ ગ્રેડ પેપર સામેલ છે. 30 સપ્ટેમ્બર 2026 ના રોજ પૂરા થયેલા છ મહિનામાં કંપનીની કામગીરીની આવકમાં રાઇટિંગ અને પ્રિન્ટિંગ પેપરનો હિસ્સો 39.32%, સ્પેશિયલ ગ્રેડ પેપરનો 22.38%, ક્રાફ્ટ પેપરનો 15.99% અને કપસ્ટોક પેપરનો 15.65% હતો. તેનું ઉત્પાદન મુઝફ્ફરનગર, ઉત્તર પ્રદેશમાં 251,502 ચોરસ મીટરના પ્લાન્ટમાં થાય છે અને તે 22 રાજ્યોમાં ડીલરો અને સીધા ગ્રાહકોને માલ પૂરો પાડે છે.",
           "strengths": [
-            "નાણાકીય વર્ષ 2026 માં ઇક્વિટી પર વળતર 18.9% હતું, તેથી કંપની શેરધારકોના નાણાં પર સારો નફો કમાય છે.",
-            "નાણાકીય વર્ષ 2024 માં ₹890 Cr થી નાણાકીય વર્ષ 2026 માં ₹1048 Cr સુધી કુલ આવકમાં દર વર્ષે લગભગ 9% નો વધારો થયો.",
-            "ઇશ્યુ પછીનો 13.4 નો P/E, RHP માં નામ આપવામાં આવેલી સૂચિબદ્ધ પીઅર કંપનીઓના 20.8 ના સરેરાશ P/E કરતા ઓછો છે (પાના નં. 166).",
-            "કંપની ઉત્તર પ્રદેશના મુઝફ્ફરનગરમાં 251,502 ચોરસ મીટરમાં ફેલાયેલી સંકલિત ઉત્પાદન સુવિધા ચલાવે છે, જેમાં કસ્ટમાઇઝ્ડ મશીનરી અને સિસ્ટમ્સ છે.",
-            "તે 30 સપ્ટેમ્બર, 2026 સુધી 221 અધિકૃત ડીલરો સાથે વિસ્તૃત વિતરણ નેટવર્ક જાળવી રાખે છે, જે 22 રાજ્યોમાં ગ્રાહકો સુધી પહોંચે છે."
+            "નાણાકીય વર્ષ 2026 માં રિટર્ન ઓન ઇક્વિટી 18.9% રહ્યો હતો, જે શેરધારકોના નાણાં પર મજબૂત કમાણી દર્શાવે છે.",
+            "ઇશ્યૂ પછીનો 13.38x પી/ઈ ગુણોત્તર લિસ્ટેડ હરીફોના 20.77x સરેરાશ પી/ઈ (13.14x થી 27.67x) કરતાં ઓછો છે (p. 166).",
+            "એબિટા માર્જિન નાણાકીય વર્ષ 2024 ના 13.65% થી સુધરીને નાણાકીય વર્ષ 2025 માં 15.85%, નાણાકીય વર્ષ 2026 માં 16.13% અને સપ્ટેમ્બર 2026 ના છ મહિનામાં 20.42% પર પહોંચ્યું છે (p. 244).",
+            "જાન્યુઆરી 2026 માં 90,000 MTPA ની નવી લાઇન શરૂ થતાં પેપર ઉત્પાદન ક્ષમતા 270,000 MTPA થી 33.33% વધીને 360,000 MTPA થઈ ગઈ છે (p. 246).",
+            "કુલ આવક નાણાકીય વર્ષ 2024 ના ₹890.09 કરોડથી વાર્ષિક આશરે 9% ના દરે વધીને નાણાકીય વર્ષ 2026 માં ₹1048.4 કરોડ થઈ ગઈ છે.",
+            "ટોચના 10 ગ્રાહકો તરફથી રિપીટ ઓર્ડર મજબૂત રહ્યા, જે નાણાકીય વર્ષ 2026 માં ₹434 Cr અને H1 FY27 માં ₹359 Cr હતા (p. 251).",
+            "ઇશ્યૂ પહેલાં પ્રમોટર્સ 100.0% હિસ્સો ધરાવે છે અને તેમનો એક પણ શેર ગીરવે મૂકેલો નથી (p. 117)."
           ],
           "risks": [
-            "ભારતીય સ્પર્ધા પંચે કંપનીની નોંધાયેલ અને કોર્પોરેટ ઓફિસમાં શોધ ઓપરેશન હાથ ધર્યું હતું, અને ચાલી રહેલી તપાસ કાર્યવાહીના પરિણામે સરેરાશ ટર્નઓવરના 10% સુધીનો દંડ થઈ શકે છે (પાના નં. 32).",
-            "કર પછીનો નફો (PAT) નાણાકીય વર્ષ 2025 ના ₹103.8 Cr થી ઘટીને નાણાકીય વર્ષ 2026 માં ₹101.6 Cr થયો.",
-            "પ્રસ્તુત સમયગાળા દરમિયાન રાઇટિંગ અને પ્રિન્ટિંગ પેપરે ઓપરેશનમાંથી થતી આવકનો 39.32% થી 58.41% હિસ્સો ઉત્પન્ન કર્યો, જેનાથી કંપની ડિજિટલાઇઝેશનને કારણે માંગમાં થતા ફેરફારો પ્રત્યે સંવેદનશીલ બને છે (પાના નં. 33).",
-            "કંપની કપસ્ટોક પેપરના ઉત્પાદનમાં ઉપયોગમાં લેવાતી લીઝ પરની જમીન અને મશીનરી માટે તેની સહાયક કંપની, ગર્ગ ડુપ્લેક્સ એન્ડ પેપર મિલ્સ પ્રાઇવેટ લિમિટેડ પર નિર્ભર છે (પાના નં. 35).",
-            "ઉત્તર પ્રદેશ, નવી દિલ્હી અને મધ્ય પ્રદેશમાં ભૌગોલિક કેન્દ્રીકરણને કારણે 30 સપ્ટેમ્બર, 2026 ના રોજ પૂરા થયેલા છ મહિનામાં અને નાણાકીય વર્ષ 2026, 2025 તેમજ 2024 માં ઓપરેશનમાંથી આવકનો અનુક્રમે 83.96%, 71.58%, 63.43% અને 56.42% હિસ્સો પ્રાપ્ત થયો (પાના નં. 43)."
+            "સીસીઆઈએ નવેમ્બર 2025 માં રજિસ્ટર્ડ ઓફિસમાં સર્ચ ઓપરેશન હાથ ધર્યું હતું અને મેનેજિંગ ડિરેક્ટરને સમન્સ પાઠવ્યા હતા, જેથી કંપની પર ટર્નઓવરના 10% સુધીનો દંડ થઈ શકે છે (p. 32-33).",
+            "સમગ્ર ઉત્પાદન એકમ મુઝફ્ફરનગર, ઉત્તર પ્રદેશ ખાતે એક જ સ્થળે છે, જેથી સ્થાનિક સમસ્યાઓ કામકાજ બંધ કરી શકે છે; મે 2025 માં લાગેલી આગમાં ₹46.64 Crનો કાચો માલ બળી ગયો હતો (p. 36).",
+            "ભૌગોલિક જોખમ ઊંચું છે, ઉત્તર પ્રદેશ, દિલ્હી અને મધ્ય પ્રદેશમાંથી સપ્ટેમ્બર 2026 ના છ મહિનામાં 83.96% અને નાણાકીય વર્ષ 2026 માં 71.58% આવક આવી હતી (p. 43).",
+            "કુલ દેવું નાણાકીય વર્ષ 2024 માં ₹186.21 કરોડથી વધીને નાણાકીય વર્ષ 2026 માં ₹500.70 કરોડ થઈ ગયું છે, જેથી ડેટ-ટુ-ઇક્વિટી રેશિયો 0.93x થયો છે.",
+            "આવક વધવા છતાં કર બાદ ચોખ્ખો નફો નાણાકીય વર્ષ 2025 ના ₹103.81 કરોડથી ઘટીને નાણાકીય વર્ષ 2026 માં ₹101.57 કરોડ થયો હતો.",
+            "રાઇટિંગ અને પ્રિન્ટિંગ પેપર, જેનો આવકમાં હિસ્સો 39.32% થી 58.41% છે, ડિજિટલાઇઝેશનના કારણે તેની લાંબા ગાળાની માંગ ઘટી રહી છે (p. 33-34).",
+            "કપસ્ટોક પેપરનું ઉત્પાદન પેટાકંપની ગર્ગ ડુપ્લેક્સ પાસેથી 11 મહિનાના ટૂંકા ગાળાના પટ્ટા પર લીધેલી જમીન અને મશીનરી પર આધારિત છે (p. 34-35).",
+            "ઓફર ફોર સેલ હેઠળ શેરધારકો ₹169.2 કરોડ વેચી રહ્યા છે, જ્યારે પ્રમોટર્સનો સરેરાશ શેર પ્રાપ્તિ ખર્ચ ₹0.52 છે જે ₹72.0 ની ઓફર કિંમત કરતાં ખૂબ ઓછો છે (p. 123)."
           ],
-          "beginner_note": "પ્રાઇસ-ટુ-અર્નિંગ્સ (P/E) રેશિયો કંપનીના શેરના ભાવની સરખામણી તેના પ્રતિ શેર નફા સાથે કરે છે, જે રોકાણકારોને તે જોવા માટે મદદ કરે છે કે તેઓ નફાના દરેક રૂપિયા માટે કેટલું ચૂકવી રહ્યા છે.",
+          "beginner_note": "પ્રાઈસ-ટુ-અર્નિંગ્સ (P/E) રેશિયો દર્શાવે છે કે કંપનીના ₹1 ના નફા સામે રોકાણકારો બજારમાં કેટલા રૂપિયા ચૂકવી રહ્યા છે. સિલ્વરટનનો 13.38x પી/ઈ તેના હરીફોના 20.77x સરેરાશ કરતાં સસ્તું મૂલ્યાંકન સૂચવે છે.",
           "hidden_points": [
-            "ભારતીય સ્પર્ધા પંચે સ્પર્ધા અધિનિયમ, 2002 ની કલમ 26(1) હેઠળ તપાસનો આદેશ આપ્યો હતો, અને 11 તથા 12 નવેમ્બર, 2025 ના રોજ કંપનીની ઓફિસમાં શોધ અને જપ્તીની કાર્યવાહી કરી હતી (પાના નં. 32).",
-            "પ્રમોટરોએ બોનસ શેર સહિત પ્રતિ શેર સરેરાશ ₹0.81 ચૂકવ્યા હતા, જ્યારે ઇશ્યુ પ્રાઇસ ₹72 પ્રતિ શેર છે, જે તે સરેરાશ કિંમત કરતા 88.9 ગણી છે (પાના નં. 123).",
-            "બકાયા આકસ્મિક જવાબદારીઓમાં ફ્લાય એશના નિકાલ અંગે UPPCB દ્વારા પ્રસ્તાવિત પર્યાવરણીય વળતર માટે ₹1.63 Cr સામેલ છે (પાના નં. 84).",
-            "30 સપ્ટેમ્બર, 2026 સુધી કંપની પાસે ₹16.56 Crની બકાયા બેંક ગેરંટી છે (પાના નં. 84).",
-            "બકાયા ટેક્સ માંગણીઓમાં 30 સપ્ટેમ્બર, 2026 સુધી ₹0.18 Crની વિવાદિત ગુડ્સ એન્ડ સર્વિસ ટેક્સ (GST) માંગ સામેલ છે (પાના નં. 84).",
-            "કપસ્ટોક પેપર ઉત્પાદન સુવિધા અને મશીનરી તેની સહાયક કંપની ગર્ગ ડુપ્લેક્સ પાસેથી 1 મે, 2026 ના ટૂંકા ગાળાના લીઝ ડીડ હેઠળ ભાડે લેવામાં આવી છે, જેના માટે ₹0.33 Crનું માસિક ભાડું ચૂકવવાનું થાય છે (પાના નં. 35).",
-            "12 મે, 2025 ના રોજ તેની ઉત્પાદન સુવિધામાં આગ લાગ્યા પછી કંપનીને ₹40.03 Crનું વીમા દાવા વળતર અને ₹0.62 Crનું સેલ્વેજ મૂલ્ય પ્રાપ્ત થયું (પાના નં. 36).",
-            "તાજા ઇશ્યુમાંથી પ્રાપ્ત થતી આવકમાં 14MW વેસ્ટ-ટુ-એનર્જી કેપ્ટિવ પાવર પ્લાન્ટ, કોમ્પ્રెస్્ડ બાયোগેસ પ્લાન્ટ, ક્ષમતા વૃદ્ધિ અને ઇન-હાઉસ ગોડાઉનના નિર્માણ માટે મૂડી ખર્ચનું ભંડોળ પૂરું પાડવું તેમજ દેવા ચુકવણી માટે ₹60 Cr સામેલ છે (પાના નં. 130)."
+            "પ્રમોટર્સ માટે શેર દીઠ સરેરાશ પ્રાપ્તિ કિંમત ₹0.52 છે, જે ₹72.0 ના અપર બેન્ડ કરતાં 138.5 ગણી ઓછી છે (p. 123).",
+            "સીસીઆઈની તપાસ હજુ ચાલુ છે અને તેની સામે કંપનીએ દિલ્હી હાઈકોર્ટમાં રિટ પિટિશન દાખલ કરેલી છે (p. 32-33).",
+            "કપસ્ટોક પેપર પ્લાન્ટ પેટાકંપની ગર્ગ ડુપ્લેક્સ પાસેથી 11 મહિનાના બિન-નોંધાયેલ લીઝ પર ₹0.33 Cr માસિક ભાડા પર ચાલે છે (p. 35).",
+            "12 મે 2025 ના રોજ લાગેલી આગથી ₹46.64 Crનું નુકસાન થયું હતું, જેમાં વીમા કંપની પાસેથી ₹40.03 Cr મળ્યા હતા (p. 36).",
+            "30 સપ્ટેમ્બર 2026 સુધીમાં કંપની પર ₹18.37 Crની આકસ્મિક જવાબદારીઓ (કન્ટિન્જન્ટ લાયબિલિટીઝ) હતી (p. 84).",
+            "ફ્લાય એશના નિકાલ અંગે યુપીપીસીબી દ્વારા ₹1.63 Crના દંડની નોટિસ મળી હતી, જેમાં કંપનીએ વિરોધ સાથે ₹0.08 Cr જમા કરાવ્યા હતા (p. 37, 84).",
+            "સંબંધિત પક્ષકારોના વ્યવહારોમાં નાણાકીય વર્ષ 2026 માં રેવતી ફ્લેક્સિબલ્સ પાસેથી ₹3.85 Cr અને એક્યુરેટ મલ્ટિલેયર પેપર્સ પાસેથી ₹1.7 Crની ખરીદી થઈ હતી (p. 85)."
           ],
           "moat": [
-            "કંપનીની ઉત્પાદન સુવિધાને ISO 9001:2015, ISO 14001:2015 અને ISO 45001:2018 માન્યતાઓ પ્રાપ્ત છે (પાના નં. 245).",
-            "કંપનીને એસજીએસ હોંગકોંગ લિમિટેડ દ્વારા પુનઃઉપયોગમાં લેવાયેલા કાગળની ખરીદી અને રિસાયકલ કરેલ પેકેજિંગ તથા કાગળના ઉત્પાદન માટે FSC ચેઇન-ઓફ-કસ્ટડી પ્રમાણપત્ર આપવામાં આવ્યું છે (પાના નં. 246).",
-            "કંપની ઉત્તર પ્રદેશની ઔદ્યોગિક રોકાણ અને રોજગાર પ્રોત્સાહન નીતિ, 2017 હેઠળ 'મેગા યુનિટ' તરીકે પાત્રતા ધરાવે છે, જેના કારણે તે રાજ્ય-સ્તરીય સબસિડી અને પ્રોત્સાહનો માટે પાત્ર છે (પાના નં. 244).",
-            "કંપનીએ 1 એપ્રિલ, 2023 થી 20 નવેમ્બર, 2026 ની વચ્ચે કાગળ અને સંબંધિત ઉત્પાદનોની 267 થી વધુ સક્રિય જાતોનું ઉત્પાદન અને પુરવઠો પૂરો પાડ્યો છે (પાના નં. 243).",
-            "ઉત્પાદન સુવિધામાં ડબલ-સ્ટેજ ડીઇન્કિંગ સિસ્ટમ, ટ્વિન વાયર અને ટ્રિપલ વાયર સુવિધાઓ તેમજ ટ્રીમ-ફ્રી શિટ ઉત્પન્ન કરતી કસ્ટમાઇઝ્ડ શીટર જેવી પ્રગત સિસ્ટમો સામેલ છે (પાના નં. 245)."
+            "પુનઃઉપયોગી કાગળની ખરીદી અને એફએસસી પ્રમાણિત પેપર ઉત્પાદન માટે એસજીએસ હોંગકોંગ લિમિટેડ તરફથી એફએસસી ચેઈન-ઓફ-કસ્ટડી સર્ટિફિકેટ ધરાવે છે (p. 246).",
+            "પોતાનો કેપ્ટિવ પાવર પ્લાન્ટ છે, જેમાં 4.5 MW વેસ્ટ-ટુ-એનર્જી બોઈલર, 16 MW કોલસા આધારિત બોઈલર અને બાયોગેસ ઉત્પન્ન કરતું એનારોબિક ડાયજેસ્ટર છે (p. 246-247).",
+            "ગુલશન પોલીઓલ્સ લિમિટેડ સાથે લાંબા ગાળાનો કરાર છે, જેણે કંપની પરિસરમાં જ કાચા માલ માટે પીસીસી પ્લાન્ટ સ્થાપ્યો છે (p. 245)."
           ],
           "long_term_positives": [
-            "ભારતમાં સ્પેશિયાલ્ટી પેપર બજાર નાણાકીય વર્ષ 2026 થી નાણાકીય વર્ષ 2031 સુધી 5% થી 7% ના CAGR થી વધીને 1.4 થી 1.5 મિલિયન મેટ્રિક ટન સુધી પહોંચવાનો અંદાજ છે (પાના નં. 217).",
-            "ભારતીય પેકેજિંગ ઉદ્યોગ નાણાકીય વર્ષ 2026 માં ₹2,915 બિલિયન સુધી પહોંચ્યો અને નાણાકીય વર્ષ 2031 સુધી 6% થી 8% ના CAGR થી વધવાની અપેક્ષા છે (પાના નં. 243).",
-            "કપ સ્ટોક પેપર સેગમેન્ટ નાણાકીય વર્ષ 2026 અને નાણાકીય વર્ષ 2031 ની વચ્ચે 6% થી 8% ના CAGR થી વધવાની અપેક્ષા છે, જે અંદાજે 38% થી 39% નો બજાર હિસ્સો જાળવી રાખશે (પાના નં. 217).",
-            "કંપનીએ સ્પેશિયલ ગ્રેડ પેપર ઉત્પાદનો માટે વાર્ષિક 90,000 મેટ્રિક ટનની નવી ઉત્પાદન લાઇન ઉમેરીને તેની ઉત્પાદન ક્ષમતાનો વિસ્તાર કર્યો, જેનાથી કુલ ક્ષમતા વધીને 360,000 મેટ્રિક ટન પ્રતિ વર્ષ થઈ ગઈ (પાના નં. 246).",
-            "તાજો ઇશ્યુ સ્થિરતા મૂડી ખર્ચ પ્રોજેક્ટ્સને નાણાં પૂરા પાડવા અને દેવાની ચુકવણી કરવા માટે ₹256 Cr પૂરા પાડે છે (પાના નં. 130)."
+            "પ્લાસ્ટિક પરના પ્રતિબંધને કારણે ભારતીય સ્પેશિયાલિટી પેપર બજાર નાણાકીય વર્ષ 2026 થી 2031 દરમિયાન 5-7% સીએજીઆરથી વધવાની ધારણા છે (p. 217).",
+            "ફૂડ અને બેવરેજ ડિલિવરી પેકેજિંગના વધારાથી કપ સ્ટોક પેપર સેગમેન્ટ 6-8% સીએજીઆરથી વધવાની અપેક્ષા છે (p. 217).",
+            "નવા ઇશ્યૂના નાણાંમાંથી 14 MW વેસ્ટ-ટુ-એનર્જી કેપ્ટિવ પાવર પ્લાન્ટ અને સીબીજી પ્લાન્ટ સ્થાપી ઊર્જા ખર્ચ ઘટાડવામાં આવશે (p. 130-131).",
+            "ઇશ્યૂ પછીનો પી/ઈ 13.38x છે, જે હરીફ કંપનીઓની સરેરાશ 20.77x કરતાં નીચા મૂલ્યાંકન પર ઉપલબ્ધ છે (p. 166)."
           ],
           "long_term_concerns": [
-            "ડિજિટલાઇઝેશન અને પ્રિન્ટ મીડિયાના વપરાશમાં ઘટાડાને કારણે રાઇટિંગ અને પ્રિન્ટિંગ પેપર સેગમેન્ટમાં માંગનો હિસ્સો ઘટી રહ્યો છે (પાના નં. 33).",
-            "કંપનીએ ભારતીય સ્પર્ધા પંચ તરફથી ચાલી રહેલી નિયમનકારી કાર્યવાહી અને તપાસનો સામનો કરવો પડી રહ્યો છે (પાના નં. 33).",
-            "30 સપ્ટેમ્બર, 2026 સુધી કુલ દેવું ₹438 Cr હતું, જે કંપનીને દેવા સેવાઓની જવાબદારીઓ સામે લાવે છે (પાના નં. 249).",
-            "કંપની લાંબા ગાળાના કરાર કર્યા વિના વેસ્ટ પેપર અને પલ્પ જેવા મુખ્ય કાચા માલ માટે તેના ટોચના દસ સપ્લાયર્સ પર નિર્ભર છે (પાના નં. 38).",
-            "30 સપ્ટેમ્બર, 2026 સુધી કંપનીની આકસ્મિક જવાબદારીઓ ₹18.37 Cr હતી, જે તેની કુલ સંપત્તિના 3.00% છે (પાના નં. 84)."
+            "ડિજિટાઇઝેશનના ઝડપી ફેલાવાને કારણે રાઇટિંગ અને પ્રિન્ટિંગ પેપરની પરંપરાગત માંગમાં સતત ઘટાડો થઈ શકે છે (p. 33, 383).",
+            "કુલ ઉધાર નાણાકીય વર્ષ 2024 ના ₹186.21 કરોડથી વધીને નાણાકીય વર્ષ 2026 માં ₹500.70 કરોડ થઈ ગયું છે, જેનાથી વ્યાજ ખર્ચ વધ્યો છે.",
+            "મુઝફ્ફરનગરના એક જ ઉત્પાદન સ્થળ પર સંપૂર્ણ નિર્ભરતા કોઈપણ સ્થાનિક અડચણ વખતે સમગ્ર ઉત્પાદન અટકાવી શકે છે (p. 36).",
+            "સ્પર્ધા પંચ (CCI) દ્વારા ચાલતી તપાસમાં કોઈપણ પ્રતિકૂળ આદેશ મોટો નાણાકીય દંડ લાવી શકે છે (p. 32-33)."
           ],
-          "study": {}
+          "study": {
+            "product": "કંપની રાઇટિંગ અને પ્રિન્ટિંગ પેપર (નાણાકીય વર્ષ 2026 માં 44.58% આવક), પેકેજિંગ માટે ક્રાફ્ટ પેપર (22.19% આવક), કપસ્ટોક પેપર (19.30% આવક) અને સ્પેશિયલ ગ્રેડ પેપર બનાવે છે (p. 34). કંપની પેકેજ્ડ પીવાના પાણી અને બોટલ કેપ્સનું પણ ઉત્પાદન કરે છે, જેનો હિસ્સો સપ્ટેમ્બર 2026 ના છ મહિનામાં 3.48% હતો (p. 34).",
+            "demand": "નાણાકીય વર્ષ 2026 માં કપસ્ટોક પેપર પ્લાન્ટનો ક્ષમતા ઉપયોગ 75.18%, ક્રાફ્ટ પેપરનો 69.61% અને રાઇટિંગ પેપરનો 41.08% રહ્યો હતો (p. 245-246). કંપનીને ટોચના 10 ગ્રાહકો તરફથી નાણાકીય વર્ષ 2026 માં ₹434 Crના પુનરાવર્તિત ઓર્ડર મળ્યા હતા (p. 251).",
+            "market_share": "ક્રિસિલ રિપોર્ટ મુજબ નાણાકીય વર્ષ 2026 માં ભારતના સ્પેશિયાલિટી પેપર માર્કેટમાં કપ સ્ટોક પેપરનો હિસ્સો 37% હતો, પરંતુ આ સેગમેન્ટમાં કંપનીનો પોતાનો ચોક્કસ બજાર હિસ્સો રેડ હેરિંગ પ્રોસ્પેક્ટસમાં જણાવેલ નથી (p. 383).",
+            "future_growth": "કંપની રિવાઇન્ડર અને શીટર ક્ષમતા વધારીને ઉચ્ચ મૂલ્ય ધરાવતા સ્પેશિયલ ગ્રેડ પેપરનું ઉત્પાદન વધારવાનું આયોજન ધરાવે છે (p. 131, 254). ઉદ્યોગ સ્તરે ક્રિસિલના અંદાજ મુજબ ભારતીય સ્પેશિયાલિટી પેપર માર્કેટ નાણાકીય વર્ષ 2031 સુધીમાં 5-7% સીએજીઆર સાથે 1.4-1.5 MMT સુધી પહોંચશે (p. 217)."
+          }
         },
-        "model": "gemini-3.5-flash-lite",
-        "generated_at": "2026-12-12T22:01:57Z",
-        "facts_hash": "f2b81fee67f9d291",
-        "read_document": true,
-        "draft": true,
-        "why": "daily_limit",
-        "tries": 1
+        "model": "gemini-3.8-flash",
+        "generated_at": "2026-12-13T19:50:46Z",
+        "facts_hash": "f73bf36dd3477bae",
+        "read_document": true
       },
       "checks": [
         {
@@ -8720,13 +8759,21 @@
         "pdf": "https://sillvertonindustries.com/assets/downloads/rhp/red-herring-prospectus.pdf",
         "kind": "rhp",
         "page": "https://sillvertonindustries.com/assets/downloads/rhp/red-herring-prospectus.pdf",
-        "facts_v": 5,
+        "facts_v": 6,
         "facts": {
           "peer_pe": {
             "high": 27.67,
             "low": 13.14,
             "average": 20.77,
             "page": 166
+          },
+          "promoter_cost": {
+            "average": 0.52,
+            "page": 123
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 117
           }
         }
       },
@@ -9167,14 +9214,24 @@
           "text": "Return on equity 45.8% in FY26: earns well on shareholders' money."
         },
         {
+          "id": "cash_flow",
+          "tone": "watch",
+          "text": "Reported ₹7.1 Cr profit in FY26, but operating cash flow was negative (₹-3.4 Cr, p. 219)."
+        },
+        {
           "id": "pe",
-          "tone": "info",
-          "text": "Priced at 19.5 times earnings after the issue (P/E), 14.2 before it. Compare with listed companies in the same business."
+          "tone": "watch",
+          "text": "Priced at 19.5 times earnings after the issue (P/E), 14.2 before it: above every listed rival named in the RHP (listed rivals named in the RHP trade at 7.3 on average (2.9 to 11.8, p. 107))."
         },
         {
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 100.0% to 71.7% after the IPO."
+        },
+        {
+          "id": "pledge",
+          "tone": "info",
+          "text": "The prospectus says promoters have not pledged their shares for loans (p. 90)."
         },
         {
           "id": "sme",
@@ -12667,9 +12724,26 @@
         "pdf": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
         "kind": "rhp",
         "page": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
-        "facts_v": 4,
+        "facts_v": 6,
         "read_fails": 5,
-        "sebi_checked_on": "2026-12-13"
+        "sebi_checked_on": "2026-12-13",
+        "facts": {
+          "promoter_cost": {
+            "average": 0.77,
+            "page": 88
+          },
+          "money_use": {
+            "shares": {
+              "working_capital": 100
+            },
+            "page": 94,
+            "stated_cr": 43.5
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 87
+          }
+        }
       },
       "lockin": {
         "half": "2027-01-17",
@@ -13425,7 +13499,7 @@
         "pdf": "https://investmentbank.kotak.com//kib-cms/sites/default/files/offer-documets/Carlsberg%20India%20Limited%20-%20RHP.pdf",
         "kind": "rhp",
         "page": "https://investmentbank.kotak.com//kib-cms/sites/default/files/offer-documets/Carlsberg%20India%20Limited%20-%20RHP.pdf",
-        "read_fails": 1,
+        "read_fails": 2,
         "facts": {
           "peer_pe": {
             "high": 103.72,
@@ -13496,171 +13570,159 @@
     "dasra_healthcare": {
       "ai": {
         "en": {
-          "bottom_line": "The main attraction is the steady income growth and high return on equity of 42.8% in FY26. The main worry is the high borrowing, with debt at 1.15 times the owners' money and 81% of fresh funds used to repay loans.",
-          "summary": "Dasra Healthcare is raising ₹72.75 Cr through an SME IPO on the NSE SME exchange, comprising a fresh issue of ₹69.08 Cr and an offer for sale. The price band is ₹184.0 to ₹194.0 per share with a lot size of 600 shares, resulting in a post-issue market cap of ₹221.72 Cr.",
-          "business": "The company operates multi-speciality healthcare services through Krishna Hospital in Bhilwara and a spoke unit in Shahpura, Rajasthan. Its offerings span inpatient and outpatient treatments across various medical and surgical specialties, with inpatient care contributing 93.54% to total revenue in FY26. It serves individual patients who pay via cash, third-party insurance, or government-sponsored health schemes.",
+          "bottom_line": "The main attraction is the company's strong operational profitability, delivering a return on net worth of 42.8% and profit after tax of ₹15.22 Cr in FY26. The main worry is high leverage with a debt-to-equity ratio of 1.15x and total borrowings of ₹46.40 Cr, alongside heavy reliance on a single hospital facility in Bhilwara.",
+          "summary": "Dasra Healthcare is raising ₹72.75 Cr, which includes a fresh issue of ₹69.08 Cr. The price band is set at ₹184.0 to ₹194.0 per share with a minimum lot size of 600 shares, resulting in a post-issue market capitalization of ₹221.72 Cr. The proceeds are planned primarily for bank loan repayment, capital equipment purchase, and facility renovation.",
+          "business": "The company operates multi-speciality healthcare facilities, running the 150-bed Krishna Hospital in Bhilwara and an extension 50-bed unit in Shahpura, Rajasthan (p. 135, 136). Its revenue is driven overwhelmingly by in-patient treatments, which accounted for 93.55% of operational revenue in FY26 (p. 138). Most collections are received as direct out-of-pocket cash payments, representing 87.50% of revenue in FY26, alongside government health schemes and third-party administrators (p. 30).",
           "strengths": [
-            "Income grew about 22% a year from FY25 to FY26, increasing from ₹51 Cr to ₹62 Cr, so business scale is expanding.",
-            "Profit rose from ₹11.3 Cr in FY25 to ₹15.2 Cr in FY26, showing higher earnings.",
-            "Return on equity was 42.8% in FY26, which means the company earns well on shareholders' money.",
-            "EBITDA margin reached 44.26% for the period ended September 30, 2026, reflecting strong operating efficiency.",
-            "100% of the ₹73 Cr issue is fresh money that goes directly into the company for growth and debt reduction."
+            "Operating revenue expanded from ₹51.13 Cr in FY25 to ₹62.39 Cr in FY26, with profit after tax rising from ₹11.29 Cr to ₹15.22 Cr.",
+            "The business recorded a high return on net worth of 42.8% in FY26 and maintained a PAT margin of 23.63% (p. 137).",
+            "EBITDA margin stood healthy at 44.26% for the period ended 30 September 2026.",
+            "Promoters have not pledged any of their equity shares for borrowings (p. 83).",
+            "Cash collection profile is direct, with 87.50% of revenue coming from out-of-pocket cash payments in FY26, minimizing exposure to institutional receivable delays (p. 30)."
           ],
           "risks": [
-            "High borrowing: debt is 1.15 times the owners' money (debt/equity), which increases financial risk.",
-            "Fresh money use: 81% is allocated to repaying loans and only 19% for working capital; repaying loans cuts interest but does not add new capacity (p. 88).",
-            "SME issue: smaller company with lighter checks than mainboard, and trading can be thin after listing with few buyers on some days.",
-            "The company has limited operating history as it was incorporated in March 2024 to acquire the proprietary concern Krishna Hospital (p. 26).",
-            "Dependence on a single hospital in Bhilwara for most revenues, making it vulnerable to local economic or political shifts (p. 38)."
+            "Revenues are heavily dependent on a single hospital located in Bhilwara, making operations vulnerable to local disruptions (p. 38).",
+            "The company faces outstanding tax proceedings of ₹574.95 lakhs and material civil litigations of ₹34.47 lakhs against it (p. 32).",
+            "Total borrowings stand at ₹46.40 Cr with a debt-to-equity ratio of 1.15x, creating significant interest and debt servicing demands.",
+            "The company does not own the hospital land or registered office premises, operating on unregistered lease agreements (p. 38).",
+            "In-patient care accounts for 91.94% of revenue in H1 FY27, so any decline in bed occupancy directly hits operating cash flows (p. 30).",
+            "The IPO is listed on the SME exchange, which involves lighter regulatory checks, a large lot size of 600 shares, and potential secondary market liquidity constraints."
           ],
-          "beginner_note": "A lot size is the minimum number of shares you must bid for in an IPO. For Dasra Healthcare, the lot size is 600 shares, requiring a minimum investment of ₹1.16 lakh at the upper price band.",
+          "beginner_note": "A debt-to-equity ratio of 1.15x means the company owes ₹1.15 in borrowed money for every ₹1.00 of equity owned by its shareholders.",
           "hidden_points": [
-            "The company faces outstanding legal claims against it, including tax proceedings of ₹574.95 lakhs and material civil litigations of ₹34.47 lakhs (p. 32).",
-            "Promoters have an average cost of acquisition of ₹11.82 per Equity Share, which is lower than the issue price (p. 40, 119).",
-            "The company has contingent liabilities including claims against the company not acknowledged as debts of ₹21.00 lakhs and income tax outstanding demand of ₹11.54 lakhs as of September 30, 2026 (p. 61).",
-            "Net proceeds allocate ₹2,600.00 lakhs to pre-payment or repayment of bank loans and ₹600.00 lakhs to working capital requirements (p. 88).",
-            "Related party transactions accounted for ₹640.75 lakhs in FY26, representing 10.27% of total revenue from operations (p. 34).",
-            "The company has not charged rent from Kabra Medicare Limited, a promoter group entity, since April 01, 2024, impacting net profits (p. 38).",
-            "The company relies on a limited number of external suppliers for medicines and consumables, with the top supplier accounting for 22.77% of purchases for the period ended September 30, 2026 (p. 154).",
-            "The company does not own its registered office or hospital premises, and the rental agreements are not registered as per requirements (p. 38)."
+            "The company was incorporated only in March 2024 to acquire the proprietorship Krishna Hospital, giving it a very short standalone corporate history (p. 26).",
+            "The promoters' weighted average cost of acquisition is ₹11.82 per share, well below the issue price band of ₹184.0 to ₹194.0 (p. 119).",
+            "The company faces legal claims against it aggregating to ₹609.41 lakhs, dominated by ₹574.95 lakhs in tax proceedings (p. 32).",
+            "Related party transactions stood at ₹640.75 lakhs in FY26, which is 10.27% of operational revenue (p. 34).",
+            "The company has not charged rent from promoter group entity Kabra Medicare Limited since April 01, 2024, impacting net profits (p. 39).",
+            "Contingent liabilities not acknowledged as debts amounted to ₹46.55 lakhs as of September 30, 2026 (p. 61).",
+            "Trade receivables stood at ₹1,039.06 lakhs as of September 30, 2026 (p. 30)."
           ],
           "moat": [
-            "The company operates a 150-bed multi-speciality hospital in Bhilwara equipped with advanced diagnostic and therapeutic facilities like a Cath Lab with live stent booster and Dornier Lithotripsy machine (p. 135).",
-            "The hospital holds ISO 9001:2015 certification for performing laparoscopy surgeries (p. 136).",
-            "The company has secured empanelments and recognitions from government schemes such as ESIC as a super specialty healthcare provider, RGHS, and MAA (p. 136).",
-            "The company established a 50-bed spoke unit in Shahpura to bring secondary care closer to rural patients and improve local retention (p. 136)."
+            "Operates a 150-bed multi-speciality hospital in Bhilwara with regulatory approvals in place to expand capacity to 200 beds (p. 89).",
+            "Houses advanced tertiary care equipment in Bhilwara including a Cath Lab with live stent booster, Dornier lithotripsy machine, and spiral CT scan (p. 136).",
+            "Empanelled as a healthcare provider under ESIC, RGHS, and MAA (Mukhyamantri Ayushmaan Arogya Yojna) (p. 136)."
           ],
           "long_term_positives": [
-            "Strong historical growth in total income from ₹51.13 Cr in FY25 to ₹62.39 Cr in FY26.",
-            "High return on equity of 42.77% in FY26, demonstrating efficient generation of returns on net worth.",
-            "Healthy EBITDA margin of 43.05% in FY26 and 44.26% for the period ended September 30, 2026.",
-            "Deployment of fresh capital toward purchasing medical equipment and expanding bed capacity at the Bhilwara facility (p. 89).",
-            "Broad service portfolio spanning multiple clinical specialties and super-specialties under one roof."
+            "A significant portion of fresh funds (₹26.00 Cr) is earmarked to prepay bank borrowings, which can reduce financing costs (p. 88).",
+            "Capital deployment of ₹11.80 Cr for equipment and ₹10.28 Cr for renovation will support bed expansion from 150 to 200 beds (p. 88, 89).",
+            "Operational bed capacity increased from 150 beds to 200 beds by September 2026 (p. 137)."
           ],
           "long_term_concerns": [
-            "High financial leverage with total borrowings at ₹46.40 Cr as of September 30, 2026 (p. 265).",
-            "Heavy reliance on in-patient treatments, which constituted 93.54% of hospital revenue in FY26 (p. 30).",
-            "High attrition rate among employees, recorded at 14.29% for FY26 (p. 27).",
-            "Exposure to potential legal claims, medical malpractice, and negligence liabilities (p. 33).",
-            "Geographic concentration of revenues in a single hospital located in Bhilwara (p. 38)."
+            "Geographic concentration remains critical as primary earnings originate from Bhilwara, Rajasthan (p. 38).",
+            "Rising doctor attrition or inability to retain key surgeons could compromise patient footfalls and clinical service quality (p. 27).",
+            "Medical consumable pricing pressure and reliance on a limited number of external suppliers (p. 30, 41)."
           ],
           "study": {
-            "money_use": "Net proceeds will be used to purchase capital equipment for the existing hospital (₹1,179.53 lakhs), undertake renovation and interiors (₹1,027.56 lakhs), fund working capital (₹600.00 lakhs), repay/pre-pay bank loans (₹2,600.00 lakhs), and for general corporate purposes. Offer-for-sale proceeds go to the selling shareholders (p. 88).",
-            "product": "The company provides inpatient, outpatient, day care, and emergency healthcare services across specialties such as Gynaecology, General Medicine, Surgery, Orthopaedics, and Paediatrics, along with diagnostic and pharmacy services (p. 136).",
-            "demand": "Inpatient volume grew from 14,288 in FY24 to 21,499 in FY25-26, with average bed occupancy rates at 66.00% in FY26 and 60.00% for the period ended September 30, 2026 (p. 137).",
-            "future_growth": "The company plans to expand bed capacity by adding 50 beds at the Bhilwara premises and acquiring advanced medical equipment to cater to increasing patient demand (p. 89).",
-            "promoters": "The promoters are Dr. Kailash Chandra Kabra, Prateek Kabra, Dr. Sangeeta Kabra, and Rutu Bhattad. Dr. Kailash Chandra Kabra is the Managing Director with over 30 years of experience, and Dr. Sangeeta Kabra is a Whole-Time Director with 25 years of experience (p. 140, 187). Promoter holding goes from 100.0% pre-issue to 67.19% post-issue."
+            "demand": "In-patient volume reached 21,499 admissions in FY26 with an average bed occupancy rate of 66.00% at the Bhilwara hospital (p. 137). Average revenue per occupied bed expanded from ₹13,490.88 in FY25 to ₹16,114.55 in FY26 (p. 137).",
+            "future_growth": "The company has received regulatory permissions to scale Bhilwara bed capacity from 150 beds to 200 beds across four floors (p. 89). It is also developing the 50-bed secondary care spoke hospital in Shahpura to capture surrounding rural referrals (p. 136).",
+            "promoters": "The promoters are Dr. Kailash Chandra Kabra (57 years, with 30 years in laparoscopic surgery), Dr. Sangeeta Kabra (25 years in gynaecology), Prateek Kabra, and Rutu Bhattad (p. 140, 187). Promoter holding decreases from 100.0% before the offer to 67.19% post-offer, and promoters face ₹34.00 lakhs in legal proceedings (p. 32)."
           }
         },
         "hi": {
-          "bottom_line": "मुख्य आकर्षण स्थिर आय वृद्धि और वित्त वर्ष 2026 में 42.8% का उच्च रिटर्न ऑन इक्विटी है। मुख्य चिंता यह है कि कर्ज अधिक है, कर्ज और मालिकों के पैसे का अनुपात 1.15 है और ताजे फंड का 81% कर्ज चुकाने में उपयोग होगा।",
-          "summary": "दासरा हेल्थकेयर एनएसई एसएमई एक्सचेंज पर एसएमई आईपीओ के जरिए ₹72.75 Cr जुटा रही है, जिसमें ₹69.08 Cr का फ्रेश इश्यू और ऑफर फॉर सेल शामिल है। मूल्य दायरा ₹184.0 से ₹194.0 प्रति शेयर है और लॉट साइज 600 शेयर है, जिससे इश्यू के बाद बाजार पूंजीकरण ₹221.72 Cr है.",
-          "business": "कंपनी राजस्थान के भीलवाड़ा में कृष्णा अस्पताल और शाहपुरा में एक अन्य यूनिट के जरिए मल्टी-स्पेशलिटी स्वास्थ्य सेवाएं देती है। इसकी सेवाएं विभिन्न चिकित्सा और सर्जिकल विशिष्टताओं में इनपेशेंट और आउटपेशेंट उपचार को कवर करती हैं, जिसमें वित्त वर्ष 2026 में कुल आय में इनपेशेंट देखभाल की हिस्सेदारी 93.54% थी। यह उन व्यक्तिगत मरीजों को सेवा देती है जो नकद, तीसरे पक्ष के बीमा या सरकारी प्रायोजित स्वास्थ्य योजनाओं के जरिए भुगतान करते हैं.",
+          "bottom_line": "कंपनी का मुख्य आकर्षण इसका मजबूत वित्तीय प्रदर्शन है, जहां वित्त वर्ष 2026 में नेट वर्थ पर 42.8% का रिटर्न और ₹15.22 Cr का शुद्ध मुनाफा दर्ज किया गया। मुख्य चिंता 1.15x का ऊंचा डेट-टू-इक्विटी अनुपात, ₹46.40 Cr का कुल कर्ज और भीलवाड़ा स्थित एक ही मुख्य अस्पताल पर अत्यधिक निर्भरता है।",
+          "summary": "दसरा हेल्थकेयर ₹72.75 Cr का आईपीओ ला रही है, जिसमें ₹69.08 Cr का फ्रेश इश्यू शामिल है। इसका प्राइस बैंड ₹184.0 से ₹194.0 प्रति शेयर और लॉट साइज 600 शेयर है, जिससे कंपनी का पोस्ट-इश्यू मार्केट कैप ₹221.72 Cr तय होता है। जुटाई गई राशि का मुख्य उपयोग बैंक कर्ज चुकाने और अस्पताल के विस्तार में किया जाएगा।",
+          "business": "कंपनी मल्टी-स्पेशियलिटी अस्पताल सेवाएं प्रदान करती है, जिसके तहत भीलवाड़ा में 150 बिस्तरों वाला कृष्णा अस्पताल और शाहपुरा में 50 बिस्तरों वाला अस्पताल संचालित होता है (p. 135, 136)। वित्त वर्ष 2026 में कंपनी की कुल आय का 93.55% हिस्सा इन-पेशेंट (भर्ती मरीजों) के उपचार से आया (p. 138)। अस्पताल का 87.50% राजस्व मरीजों द्वारा सीधे नकद भुगतान से प्राप्त होता है, जबकि शेष टीपीए और सरकारी स्वास्थ्य योजनाओं से आता है (p. 30)।",
           "strengths": [
-            "वित्त वर्ष 25 से वित्त वर्ष 26 के दौरान आय में हर साल लगभग 22% की वृद्धि हुई, जो ₹51 Cr से बढ़कर ₹62 Cr हो गई, जिससे व्यवसाय का दायरा बढ़ रहा है.",
-            "लाभ वित्त वर्ष 25 के ₹11.3 Cr से बढ़कर वित्त वर्ष 26 में ₹15.2 Cr हो गया, जो बेहतर कमाई को दर्शाता है.",
-            "वित्त वर्ष 26 में रिटर्न ऑन इक्विटी 42.8% था, जिसका मतलब है कि कंपनी शेयरधारकों के पैसे पर अच्छा मुनाफा कमाती है.",
-            "30 सितंबर 2026 को समाप्त अवधि के लिए EBITDA मार्जिन 44.26% तक पहुंच गया, जो मजबूत परिचालन दक्षता को दर्शाता है.",
-            "₹73 Cr के इश्यू का 100% हिस्सा फ्रेश पैसा है जो सीधे कंपनी के पास विकास और कर्ज घटाने के लिए जाता है."
+            "कंपनी की कुल आय वित्त वर्ष 2025 के ₹51.13 Cr से बढ़कर वित्त वर्ष 2026 में ₹62.39 Cr हो गई और शुद्ध लाभ ₹11.29 Cr से बढ़कर ₹15.22 Cr हुआ।",
+            "वित्त वर्ष 2026 में कंपनी का रिटर्न ऑन नेट वर्थ 42.8% और पैट मार्जिन 23.63% रहा (p. 137)।",
+            "30 सितंबर 2026 को समाप्त अवधि के लिए एबिटा मार्जिन 44.26% के मजबूत स्तर पर रहा।",
+            "प्रमोटरों ने ऋण के लिए अपने शेयर गिरवी नहीं रखे हैं (p. 83)।",
+            "वित्त वर्ष 2026 में 87.50% राजस्व सीधे नकद भुगतान से आया, जिससे बकाये के भुगतान में देरी का जोखिम कम रहता है (p. 30)।"
           ],
           "risks": [
-            "उच्च कर्ज: कर्ज मालिकों के पैसे का 1.15 गुना है (debt/equity), जिससे वित्तीय जोखिम बढ़ता है.",
-            "फ्रेश फंड का उपयोग: 81% कर्ज चुकाने में और केवल 19% कार्यशील पूंजी के लिए है; कर्ज चुकाने से ब्याज कम होता है लेकिन नई क्षमता नहीं जुड़ती (पृष्ठ 88).",
-            "एसएमई इश्यू: छोटी कंपनी, एक्सचेंज द्वारा स्वीकृत (मेनबोर्ड की तुलना में हल्की जांच), और लिस्टिंग के बाद कारोबार पतला हो सकता है (कुछ दिनों में कम खरीदार)। न्यूनतम बोली ₹1.16 लाख है.",
-            "कंपनी का संचालन इतिहास सीमित है क्योंकि इसे मार्च 2024 में प्रोप्राइटरशिप फर्म कृष्णा अस्पताल के अधिग्रहण के लिए बनाया गया था (पृष्ठ 26).",
-            "अधिकांश राजस्व के लिए भीलवाड़ा में एक ही अस्पताल पर निर्भरता, जिससे यह स्थानीय आर्थिक या राजनीतिक बदलावों के प्रति संवेदनशील हो जाता है (पृष्ठ 38)."
+            "कंपनी का अधिकांश राजस्व भीलवाड़ा के एक ही अस्पताल पर निर्भर है, जिससे स्थानीय व्यवधानों का असर पूरे कारोबार पर पड़ सकता है (p. 38)।",
+            "कंपनी पर ₹574.95 लाख के कर मामले और ₹34.47 लाख के दीवानी मामले लंबित हैं (p. 32)।",
+            "कुल उधारी ₹46.40 Cr है और डेट-टू-इक्विटी अनुपात 1.15x है, जो वित्तीय जोखिम बढ़ाता है।",
+            "अस्पताल की जमीन और पंजीकृत कार्यालय कंपनी के स्वामित्व में नहीं हैं बल्कि अपंजीकृत लीज एग्रीमेंट पर हैं (p. 38)।",
+            "वित्त वर्ष 2027 की पहली छमाही में 91.94% राजस्व इन-पेशेंट उपचार से आया, इसलिए बेड ऑक्यूपेंसी घटने पर आय पर सीधा प्रभाव पड़ता है (p. 30)।",
+            "यह एक एसएमई इश्यू है, जिसमें न्यूनतम निवेश ₹1.16 लाख, न्यूनतम 600 शेयर का लॉट और लिस्टिंग के बाद कम लिक्विडिटी का जोखिम होता है।"
           ],
-          "beginner_note": "लॉट साइज वह न्यूनतम शेयरों की संख्या है जिसके लिए आपको आईपीओ में बोली लगाने की आवश्यकता होती है। दासरा हेल्थकेयर के लिए, लॉट साइज 600 शेयर है, जिसके लिए ऊपरी मूल्य बैंड पर कम से कम ₹1.16 लाख के निवेश की आवश्यकता होती है।",
+          "beginner_note": "डेट-टू-इक्विटी 1.15x का मतलब है कि शेयरधारकों के प्रत्येक ₹1.00 के अपने पैसे पर कंपनी ने ₹1.15 का कर्ज ले रखा है।",
           "hidden_points": [
-            "कंपनी के खिलाफ लंबित कानूनी दावे हैं, जिनमें ₹574.95 लाख की कर कार्यवाही और ₹34.47 लाख की सामग्री सिविल मुकदमेबाजी शामिल है (पृष्ठ 32).",
-            "प्रमोटरों की औसत अधिग्रहण लागत ₹11.82 प्रति इक्विटी शेयर है, जो इश्यू मूल्य से कम है (पृष्ठ 40, 119).",
-            "30 सितंबर 2026 तक कंपनी की आकस्मिक देनदारियों में कर्ज के रूप में स्वीकार न किए गए दावे ₹21.00 लाख और आयकर बकाया मांग ₹11.54 लाख शामिल हैं (पृष्ठ 61).",
-            "शुद्ध आय का उपयोग बैंक ऋणों के पूर्व-भुगतान या पुनर्भुगतान के लिए ₹2,600.00 लाख और कार्यशील पूंजी आवश्यकताओं के लिए ₹600.00 लाख आवंटित करता है (पृष्ठ 88).",
-            "संबंधित पक्ष के लेनदेन वित्त वर्ष 2026 में ₹640.75 लाख थे, जो परिचालन से कुल राजस्व का 10.27% था (पृष्ठ 34).",
-            "कंपनी ने 01 अप्रैल 2024 से प्रमोटर समूह की इकाई काबरा मेडिकेयर लिमिटेड से कोई किराया नहीं लिया है, जिससे शुद्ध लाभ प्रभावित हुआ है (पृष्ठ 38).",
-            "कंपनी दवाओं और उपभोग्य सामग्रियों के लिए सीमित बाहरी सप्लायर्स पर निर्भर है, जिसमें 30 सितंबर 2026 को समाप्त अवधि के लिए शीर्ष सप्लायर की हिस्सेदारी खरीफ का 22.77% थी (पृष्ठ 154).",
-            "कंपनी के पास अपना पंजीकृत कार्यालय या अस्पताल परिसर नहीं है, और किराए के समझौते आवश्यकताओं के अनुसार पंजीकृत नहीं हैं (पृष्ठ 38)."
+            "कंपनी का गठन मार्च 2024 में कृष्णा हॉस्पिटल के अधिग्रहण के लिए किया गया था, इसलिए इसका अलग से कॉर्पोरेट इतिहास बहुत सीमित है (p. 26)।",
+            "प्रमोटरों के शेयरों की भारित औसत अधिग्रहण लागत ₹11.82 प्रति शेयर है, जो इश्यू प्राइस ₹184.0 - ₹194.0 से काफी कम है (p. 119)।",
+            "कंपनी के खिलाफ ₹609.41 लाख की कुल कानूनी कार्यवाही चल रही है, जिसमें ₹574.95 लाख टैक्स से जुड़े हैं (p. 32)।",
+            "वित्त वर्ष 2026 में संबंधित पक्षों के साथ लेनदेन ₹640.75 लाख (राजस्व का 10.27%) रहा (p. 34)।",
+            "कंपनी ने 1 अप्रैल 2024 से काबरा मेडिकेयर लिमिटेड से कोई किराया नहीं लिया है, जिसका असर मुनाफे पर पड़ा है (p. 39)।",
+            "30 सितंबर 2026 तक कंपनी पर ₹46.55 लाख की आकस्मिक देनदारियां थीं (p. 61)।",
+            "30 सितंबर 2026 तक व्यापारिक प्राप्य (ट्रेड रिसीवेबल्स) ₹1,039.06 लाख थे (p. 30)।"
           ],
           "moat": [
-            "कंपनी भीलवाड़ा में एक 150 बिस्तरों वाला मल्टी-स्पेशलिटी अस्पताल चलाती है जो लाइव स्टेंट बूस्टर और डॉर्नियर लिथोट्रिप्सी मशीन जैसी उन्नत डायग्नोस्टिक और चिकित्सीय सुविधाओं से सुसज्जित है (पृष्ठ 135).",
-            "अस्पताल के पास लैप्रोस्कोपी सर्जरी करने के लिए ISO 9001:2015 प्रमाणन है (पृष्ठ 136).",
-            "कंपनी ने ईएसआईसी (सुपर स्पेशलिटी स्वास्थ्य प्रदाता के रूप में), आरजीएचएस और एमएए जैसी सरकारी योजनाओं से मान्यताएं प्राप्त की हैं (पृष्ठ 136).",
-            "कंपनी ने ग्रामीण मरीजों के करीब सेकेंडरी केयर लाने और स्थानीय स्तर पर मरीजों को बनाए रखने के लिए शाहपुरा में 50 बिस्तरों वाली एक यूनिट स्थापित की है (पृष्ठ 136)."
+            "भीलवाड़ा में 150 बिस्तरों का मल्टी-स्पेशियलिटी अस्पताल, जिसे 200 बिस्तरों तक बढ़ाने की विनियामक मंजूरी प्राप्त है (p. 89)।",
+            "अस्पताल में कैथ लैब, डोर्नियर लिथोट्रिप्सी मशीन और स्पाइरल सीटी स्कैन जैसी आधुनिक चिकित्सा सुविधाएं उपलब्ध हैं (p. 136)।",
+            "ईएसआईसी, आरजीएचएस और मां (एमएए) जैसी प्रमुख सरकारी योजनाओं के तहत अधिकृत स्वास्थ्य सेवा प्रदाता (p. 136)।"
           ],
           "long_term_positives": [
-            "वित्त वर्ष 25 में ₹51.13 Cr से बढ़कर वित्त वर्ष 26 में ₹62.39 Cr तक कुल आय में मजबूत ऐतिहासिक वृद्धि.",
-            "वित्त वर्ष 26 में 42.77% का उच्च रिटर्न ऑन इक्विटी, जो नेट वर्थ पर कुशल रिटर्न सृजन को दर्शाता है.",
-            "वित्त वर्ष 26 में 43.05% और 30 सितंबर 2026 को समाप्त अवधि के लिए 44.26% का स्वस्थ EBITDA मार्जिन.",
-            "भीलवाड़ा सुविधा में चिकित्सा उपकरण खरीदने और बिस्तर क्षमता का विस्तार करने के लिए ताजी पूंजी का उपयोग (पृष्ठ 89).",
-            "एक ही छत के नीचे कई नैदानिक विशेषज्ञताओं और सुपर-विशेषताओं को फैलाने वाला व्यापक सेवा पोर्टफोलियो."
+            "फ्रेश इश्यू में से ₹26.00 Cr का उपयोग बैंक ऋण चुकाने के लिए किया जाएगा, जिससे ब्याज खर्च में कमी आएगी (p. 88)।",
+            "₹11.80 Cr के नए उपकरण और ₹10.28 Cr के नवीनीकरण से अस्पताल की क्षमता 200 बिस्तरों तक बढ़ेगी (p. 88, 89)।",
+            "सितंबर 2026 तक परिचालन योग्य बिस्तरों की संख्या बढ़कर 200 हो गई है (p. 137)।"
           ],
           "long_term_concerns": [
-            "30 सितंबर 2026 तक ₹46.40 Cr के कुल उधार के साथ उच्च वित्तीय उत्तोलन (पृष्ठ 265).",
-            "इनपेशेंट उपचारों पर भारी निर्भरता, जिनका वित्त वर्ष 2026 में अस्पताल के राजस्व में 93.54% योगदान था (पृष्ठ 30).",
-            "कर्मचारियों के बीच उच्च एट्रिशन दर, जो वित्त वर्ष 2026 के लिए 14.29% दर्ज की गई (पृष्ठ 27).",
-            "संभावित कानूनी दावों, चिकित्सा कदाचार और लापरवाही की देनदारियों का जोखिम (पृष्ठ 33).",
-            "भीलवाड़ा में स्थित एक ही अस्पताल में राजस्व का भौगोलिक संकेंद्रण (पृष्ठ 38)."
+            "राजस्व के लिए राजस्थान के भीलवाड़ा क्षेत्र पर अत्यधिक भौगोलिक निर्भरता बनी हुई है (p. 38)।",
+            "कुशल डॉक्टरों और सर्जनों को बनाए रखने में विफलता से अस्पताल की सेवाओं और मरीजों की संख्या पर असर पड़ सकता है (p. 27)।",
+            "चिकित्सा उपभोग्य सामग्रियों की बढ़ती लागत और सीमित संख्या में आपूर्तिकर्ताओं पर निर्भरता (p. 30, 41)।"
           ],
-          "study": {}
+          "study": {
+            "demand": "वित्त वर्ष 2026 में भीलवाड़ा अस्पताल में 21,499 इन-पेशेंट भर्ती हुए और औसत बेड ऑक्यूपेंसी 66.00% रही (p. 137)। प्रति अधिभोगी बिस्तर औसत राजस्व वित्त वर्ष 2025 के ₹13,490.88 से बढ़कर वित्त वर्ष 2026 में ₹16,114.55 हो गया (p. 137)।",
+            "future_growth": "कंपनी भीलवाड़ा इकाई की बिस्तर क्षमता 150 से बढ़ाकर 200 करने की योजना पर काम कर रही है जिसके लिए मंजूरी मिल चुकी है (p. 89)। इसके अलावा शाहपुरा में 50 बिस्तरों की नई इकाई से आसपास के ग्रामीण मरीजों को जोड़ने की योजना है (p. 136)।",
+            "promoters": "प्रमोटर डॉ. कैलाश चंद्र काबरा (57 वर्ष, 30 वर्ष का अनुभव), डॉ. संगीता काबरा (25 वर्ष का अनुभव), प्रतीक काबरा और रुतु भट्टड हैं (p. 140, 187)। आईपीओ के बाद प्रमोटर हिस्सेदारी 100.0% से घटकर 67.19% रह जाएगी, और प्रमोटरों पर ₹34.00 लाख के कानूनी मामले लंबित हैं (p. 32)।"
+          }
         },
         "gu": {
-          "bottom_line": "મુખ્ય આકર્ષણ સ્થિર આવક વૃદ્ધિ અને નાણાકીય વર્ષ 2026 માં 42.8% નો ઉચ્ચ રિટર્ન ઓન ઇક્વિટી છે. મુખ્ય ચિંતા એ છે કે દેવું વધારે છે, દેવું અને માલિકોના નાણાંનો ગુણોત્તર 1.15 છે અને તાજા ભંડોળનો 81% હિસ્સો લોન ચૂકવવામાં વપરાશે.",
-          "summary": "દસરા હેલ્થકેર એનએસઇ એસએમઇ એક્સચેન્જ પર એસએમઇ આઈપીઓ દ્વારા ₹72.75 Cr એકત્ર કરી રહી છે, જેમાં ₹69.08 Cr નો ફ્રેશ ઇશ્યુ અને ઓફર ફોર સેલ સામેલ છે. પ્રાઇસ બેન્ડ ₹184.0 થી ₹194.0 પ્રતિ શેર છે અને લોટ સાઈઝ 600 શેર છે, જેનાથી ઇશ્યુ પછીનું બજાર મૂડીકરણ ₹221.72 Cr છે.",
-          "business": "કંપની રાજસ્થાનના ભીલવાડામાં કૃષ્ણા હોસ્પિટલ અને શાહપુરામાં અન્ય યુનિટ દ્વારા મલ્ટી-સ્પેશિયાલિટી આરોગ્ય સેવાઓ પૂરી પાડે છે. તેની સેવાઓ વિવિધ તબીબી અને સર્જિકલ વિશેષતાઓમાં ઇનપેશન્ટ અને આઉટપેશન્ટ ઉપચારને આવરી લે છે, જેમાં નાણાકીય વર્ષ 2026 માં કુલ આવકમાં ઇનપેશન્ટ સંભાળનો હિસ્સો 93.54% હતો. તે વ્યક્તિગત દર્દીઓને સેવા આપે છે જેઓ રોકડ, તૃતીય પક્ષ વીમા અથવા સરકારી પ્રાયोजित આરોગ્ય યોજનાઓ દ્વારા ચૂકવણી કરે છે.",
+          "bottom_line": "મુખ્ય આકર્ષણ કંપનીનો મજબૂત નફો છે, જ્યાં નાણાકીય વર્ષ 2026માં નેટવર્થ પર 42.8% રિટર્ન અને ₹15.22 Cr નો ચોખ્ખો નફો નોંધાયો હતો. મુખ્ય ચિંતા 1.15x નો ઊંચો ડેટ-ટુ-ઇક્વિટી રેશિયો, ₹46.40 Cr નું કુલ દેવું અને ભીલવાડા સ્થિત એક જ હોસ્પિટલ પર વધુ પડતી નિર્ભરતા છે.",
+          "summary": "દાસરા હેલ્થકેર ₹72.75 Cr નો આઈપીઓ લાવી રહી છે, જેમાં ₹69.08 Cr નો ફ્રેશ ઇશ્યૂ સામેલ છે. શેર દીઠ પ્રાઇસ બેન્ડ ₹184.0 થી ₹194.0 અને લોટ સાઇઝ 600 શેર છે, જેનાથી પોસ્ટ-ઇશ્યૂ માર્કેટ કેપ ₹221.72 Cr થાય છે. એકત્રિત રકમનો મુખ્ય ઉપયોગ બેંક લોન ચૂકવવા અને સુવિધાના વિસ્તરણ માટે કરવામાં આવશે.",
+          "business": "કંપની મલ્ટી-સ્પેશિયાલિટી હોસ્પિટલ સેવાઓ પૂરી પાડે છે, જેમાં ભીલવાડા ખાતે 150 બેડની કૃષ્ણા હોસ્પિટલ અને શાહપુરા ખાતે 50 બેડનું યુનિટ કાર્યરત છે (p. 135, 136). નાણાકીય વર્ષ 2026માં તેની આવકનો 93.55% હિસ્સો ઇન-પેશન્ટ સારવારમાંથી આવ્યો હતો (p. 138). કુલ આવકમાંથી 87.50% રકમ દર્દીઓ દ્વારા સીધી રોકડમાં ચૂકવવામાં આવી હતી, જ્યારે બાકીની આવક સરકારી યોજનાઓ અને ટીપીએ દ્વારા મળી હતી (p. 30).",
           "strengths": [
-            "નાણાકીય વર્ષ 25 થી નાણાકીય વર્ષ 26 દરમિયાન આવકમાં દર વર્ષે લગભગ 22% નો વધારો થયો, જે ₹51 Cr થી વધીને ₹62 Cr થઈ ગઈ, જેથી વ્યવસાયનો વ્યાપ વધી રહ્યો છે.",
-            "નફો નાણાકીય વર્ષ 25 ના ₹11.3 Cr થી વધીને નાણાકીય વર્ષ 26 માં ₹15.2 Cr થયો, જે વધુ સારી કમાણી દર્શાવે છે.",
-            "નાણાકીય વર્ષ 26 માં રિટર્ન ઓન ઇક્વિટી 42.8% હતો, જેનો અર્થ છે કે કંપની શેરધારકોના નાણાં પર સારું વળતર મેળવે છે.",
-            "30 સપ્ટેમ્બર 2026 ના રોજ પૂરા થયેલા સમયગાળા માટે EBITDA માર્જિન 44.26% સુધી પહોંચ્યું, જે મજબૂત ઓપરેશનલ કાર્યક્ષમતા દર્શાવે છે.",
-            "₹73 Cr ના ઇશ્યુનો 100% હિસ્સો તાજું ભંડોળ છે જે સીધો કંપનીમાં વૃદ્ધિ અને દેવું ઘટાડવા માટે જાય છે."
+            "કામગીરીમાંથી આવક નાણાકીય વર્ષ 2025 માં ₹51.13 Cr થી વધીને 2026 માં ₹62.39 Cr થઈ અને ચોખ્ખો નફો ₹11.29 Cr થી વધીને ₹15.22 Cr થયો.",
+            "નાણાકીય વર્ષ 2026 માં રિટર્ન ઓન નેટવર્થ 42.8% અને પેટ માર્જિન 23.63% રહ્યું હતું (p. 137).",
+            "30 સપ્ટેમ્બર 2026 ના રોજ પૂરા થયેલા સમયગાળા માટે એબિટા માર્જિન 44.26% રહ્યું હતું.",
+            "પ્રમોટરોએ લોન માટે તેમના કોઈપણ શેર ગીરો મૂક્યા નથી (p. 83).",
+            "નાણાકીય વર્ષ 2026માં 87.50% આવક સીધી રોકડથી આવી હતી, જે પેમેન્ટ વિલંબનું જોખમ ઘટાડે છે (p. 30)."
           ],
           "risks": [
-            "ઉચ્ચ દેવું: દેવું માલિકોના નાણાં કરતા 1.15 ગણું છે (debt/equity), જે નાણાકીય જોખમ વધારે છે.",
-            "તાજા ભંડોળનો ઉપયોગ: 81% લોન ચૂકવવામાં અને માત્ર 19% કાર્યશીલ મૂડી માટે છે; લોન ચૂકવવાથી વ્યાજ ઘટે છે પરંતુ નવી ક્ષમતા ઉમેરાતી નથી (પૃષ્ઠ 88).",
-            "એસએમઇ ઇશ્યુ: નાની કંપની, એક્સચેન્જ દ્વારા માન્ય (મેઈનબોર્ડ કરતા હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ પાતળું હોઈ શકે છે (કેટલાક દિવસો પર ઓછા ખરીદદારો). ન્યૂનતમ બોલી ₹1.16 લાખ છે.",
-            "કંપનીનો ઓપરેટિંગ ઇતિહાસ મર્યાદિત છે કારણ કે તેની સ્થાપના માર્ચ 2024 માં પ્રોપાઇટરશિપ ફર્મ કૃષ્ણા હોસ્પિટલના અધિગ્રહણ માટે કરવામાં આવી હતી (પૃષ્ઠ 26).",
-            "મોટાભાગની આવક માટે ભીલવાડામાં એક જ હોસ્પિટલ પર નિર્ભરતા, જે તેને સ્થાનિક આર્થિક અથવા રાજકીય ફેરફારો પ્રત્યે સંવેદનશીલ બનાવે છે (પૃષ્ઠ 38)."
+            "કંપનીની મોટાભાગની આવક ભીલવાડાની એક જ હોસ્પિટલ પર આધારિત છે, જેથી સ્થાનિક સમસ્યાઓ સીધી અસર કરી શકે છે (p. 38).",
+            "કંપની સામે ₹574.95 લાખના ટેક્સ કેસ અને ₹34.47 લાખના સિવિલ કેસ પેન્ડિંગ છે (p. 32).",
+            "કુલ ઉધાર ₹46.40 Cr છે અને ડેટ-ટુ-ઇક્વિટી રેશિયો 1.15x છે, જે વ્યાજના બોજને વધારે છે.",
+            "હોસ્પિટલની જમીન કે ઓફિસ કંપનીની પોતાની માલિકીની નથી પરંતુ અનરજિસ્ટર્ડ લીઝ કરાર હેઠળ છે (p. 38).",
+            "નાણાકીય વર્ષ 2027 ના પ્રથમ અર્ધવાર્ષિક ગાળામાં 91.94% આવક ઇન-પેશન્ટ સારવારમાંથી આવી હોવાથી બેડ ઓક્યુપન્સી ઘટવાથી સીધો ફટકો પડી શકે છે (p. 30).",
+            "આ એસએમઈ આઈપીઓ છે, જેમાં ન્યૂનતમ રોકાણ ₹1.16 લાખ છે અને લિસ્ટિંગ પછી ટ્રેડિંગ વોલ્યુમ ઓછું રહેવાનું જોખમ રહે છે."
           ],
-          "beginner_note": "લોટ સાઈઝ એ શેરોની ન્યૂનતમ સંખ્યા છે જેના માટે તમારે આઈપીઓમાં બોલી લગાવવી આવશ્યક છે. દસરા હેલ્થકેર માટે, લોટ સાઈઝ 600 શેર છે, જેમાં ઉપરની પ્રાઇસ બેન્ડ પર ઓછામાં ઓછા ₹1.16 લાખના રોકાણની જરૂર પડે છે.",
+          "beginner_note": "ડેટ-ટુ-ઇક્વિટી રેશિયો 1.15x નો અર્થ એ છે કે શેરધારકોના પોતાના દરેક ₹1.00 ની મૂડી સામે કંપની પર ₹1.15 નું દેવું છે.",
           "hidden_points": [
-            "કંપની સામે લંબિત કાનૂની દાવાઓ છે, જેમાં ₹574.95 લાખની કર કાર્યવાહી અને ₹34.47 લાખની ભૌતિક દીવાની મુકદ્દમેબાજી સામેલ છે (પૃષ્ઠ 32).",
-            "પ્રમોટર્સની સરેરાશ અધિગ્રહણ કિંમત ₹11.82 પ્રતિ ઇક્વિટી શેર છે, જે ઇશ્યુ કિંમત કરતાં ઓછી છે (પૃષ્ઠ 40, 119).",
-            "30 સપ્ટેમ્બર 2026 સુધી કંપનીની આકસ્મિક દેયતાઓમાં દેવા તરીકે સ્વીકારવામાં ન આવેલા દાવાઓ ₹21.00 લાખ અને આવકવેરા બાકી માંગ ₹11.54 લાખ સામેલ છે (પૃષ્ઠ 61).",
-            "શુદ્ધ આવકનો ઉપયોગ બેંક લોનના પૂર્વ-ચૂકવણી અથવા પુનઃચૂકવણી માટે ₹2,600.00 લાખ અને કાર્યશીલ મૂડીની જરૂરિયાતો માટે ₹600.00 લાખ ફાળવે છે (પૃષ્ઠ 88).",
-            "સંબંધિત પક્ષના વ્યવહારો નાણાકીય વર્ષ 2026 માં ₹640.75 લાખ હતા, જે ઓપરેશન્સમાંથી કુલ આવકના 10.27% હતા (પૃષ્ઠ 34).",
-            "કંપનીએ 01 એપ્રિલ 2024 થી પ્રમોટર ગ્રુપ એન્ટિટી કાબ્રા મેડિકેર લિમિટેડ પાસેથી કોઈ ભાડું વસૂલ્યું નથી, જેણે શુદ્ધ નફાને અસર કરી છે (પૃષ્ઠ 38).",
-            "કંપની દવાઓ અને ઉપભોજ્ય વસ્તુઓ માટે મર્યાદિત બાહ્ય સપ્લાયર્સ પર નિર્ભર છે, જેમાં 30 સપ્ટેમ્બર 2026 ના રોજ પૂરા થયેલા સમયગાળા માટે ટોચના સપ્લાયરનો હિસ્સો 22.77% હતો (પૃષ્ઠ 154).",
-            "કંપની તેની પોતાની નોંધાયેલ ઓફિસ કે હોસ્પિટલ પરિસર ધરાવતી નથી, અને ભાડાના કરારો આવશ્યકતાઓ મુજબ નોંધાયેલા નથી (પૃષ્ઠ 38)."
+            "કંપનીની સ્થાપના માર્ચ 2024માં કૃષ્ણા હોસ્પિટલ હસ્તગત કરવા માટે થઈ હતી, તેથી એક કંપની તરીકે તેનો ઇતિહાસ ખૂબ ટૂંકો છે (p. 26).",
+            "પ્રમોટર્સ માટે શેર દીઠ સરેરાશ સંપાદન ખર્ચ ₹11.82 છે, જે ઇશ્યૂ પ્રાઇસ ₹184.0 - ₹194.0 કરતાં ઘણી ઓછી છે (p. 119).",
+            "કંપની સામે કુલ ₹609.41 લાખની કાનૂની કાર્યવાહી ચાલી રહી છે, જેમાં ₹574.95 લાખ ટેક્સ વિવાદોના છે (p. 32).",
+            "નાણાકીય વર્ષ 2026માં સંબંધિત પક્ષકારો સાથેના વ્યવહારો ₹640.75 લાખ (આવકના 10.27%) હતા (p. 34).",
+            "કંપનીએ 1 એપ્રિલ 2024 થી કાબરા મેડિકેર લિમિટેડ પાસેથી ભાડું લીધું નથી, જેની અસર નફા પર પડી છે (p. 39).",
+            "30 સપ્ટેમ્બર 2026 સુધીમાં આકસ્મિક જવાબદારીઓ ₹46.55 લાખ હતી (p. 61).",
+            "30 સપ્ટેમ્બર 2026 સુધીમાં વેપાર પ્રાપ્ય (ટ્રેડ રિસિવેબલ્સ) ₹1,039.06 લાખ હતા (p. 30)."
           ],
           "moat": [
-            "કંપની ભીલવાડામાં 150 બેડની મલ્ટી-સ્પેશિયાલિટી હોસ્પિટલ ચલાવે છે જે લાઇવ સ્ટેન્ટ બૂસ્ટર અને ડોર્નિયર લિથોટ્રિપ્સી મશીન જેવી ઉન્નત ડાયગ્નોસ્ટિક અને થેરાપ્યુટિક સુવિધાઓથી સજ્જ છે (પૃષ્ઠ 135).",
-            "હોસ્પિટલ લેપ્રોસ્કોપી સર્જરી કરવા માટે ISO 9001:2015 પ્રમાણપત્ર ધરાવે છે (પૃષ્ઠ 136).",
-            "કંપનીએ ESIC (સુપર સ્પેશિયાલિટી હેલ્થકેર પ્રદાતા તરીકે), RGHS અને MAA જેવી સરકારી યોજનાઓ પાસેથી માન્યતાઓ મેળવી છે (પૃષ્ઠ 136).",
-            "કંપનીએ ગ્રામીણ દર્દીઓની નજીક સેકેન્ડરી કેર લાવવા અને સ્થાનિક સ્તરે દર્દીઓને જાળવી રાખવા માટે શાહપુરામાં 50 બેડનું યુનિટ સ્થાપ્યું છે (પૃષ્ઠ 136)."
+            "ભીલવાડામાં 150 બેડની સુવિધા જેને 200 બેડ સુધી વિસ્તારવાની મંજૂરી મળી ચૂકી છે (p. 89).",
+            "કેથ લેબ, ડોર્નિયર લિથોટ્રિપ્સી અને સ્પાયરલ સીટી સ્કેન જેવા આધુનિક સાધનો ધરાવે છે (p. 136).",
+            "ESIC, RGHS અને MAA યોજના હેઠળ અધિકૃત આરોગ્ય સેવા પ્રદાતા તરીકે નોંધાયેલ છે (p. 136)."
           ],
           "long_term_positives": [
-            "નાણાકીય વર્ષ 25 માં ₹51.13 Cr થી વધીને નાણાકીય વર્ષ 26 માં ₹62.39 Cr સુધી કુલ આવકમાં મજબૂત ऐतिहासिक વૃદ્ધિ.",
-            "નાણાકીય વર્ષ 26 માં 42.77% નો ઉચ્ચ રિટર્ન ઓન ઇક્વિટી, જે નેટ વર્થ પર કુશળ વળતર ઉત્પન્ન કરવાનું દર્શાવે છે.",
-            "નાણાકીય વર્ષ 26 માં 43.05% અને 30 સપ્ટેમ્બર 2026 ના રોજ પૂરા થયેલા સમયગાળા માટે 44.26% નું સ્વસ્થ EBITDA માર્જિન.",
-            "ભીલવાડા સુવિધામાં તબીબી સાધનો ખરીદવા અને બેડ ક્ષમતા વિસ્તારવા માટે તાજી મૂડીનો ઉપયોગ (પૃષ્ઠ 89).",
-            "એ જ છત નીચે અનેક ક્લિનિકલ વિશેષતાઓ અને સુપર-સ્પેશિયાલિટીઝને આવરી લેતી વ્યાપક સેવા પોર્ટફોલિયો."
+            "ફ્રેશ ઇશ્યૂમાંથી ₹26.00 Cr બેંક લોનની ચુકવણી માટે વપરાશે, જેનાથી વ્યાજ ખર્ચ ઘટશે (p. 88).",
+            "₹11.80 Cr ના સાધનો અને ₹10.28 Cr ના નવીનીકરણથી હોસ્પિટલની બેડ ક્ષમતા 200 સુધી વધશે (p. 88, 89).",
+            "ઓપરેશનલ બેડની ક્ષમતા સપ્ટેમ્બર 2026 સુધીમાં વધીને 200 બેડ થઈ છે (p. 137)."
           ],
           "long_term_concerns": [
-            "30 સપ્ટેમ્બર 2026 સુધી ₹46.40 Cr ના કુલ દેવા સાથે ઉચ્ચ નાણાકીય લીવરેજ (પૃષ્ઠ 265).",
-            "ઇનપેશન્ટ ઉપચાર પર ભારે નિર્ભરતા, જેનો નાણાકીય વર્ષ 2026 માં હોસ્પિટલની આવકમાં 93.54% ફાળો હતો (પૃષ્ઠ 30).",
-            "કર્મચારીઓ વચ્ચે ઉચ્ચ એથ્રિશન દર, જે નાણાકીય વર્ષ 2026 માટે 14.29% નોંધાયો હતો (પૃષ્ઠ 27).",
-            "સંભવિત કાનૂની દાવાઓ, તબીબી લાપરવાહી અને બેદરકારીની દેયતાઓનું જોખમ (પૃષ્ઠ 33).",
-            "ભીલવાડામાં સ્થિત એક જ હોસ્પિટલમાં આવકનું ભૌગોલિક કેન્દ્રીકરણ (પૃષ્ઠ 38)."
+            "કમાણી માટે માત્ર ભીલવાડા વિસ્તાર પર વધુ પડતો ભૌગોલિક આધાર છે (p. 38).",
+            "કુશળ ડોકટરોની અછત અથવા વિદાયથી હોસ્પિટલની સેવાની ગુણવત્તા પર અસર થઈ શકે છે (p. 27).",
+            "તબીબી વપરાશના સાધનોની વધતી કિંમતો અને મર્યાદિત સપ્લાયર્સ પર નિર્ભરતા (p. 30, 41)."
           ],
-          "study": {}
+          "study": {
+            "demand": "નાણાકીય વર્ષ 2026માં ભીલવાડા હોસ્પિટલમાં 21,499 ઇન-પેશન્ટ દાખલ થયા હતા અને સરેરાશ બેડ ઓક્યુપન્સી રેટ 66.00% રહ્યો હતો (p. 137). ઓક્યુપાઇડ બેડ દીઠ સરેરાશ આવક ₹13,490.88 થી વધીને ₹16,114.55 થઈ હતી (p. 137).",
+            "future_growth": "કંપની ભીલવાડા હોસ્પિટલની ક્ષમતા 150 થી વધારીને 200 બેડ કરવાની મંજૂરી મેળવી ચૂકી છે અને તેના વિસ્તરણનું આયોજન છે (p. 89). આ ઉપરાંત શાહપુરા ખાતે 50 બેડની નવી શાખા શરૂ કરી ગ્રામીણ દર્દીઓ સુધી પહોંચવાનું આયોજન છે (p. 136).",
+            "promoters": "પ્રમોટર્સ ડો. કૈલાશ ચંદ્ર કાબરા (57 વર્ષ, 30 વર્ષનો અનુભવ), ડો. સંગીતા કાબરા (25 વર્ષનો અનુભવ), પ્રતીક કાબરા અને રુતુ ભટ્ટડ છે (p. 140, 187). પ્રમોટર હિસ્સેદારી 100.0% થી ઘટીને 67.19% થશે, અને પ્રમોટર્સ સામે ₹34.00 લાખના કેસ પેન્ડિંગ છે (p. 32)."
+          }
         },
-        "model": "gemini-3.5-flash-lite",
-        "generated_at": "2026-12-13T06:31:43Z",
-        "facts_hash": "d78405e7ae2504ba",
-        "read_document": true,
-        "draft": true,
-        "why": "daily_limit",
-        "tries": 1
+        "model": "gemini-3.8-flash",
+        "generated_at": "2026-12-13T19:50:46Z",
+        "facts_hash": "7317bd62187ca651",
+        "read_document": true
       },
       "checks": [
         {
@@ -13709,8 +13771,22 @@
         "pdf": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
         "kind": "rhp",
         "page": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
-        "facts_v": 5,
-        "facts": {}
+        "facts_v": 6,
+        "facts": {
+          "money_use": {
+            "shares": {
+              "factory": 41,
+              "working_capital": 11,
+              "loans": 48
+            },
+            "page": 88,
+            "stated_cr": 54.07
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 83
+          }
+        }
       }
     },
     "complete_sports_and_management": {
@@ -13877,7 +13953,7 @@
         "kind": "rhp",
         "page": "https://www.smccapitals.com/uploads/compliancedocuments/7c299ef241434c41-uijnpharmarhp.pdf",
         "facts_v": 4,
-        "read_fails": 1,
+        "read_fails": 2,
         "sebi_checked_on": "2026-12-13",
         "fails_v": 6
       },
