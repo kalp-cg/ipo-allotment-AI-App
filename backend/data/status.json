@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T00:01:33Z",
-  "full_run_at": "2026-12-12T22:01:57Z",
+  "generated_at": "2026-12-13T00:17:23Z",
+  "full_run_at": "2026-12-13T00:17:23Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
-      "ok": true,
+      "ok": false,
       "summaries": 38,
       "waiting": 0,
       "drafts": {
@@ -26,12 +26,15 @@
         "incred_holdings": "daily_limit",
         "veritas_finance": "daily_limit",
         "sobo_films_holdings": "daily_limit",
-        "aditya_creative_ornaments": "daily_limit"
+        "aditya_creative_ornaments": "daily_limit",
+        "cloud_interiors": "daily_limit"
       },
       "gemini_blocked": {
         "gemini-3.8-flash": "2026-12-13T08:00:00Z"
       },
-      "warnings": []
+      "warnings": [
+        "AI gujarat_victory_forging: dropped (gemini-3.5-flash-lite), amounts not given in Cr ['8.78', '8.78', '40.00']; letters from another language جاูล"
+      ]
     },
     "listed_ai": {
       "ok": true,
@@ -40,7 +43,7 @@
     },
     "ai_quality": {
       "checked": 113,
-      "clean": 107,
+      "clean": 108,
       "issues": {
         "paptech_corp": [
           "hi long_term_positives: 3 points, English has 4",
@@ -53,9 +56,6 @@
         ],
         "milestone_gears": [
           "hard-to-copy point looks generic: Long‑standing relationships with all nine leading tractor OE"
-        ],
-        "cloud_interiors": [
-          "hard-to-copy point without page: The company operates an in-house manufacturing facility for "
         ],
         "foodlink_f_b_holdings": [
           "no English bottom_line",
@@ -80,45 +80,55 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-13T00:01:34Z",
+      "last_success_at": "2026-12-13T00:17:23Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
-        "bigshare: HTTP 403: Forbidden",
-        "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
+        "Logo sillverton_industries: too large (> 300000 bytes)",
+        "Logo fx_multitech: too large (> 300000 bytes)",
+        "Logo ss_retail: too large (> 300000 bytes)",
+        "Logo lcc_projects: too large (> 300000 bytes)",
+        "Logo credent_connect: too large (> 300000 bytes)",
+        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
+        "Logo speciality_medicines: too large (> 300000 bytes)",
+        "Logo central_mine_planning: too large (> 300000 bytes)",
+        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)",
+        "rhp tables ujin_pharma: document did not download",
+        "rhp tables hotel_polo_towers: document did not download",
+        "rhp tables alps_digital_devices: document did not download"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-13T00:01:34Z"
+          "at": "2026-12-13T00:17:23Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
-          "ok": false,
-          "error": "HTTP 403: Forbidden",
-          "at": "2026-12-13T00:01:34Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-13T00:17:23Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-13T00:01:34Z"
+          "at": "2026-12-13T00:17:23Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-13T00:01:34Z"
+          "at": "2026-12-13T00:17:23Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
-          "ok": false,
-          "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-13T00:01:34Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-13T00:17:23Z"
         }
       },
       "count": 40
@@ -135,44 +145,44 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-13T00:01:33Z",
+      "last_success_at": "2026-12-13T00:17:23Z",
       "errors": [],
       "events_tracked": 4
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-12T22:06:32Z",
+      "last_success_at": "2026-12-13T00:22:32Z",
       "warnings": [],
       "count": 128
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-12T22:01:57Z",
+      "last_success_at": "2026-12-13T00:17:23Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-12T22:01:57Z",
+      "last_success_at": "2026-12-13T00:17:23Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-12T22:01:57Z",
+      "last_success_at": "2026-12-13T00:17:23Z",
       "errors": []
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-13T00:01:33Z",
+      "last_success_at": "2026-12-13T00:17:23Z",
       "errors": []
     },
     "data_health": {
       "live_count": 40,
       "quotas_pct": 80,
       "financials_pct": 100,
-      "rhp_facts_pct": 25,
+      "rhp_facts_pct": 30,
       "ai_pct": 95,
       "ai_study_pct": 34,
-      "registrars_ok": 3,
+      "registrars_ok": 5,
       "registrars_total": 5,
       "ok": true,
       "warnings": []
