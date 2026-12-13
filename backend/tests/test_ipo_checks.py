@@ -43,6 +43,29 @@ class TestChecks(unittest.TestCase):
         self.assertIn("₹0.15 lakh", c["sme"]["text"])
         self.assertNotIn("promoter", c)
 
+    def test_value_of_a_loss_maker_and_of_a_lender(self):
+        ipo = _ipo()
+        ipo["profile"].update(market_cap_cr=6000, pe_post=None)
+        ipo["profile"]["financials"]["rows"][1]["values"] = [-5, -20, -10, -5]
+        c = {x["id"]: x for x in analyst_checks(ipo)}
+        self.assertIn("5.0 times its FY26 income", c["value"]["text"])
+        ipo["profile"].update(about="An NBFC that lends to small shops.", market_cap_cr=1400)
+        self.assertIn("2.0 times the owners' money (FY26 net worth plus the fresh issue)",
+                      {x["id"]: x for x in analyst_checks(ipo)}["value"]["text"])
+        self.assertNotIn("value", {x["id"] for x in analyst_checks(_ipo())})
+
+    def test_anchor_houses_are_counted_once(self):
+        anchor = {"published": True, "amount_cr": 10, "names": [
+            "HDFC INNOVATION FUND", "HDFC HOUSING OPPORTUNITIES FUND", "SBI SMALL CAP FUND", "SBI LIFE INSURANCE CO.LTD.",
+            "AXIS MAX LIFE INSURANCE LTD.-UEGFH", "AXIS MAX LIFE INSURANCE LTD.-UAIGF", "NOVA GLOBAL OPPORTUNITIES FUND PCC"]}
+        ipo = _ipo()
+        ipo["profile"]["anchor"] = anchor
+        text = {x["id"]: x for x in analyst_checks(ipo)}["anchor"]["text"]
+        self.assertIn("2 Indian mutual fund houses and 2 insurers", text)
+        anchor["names"] = ["NOVA GLOBAL OPPORTUNITIES FUND PCC"]
+        self.assertIn("No Indian mutual fund or insurer", {x["id"]: x for x in analyst_checks(ipo)}["anchor"]["text"])
+        self.assertNotIn("anchor", str(ai_facts(ipo)["analyst_checks"]))  # would spend AI quota on a rewrite
+
     def test_no_advice_words(self):
         from collectors.ai_writer import BANNED
         for x in analyst_checks(_ipo(category="sme")):

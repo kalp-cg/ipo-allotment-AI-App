@@ -13,7 +13,7 @@ import run_pipeline as rp
 from collectors.base import FetchResult
 from collectors.gmp_collector import parse_gmp_report
 from collectors.ipo_collector import effective_lifecycle_status
-from collectors.prediction_scorer import build_predictions_payload, score_ipo
+from collectors.prediction_scorer import build_predictions_payload
 from collectors.rhp_facts import promoter_cost
 from collectors.subscription_collector import attach_subscriptions
 
@@ -76,12 +76,6 @@ class TestSubscriptionFinal(unittest.TestCase):
 
 
 class TestScoreAndFacts(unittest.TestCase):
-    def test_offer_for_sale_is_not_scored_as_fresh_money(self) -> None:
-        ofs = {"profile": {"ofs_cr": 2830.79}}
-        fresh = {"profile": {"fresh_issue_cr": 100.0}}
-        self.assertNotIn("Fresh issue %", [d["factor"] for d in score_ipo(ofs)["drivers"] if d["weight"]])
-        self.assertGreater(score_ipo(fresh)["probability"], score_ipo(ofs)["probability"])
-
     def test_no_sample_track_record_in_live_data(self) -> None:
         self.assertEqual(build_predictions_payload([], include_samples=False)["predictions"], [])
 
@@ -98,6 +92,8 @@ class TestQuickRun(unittest.TestCase):
         self.assertTrue(rp.should_run_quick(full, ist(7, 11)))
         self.assertFalse(rp.should_run_quick({**full, "collectors": {"ai": {"waiting": 3}}}, ist(7, 11, 45)))
         self.assertTrue(rp.should_run_quick({**full, "collectors": {"ai": {"waiting": 0}}}, ist(7, 11)))
+        rewrites = {**full, "collectors": {"ai": {"waiting": 0, "rewrites": 5}}}  # quota left, first versions to improve
+        self.assertFalse(rp.should_run_quick(rewrites, ist(7, 11, 45)))
         self.assertFalse(rp.should_run_quick(full, ist(7, 12, 30)))  # full run too old
         late = {"full_run_at": "2026-12-07T15:00:00Z"}  # 8:30 PM IST
         self.assertTrue(rp.should_run_quick(late, ist(7, 21, 15)))  # allotments come out at night

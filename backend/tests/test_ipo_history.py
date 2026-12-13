@@ -92,6 +92,7 @@ class TestIpoHistory(unittest.TestCase):
         no_logo = [i for i in ipos if i.get("logo_lookup_failed")]
         self.assertEqual(len(no_logo), len(ipos) - 2)  # page loaded, no logo: never asked again
 
+        self.assertIsNone(no_logo[0]["lead_manager"])  # looked, not stated: not asked again either
         asked.clear()
         backfill_logo_urls(ipos, fetch, budget=10)
         self.assertEqual(len(asked), 1)  # only Defrail is retried

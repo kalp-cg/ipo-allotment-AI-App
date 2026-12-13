@@ -152,7 +152,8 @@ def millions_to_crore(value: Any) -> Any:
         crore = float(m.group(2).replace(",", "")) / 10
         return f"{m.group(1)}{crore:,.0f} Cr" if crore >= 100 else f"{m.group(1)}{crore:,.2f}".rstrip("0").rstrip(".") + " Cr"
 
-    return _MILLION.sub(swap, value)
+    # Accounts write a loss as ₹(2,483.60) million.
+    return _MILLION.sub(swap, re.sub(r"₹\s*\(([\d,.]+)\)(?=\s*(?:million|mn|Cr)\b)", r"-₹\1", value))
 
 
 def problems(result: dict[str, Any], facts: dict[str, Any]) -> list[str]:

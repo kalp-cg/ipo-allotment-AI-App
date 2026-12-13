@@ -34,6 +34,7 @@ _CARRIED = (
     "profile",
     "logo",
     "logo_lookup_failed",
+    "lead_manager",
     "registrar",
     "adapter_id",
     "registrar_url",
@@ -167,7 +168,7 @@ def backfill_logo_urls(
     fetch_page: Callable[[str], FetchResult],
     budget: int = LOGO_LOOKUPS_PER_RUN,
 ) -> list[str]:
-    """Finds the logo URL of past IPOs from their detail page, newest first, a few per run.
+    """Finds the logo URL and lead manager of past IPOs from their detail page, newest first, a few per run.
 
     Sets ipo["profile"]["logo_url"] for mirror_logos to download. A page that loads but has no
     logo is marked, so it is not asked again; network failures are simply retried next run.
@@ -177,12 +178,16 @@ def backfill_logo_urls(
         if budget <= 0:
             break
         url = detail_url_for(ipo.get("aggregator_url"))
-        if not url or (ipo.get("profile") or {}).get("logo_url") or ipo.get("logo_lookup_failed"):
+        logo_done = (ipo.get("profile") or {}).get("logo_url") or ipo.get("logo_lookup_failed")
+        if not url or (logo_done and "lead_manager" in ipo):
             continue
         budget -= 1
         res = fetch_page(url)
         logo = _logo(res.text) if res.ok else None
-        reg_name = parse_ipo_detail(res.text).get("registrar_name") if res.ok else None
+        detail = parse_ipo_detail(res.text) if res.ok else {}
+        reg_name = detail.get("registrar_name")
+        if res.ok:
+            ipo["lead_manager"] = detail.get("lead_manager")  # None = looked, not stated
         if logo:
             ipo["profile"] = {**(ipo.get("profile") or {}), "logo_url": logo, **({"registrar_name": reg_name} if reg_name else {})}
             if reg_name:

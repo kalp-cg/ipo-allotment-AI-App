@@ -8,7 +8,7 @@ from unittest import mock
 
 from collectors import ai_providers
 from collectors.ai_providers import GeminiDown, free_caller, gemini_caller, next_gemini_reset
-from collectors.ai_writer import DRAFT_TRIES, write_ai_summaries
+from collectors.ai_writer import DRAFT_TRIES, drafts_to_rewrite, write_ai_summaries
 from tests.test_analysis_accuracy import answer, ipo
 
 MAIN, LITE = "gemini-3.8-flash", "gemini-3.5-flash-lite"
@@ -51,7 +51,7 @@ class GeminiTest(unittest.TestCase):
         blocked = {}
         out, asked, waits = self.call((429, DAILY), blocked=blocked)
         self.assertEqual((out["_model"], out["_why"], asked, waits), (LITE, "daily_limit", [MAIN, LITE], []))
-        self.assertEqual(blocked, {MAIN: RESET})
+        self.assertEqual(blocked[MAIN], RESET)
         self.assertEqual(self.call(blocked=blocked)[1], [LITE])  # not asked again before the reset
         after = datetime(2026, 12, 12, 8, 1, tzinfo=timezone.utc)
         self.assertEqual(self.call(blocked=blocked, now=after)[1], [MAIN])
@@ -86,6 +86,55 @@ class GeminiTest(unittest.TestCase):
         self.assertEqual(next_gemini_reset(datetime(2026, 7, 1, 12, tzinfo=timezone.utc)), "2026-07-02T07:00:00Z")
 
 
+class SeveralKeysTest(unittest.TestCase):
+    def call(self, replies, blocked=None, keys=("a", "b", "c", "d"), times=1):
+        """`replies`: key -> what Google answers it (or "key/lite" for the smaller model); missing = a good answer."""
+        asked, waits = [], []
+
+        def post(url, body, headers, timeout=90):
+            key = headers["x-goog-api-key"]
+            if "models?" in url:
+                if replies.get(key) == "refused":
+                    raise urllib.error.HTTPError(url, 400, "API_KEY_INVALID", None, io.BytesIO(b""))
+                return {"models": [{"name": f"models/{m}", "supportedGenerationMethods": ["generateContent"]} for m in (MAIN, LITE)]}
+            model = url.split("models/")[1].split(":")[0]
+            asked.append(key if model == MAIN else f"{key}/lite")
+            reply = replies.get(asked[-1])
+            if reply == "refused":
+                raise urllib.error.HTTPError(url, 400, "API_KEY_INVALID", None, io.BytesIO(b""))
+            if reply:
+                raise urllib.error.HTTPError(url, 429, reply, None, io.BytesIO(b""))
+            return {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": '{"en": {}, "hi": {}, "gu": {}}'}]}}]}
+
+        names = ai_providers.GEMINI_KEY_NAMES
+        with mock.patch.dict("os.environ", dict(zip(names, keys)), clear=True):
+            caller = gemini_caller(post, waits.append, blocked, lambda: NOON)
+        return [caller({}) for _ in range(times)][-1], asked, waits
+
+    def test_best_model_on_every_key_before_the_smaller_one(self):
+        blocked = {}
+        out, asked, waits = self.call({"a": DAILY, "b": DAILY}, blocked, times=2)
+        self.assertEqual((out["_model"], "_why" in out, asked, waits), (MAIN, False, ["a", "b", "c", "c"], []))
+        self.assertNotIn(MAIN, blocked)  # two keys left: drafts may still be rewritten
+        self.assertNotIn("'a'", str(blocked))  # published in status.json: numbers, never keys
+        out, asked, _ = self.call({k: DAILY for k in "abcd"}, blocked)
+        self.assertEqual((out["_model"], out["_why"], asked), (LITE, "daily_limit", ["c", "d", "a/lite"]))
+        self.assertEqual(blocked[MAIN], RESET)
+
+    def test_minute_limit_moves_on_and_waits_only_when_every_key_has_it(self):
+        self.assertEqual(self.call({"a": MINUTE})[1:], (["a", "b"], []))
+        out, asked, waits = self.call({"a": MINUTE, "b": DAILY, "c": MINUTE, "d": DAILY})
+        self.assertEqual((asked[:6], waits), (["a", "b", "c", "d", "a", "c"], [30]))
+
+    def test_a_refused_key_does_not_stop_the_others(self):
+        self.assertEqual(self.call({"a": "refused"})[1], ["b"])  # already at the list of models
+        self.assertEqual(self.call({"b": "refused", "a": DAILY}, times=2)[1], ["a", "b", "c", "c"])
+
+    def test_a_new_key_is_used_the_same_day(self):
+        self.assertEqual(self.call({}, {MAIN: RESET}, keys=("a", "b"))[0]["_model"], MAIN)
+        self.assertEqual(self.call({}, {MAIN: RESET}, keys=("a", "a"))[1], ["a/lite"])  # the same key twice is one key
+
+
 class WriterTest(unittest.TestCase):
     def write(self, ipos, prev, ts, model, why="", blocked=None, hits=None):
         calls = []
@@ -117,6 +166,48 @@ class WriterTest(unittest.TestCase):
                                             {MAIN: f"2026-12-{day + 1}T08:00:00Z"})), 1)
             draft = one["ai"]
         self.assertEqual(draft["tries"], 1)
+
+    def test_rewrites_are_counted_only_while_there_is_quota(self):
+        draft = {"draft": True, "why": "daily_limit", "generated_at": "2026-12-12T06:30:00Z"}
+        ipos = [ipo(ai=draft), ipo(ai=draft, status="allotment_out"), ipo(ai={"model": MAIN})]
+        ts = "2026-12-12T07:00:00Z"
+        self.assertEqual(drafts_to_rewrite(ipos, ts, {f"{MAIN}#1": RESET}), 1)  # another key is free
+        self.assertEqual(drafts_to_rewrite(ipos, ts, {MAIN: RESET}), 0)
+
+    def test_main_model_is_not_asked_twice_about_the_same_facts(self):
+        calls, pages = [], {"text": ""}
+
+        def run(prev, ts):
+            one = ipo()
+            write_ai_summaries([one], {"x": {"ai": prev}} if prev else {}, ts, blocked={},
+                               caller=lambda f: calls.append(ts) or answer(model=MAIN), excerpt_loader=lambda i: pages["text"])
+            return one["ai"]
+
+        first = run(None, "2026-12-12T06:00:00Z")
+        self.assertTrue(first["draft"])  # the offer document could not be downloaded
+        kept = run(first, "2026-12-12T12:00:00Z")
+        self.assertEqual((len(calls), kept["en"], kept["tries"]), (1, first["en"], 1))
+        pages["text"] = "[page 1]\ntext"  # now it can
+        self.assertNotIn("draft", run(kept, "2026-12-12T18:00:00Z"))
+        self.assertEqual(len(calls), 2)
+
+    def test_tables_found_while_reading_do_not_cause_a_second_rewrite(self):
+        calls = []
+
+        def load(i):
+            i["prospectus"]["facts"] = {"promoter_cost": {"average": 5.0, "page": 9}}
+            return "[page 1]\ntext"
+
+        def run(one, prev, ts):
+            write_ai_summaries([one], {"x": {"ai": prev}} if prev else {}, ts, blocked={}, excerpt_loader=load,
+                               caller=lambda f: calls.append(f) or answer(model=MAIN))
+            return one["ai"]
+
+        one = ipo()
+        first = run(one, None, "2026-12-12T06:00:00Z")
+        self.assertEqual(calls[0]["rhp_tables"]["promoter_cost"]["average"], 5.0)
+        again = {k: v for k, v in one.items() if k != "ai"}
+        self.assertEqual((run(again, first, "2026-12-12T07:00:00Z"), len(calls)), (first, 1))
 
     def test_people_who_can_still_apply_come_first(self):
         a = ipo(id="closed", name="closed", status="allotment_pending")

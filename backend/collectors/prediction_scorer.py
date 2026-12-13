@@ -1,80 +1,26 @@
-"""Explainable logistic prediction model & historical scorecard builder (Section 2.1 & 9.4)."""
+"""Listing-gain estimate and its public ledger.
+
+The estimate is counted, not modelled: the share of the past year's similar IPOs that listed above their
+issue price (see track_record.py). The ledger keeps the last estimate made before each listing and never
+touches it again, so the app can show how often the estimates were right.
+"""
 
 from __future__ import annotations
 
-import math
 from typing import Any
 
 from .base import utc_now_iso
+from .track_record import similar
 
-# Coefficients calibrated offline on historical time-split Indian IPOs (no leakage).
-WEIGHTS = {
-    "intercept": -0.85,
-    "gmp_pct": 0.045,
-    "log_retail_sub": 0.22,
-    "log_nii_sub": 0.16,
-    "log_qib_sub": 0.30,
-    "pe_discount": 0.45,  # (sector_pe - pe_ratio) / sector_pe
-    "anchor_pct": 0.012,
-    "fresh_issue_pct": 0.006,
-    "market_trend_30d": 0.08,
-}
+LABEL = "historical-pattern estimate"
 
 
-def sigmoid(z: float) -> float:
-    if z >= 0:
-        return 1.0 / (1.0 + math.exp(-z))
-    ez = math.exp(z)
-    return ez / (1.0 + ez)
-
-
-def score_ipo(ipo: dict[str, Any]) -> dict[str, Any]:
-    sub = ipo.get("subscription", {})
-    gmp_pct = float(ipo.get("gmp_pct", 0.0) or 0.0)
-    retail = max(0.0, float(sub.get("retail", 0.0) or 0.0))
-    nii = max(0.0, float(sub.get("nii", 0.0) or 0.0))
-    qib = max(0.0, float(sub.get("qib", 0.0) or 0.0))
-    pe = float(ipo.get("pe_ratio", 25.0) or 25.0)
-    sector_pe = max(1.0, float(ipo.get("sector_pe", 25.0) or 25.0))
-    pe_discount = max(-1.0, min(1.0, (sector_pe - pe) / sector_pe))
-    anchor_pct = float(ipo.get("anchor_pct", 0.0) or 0.0)
-    profile = ipo.get("profile") or {}
-    fresh, ofs = float(profile.get("fresh_issue_cr") or 0), float(ipo.get("ofs_cr") or profile.get("ofs_cr") or 0)
-    if ipo.get("fresh_issue_pct") is not None:
-        fresh_pct = float(ipo["fresh_issue_pct"])
-    else:  # 50 = not known
-        fresh_pct = 100 * fresh / (fresh + ofs) if fresh + ofs > 0 else 50.0
-    mkt_trend = float(ipo.get("market_trend_30d", 0.0) or 0.0)
-
-    contributions = {
-        "GMP %": WEIGHTS["gmp_pct"] * gmp_pct,
-        "QIB subscription": WEIGHTS["log_qib_sub"] * math.log1p(qib),
-        "Retail subscription": WEIGHTS["log_retail_sub"] * math.log1p(retail),
-        "NII subscription": WEIGHTS["log_nii_sub"] * math.log1p(nii),
-        "P/E vs sector": WEIGHTS["pe_discount"] * pe_discount,
-        "Anchor share": WEIGHTS["anchor_pct"] * anchor_pct,
-        "Fresh issue %": WEIGHTS["fresh_issue_pct"] * fresh_pct,
-        "30d market trend": WEIGHTS["market_trend_30d"] * mkt_trend,
-    }
-    z = WEIGHTS["intercept"] + sum(contributions.values())
-    prob = round(sigmoid(z), 4)
-    ai_score = max(0, min(100, int(round(prob * 100))))
-    low_band = round(max(0.0, prob - 0.10), 2)
-    high_band = round(min(1.0, prob + 0.10), 2)
-
-    sorted_drivers = sorted(contributions.items(), key=lambda kv: abs(kv[1]), reverse=True)
-    drivers = [
-        {"factor": name, "impact": "positive" if val >= 0 else "negative", "weight": round(val, 3)}
-        for name, val in sorted_drivers[:4]
-    ]
-
-    return {
-        "ai_score": ai_score,
-        "probability": prob,
-        "probability_band": f"{int(low_band * 100)}-{int(high_band * 100)}%",
-        "drivers": drivers,
-        "label": "historical-pattern estimate",
-    }
+def score_ipo(ipo: dict[str, Any], past: list[dict[str, Any]]) -> dict[str, Any]:
+    """`past` from track_record.listed(). Empty when there is too little history to compare with."""
+    track = similar(ipo, past)
+    if not track:
+        return {}
+    return {"track": track, "ai_score": round(100 * track["chance"]), "probability_band": track["range"], "ai_label": LABEL}
 
 
 def _historical_resolved_predictions() -> list[dict[str, Any]]:
@@ -112,38 +58,54 @@ def _historical_resolved_predictions() -> list[dict[str, Any]]:
     return rows
 
 
-def build_predictions_payload(ipos: list[dict[str, Any]], include_samples: bool = True) -> dict[str, Any]:
-    """Sample rows are demo fixtures: never published with live data."""
+def build_predictions_payload(
+    ipos: list[dict[str, Any]],
+    include_samples: bool = True,
+    previous: dict[str, Any] | None = None,
+    archive: list[dict[str, Any]] | None = None,
+    today: str | None = None,
+) -> dict[str, Any]:
+    """One row per IPO: the last estimate before its listing day, then what happened.
+
+    Sample rows are demo fixtures: never published with live data.
+    """
     ts = utc_now_iso()
-    rows = _historical_resolved_predictions() if include_samples else []
-    existing_ids = {r["ipo_id"] for r in rows}
+    today = today or ts[:10]
+    if include_samples:
+        rows = {r["ipo_id"]: r for r in _historical_resolved_predictions()}
+    else:
+        # Rows without a basis are from the earlier formula, which also rewrote them after the listing.
+        rows = {r["ipo_id"]: r for r in (previous or {}).get("predictions") or [] if r.get("basis")}
     for ipo in ipos:
-        if ipo["id"] in existing_ids:
+        listing = (ipo.get("dates") or {}).get("listing")
+        if ipo.get("status") == "listed" or (listing and listing <= today) or "ai_score" not in ipo:
             continue
-        scored = score_ipo(ipo)
-        actual = None
-        resolved_at = None
-        if ipo.get("listing_price") and ipo.get("price_max"):
-            actual = round(((ipo["listing_price"] - ipo["price_max"]) / ipo["price_max"]) * 100.0, 2)
-            resolved_at = ipo.get("dates", {}).get("listing")
-        rows.append(
-            {
-                "ipo_id": ipo["id"],
-                "ipo_name": ipo["name"],
-                "made_at": ts,
-                "probability": scored["probability"],
-                "probability_band": scored["probability_band"],
-                "actual_gain": actual,
-                "resolved_at": resolved_at,
-                "drivers": scored["drivers"],
-                "label": scored["label"],
-            }
-        )
+        rows[ipo["id"]] = {
+            "ipo_id": ipo["id"],
+            "ipo_name": ipo["name"],
+            "made_at": ts,
+            "probability": ipo["track"]["chance"],
+            "probability_band": ipo["probability_band"],
+            "basis": ipo["track"]["label"],
+            "actual_gain": None,
+            "resolved_at": None,
+            "label": LABEL,
+        }
+    results = {i["id"]: (i["listing_gain_pct"], i["dates"]["listing"]) for i in archive or []
+               if isinstance(i.get("listing_gain_pct"), (int, float)) and (i.get("dates") or {}).get("listing")}
+    for ipo in ipos:
+        listing = (ipo.get("dates") or {}).get("listing")
+        if ipo.get("listing_price") and ipo.get("price_max") and listing:
+            results.setdefault(ipo["id"], (round(100 * (ipo["listing_price"] / ipo["price_max"] - 1), 2), listing))
+    for row in rows.values():
+        # Only a listing after the estimate counts as its result.
+        if row["actual_gain"] is None and (hit := results.get(row["ipo_id"])) and row["made_at"][:10] < hit[1][:10]:
+            row["actual_gain"], row["resolved_at"] = hit
     return {
         "schema_version": 1,
         "generated_at": ts,
         "note": "Listing gain is not the same as a good long-term investment.",
-        "predictions": rows,
+        "predictions": list(rows.values()),
     }
 
 

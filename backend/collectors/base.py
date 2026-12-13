@@ -58,6 +58,9 @@ class DomainRateLimiter:
         self._last_request[host] = time.monotonic()
 
 
+RESUME_TRIES = 4
+
+
 class RobotsChecker:
     """Caches and checks robots.txt per origin."""
 
@@ -80,6 +83,10 @@ class RobotsChecker:
                     body = resp.read().decode("utf-8", errors="replace")
                 rp.parse(body.splitlines())
                 self._parsers[origin] = rp
+            except urllib.error.HTTPError as exc:
+                # No robots.txt at all means no rules (RFC 9309). Any other refusal counts as "keep out".
+                rp.parse([])
+                self._parsers[origin] = rp if exc.code in (404, 410) else None
             except Exception:
                 # If robots.txt is unreachable, fail closed for scraping safety
                 self._parsers[origin] = None
@@ -129,17 +136,30 @@ def polite_fetch_bytes(
     timeout: float = 10.0,
     user_agent: str = DEFAULT_USER_AGENT,
 ) -> tuple[bytes | None, str | None, str | None]:
-    """Binary fetch (images). Returns (body, content_type, error)."""
+    """Binary fetch (images, PDFs). Returns (body, content_type, error).
+
+    Slow sites (SEBI) can drop a big PDF halfway: it is continued from where it stopped, and a file that
+    stays short is an error, never half a document.
+    """
     if not robots.can_fetch(url):
         return None, None, f"Disallowed or unreachable robots.txt for {url}"
-    limiter.wait(url)
-    req = urllib.request.Request(url, headers={"User-Agent": user_agent})
+    body, total, ctype = b"", 0, ""
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = resp.read(max_bytes + 1)
+        for _ in range(RESUME_TRIES):
+            limiter.wait(url)
+            headers = {"User-Agent": user_agent, **({"Range": f"bytes={len(body)}-"} if body else {})}
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout) as resp:
+                if body and getattr(resp, "status", 200) != 206:
+                    body = b""  # starts over instead of continuing
+                if not body:
+                    ctype = resp.headers.get("Content-Type", "")
+                    total = int(resp.headers.get("Content-Length") or 0)
+                body += resp.read(max_bytes + 1 - len(body))
             if len(body) > max_bytes:
                 return None, None, f"too large (> {max_bytes} bytes)"
-            return body, resp.headers.get("Content-Type", ""), None
+            if len(body) >= total:
+                return body, ctype, None
+        return None, None, f"cut off at {len(body)} of {total} bytes"
     except urllib.error.HTTPError as exc:
         return None, None, f"HTTP {exc.code}"
     except Exception as exc:

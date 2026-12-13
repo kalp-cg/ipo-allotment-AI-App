@@ -1,42 +1,84 @@
-"""Tests for the explainable logistic prediction scorer."""
+"""Listing-gain estimates: counted from real past listings, never rewritten after the result."""
 
 from __future__ import annotations
 
 import unittest
 
-from collectors.prediction_scorer import score_ipo
+from collectors.prediction_scorer import build_predictions_payload, score_ipo
+from collectors.track_record import build_track_record, listed, validate_track_record
 
 
-class TestPredictionScorer(unittest.TestCase):
-    def test_probability_bounds_and_drivers(self) -> None:
-        strong_ipo = {
-            "gmp_pct": 35.0,
-            "pe_ratio": 18.0,
-            "sector_pe": 28.0,
-            "anchor_pct": 30.0,
-            "fresh_issue_pct": 90.0,
-            "market_trend_30d": 3.0,
-            "subscription": {"retail": 25.0, "nii": 40.0, "qib": 60.0},
-        }
-        weak_ipo = {
-            "gmp_pct": -5.0,
-            "pe_ratio": 55.0,
-            "sector_pe": 25.0,
-            "anchor_pct": 0.0,
-            "fresh_issue_pct": 10.0,
-            "market_trend_30d": -4.0,
-            "subscription": {"retail": 0.4, "nii": 0.2, "qib": 0.1},
-        }
-        s_res = score_ipo(strong_ipo)
-        w_res = score_ipo(weak_ipo)
-        self.assertGreater(s_res["probability"], w_res["probability"])
-        self.assertTrue(0.0 <= w_res["probability"] <= 1.0)
-        self.assertTrue(0.0 <= s_res["probability"] <= 1.0)
-        self.assertTrue(0 <= w_res["ai_score"] <= 100)
-        self.assertTrue(0 <= s_res["ai_score"] <= 100)
-        self.assertGreater(s_res["ai_score"], w_res["ai_score"])
-        self.assertEqual(len(s_res["drivers"]), 4)
-        self.assertEqual(s_res["label"], "historical-pattern estimate")
+def _past(n: int, board: str, gmp: float, gain: float, now: float = 5.0, start: int = 0, lead: int = 7) -> list[dict]:
+    return [{"id": f"{board}{gmp}{gain}{k}", "name": f"Co {board} {k + start}", "category": board, "price_max": 100,
+             "gmp_inr": gmp, "listing_gain_pct": gain, "ltp_gain_pct": now, "subscription_total": 2,
+             "lead_manager": {"id": lead, "name": "Lead Ltd."},
+             "dates": {"listing": f"2026-{1 + (k + start) // 28:02d}-{1 + (k + start) % 28:02d}"}} for k in range(n)]
+
+
+ARCHIVE = (_past(20, "mainboard", 40, 35) + _past(3, "mainboard", 80, 70, start=20)
+           + _past(15, "mainboard", 0, -4, start=23) + _past(5, "mainboard", 0, 2, start=38) + _past(35, "sme", 3, -1, start=43))
+
+
+class TestEstimate(unittest.TestCase):
+    def test_compares_with_the_same_board_and_gmp(self) -> None:
+        past = listed(ARCHIVE)
+        hot = score_ipo({"id": "a", "name": "A", "category": "mainboard", "status": "open", "gmp_pct": 45.0}, past)
+        self.assertEqual((hot["track"]["n"], hot["track"]["up"], hot["track"]["median"]), (20, 20, 35))
+        self.assertEqual(hot["track"]["label"], "Mainboard IPOs with a GMP of 30 to 60%")
+        self.assertTrue(85 < hot["ai_score"] < 100)  # 20 of 20 is still not a certainty
+        cold = score_ipo({"id": "b", "name": "B", "category": "mainboard", "status": "allotment_out"}, past)
+        self.assertEqual((cold["track"]["n"], cold["track"]["up"]), (20, 5))  # closed and no GMP: there is none
+        early = score_ipo({"id": "c", "name": "C", "category": "mainboard", "status": "upcoming"}, past)
+        self.assertEqual((early["track"]["label"], early["track"]["n"]), ("Mainboard IPOs", 43))  # not quoted yet
+
+    def test_few_listings_in_a_band_join_the_next_one(self) -> None:
+        t = score_ipo({"id": "a", "name": "A", "category": "mainboard", "status": "open", "gmp_pct": 90.0}, listed(ARCHIVE))["track"]
+        self.assertEqual((t["label"], t["n"]), ("Mainboard IPOs with a GMP above 30%", 23))
+
+    def test_no_estimate_without_history_or_for_a_trust(self) -> None:
+        self.assertEqual(score_ipo({"id": "a", "name": "A", "category": "mainboard"}, []), {})
+        self.assertEqual(score_ipo({"id": "n", "name": "NDR InvIT Trust", "category": "mainboard"}, listed(ARCHIVE)), {})
+
+    def test_lead_manager_record_needs_the_same_manager(self) -> None:
+        ipo = {"id": "a", "name": "A", "category": "sme", "status": "open", "profile": {"lead_manager": {"id": 7, "name": "Lead Ltd."}}}
+        self.assertEqual(score_ipo(ipo, listed(ARCHIVE))["track"]["lead"]["n"], 35)
+        ipo["profile"]["lead_manager"]["id"] = 8
+        self.assertNotIn("lead", score_ipo(ipo, listed(ARCHIVE))["track"])
+
+
+class TestLedger(unittest.TestCase):
+    def ledger(self, ipo: dict, previous: dict, today: str, archive: list | None = None) -> dict:
+        ipo = {"name": "A", "track": {"chance": 0.8, "label": "x"}, "ai_score": 80, "probability_band": "70-90%", **ipo}
+        rows = build_predictions_payload([ipo], False, previous, archive, today)["predictions"]
+        return rows[0] if rows else {}
+
+    def test_estimate_is_frozen_on_listing_day(self) -> None:
+        old = {"predictions": [{"ipo_id": "a", "ipo_name": "A", "made_at": "2026-12-10T10:00:00Z", "probability": 0.4, "basis": "SME IPOs",
+                                "actual_gain": None, "resolved_at": None}]}
+        row = self.ledger({"id": "a", "status": "listed", "price_max": 100, "listing_price": 112,
+                           "dates": {"listing": "2026-12-11"}}, old, "2026-12-11")
+        self.assertEqual((row["probability"], row["actual_gain"], row["resolved_at"]), (0.4, 12.0, "2026-12-11"))
+        # Gone from the live list a week later: the row stays.
+        kept = build_predictions_payload([], False, {"predictions": [row]}, [], "2026-12-18")["predictions"]
+        self.assertEqual(kept, [row])
+
+    def test_estimates_made_after_the_listing_never_count(self) -> None:
+        fake = {"predictions": [{"ipo_id": "a", "ipo_name": "A", "made_at": "2026-12-13T10:00:00Z", "probability": 0.9,
+                                 "actual_gain": 12.0, "resolved_at": "2026-12-11"}]}
+        self.assertEqual(build_predictions_payload([], False, fake, [], "2026-12-13")["predictions"], [])
+        self.assertEqual(self.ledger({"id": "a", "status": "listed", "dates": {"listing": "2026-12-11"}}, {}, "2026-12-13"), {})
+
+
+class TestTrackRecord(unittest.TestCase):
+    def test_boards_bands_and_backtest(self) -> None:
+        data = build_track_record(ARCHIVE + _past(90, "sme", 20, 10, start=80), "t")
+        self.assertEqual(validate_track_record(data), [])
+        main = data["boards"]["mainboard"]
+        self.assertEqual((main["n"], main["up"], main["recent"]["n"]), (43, 28, 30))
+        self.assertEqual([b["label"] for b in main["gmp"]], ["a GMP above 60%", "a GMP of 30 to 60%", "no GMP"])
+        self.assertEqual(main["leads"][0]["n"], 43)
+        self.assertTrue(data["backtest"])
+        self.assertEqual(validate_track_record(build_track_record([], "t")), ["track_record: no listed IPOs to measure"])
 
 
 if __name__ == "__main__":

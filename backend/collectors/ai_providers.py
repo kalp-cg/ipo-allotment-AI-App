@@ -154,20 +154,41 @@ def pick_groq_model(names: list[str]) -> str | None:
     return None
 
 
+GEMINI_KEY_NAMES = ("GEMINI_API_KEY", "GEMINI_API_KEY1", "GEMINI_API_KEY2", "GEMINI_API_KEY3")
+
+
+def gemini_keys() -> list[str]:
+    """Every Gemini key that is set, each once. Google counts the free quota per project, not per key."""
+    return list(dict.fromkeys(k for name in GEMINI_KEY_NAMES if (k := (os.environ.get(name) or "").strip())))
+
+
 def gemini_caller(
     post_json_fn: PostJsonFn = _post_json,
     sleep_fn: Callable[[float], None] = time.sleep,
     blocked: dict[str, str] | None = None,
     now_fn: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
 ) -> Caller | None:
-    """`blocked` (model -> time its daily quota returns) is read, and added to when a daily limit is hit."""
+    """The best model on every key first, then the smaller model.
+
+    `blocked` (model -> time its daily quota returns) is read, and added to when a daily limit is hit.
+    "model" means every key is used up; "model#2" only the second key. The keys themselves never leave here.
+    """
     blocked = {} if blocked is None else blocked
-    key = os.environ.get("GEMINI_API_KEY")
-    if not key:
+    keys = gemini_keys()
+    if not keys:
         return None
     base = "https://generativelanguage.googleapis.com/v1beta"
-    headers = {"x-goog-api-key": key}
-    listed = post_json_fn(f"{base}/models?pageSize=200", None, headers, timeout=30)
+    now = lambda: now_fn().strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
+    dead: set[int] = set()  # keys Google refuses (deleted, restricted): not asked again this run
+    listed: Any = None
+    for k, key in enumerate(keys):
+        try:
+            listed = post_json_fn(f"{base}/models?pageSize=200", None, {"x-goog-api-key": key}, timeout=30)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (400, 401, 403) or k == len(keys) - 1:
+                raise
+            dead.add(k)
     names = [
         m["name"].removeprefix("models/")
         for m in listed.get("models", [])
@@ -179,7 +200,16 @@ def gemini_caller(
     lite = [n for n in names if re.fullmatch(r"gemini-\d+(\.\d+)?-flash-lite", n)]
     models = [model] + ([max(lite, key=_version)] if lite else [])
 
-    def call_model(target: str, facts: dict[str, Any]) -> dict[str, Any]:
+    def free_keys(m: str) -> list[int]:
+        return [k for k in range(len(keys)) if k not in dead and blocked.get(f"{m}#{k + 1}", "") <= now()]
+
+    if len(keys) > 1:
+        for m in models:  # written when there was one key, or before another was added
+            if free_keys(m):
+                blocked.pop(m, None)
+
+    def call_model(target: str, facts: dict[str, Any], key: str) -> dict[str, Any]:
+        headers = {"x-goog-api-key": key}
         body = {
             "systemInstruction": {"parts": [{"text": SYSTEM}]},
             "contents": [{"role": "user", "parts": [{"text": json.dumps(facts, ensure_ascii=False)}]}],
@@ -193,7 +223,7 @@ def gemini_caller(
         try:
             out = post_json_fn(f"{base}/models/{target}:generateContent", body, headers, timeout=GEMINI_TIMEOUT_S)
         except urllib.error.HTTPError as exc:
-            if exc.code != 400:
+            if exc.code != 400 or "API_KEY" in str(exc.msg):
                 raise
             body["generationConfig"].pop("responseJsonSchema")
             body["systemInstruction"]["parts"][0]["text"] += f"\nReturn JSON matching: {json.dumps(SCHEMA)}"
@@ -207,18 +237,32 @@ def gemini_caller(
     def call(facts: dict[str, Any]) -> dict[str, Any] | None:
         why, last = "", None  # why the first (best) model did not answer
         for m in models:
-            if blocked.get(m, "") > now_fn().strftime("%Y-%m-%dT%H:%M:%SZ"):
+            if blocked.get(m, "") > now():
                 why = why or "daily_limit"
                 continue
             for attempt in (1, 2):
-                try:
-                    return {**call_model(m, facts), **({"_why": why} if why else {})}
-                except Exception as exc:
-                    if isinstance(exc, urllib.error.HTTPError) and exc.code not in (429, 500, 502, 503, 504):
-                        raise
-                    last, reason = exc, failure_reason(exc)
-                if reason == "daily_limit":
-                    blocked[m] = next_gemini_reset(now_fn())
+                reason = ""
+                for k in free_keys(m):
+                    try:
+                        return {**call_model(m, facts, keys[k]), **({"_why": why} if why else {})}
+                    except Exception as exc:
+                        last, this = exc, failure_reason(exc)
+                        if isinstance(exc, urllib.error.HTTPError) and exc.code not in (429, 500, 502, 503, 504):
+                            if len(keys) == 1 or exc.code not in (400, 401, 403):
+                                raise
+                            dead.add(k)  # this key is refused: the others may still work
+                            continue
+                    if this == "daily_limit":
+                        blocked[f"{m}#{k + 1}"] = next_gemini_reset(now_fn())
+                        reason = reason or this  # a key that is only out of minutes is still worth a wait
+                        continue
+                    reason = this
+                    if this != "minute_limit":
+                        break  # the model itself is busy or slow: another key asks the same one
+                if not free_keys(m):
+                    if len(dead) < len(keys):
+                        reason, blocked[m] = "daily_limit", next_gemini_reset(now_fn())
+                    break
                 if attempt == 2 or reason not in ("minute_limit", "busy"):
                     break
                 # A short wait for the best model beats a weaker model's answer.

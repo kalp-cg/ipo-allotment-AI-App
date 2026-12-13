@@ -6,6 +6,8 @@
   first pages of "Risk Factors").
 * The excerpt goes only to the AI writer, marked [page N] so every point can cite its page. It is
   fetched only when an IPO's analysis has to be (re)written, never on every run.
+* SEBI's own list of filed RHPs is the second source: when the page has no link yet, or its link is on a
+  site that does not let us download.
 * All fetches go through polite_fetch (robots.txt and per-domain rate limits).
 """
 
@@ -18,13 +20,16 @@ import re
 import time
 from typing import Any, Callable
 
+from collectors.gmp_collector import normalize_name
 from collectors.rhp_facts import rhp_facts
+
+SEBI_RHP_LIST = "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11"
 
 PER_RUN = 6  # IPO pages looked at per run for a missing link
 MAX_PDF_BYTES = 40_000_000
 MAX_SCAN_PAGES = 1000
 EXCERPT_CHARS = 150_000
-FACTS_VERSION = 5  # bump to re-read every document's tables after a reader fix
+FACTS_VERSION = 6  # bump to re-read every document's tables after a reader fix
 FACTS_PER_RUN = 3  # offer documents downloaded per run just to read their tables
 MAX_READ_FAILS = 5  # then stop asking for a document that never downloads
 _PAGES: dict[str, list[str]] = {}  # pdf url -> page texts, so one run downloads a document once
@@ -44,12 +49,31 @@ def rhp_link(ipo_page_html: str) -> str | None:
 
 
 def pdf_from_sebi_page(html: str) -> tuple[str | None, str]:
-    """(pdf url, kind): the abridged prospectus if SEBI published one, else the full RHP."""
+    """(pdf url, kind): the full RHP (customers, rivals, cash flow, every risk), else the short abridged one."""
+    if full := _SEBI_FULL.findall(html or ""):
+        return full[0], "rhp"
     abridged = [u for u in _SEBI_ABRIDGED.findall(html or "") if "abridged" in u.lower()]
-    if abridged:
-        return abridged[0], "abridged"
-    full = _SEBI_FULL.findall(html or "")
-    return (full[0], "rhp") if full else (None, "")
+    return (abridged[0], "abridged") if abridged else (None, "")
+
+
+def sebi_rhp_pages(listing_html: str) -> dict[str, str]:
+    """SEBI's latest filed RHPs: company name (normalized) -> filing page."""
+    found = re.findall(
+        r'https://www\.sebi\.gov\.in/filings/public-issues/[a-z]{3}-\d{4}/([a-z0-9-]+?)-rhp_\d+\.html', listing_html or "")
+    urls = re.findall(
+        r'https://www\.sebi\.gov\.in/filings/public-issues/[a-z]{3}-\d{4}/[a-z0-9-]+?-rhp_\d+\.html', listing_html or "")
+    out: dict[str, str] = {}
+    for slug, url in zip(found, urls):
+        if not re.search(r"(?:corrigendum|addendum)-to$", slug):
+            out.setdefault(normalize_name(slug.replace("-", " ")), url)  # newest first
+    return out
+
+
+def _on_sebi(ipo: dict[str, Any], pages: dict[str, str]) -> str | None:
+    names = [ipo.get("name") or "", *(ipo.get("aliases") or [])]
+    # "Oravel Stays (OYO IPO)": the registered name stands before the bracket.
+    keys = {normalize_name(re.sub(r"\(.*?\)", " ", str(n))) for n in names}
+    return next((pages[k] for k in keys if k in pages), None)
 
 
 def attach_prospectus_links(
@@ -61,25 +85,34 @@ def attach_prospectus_links(
     """Sets ipo['prospectus'] = {pdf, kind, page}; looks once a day per IPO until found."""
     warnings: list[str] = []
     looked = 0
+    sebi: dict[str, str] | None = None  # SEBI's list: read once, and only when some IPO needs it
     for ipo in ipos:
         prev = (previous_by_id.get(ipo.get("id")) or {}).get("prospectus")
         if prev:
-            if prev.get("facts_v") != FACTS_VERSION:
-                prev = {k: v for k, v in prev.items() if k != "facts"}
+            if prev.get("facts_v") != FACTS_VERSION and prev.get("facts"):
+                # The two tables the last version could read wrongly; the rest stays until it is read again.
+                prev = {**prev, "facts": {k: v for k, v in prev["facts"].items() if k not in ("money_use", "promoter_cost")}}
             ipo["prospectus"] = prev
-            if prev.get("pdf"):
-                continue
         if ipo.get("data_origin") == "sample" or ipo.get("status") not in ("upcoming", "open", "allotment_pending"):
             continue
-        if (prev or {}).get("checked_on") == today or looked >= PER_RUN:
+        known = (prev or {}).get("pdf")
+        # A document whose site does not let us download it: SEBI may have the same one.
+        stuck = known and prev.get("read_fails") and "facts" not in prev and "sebi.gov.in" not in known
+        if (known and not stuck) or (prev or {}).get("sebi_checked_on" if known else "checked_on") == today:
             continue
         source = (ipo.get("profile") or {}).get("source_url")
-        if not source:
+        if not source or looked >= PER_RUN:
             continue
-        looked += 1
         info: dict[str, Any] = {"checked_on": today}
         try:
-            link = rhp_link(fetch_text(source) or "")
+            if sebi is None:
+                sebi = {}
+                sebi = sebi_rhp_pages(fetch_text(SEBI_RHP_LIST) or "")
+            link = _on_sebi(ipo, sebi)
+            if link or not known:
+                looked += 1
+            if not link and not known:
+                link = rhp_link(fetch_text(source) or "")
             if link and link.lower().split("?")[0].endswith(".pdf"):
                 info.update(pdf=link, kind="rhp", page=link)
             elif link and "sebi.gov.in" in link:
@@ -89,7 +122,8 @@ def attach_prospectus_links(
                     info.update(pdf=pdf, kind=kind)
         except Exception as exc:  # one site down must not stop the run
             warnings.append(f"prospectus {ipo.get('id')}: {type(exc).__name__}: {exc}"[:200])
-        ipo["prospectus"] = info
+        # Keep the link people can open when SEBI has nothing better.
+        ipo["prospectus"] = {**prev, "sebi_checked_on": today} if known and not info.get("pdf") else info
     return warnings
 
 
@@ -236,7 +270,7 @@ def load_excerpt(ipo: dict[str, Any], fetch_bytes: FetchBytes) -> str:
     pages = _load_pages(info["pdf"], fetch_bytes)
     if not pages:
         return ""
-    if "facts" not in info:
+    if info.get("facts_v") != FACTS_VERSION:
         info.update(facts=rhp_facts(pages), facts_v=FACTS_VERSION)
     return excerpt_from_pages(pages, info.get("kind", "rhp"))
 
@@ -261,8 +295,10 @@ def read_rhp_tables(
     order = {"open": 0, "upcoming": 1, "allotment_pending": 2}
     todo = [
         i for i in sorted(ipos, key=lambda i: order.get(i.get("status", ""), 3))
-        if (i.get("prospectus") or {}).get("pdf") and "facts" not in i["prospectus"]
-        and i.get("status") in order and i["prospectus"].get("read_fails", 0) < MAX_READ_FAILS
+        if (i.get("prospectus") or {}).get("pdf") and ("facts" not in i["prospectus"] or i["prospectus"].get("facts_v") != FACTS_VERSION)
+        and i.get("status") in order
+        # A new reader version also gets new tries: the download itself may work now.
+        and (i["prospectus"].get("read_fails", 0) < MAX_READ_FAILS or i["prospectus"].get("fails_v") != FACTS_VERSION)
     ]
     warnings: list[str] = []
     for ipo in todo[:per_run]:
@@ -276,6 +312,7 @@ def read_rhp_tables(
             why = "document did not download"
         except Exception as exc:  # one bad PDF must not stop the run
             why = f"{type(exc).__name__}: {exc}"
-        info["read_fails"] = info.get("read_fails", 0) + 1
+        info["read_fails"] = (info.get("read_fails", 0) if info.get("fails_v") == FACTS_VERSION else 0) + 1
+        info["fails_v"] = FACTS_VERSION
         warnings.append(f"rhp tables {ipo.get('id')}: {why}"[:200])
     return warnings

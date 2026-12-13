@@ -2,12 +2,14 @@
 
 Events come from comparing newly published data with the previous copy, and data/push_log.json
 remembers what was sent, so nothing is pushed twice even if a source flips back and forth.
-Topics match the app's five notification settings (one Android channel each):
+Topics match the app's seven notification settings (one Android channel each):
   * allotment_all    Allotment out
   * important        Important updates       (hand-written in backend/announcements.json)
   * market_flows     FII / DII daily cash    (around 6 PM IST)
   * new_ipo          New IPO announced
   * anchor_list      Anchor list published
+  * last_day         Bidding closes today    (one push for all of them, from 2 PM IST)
+  * ai_ready         AI has read the RHP     (from the day before an IPO opens, daytime only)
 Pushes carry no personal data (the server never has PANs). The app then checks the user's own
 PANs on the phone. Sample IPOs never notify.
 
@@ -19,7 +21,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
 
 from .gmp_collector import normalize_name
@@ -29,6 +31,8 @@ IMPORTANT_TOPIC = "important"
 FLOWS_TOPIC = "market_flows"
 NEW_IPO_TOPIC = "new_ipo"
 ANCHOR_TOPIC = "anchor_list"
+LAST_DAY_TOPIC = "last_day"
+AI_READY_TOPIC = "ai_ready"
 # Android notification channel per type; the app creates the same ids.
 CHANNELS = {
     "allotment_live": "allotment_out",
@@ -36,7 +40,14 @@ CHANNELS = {
     "market_flows": "market_flows",
     "new_ipo": "new_ipo",
     "anchor_list": "anchor_list",
+    "last_day": "last_day",
+    "ai_ready": "ai_ready",
 }
+IST = timezone(timedelta(hours=5, minutes=30))
+# Big institutions bid on the last afternoon: by 2 PM the numbers mean something, and there is still time
+# before the 5 PM cut-off for UPI approval.
+LAST_DAY_HOURS = (14, 16)
+AI_READY_HOURS = (8, 21)
 Sender = Callable[[dict[str, Any]], None]
 
 
@@ -152,6 +163,65 @@ def announcement_events(previous_alerts: dict[str, Any] | None, announcements: l
         for a in announcements
         if f"important_{a['id']}" not in seen
     ]
+
+
+def _times(v: Any) -> str:
+    return f"{v:.1f}x" if v >= 1 else f"{v:.2f}x"
+
+
+def _live_open(ipos: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [i for i in ipos if i.get("data_origin") != "sample" and i.get("status") in ("upcoming", "open")]
+
+
+def last_day_event(ipos: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:
+    """One push on the afternoon bidding closes, for every IPO that closes today, with how full each one is."""
+    ist = now.astimezone(IST)
+    today = ist.date().isoformat()
+    closing = [i for i in _live_open(ipos) if ((i.get("dates") or {}).get("close") or "")[:10] == today]
+    if not closing or not LAST_DAY_HOURS[0] <= ist.hour < LAST_DAY_HOURS[1]:
+        return []
+    closing.sort(key=lambda i: -(i.get("issue_size_cr") or 0))
+    lines = []
+    for ipo in closing[:4]:
+        sub = ipo.get("subscription") or {}
+        parts = [f"{word} {_times(sub[k])}" for k, word in (("total", "total"), ("qib", "QIB"), ("retail", "retail")) if sub.get(k)]
+        lines.append(f"{ipo['name']}: {' · '.join(parts) if parts else 'no bid numbers yet'}")
+    if len(closing) > 4:
+        lines.append(f"and {len(closing) - 4} more")
+    names = ", ".join(i["name"] for i in closing[:2]) + (f" +{len(closing) - 2}" if len(closing) > 2 else "")
+    return [{
+        "type": "last_day",
+        "ipo_id": closing[0]["id"] if len(closing) == 1 else "",
+        "id": today,
+        "topics": [LAST_DAY_TOPIC],
+        "title": f"Closes today: {names}",
+        "body": "\n".join([*lines, "UPI requests must be approved by 5 PM."]),
+    }]
+
+
+def ai_ready(ipo: dict[str, Any]) -> bool:
+    """The main model wrote it from the offer document: a draft is not worth a notification."""
+    ai = ipo.get("ai") or {}
+    return bool(ai.get("read_document") and not ai.get("draft") and (ai.get("en") or {}).get("bottom_line"))
+
+
+def ai_ready_body(ipo: dict[str, Any]) -> str:
+    """The analysis's own two sentences: the attraction and the worry, always both."""
+    return str(ipo["ai"]["en"]["bottom_line"]).strip()
+
+
+def ai_ready_events(ipos: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:
+    ist = now.astimezone(IST)
+    tomorrow = (ist.date() + timedelta(days=1)).isoformat()
+    if not AI_READY_HOURS[0] <= ist.hour < AI_READY_HOURS[1]:
+        return []
+    return [{
+        "type": "ai_ready",
+        "ipo_id": ipo["id"],
+        "topics": [AI_READY_TOPIC],
+        "title": f"AI has read the prospectus: {ipo['name']}",
+        "body": ai_ready_body(ipo),
+    } for ipo in _live_open(ipos) if ai_ready(ipo) and "" < ((ipo.get("dates") or {}).get("open") or "")[:10] <= tomorrow]
 
 
 def fcm_sender() -> Sender | None:

@@ -72,8 +72,8 @@ class WordingTest(unittest.TestCase):
         facts = {"issue_size_cr": 1494.05, "prospectus_excerpt": "[page 154]\nup to ₹ 7,500.00 million"}
         self.assertIn("million", " ".join(problems(answer("Issue of ₹1,494 million."), facts)))
         self.assertEqual(problems(answer("Fresh issue of ₹7,500 million."), facts), [])
-        self.assertEqual(millions_to_crore({"a": ["₹7,500.00 million (p. 154)", "₹25 million", "12 million users", "₹7,500 मिलियन"]}),
-                         {"a": ["₹750 Cr (p. 154)", "₹2.5 Cr", "12 million users", "₹750 Cr"]})
+        self.assertEqual(millions_to_crore({"a": ["₹7,500.00 million (p. 154)", "₹25 million", "12 million users", "₹7,500 मिलियन", "₹(2,483.60) million"]}),
+                         {"a": ["₹750 Cr (p. 154)", "₹2.5 Cr", "12 million users", "₹750 Cr", "-₹248 Cr"]})
 
     def test_chinese_inside_gujarati_is_refused(self):
         out = answer()

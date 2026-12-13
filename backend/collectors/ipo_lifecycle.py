@@ -105,14 +105,19 @@ def effective_lifecycle_status(ipo: dict[str, Any], now_utc: datetime | None = N
     return raw_status
 
 
-def _min_lot_tiers(lot: int, pmax: float) -> dict[str, dict[str, Any]]:
-    """Minimum application per category: retail 1 lot, sHNI > Rs 2L, bHNI > Rs 10L."""
+def _min_lot_tiers(lot: int, pmax: float, sme: bool = False) -> dict[str, dict[str, Any]]:
+    """Minimum application per category: retail 1 lot, sHNI > Rs 2L, bHNI > Rs 10L.
+
+    SME: two lots for individuals and more than two for sHNI (SEBI ICDR amendment, 3 March 2025).
+    """
     lot_val = max(1.0, lot * pmax)
-    shni_lots = max(2, math.ceil(200001.0 / lot_val))
+    # Two lots, and above Rs 2L: if two lots are not, as many as it takes.
+    retail_lots = max(2, math.ceil(200001.0 / lot_val)) if sme else 1
+    shni_lots = max(retail_lots + 1, math.ceil(200001.0 / lot_val))
     bhni_lots = max(shni_lots + 1, math.ceil(1000001.0 / lot_val))
     return {
         tier: {"lots": lots, "min_shares": lots * lot, "min_amount": round(lots * lot * pmax, 0)}
-        for tier, lots in (("retail", 1), ("shni", shni_lots), ("bhni", bhni_lots))
+        for tier, lots in (("retail", retail_lots), ("shni", shni_lots), ("bhni", bhni_lots))
     }
 
 
@@ -196,7 +201,7 @@ def _enrich_ipo_details(ipo: dict[str, Any], ts: str) -> None:
         # Category splits, application counts and day-wise curves must come from a source.
         ipo.setdefault("day_wise_subscription", [])
         if ipo.get("price_max") and ipo.get("lot_size"):
-            ipo.setdefault("lot_distribution", _min_lot_tiers(lot, pmax))
+            ipo.setdefault("lot_distribution", _min_lot_tiers(lot, pmax, ipo.get("category") == "sme"))
         return
 
     if size_cr <= 0:
@@ -241,7 +246,7 @@ def _enrich_ipo_details(ipo: dict[str, Any], ts: str) -> None:
         ],
     )
 
-    tiers = _min_lot_tiers(lot, pmax)
+    tiers = _min_lot_tiers(lot, pmax, ipo.get("category") == "sme")
     shni_lots = tiers["shni"]["lots"]
     bhni_lots = tiers["bhni"]["lots"]
     retail_res_shares = int(total_shares * retail_pct / 100.0)

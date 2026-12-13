@@ -258,6 +258,9 @@ def parse_ipo_detail(page: str) -> dict[str, Any]:
     data = _next_text(page)
     if m := re.search(r'"registrarInfo":\[\{[^\]]*?"registrar_name":"([^"]+)"', data):
         profile["registrar_name"] = html_lib.unescape(m.group(1)).strip()
+    # The first-named ("left") lead manager runs the issue; the page names only that one.
+    if (m := re.search(r'"lead_manager_left_id":(\d+)', data)) and profile.get("lead_managers"):
+        profile["lead_manager"] = {"id": int(m.group(1)), "name": profile["lead_managers"][0]}
     if m := re.search(r'"face_value":"?(\d+(?:\.\d+)?)', data):
         profile["face_value"] = _num(m.group(1))
     if m := re.search(r'"issue_price_lower":"?(\d+(?:\.\d+)?)', data):

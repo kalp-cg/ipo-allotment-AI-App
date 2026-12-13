@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from .base import utc_now_iso
-from .push_notifier import anchor_body
+from .push_notifier import ai_ready, ai_ready_body, anchor_body
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -104,8 +104,10 @@ def build_alerts_payload(
     flows: dict[str, Any] | None = None,
     previous_alerts: dict[str, Any] | None = None,
     push_log: dict[str, str] | None = None,
+    last_day: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """The bell: what the phone was notified about (allotment out, new IPO, anchor list, FII/DII, important updates)."""
+    """The bell: what the phone was notified about (allotment out, new IPO, anchor list, AI analysis, closing today,
+    FII/DII, important updates). `last_day`: today's push_notifier.last_day_event, when it was just sent."""
     ts = utc_now_iso(now_utc)
     today_ist = _ist_date_str(now_utc)
     alerts: list[dict[str, Any]] = []
@@ -160,6 +162,28 @@ def build_alerts_payload(
             }
         )
 
+    # Today's "closes today" stays in the bell, as it was sent, until midnight.
+    last_id = f"last_{today_ist}"
+    kept = [a for a in (previous_alerts or {}).get("alerts", []) if isinstance(a, dict) and a.get("id") == last_id]
+    if kept:
+        alerts.append(kept[0])
+    elif last_day and (sent_at := (push_log or {}).get(f"last_day_{today_ist}")):
+        event = last_day[0]
+        alerts.append(
+            {
+                "id": last_id,
+                "type": "last_day",
+                "severity": "high",
+                "ipo_id": event["ipo_id"] or None,
+                "ipo_name": "Closes today",
+                "category": "IPO",
+                "title": event["title"],
+                "body": event["body"],
+                "detected_at": sent_at,
+                "action": "open_detail" if event["ipo_id"] else "none",
+            }
+        )
+
     for ipo in ipos:
         ipo_id = ipo.get("id", "")
         name = ipo.get("name", "IPO")
@@ -204,6 +228,23 @@ def build_alerts_payload(
                 }
             )
 
+        read_at = (push_log or {}).get(f"ai_ready_{ipo_id}")
+        if read_at and st in ("upcoming", "open") and ai_ready(ipo):
+            alerts.append(
+                {
+                    "id": f"ai_{ipo_id}",
+                    "type": "ai_ready",
+                    "severity": "info",
+                    "ipo_id": ipo_id,
+                    "ipo_name": name,
+                    "category": cat,
+                    "title": f"AI has read the prospectus: {heading}",
+                    "body": ai_ready_body(ipo),
+                    "detected_at": read_at,
+                    "action": "open_detail",
+                }
+            )
+
         # A listed IPO counts only if we pushed it: the GMP report also carries weeks-old listed IPOs.
         pushed_at = (push_log or {}).get(f"allotment_live_{ipo_id}")
         told = bool(pushed_at) and _epoch_secs(ts) - _epoch_secs(pushed_at) < LISTED_DAYS * 86400
@@ -228,9 +269,11 @@ def build_alerts_payload(
     priority = {
         "important_update": -1,
         "allotment_out": 0,
-        "new_ipo": 1,
-        "anchor_list": 2,
-        "market_flows": 3,
+        "last_day": 1,
+        "new_ipo": 2,
+        "ai_ready": 3,
+        "anchor_list": 4,
+        "market_flows": 5,
     }
 
     # A notification keeps the time it was first seen: later runs must not make it look new again.
@@ -274,6 +317,8 @@ def validate_alerts_payload(data: Any) -> list[str]:
             "market_flows",
             "new_ipo",
             "anchor_list",
+            "last_day",
+            "ai_ready",
         ):
             errors.append(f"Alert[{idx}] unknown type: {item.get('type')}")
     return errors

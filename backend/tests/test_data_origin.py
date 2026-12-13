@@ -110,6 +110,14 @@ class TestDataOrigin(unittest.TestCase):
         self.assertEqual(live["lot_distribution"]["retail"]["min_amount"], 10400)
         self.assertEqual(live["lot_distribution"]["shni"]["lots"], 20)
 
+    def test_sme_minimum_is_two_lots(self) -> None:
+        # Govindah Nutrition's prospectus: "two lots per application ... above ₹ 2 lakhs".
+        sme = {"id": "g", "name": "G", "category": "sme", "status": "open", "data_origin": "live", "lot_size": 800,
+               "price_min": 169.0, "price_max": 178.0, "issue_size_cr": 60.0, "subscription": {}}
+        ipo_collector._enrich_ipo_details(sme, "2026-12-05T00:00:00Z")
+        tiers = sme["lot_distribution"]
+        self.assertEqual((tiers["retail"]["lots"], tiers["retail"]["min_amount"], tiers["shni"]["lots"]), (2, 284800, 3))
+
     def test_live_news_excludes_seeded_headlines(self) -> None:
         payload, _ = collect_news([], rss_feeds=[], use_live_network=True)
         self.assertEqual(payload["items"], [])

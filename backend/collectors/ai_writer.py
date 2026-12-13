@@ -120,6 +120,17 @@ def _retry_draft(ai: dict[str, Any], ts: str, main_blocked: bool) -> bool:
     return hours >= (DRAFT_RETRY_SOON_H if ai.get("why") in ("busy", "minute_limit", "slow") else DRAFT_RETRY_H)
 
 
+def main_model_blocked(blocked: dict[str, str] | None, ts: str) -> bool:
+    """The best model is out of daily quota on every key."""
+    return any(until > ts and _MAIN_MODEL.fullmatch(m) for m, until in (blocked or {}).items())
+
+
+def drafts_to_rewrite(ipos: list[dict[str, Any]], ts: str, blocked: dict[str, str] | None) -> int:
+    """First versions the best model could improve right now, of IPOs people can still apply for."""
+    return sum(i.get("status") in ("open", "upcoming") and _retry_draft(i.get("ai") or {}, ts, main_model_blocked(blocked, ts))
+               for i in ipos)
+
+
 def write_ai_summaries(
     ipos: list[dict[str, Any]],
     previous_by_id: dict[str, dict[str, Any]],
@@ -139,7 +150,7 @@ def write_ai_summaries(
     started = time.monotonic()
 
     def main_blocked() -> bool:
-        return any(until > ts and _MAIN_MODEL.fullmatch(m) for m, until in (blocked or {}).items())
+        return main_model_blocked(blocked, ts)
 
     # IPOs people can still apply for come first: those without an analysis, then open ones (soonest close
     # first), then upcoming. The rest get what is left.
@@ -170,12 +181,23 @@ def write_ai_summaries(
         if excerpt_loader and facts.get("prospectus_pdf"):
             try:
                 if excerpt := excerpt_loader(ipo):
+                    # Opening the document may also have filled its tables: use them now, not in a second rewrite.
+                    facts = ai_facts(ipo)
+                    digest = facts_hash(facts)
+                    same_facts = bool(prev) and prev.get("facts_hash") == digest
                     call_facts = {**facts, "prospectus_excerpt": excerpt}
             except Exception as exc:
                 warnings.append(f"AI {ipo['id']}: prospectus not read: {type(exc).__name__}: {exc}"[:200])
         if "about" not in facts and "prospectus_excerpt" not in call_facts:  # nothing to write from this time
             if prev:
                 ipo["ai"] = prev
+            continue
+        if same_facts and not prev.get("draft"):
+            ipo["ai"] = prev
+            continue
+        if same_facts and "prospectus_excerpt" not in call_facts and _MAIN_MODEL.fullmatch(prev.get("model", "")):
+            # The best model already wrote from these facts; only the document could make it better.
+            ipo["ai"] = {**prev, "tried_at": ts, "why": ""}
             continue
         calls += 1
         try:

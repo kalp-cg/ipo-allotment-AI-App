@@ -10,7 +10,7 @@ from typing import Any
 
 from collectors.adapters_builder import build_adapters_payload, validate_adapters_payload
 from collectors.ai_quality import quality_report
-from collectors.ai_writer import MAX_CALLS_PER_RUN, ai_facts, can_analyse, facts_hash, free_caller, write_ai_summaries
+from collectors.ai_writer import MAX_CALLS_PER_RUN, ai_facts, can_analyse, drafts_to_rewrite, facts_hash, free_caller, write_ai_summaries
 from collectors.alerts_builder import active_announcements, build_alerts_payload, validate_alerts_payload
 from collectors.base import (
     DomainRateLimiter,
@@ -32,12 +32,23 @@ from collectors.prospectus_reader import FACTS_PER_RUN, MAX_PDF_BYTES, attach_pr
 from collectors.prediction_scorer import build_predictions_payload, score_ipo, validate_predictions_payload
 from collectors.market_flows import collect_flows, validate_flows_payload
 from collectors.notification_audit import record_audit_run, validate_notification_audit
-from collectors.push_notifier import announcement_events, detect_events, fcm_sender, flows_event, push_events
+from collectors.push_notifier import (
+    ai_ready_events,
+    announcement_events,
+    detect_events,
+    event_key,
+    fcm_sender,
+    flows_event,
+    last_day_event,
+    push_events,
+)
+from collectors.track_record import build_track_record, listed, validate_track_record
 
 
 RHP_TABLES_S = 150  # time for downloading offer documents just to read their tables
 IST = timezone(timedelta(hours=5, minutes=30))
 AI_WAITING_EVERY = timedelta(hours=1)  # sooner while open or upcoming IPOs wait for their AI analysis
+AI_REWRITE_EVERY = timedelta(minutes=30)  # and while there is quota to turn first versions into full ones
 FULL_RUN_EVERY = timedelta(hours=2)
 EVENING_RUSH = ((17, 50), (18, 46))  # keep slow RHP/AI work out of FII/DII watch window (+CI buffer)
 
@@ -55,7 +66,8 @@ def should_run_quick(status: dict[str, Any], now_utc: datetime) -> bool:
     waiting = ai.get("waiting")
     if any(last_full < datetime.fromisoformat(t) <= now_utc for t in (ai.get("gemini_blocked") or {}).values()):
         return False  # Gemini's daily quota just came back: rewrite what the backup models wrote
-    return now_utc - last_full < (AI_WAITING_EVERY if waiting else FULL_RUN_EVERY)
+    every = AI_REWRITE_EVERY if ai.get("rewrites") else AI_WAITING_EVERY if waiting else FULL_RUN_EVERY
+    return now_utc - last_full < every
 
 
 def _slow_work(
@@ -129,6 +141,7 @@ def _slow_work(
             and (i.get("ai") or {}).get("facts_hash") != facts_hash(ai_facts(i))
         ),
         "drafts": {i["id"]: i["ai"].get("why") or "" for i in ipos_payload.get("ipos", []) if (i.get("ai") or {}).get("draft")},
+        "rewrites": drafts_to_rewrite(ipos_payload.get("ipos", []), ts, blocked),
         "gemini_blocked": blocked,
         "warnings": ai_warnings,
     }
@@ -188,12 +201,9 @@ def run_pipeline(
         backfill=backfill,
     )
     keep_allotment_out(ipos_payload.get("ipos", []), previous_by_id, datetime.now(IST).date())
+    past = listed((load_previous_json(output_dir / "ipos_archive.json", None) or {}).get("ipos") or [])
     for ipo in ipos_payload.get("ipos", []):
-        scored = score_ipo(ipo)
-        ipo["ai_score"] = scored["ai_score"]
-        ipo["probability_band"] = scored["probability_band"]
-        ipo["ai_drivers"] = scored["drivers"]
-        ipo["ai_label"] = scored["label"]
+        ipo.update(score_ipo(ipo, past))
         if quick:
             old = previous_by_id.get(ipo["id"], {})
             ipo.update({k: old[k] for k in ("prospectus", "logo") if k in old})
@@ -238,12 +248,17 @@ def run_pipeline(
     # 1c. Push: allotment out, new IPO, FII/DII, important updates (each once, see push_log.json)
     events = ((previous_status.get("collectors") or {}).get("push") or {}).get("retry") or []
     events = events + announcement_events(previous_alerts, announcements)
-    if ok_ipos:
-        events += detect_events(previous_ipos, ipos_payload)
-    if ok_flows:
-        events += flows_event(previous_flows, flows_payload)
     push_log_path = output_dir / "push_log.json"
     push_log = load_previous_json(push_log_path, {})
+    last_day: list[dict[str, Any]] = []
+    if ok_ipos:
+        events += detect_events(previous_ipos, ipos_payload)
+        # These hold for hours, not for one run, so the log says what is already sent.
+        now = datetime.now(timezone.utc)
+        last_day = last_day_event(ipos_payload["ipos"], now)
+        events += [e for e in last_day + ai_ready_events(ipos_payload["ipos"], now) if event_key(e) not in push_log]
+    if ok_flows:
+        events += flows_event(previous_flows, flows_payload)
     delivery_details: dict[str, dict[str, Any]] = {}
     collectors_status["push"] = push_events(
         events,
@@ -305,13 +320,24 @@ def run_pipeline(
 
         # 5. Predictions
         predictions_path = output_dir / "predictions.json"
+        archive_ipos = (load_previous_json(output_dir / "ipos_archive.json", None) or {}).get("ipos") or []
         predictions_payload = build_predictions_payload(
-            ipos_payload.get("ipos", []), include_samples=ipos_payload.get("data_mode") != "live"
+            ipos_payload.get("ipos", []),
+            include_samples=ipos_payload.get("data_mode") != "live",
+            previous=load_previous_json(predictions_path, {}),
+            archive=archive_ipos,
+            today=datetime.now(IST).date().isoformat(),
         )
         ok_pred, pred_errs = write_json_failsafe(predictions_path, predictions_payload, validate_predictions_payload)
         if not ok_pred:
             all_ok = False
         collectors_status["predictions"] = {"ok": ok_pred, "last_success_at": ts if ok_pred else None, "errors": pred_errs}
+
+        # 5b. What happened to the past year's IPOs ("Reality check" in the app)
+        ok_track, track_errs = write_json_failsafe(
+            output_dir / "track_record.json", build_track_record(archive_ipos, ts), validate_track_record
+        )
+        collectors_status["track_record"] = {"ok": ok_track, "errors": track_errs}
 
     # 6. Alerts
     alerts_payload = build_alerts_payload(
@@ -320,6 +346,7 @@ def run_pipeline(
         flows=flows_payload,
         previous_alerts=previous_alerts,
         push_log=push_log,
+        last_day=last_day,
     )
     ok_alerts, alerts_errs = write_json_failsafe(alerts_path, alerts_payload, validate_alerts_payload)
     if not ok_alerts:

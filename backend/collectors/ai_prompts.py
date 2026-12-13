@@ -10,9 +10,9 @@ from typing import Any, Callable
 from collectors.ipo_checks import analyst_checks
 
 MODEL = "claude-haiku-5-5"
-MAX_CALLS_PER_RUN = 4
+MAX_CALLS_PER_RUN = 8
 GROQ_EXCERPT_CHARS = 14_000
-AI_BUDGET_S = 240  # no new AI call starts after this (the job is cancelled at 15 minutes); the rest wait
+AI_BUDGET_S = 330  # no new AI call starts after this (the job is cancelled at 15 minutes); the rest wait
 LANGS = ("en", "hi", "gu")
 
 # What experienced investors look at in the business itself (the numbers they also check, such as anchor
@@ -167,7 +167,9 @@ def ai_facts(ipo: dict[str, Any]) -> dict[str, Any]:
         facts.pop("promoter_holding_post", None)
     if facts.get("kpis"):  # can be for a quarter; checks have full-year ratios
         facts["kpis"] = {k: v for k, v in facts["kpis"].items() if not re.search(r"debt|roe|return on", k, re.I)}
-    facts["analyst_checks"] = [f"[{c['tone']}] {c['text']}" for c in analyst_checks(ipo)]
+    # Not the anchor and value checks: they arrive late or restate numbers above, and any change here spends
+    # the small free AI quota on writing the same analysis again.
+    facts["analyst_checks"] = [f"[{c['tone']}] {c['text']}" for c in analyst_checks(ipo) if c["id"] not in ("anchor", "value")]
     return {k: v for k, v in facts.items() if v not in (None, "", [], {})}
 
 

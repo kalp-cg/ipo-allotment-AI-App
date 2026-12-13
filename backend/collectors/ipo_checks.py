@@ -3,8 +3,8 @@
 The checks follow what research analysts read first in an RHP: where the money goes (fresh issue vs
 offer for sale), whether revenue and profit grow steadily (and a profit jump just before the IPO),
 borrowing, return on equity, margins, the price paid (P/E, against the rivals the RHP names), how much
-the promoters keep and what they paid, what the fresh money is for, and the extra risks of an SME
-issue. Each check is a fact with its numbers, tagged 'strong', 'watch' or 'info'. Nothing here says
+the promoters keep and what they paid, what the fresh money is for, who the anchor investors are, and
+the extra risks of an SME issue. Each check is a fact with its numbers, tagged 'strong', 'watch' or 'info'. Nothing here says
 buy, sell, apply or avoid.
 """
 
@@ -46,6 +46,22 @@ def is_lender(profile: dict[str, Any]) -> bool:
     """Banks, NBFCs and microfinance: borrowing is their raw material, so debt is judged differently."""
     text = f"{profile.get('sector', '')} {profile.get('about', '')}".lower()
     return bool(re.search(r"\bnbfc\b|non-banking financ|microfinance|\blending\b|housing finance|small finance bank", text))
+
+
+# Fund houses and insurers as they appear in anchor lists ("SBI CONSUMPTION OPPORTUNITIES FUND").
+_FUND_HOUSES = re.compile(
+    r"^(360 one|aditya birla|axis|bajaj finserv|bandhan|bank of india|baroda bnp|canara robeco|dsp|edelweiss|franklin|groww|"
+    r"hdfc|helios|hsbc|icici pru\w*|invesco|iti|jm financial|kotak|lic mf|mahindra manulife|mirae|motilal oswal|navi|"
+    r"nippon|old bridge|pgim|ppfas|parag parikh|quant|quantum|samco|sbi|shriram|sundaram|tata|taurus|trust ?mf|union|uti|"
+    r"whiteoak|zerodha)\b", re.I)
+_INSURER = re.compile(r"\binsurance\b", re.I)
+
+
+def anchor_mix(names: list[str]) -> tuple[int, int]:
+    """(Indian mutual fund houses, insurers) among anchor investors. Houses, not schemes: one house often has five."""
+    insurers = {n.lower().split("-")[0].strip() for n in names if _INSURER.search(n)}
+    houses = {m.group(1).lower() for n in names if not _INSURER.search(n) and (m := _FUND_HOUSES.match(n.strip()))}
+    return len(houses), len(insurers)
 
 
 def _pct(x: float) -> str:
@@ -195,6 +211,17 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
         add("pe", "info", f"Listed rivals named in the RHP trade at {peers['average']:.1f} times earnings on "
             f"average ({peers['low']:.1f} to {peers['high']:.1f}, p. {peers['page']}).")
 
+    # 6b. Price when P/E says nothing: a loss-maker against its income, a lender against its own money.
+    cap = profile.get("market_cap_cr")
+    if isinstance(cap, (int, float)) and cap > 0:
+        if is_lender(profile) and last_worth:
+            book = last_worth + fresh
+            add("value", "info", f"Valued at ₹{cap:,.0f} Cr at the top price: about {cap / book:.1f} times the owners' money "
+                f"({worth[-1][0]} net worth" + (" plus the fresh issue" if fresh else "") + "), the usual yardstick for a lender.")
+        elif pat and pat[-1][1] < 0 and revenue and revenue[-1][1] > 0:
+            add("value", "info", f"There is no profit, so P/E does not work here. At the top price the company is valued at "
+                f"₹{cap:,.0f} Cr, {cap / revenue[-1][1]:.1f} times its {revenue[-1][0]} income.")
+
     # 7. Promoters
     pre, post = profile.get("promoter_holding_pre"), profile.get("promoter_holding_post")
     if isinstance(post, (int, float)) and 0 < post <= 100 and (not isinstance(pre, (int, float)) or post <= pre):
@@ -209,6 +236,14 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
         elif isinstance(pre, (int, float)):
             add("promoter", "info", f"Promoters go from {pre:.1f}% to {post:.1f}% after the IPO.")
 
+    pledge = rhp.get("pledge")
+    if pledge and pledge["pledged"]:
+        part = f"{pledge['percent']:g}% of the promoters' shares" if pledge.get("percent") else "shares linked to the promoters"
+        add("pledge", "watch", f"The prospectus lists {part} as pledged to a lender (p. {pledge['page']}). If that loan is not repaid, "
+            "the lender can take or sell the pledged shares.")
+    elif pledge:
+        add("pledge", "info", f"The prospectus says promoters have not pledged their shares for loans (p. {pledge['page']}).")
+
     # 8. What the promoters paid, against the issue price (bonus shares lower the average)
     cost, price = rhp.get("promoter_cost"), ipo.get("price_max")
     if cost and cost.get("average", 0) > 0 and isinstance(price, (int, float)) and price > 0:
@@ -218,17 +253,32 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
 
     # 9. What the fresh money is for (amounts the RHP states; parts still blank are left out)
     use = rhp.get("money_use")
-    if use and use.get("shares"):
+    stated = (use or {}).get("stated_cr")
+    if use and use.get("shares") and not (stated and fresh and stated > 1.02 * fresh):  # more than the issue: misread
         names = {"factory": "factory, machines or buildings", "working_capital": "day-to-day running (working capital)",
                  "loans": "repaying loans", "acquisition": "buying or funding other companies",
-                 "general": "general purposes"}
+                 "lending": "more capital to lend from", "marketing": "brand and marketing",
+                 "technology": "research and technology", "general": "general purposes", "other": "other stated uses"}
         parts = sorted(use["shares"].items(), key=lambda kv: -kv[1])
         text = ", ".join(f"{v}% {names.get(k, k)}" for k, v in parts)
         tone = "watch" if use["shares"].get("loans", 0) >= 50 else "info"
-        add("money_use", tone, f"Fresh money (stated amounts, p. {use['page']}): {text}."
+        head = (f"₹{stated:,.0f} Cr of the ₹{fresh:,.0f} Cr fresh money has a stated use (p. {use['page']})" if stated and fresh
+                else f"Fresh money (stated amounts, p. {use['page']})")
+        add("money_use", tone, f"{head}: {text}."
             + (" Repaying loans cuts interest but does not add new capacity." if tone == "watch" else ""))
 
-    # 10. SME
+    # 10. Anchor investors: who put money in the day before, judged by type and not by fame
+    anchor = profile.get("anchor") or {}
+    names = [n for n in anchor.get("names") or [] if isinstance(n, str)]
+    if anchor.get("published") and names and anchor.get("amount_cr"):
+        houses, insurers = anchor_mix(names)
+        took = f"{len(names)} anchor investor{'' if len(names) == 1 else 's'} took ₹{anchor['amount_cr']:,.0f} Cr a day before opening"
+        kinds = [f"{n} {word}{'' if n == 1 else 's'}" for n, word in ((houses, "Indian mutual fund house"), (insurers, "insurer")) if n]
+        add("anchor", "strong" if houses >= 5 else "info",
+            f"{took}, among them {' and '.join(kinds)}." if kinds
+            else f"{took}. No Indian mutual fund or insurer is named among them.")
+
+    # 11. SME
     if str(ipo.get("category", "")).lower() == "sme":
         price, lot = ipo.get("price_max"), ipo.get("lot_size")
         min_inv = f" Minimum bid is ₹{price * lot / 1e5:.2f} lakh." if price and lot else ""
