@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T04:24:09Z",
+  "generated_at": "2026-12-13T06:31:43Z",
   "items": {
     "airpro_technology": {
       "tried_on": "2026-12-08",
@@ -7669,7 +7669,7 @@
       }
     },
     "vama_wovenfab": {
-      "lockin_tried_on": "2026-12-12"
+      "lockin_tried_on": "2026-12-13"
     },
     "shakti_polytarp": {
       "lockin": {
@@ -7678,7 +7678,7 @@
       }
     },
     "quanto_agroworld": {
-      "lockin_tried_on": "2026-12-12"
+      "lockin_tried_on": "2026-12-13"
     },
     "manika_plastech": {
       "lockin": {
@@ -7711,7 +7711,7 @@
       }
     },
     "panchatv_bharat": {
-      "lockin_tried_on": "2026-12-12"
+      "lockin_tried_on": "2026-12-13"
     },
     "om_galaxy": {
       "lockin": {
@@ -9092,7 +9092,7 @@
         "kind": "rhp",
         "page": "https://www.afsl.co.in/pdfnew/Paptech%20RHP.pdf",
         "facts_v": 4,
-        "read_fails": 1
+        "read_fails": 2
       }
     },
     "oyo": {
@@ -10837,14 +10837,24 @@
           "text": "Return on equity 20.9% in FY26: earns well on shareholders' money."
         },
         {
+          "id": "cash_flow",
+          "tone": "strong",
+          "text": "Cash-backed profit in FY26: operating cash flow (₹38.6 Cr, p. 85) covered net profit (₹33.5 Cr)."
+        },
+        {
           "id": "pe",
           "tone": "info",
-          "text": "Priced at 42.1 times earnings after the issue (P/E), 59.7 before it. Compare with listed companies in the same business."
+          "text": "Priced at 42.1 times earnings after the issue (P/E), 59.7 before it; listed rivals named in the RHP trade at 95.1 on average (48.3 to 198.2, p. 144)."
         },
         {
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 100.0% to 59.9% after the IPO."
+        },
+        {
+          "id": "promoter_cost",
+          "tone": "info",
+          "text": "Promoters paid ₹0.01 a share on average (bonus shares included, p. 112); the issue price is ₹222, 22,200.0 times that."
         }
       ],
       "prospectus": {
@@ -10884,161 +10894,147 @@
     "mother_agri_food": {
       "ai": {
         "en": {
-          "bottom_line": "The main attraction is the steady growth in total income and profit alongside a high return on equity in FY26. The main worry is the complete geographic concentration of sales and raw material procurement in Gujarat, coupled with high customer concentration.",
-          "summary": "Mother Agri Food Limited is raising ₹26.57 Cr through an initial public offering, comprising a fresh issue of ₹25.24 Cr and no offer for sale. The price band is set at ₹40.0 to ₹42.0 per share with a lot size of 3,000 shares, resulting in a post-issue market cap of ₹88.43 Cr. The fresh issue proceeds will be utilized for capital expenditure towards setting up an oil mill, office elevation, solar power plant installation, working capital requirements, and general corporate purposes.",
-          "business": "The company procures, processes, and distributes agricultural commodities primarily catering to business-to-business (B2B) institutional and trade customers in Gujarat. Its product range spans food grains, oilseeds, spices, pulses, and value-added agricultural by-products such as wheat, groundnuts, groundnut seeds, cumin, sesame, and soyabean. Operations are managed through an integrated agricultural processing unit situated in Dhoraji, Rajkot, Gujarat, spread over approximately 4,962.03 square metres. As of October 31, 2026, the company employed 19 permanent staff members and utilizes casual labor for auxiliary tasks.",
+          "bottom_line": "The main attraction is the 100% fresh issue of ₹25.24 Cr supporting capital expenditure and working capital. The main worry is the negative operating cash flow of ₹-2.29 Cr in FY26 despite reported profits.",
+          "summary": "Mother Agri Food Limited is launching an SME IPO of ₹26.57 Cr, comprising a fresh issue of ₹25.24 Cr primarily for setting up an oil mill and working capital, and an offer document price band of ₹40.0 to ₹42.0 per share with a lot size of 3,000 shares.",
+          "business": "The company processes and distributes agricultural commodities including wheat, groundnuts, spices, and pulses through a business-to-business model. Its operations are centered in Dhoraji, Rajkot, Gujarat, utilizing an integrated facility for cleaning, grading, sorting, and packaging. Its customer base consists of institutional buyers, wholesalers, and traders operating domestically.",
           "strengths": [
-            "Total income grew about 33% a year from FY24 to FY26, moving from ₹88 Cr to ₹154 Cr, showing rapid business expansion.",
-            "Profit after tax rose from ₹5.9 Cr in FY25 to ₹7.1 Cr in FY26, indicating stronger earnings growth.",
-            "Return on equity reached 30.2% in FY26, demonstrating that the company earns well on shareholders' money.",
-            "Capacity utilization of the existing manufacturing plant increased to 94.25% in FY26 and 95.51% by June 30, 2026, reflecting strong operational output.",
-            "100% of the ₹27 Cr issue is fresh money that goes directly into the company for growth and operations."
+            "100% of the ₹27 Cr issue is fresh money that goes into the company.",
+            "Income grew about 33% a year (FY24 to FY26: ₹88 Cr to ₹154 Cr).",
+            "Profit rose from ₹5.9 Cr (FY25) to ₹7.1 Cr (FY26).",
+            "Return on equity 30.2% in FY26: earns well on shareholders' money.",
+            "Balanced procurement cycle across Kharif and Rabi crops, facilitating business activity across different seasons."
           ],
           "risks": [
-            "100% of revenue and raw material procurement is concentrated in Gujarat, so any regional disruption will severely impact business operations.",
-            "Top 10 customers accounted for 70.48% of total revenue in FY26, meaning the loss of key buyers would significantly affect sales.",
-            "The company operates a single manufacturing facility located in Dhoraji, Rajkot, exposing it entirely to localized operational and environmental risks.",
-            "Outstanding legal proceedings exist against the company, directors, and promoters, including tax and other pending actions involving quantifiable amounts.",
-            "SME issue featuring a smaller company with exchange-approved lighter checks than mainboard, where trading can be thin and the minimum bid is ₹1.26 lakh."
+            "Reported ₹7.1 Cr profit in FY26, but operating cash flow was negative (₹-2.3 Cr, p. 60).",
+            "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.26 lakh.",
+            "Our Company, Directors, Promoters and Group Companies are parties to certain pending legal proceedings (p. 30).",
+            "The company's business is dependent on certain suppliers and the loss of one or more of them would have a material adverse effect on the business (p. 37).",
+            "Substantial portion of our revenues has been dependent upon few customers. The loss of any one or more of our major customers would have a material effect on our business operations and profitability (p. 40)."
           ],
-          "beginner_note": "A lot size is the minimum number of shares you must bid for in an IPO. For this company, the lot size is 3,000 shares, requiring a minimum investment of over ₹1.26 lakh at the upper price band.",
+          "beginner_note": "P/E ratio measures how much investors are paying for each rupee of the company's earnings, helping determine if a stock is relatively expensive or cheap.",
           "hidden_points": [
-            "The company had an inadvertent procedural error during the conversion of its partnership firm to a company, where an incorrect document regarding its registered status was filed, though later approved by the RoC (p. 30).",
-            "Outstanding tax proceedings against the company involve 1 case, and other pending litigations involve claims against the company amounting to ₹0.16 lakhs (p. 30).",
-            "Promoters and directors are involved in legal actions, with 1 pending action involving an aggregate amount of ₹30.00 lakhs by them and ₹2.71 lakhs against them (p. 30).",
-            "The company has experienced limited instances of sales returns amounting to ₹7.92 lakhs in FY25 due to quality-related parameters like moisture variation (p. 34).",
-            "The weighted average cost of acquisition of equity shares by promoters is lower than the issue price (p. 43).",
-            "The company's loan agreements contain restrictive covenants that may adversely affect business and credit ratings (p. 45).",
-            "Promoters have provided personal guarantees for loans availed by the company, which could be invoked (p. 47).",
-            "The deployment of funds raised through the issue shall not be subject to any Monitoring Agency and depends purely on management discretion (p. 47)."
+            "The company had negative operating cash flow of ₹-2.29 Cr in FY26 and ₹-3.03 Cr in FY25 (p. 60).",
+            "The average cost of acquisition of equity shares by promoters is ₹5.00 per share, while the issue price goes up to ₹42.0 (p. 27).",
+            "There is 1 tax proceeding and 0.16 lakhs involved in other pending litigations against the company (p. 30).",
+            "Promoters and directors are involved in legal actions with 30.00 lakhs by them and 2.71 lakhs against them (p. 30).",
+            "The company's top 10 customers accounted for 70.48% of total revenue in FY26 (p. 141)."
           ],
           "moat": [
-            "The company operates an integrated processing facility with advanced grain handling, cleaning, and sorting machinery like CCD color sorters and gravity separators (p. 135).",
-            "It holds an ISO 22000:2018 certification for its Food Safety Management System valid until January 18, 2027 (p. 136).",
-            "The company possesses trademark registrations under Class 30 and 31 for its brand 'FARMOLY' (p. 35, 145)."
+            "The company says its integrated processing facility at Dhoraji covers 4,962.03 square metres with dedicated sections for cleaning and sorting (p. 132).",
+            "The company says it is equipped with advanced machinery including CCD Colour Sorters, Gravity Separators, and Destoners (p. 134).",
+            "The company holds an ISO 22000:2018 certification for its Food Safety Management System (p. 136)."
           ],
           "long_term_positives": [
-            "The Indian food processing industry is projected to reach ₹60,22,100 crore by 2030, providing a growing addressable market (p. 130).",
-            "Proceeds are being used for forward integration by setting up a groundnut oil-milling facility with an installed capacity of 25,200 MTPA (p. 32, 93).",
-            "The company plans to install a 30,000 MTPA storage facility to expand its agricultural commodity storage capacity (p. 32, 140).",
-            "Capacity utilization has shown consistent improvement, rising from 62.38% in FY24 to 94.25% in FY26 (p. 32)."
+            "Income grew from ₹87.81 Cr in FY24 to ₹154.23 Cr in FY26.",
+            "Capacity utilization improved from 62.38% in FY24 to 94.25% in FY26.",
+            "Fresh issue proceeds of ₹1,240.07 lakhs allocated to capital expenditure for setting up an oil mill and solar power plant."
           ],
           "long_term_concerns": [
-            "Complete geographic dependence on Gujarat for both sales and raw material procurement creates severe regional vulnerability (p. 42, 148).",
-            "The business relies heavily on a few major customers, with the top 10 contributing 70.48% of total revenue in FY26 (p. 40, 141).",
-            "The company is dependent on a single manufacturing facility in Dhoraji, Rajkot (p. 48).",
-            "It has no long-term contracts with its clients, making future order flows uncertain (p. 40).",
-            "Raw material prices are subject to seasonal and market fluctuations without long-term supply contracts, risking margins (p. 31)"
+            "Operating cash flow remained negative at ₹-2.29 Cr in FY26.",
+            "Geographic concentration with 100% of revenue derived from Gujarat (p. 142).",
+            "Customer concentration with top 5 customers generating 45.24% of revenue in FY26 (p. 141)."
           ],
           "study": {
-            "money_use": "The company proposes to utilize ₹1,240.07 lakhs for capital expenditure towards setting up an oil mill, civil works for office elevation, and installing a solar power plant, ₹883.13 lakhs for working capital requirements, and the remainder for general corporate purposes (p. 23, 93). Offer-for-sale money goes to selling shareholders.",
-            "product": "The main products include wheat (35.39% of FY26 turnover), groundnut seeds (41.81% of FY26 turnover), groundnut (3.85%), cumin seeds (2.35%), sesame seeds (2.18%), dhaniya (13.83%), and other agro-commodities supplied to B2B customers (p. 141).",
-            "demand": "Demand is evidenced by increasing capacity utilization climbing from 62.38% in FY24 to 94.25% in FY26 and 95.51% by June 30, 2026, alongside repeat business from a strong word-of-mouth customer base (p. 32).",
-            "future_growth": "The company plans to expand its product portfolio, increase brand visibility for 'Farmoly', scale up operations through forward integration into groundnut oil milling, and reach new regions across India (p. 143, 145). The Indian food processing sector is forecasted to reach ₹60,22,100 crore by 2030 (p. 130).",
-            "promoters": "The promoters are Mr. Atulbhai Nathabhai Thesiya, Mr. Rameshbhai Nathabhai Thesiya, Mr. Rajesh Vallabhbhai Thesiya, Mrs. Bhavnaben Sanjaybhai Thesiya, Mr. Bharat Nathalal Thesiya, Mrs. Chetnaben Atulbhai Thesiya, and Mr. Sanjay Vallabhbhai Thesia, with extensive experience in the agricultural commodities business. Their pre-issue holding is 100.0% and post-issue holding will be 69.95% (p. 22, 23, 134)."
+            "money_use": "The net proceeds are allocated as follows: 1,240.07 lakhs towards funding capital expenditure for setting up the oil mill, civil works for office elevation, and installation of a solar power plant, and 883.13 lakhs towards working capital requirements (p. 23).",
+            "product": "The main products include wheat (35.39% of FY26 revenue), groundnut seeds (41.81% of FY26 revenue), groundnuts (3.85%), and spices like coriander and cumin seeds (p. 141).",
+            "demand": "Capacity utilization of the existing manufacturing facility reached 94.25% in FY26 and 95.51% for the period ended June 30, 2026, driven by higher order volumes (p. 32).",
+            "future_growth": "The company plans to establish a groundnut oil-milling facility with a total installed capacity of 25,200 MTPA and a storage facility of 30,000 MTPA to be operational from April 2027 (p. 140).",
+            "promoters": "The promoters are Mr. Atulbhai Nathabhai Thesiya, Mr. Rameshbhai Nathabhai Thesiya, Mr. Rajesh Vallabhbhai Thesiya, Mrs. Bhavnaben Sanjaybhai Thesiya, Mr. Bharat Nathalal Thesiya, Mrs. Chetnaben Atulbhai Thesiya, and Mr. Sanjay Vallabhbhai Thesia, who hold 100.00% pre-issue and will hold 69.95% post-issue (p. 23)."
           }
         },
         "hi": {
-          "bottom_line": "मुख्य आकर्षण कुल आय और लाभ में लगातार वृद्धि के साथ वित्त वर्ष 2026 में उच्च रिटर्न ऑन इक्विटी है। मुख्य चिंता बिक्री और कच्चे माल की खरीद का गुजरात पर पूर्ण रूप से केंद्रित होना तथा उच्च ग्राहक सांद्रता है।",
-          "summary": "मदर एग्री फूड लिमिटेड शुरुआती सार्वजनिक पेशकश के माध्यम से 26.57 करोड़ जुटा रही है, जिसमें 25.24 करोड़ का ताज़ा इश्यू शामिल है और कोई ऑफर फॉर सेल नहीं है। मूल्य बैंड 40.0 से 42.0 प्रति शेयर निर्धारित किया गया है, लॉट साइज 3,000 शेयरों का है, और इश्यू के बाद बाजार पूंजीकरण 88.43 करोड़ है। ताज़ा इश्यू से प्राप्त राशि का उपयोग ऑयल मिल स्थापित करने, कार्यालय उन्नयन, सौर ऊर्जा संयंत्र की स्थापना, कार्यशील पूंजी आवश्यकताओं और सामान्य कॉर्पोरेट उद्देश्यों के लिए पूंजीगत व्यय हेतु किया जाएगा।",
-          "business": "यह कंपनी मुख्य रूप से गुजरात में व्यवसाय-से-व्यवसाय (B2B) संस्थागत और व्यापारिक ग्राहकों की सेवा करते हुए कृषि उत्पादों की सोर्सिंग, हैंडलिंग, प्रसंस्करण और वितरण में लगी हुई है। इसकी वस्तुओं की श्रृंखला में गेहूं, मूंगफली, मूंगफली के बीज, मूंगफली की भूसी, जीरा, तिल, सोयाबीन, अरंडी के बीज, कलौंजी, चना और धनिया शामिल हैं। इसके व्यापार संचालन धोराजी, राजकोट, गुजरात में लगभग 4,962.03 वर्ग मीटर में फैले एक एकीकृत कृषि प्रसंस्करण इकाई के माध्यम से प्रबंधित होते हैं। 31 अक्टूबर 2026 तक, कंपनी के पास 19 स्थायी कर्मचारी थे और यह सहायक कार्यों के लिए आकस्मिक श्रम का उपयोग करती है।",
+          "bottom_line": "मुख्य आकर्षण ₹25.24 करोड़ का 100% फ्रेश इश्यू है जो पूंजीगत व्यय और कार्यशील पूंजी में जाता है। मुख्य चिंता यह है कि वित्त वर्ष 2026 में रिपोर्ट किए गए लाभ के बावजूद ऑपरेटिंग कैश फ्लो नकारात्मक ₹-2.29 करोड़ था।",
+          "summary": "मदर एग्री फूड लिमिटेड ₹26.57 करोड़ का एसएमए आईपीओ ला रहा है, जिसमें ₹25.24 करोड़ का फ्रेश इश्यू शामिल है जो मुख्य रूप से ऑयल मिल और कार्यशील पूंजी की स्थापना के लिए है, और मूल्य बैंड ₹40.0 से ₹42.0 प्रति शेयर 3,000 शेयरों के लॉट साइज के साथ है।",
+          "business": "कंपनी बी2B मॉडल के माध्यम से गेहूं, मूंगफली, मसालों और दालों सहित कृषि उत्पादों का प्रसंस्करण और वितरण करती है। इसके परिचालन धोराजी, राजकोट, गुजरात में केंद्रित हैं, जो सफाई, ग्रेडिंग, छंटाई और पैकेजिंग के लिए एक एकीकृत सुविधा का उपयोग करते हैं। इसका ग्राहक आधार संस्थागत खरीदार, थोक व्यापारी और व्यापारी हैं।",
           "strengths": [
-            "वित्त वर्ष 24 से वित्त वर्ष 26 तक कुल आय लगभग 33% वार्षिक की दर से ₹88 करोड़ से बढ़कर ₹154 करोड़ हो गई, जो तेजी से व्यावसायिक विस्तार को दर्शाती है।",
-            "कर पश्चात लाभ (PAT) वित्त वर्ष 25 के ₹5.9 करोड़ से बढ़कर वित्त वर्ष 26 में ₹7.1 करोड़ हो गया, जो मजबूत आय वृद्धि को दर्शाता है।",
-            "वित्त वर्ष 26 में रिटर्न ऑन इक्विटी 30.2% तक पहुंच गया, जो यह प्रदर्शित करता है कि कंपनी शेयरधारकों के पैसे पर अच्छा रिटर्न कमाती है।",
-            "मौजूदा विनिर्माण संयंत्र की क्षमता उपयोग वित्त वर्ष 26 में 94.25% और 30 जून 2026 तक 95.51% तक बढ़ गया, जो मजबूत परिचालन उत्पादन को दर्शाता है।",
-            "₹27 करोड़ के इश्यू का 100% हिस्सा ताज़ा पैसा है जो सीधे कंपनी के पास विकास और संचालन के लिए जाता है।"
+            "₹27 करोड़ के इश्यू का 100% ताज़ा पैसा है जो कंपनी में जाता है।",
+            "आय में हर साल लगभग 33% की वृद्धि हुई (वित्त वर्ष 24 से वित्त वर्ष 26: ₹88 करोड़ से ₹154 करोड़)।",
+            "लाभ ₹5.9 करोड़ (वित्त वर्ष 25) से बढ़कर ₹7.1 करोड़ (वित्त वर्ष 26) हो गया।",
+            "वित्त वर्ष 26 में रिटर्न ऑन इक्विटी 30.2% है: शेयरधारकों के पैसे पर अच्छी कमाई होती है।",
+            "खरीफ और रबी फसलों में संतुलित खरीद चक्र, विभिन्न सत्रों में व्यापार गतिविधि को सुविधाजनक बनाता है।"
           ],
           "risks": [
-            "राजस्व और कच्चे माल की खरीद का 100% हिस्सा गुजरात में केंद्रित है, इसलिए किसी भी क्षेत्रीय व्यवधान का व्यावसायिक संचालन पर गंभीर प्रभाव पड़ेगा.",
-            "शीर्ष 10 ग्राहकों का वित्त वर्ष 26 में कुल राजस्व में 70.48% हिस्सा था, जिसका अर्थ है कि प्रमुख खरीदारों के जाने से बिक्री पर महत्वपूर्ण प्रभाव पड़ेगा.",
-            "कंपनी धोराजी, राजकोट में स्थित एक ही विनिर्माण इकाई का संचालन करती है, जिससे यह पूरी तरह से स्थानीयकृत परिचालन और पर्यावरणीय जोखिमों के संपर्क में है.",
-            "कंपनी, निदेशकों और प्रमोटरों के खिलाफ बकाया कानूनी कार्यवाही मौजूद है, जिसमें कर और अन्य लंबित कार्रवाइयां शामिल हैं.",
-            "एसएमई इश्यू जिसमें एक छोटी कंपनी शामिल है जिसके मुख्यबोर्ड की तुलना में हल्के एक्सचेंज-अनुमोदित चेक हैं, जहां ट्रेडिंग पतली हो सकती है और न्यूनतम बोली ₹1.26 लाख है।"
+            "वित्त वर्ष 26 में ₹7.1 करोड़ का लाभ दर्ज किया गया, लेकिन ऑपरेटिंग कैश फ्लो नकारात्मक (₹-2.3 करोड़, पृष्ठ 60) था।",
+            "एसएमई इश्यू: छोटी कंपनी, एक्सचेंज-स्वीकृत (मेनबोर्ड की तुलना में हल्के चेक), और लिस्टिंग के बाद ट्रेडिंग पतली हो सकती है (कुछ दिनों में कम खरीदार)। न्यूनतम बोली ₹1.26 लाख है।",
+            "हमारी कंपनी, निदेशक, प्रमोटर और समूह कंपनियां कुछ लंबित कानूनी कार्यवाही में पक्षकार हैं (पृष्ठ 30)।",
+            "कंपनी का व्यवसाय कुछ आपूर्तिकर्ताओं पर निर्भर है और उनमें से एक या अधिक की हानि का व्यवसाय पर प्रतिकूल प्रभाव पड़ेगा (पृष्ठ 37)।",
+            "हमारे राजस्व का एक बड़ा हिस्सा कुछ ही ग्राहकों पर निर्भर रहा है। हमारे किसी भी प्रमुख ग्राहक की हानि का हमारे व्यावसायिक संचालन और लाभप्रदता पर महत्वपूर्ण प्रभाव पड़ेगा (पृष्ठ 40)।"
           ],
-          "beginner_note": "लॉट साइज शेयरों की वह न्यूनतम संख्या है जिसके लिए आपको आईपीओ में बोली लगाना अनिवार्य है। इस कंपनी के लिए लॉट साइज 3,000 शेयर है, जिसमें ऊपरी मूल्य बैंड पर न्यूनतम ₹1.26 लाख से अधिक के निवेश की आवश्यकता होती है।",
+          "beginner_note": "पी/ई अनुपात यह मापता है कि निवेशक कंपनी की प्रत्येक रुपये की कमाई के लिए कितना भुगतान कर रहे हैं, जिससे यह तय करने में मदद मिलती है कि स्टॉक महंगा है या सस्ता।",
           "hidden_points": [
-            "साझेदारी फर्म को कंपनी में बदलते समय एक अनजाने प्रक्रियात्मक त्रुटि हुई, जहां इसके पंजीकृत स्थिति के संबंध में एक गलत दस्तावेज संलग्न किया गया था, हालांकि बाद में आरओसी द्वारा अनुमोदित किया गया (पृष्ठ 30).",
-            "कंपनी के खिलाफ बकाया कर कार्यवाही में 1 मामला शामिल है, और अन्य लंबित मुकदमों में ₹0.16 लाख की राशि शामिल है (पृष्ठ 30).",
-            "प्रमोटर और निदेशक कानूनी कार्रवाइयों में शामिल हैं, जिनमें उनके द्वारा ₹30.00 लाख और उनके खिलाफ ₹2.71 लाख की राशि शामिल है (पृष्ठ 30).",
-            "कंपनी को नमी भिन्नता जैसे गुणवत्ता-संबंधी मापदंडों के कारण वित्त वर्ष 25 में ₹7.92 लाख की बिक्री वापसी का अनुभव हुआ है (पृष्ठ 34).",
-            "प्रमोटरों द्वारा इक्विटी शेयरों के अधिग्रहण की भारित औसत लागत इश्यू मूल्य से कम है (पृष्ठ 43).",
-            "कंपनी के ऋण समझौतों में प्रतिबंधात्मक अनुबंध हैं जो व्यापार और क्रेडिट रेटिंग को प्रतिकूल रूप से प्रभावित कर सकते हैं (पृष्ठ 45).",
-            "प्रमोटरों ने कंपनी द्वारा लिए गए ऋणों के लिए व्यक्तिगत गारंटी प्रदान की है, जिन्हें लागू किया जा सकता है (पृष्ठ 47).",
-            "इस इश्यू के माध्यम से जुटाई गई धनराशि की तैनाती किसी भी निगरानी एजेंसी के अधीन नहीं होगी और पूरी तरह से प्रबंधन के विवेक पर निर्भर करती है (पृष्ठ 47)."
+            "कंपनी का ऑपरेटिंग कैश फ्लो वित्त वर्ष 26 में नकारात्मक ₹-2.29 करोड़ और वित्त वर्ष 25 में ₹-3.03 करोड़ था (पृष्ठ 60)।",
+            "प्रमोटरों द्वारा इक्विटी शेयरों की औसत अधिग्रहण लागत ₹5.00 प्रति शेयर है, जबकि इश्यू मूल्य ₹42.0 तक जाता है (पृष्ठ 27)।",
+            "कंपनी के खिलाफ अन्य लंबित मुकदमों में 1 कर कार्यवाही और 0.16 लाख शामिल हैं (पृष्ठ 30)।",
+            "प्रमोटर और निदेशक कानूनी कार्रवाइयों में शामिल हैं जिनमें उनके द्वारा 30.00 लाख और उनके खिलाफ 2.71 लाख हैं (पृष्ठ 30)।",
+            "वित्त वर्ष 26 में कंपनी के शीर्ष 10 ग्राहकों का कुल राजस्व में 70.48% हिस्सा था (पृष्ठ 141)।"
           ],
           "moat": [
-            "कंपनी सीसीसी कलर सॉर्टर्स और ग्रेविटी सेपरेटर जैसी उन्नत अनाज हैंडलिंग, सफाई और छँटाई मशीनरी के साथ एक एकीकृत प्रसंस्करण इकाई संचालित करती है (पृष्ठ 135).",
-            "इसके पास 18 जनवरी 2027 तक वैध खाद्य सुरक्षा प्रबंधन प्रणाली के लिए ISO 22000:2018 प्रमाणन है (पृष्ठ 136).",
-            "कंपनी के पास अपने ब्रांड 'FARMOLY' के लिए क्लास 30 और 31 के तहत ट्रेडमार्क पंजीकरण हैं (पृष्ठ 35, 145)."
+            "कंपनी का कहना है कि धोराजी में उसकी एकीकृत प्रसंस्करण सुविधा सफाई और छंटाई के लिए समर्पित खंडों के साथ 4,962.03 वर्ग मीटर में फैली हुई है (पृष्ठ 132)।",
+            "कंपनी का कहना है कि यह सीसीडी कलर सॉर्टर्स, ग्रेविटी सेपरेटर्स और डीस्टोनर्स सहित उन्नत मशीनरी से लैस है (पृष्ठ 134)।",
+            "कंपनी के पास अपनी खाद्य सुरक्षा प्रबंधन प्रणाली के लिए आईएसओ 22000:2018 प्रमाणन है (पृष्ठ 136)।"
           ],
           "long_term_positives": [
-            "भारतीय खाद्य प्रसंस्करण उद्योग के 2030 तक ₹60,22,100 करोड़ तक पहुंचने का अनुमान है, जो एक बढ़ता हुआ बाजार प्रदान करता है (पृष्ठ 130).",
-            "25,200 मीट्रिक टन प्रति वर्ष (MTPA) की स्थापित क्षमता के साथ मूंगफली तेल मिल की स्थापना के माध्यम से आगे के एकीकरण के लिए आय का उपयोग किया जा रहा है (पृष्ठ 32, 93).",
-            "कंपनी अपनी कृषि जिंस भंडारण क्षमता का विस्तार करने के लिए 30,000 मीट्रिक टन प्रति वर्ष की भंडारण सुविधा स्थापित करने की योजना बना रही है (पृष्ठ 32, 140).",
-            "क्षमता उपयोग में लगातार सुधार देखा गया है, जो वित्त वर्ष 24 में 62.38% से बढ़कर वित्त वर्ष 26 में 94.25% हो गया है (पृष्ठ 32)."
+            "आय वित्त वर्ष 24 में ₹87.81 करोड़ से बढ़कर वित्त वर्ष 26 में ₹154.23 करोड़ हो गई।",
+            "क्षमता उपयोग वित्त वर्ष 24 में 62.38% से बढ़कर वित्त वर्ष 26 में 94.25% हो गया।",
+            "ऑयल मिल और सोलर पावर प्लांट की स्थापना के लिए पूंजीगत व्यय के लिए ₹1,240.07 लाख के फ्रेश इश्यू आय का आवंटन।"
           ],
           "long_term_concerns": [
-            "बिक्री और कच्चे माल की खरीद दोनों के लिए गुजरात पर पूर्ण भौगोलिक निर्भरता गंभीर क्षेत्रीय कमजोरी पैदा करती है (पृष्ठ 42, 148).",
-            "व्यवसाय कुछ प्रमुख ग्राहकों पर अत्यधिक निर्भर है, जिसमें शीर्ष 10 ने वित्त वर्ष 26 में कुल राजस्व का 70.48% योगदान दिया है (पृष्ठ 40, 141).",
-            "कंपनी धोराजी, राजकोट में एक ही विनिर्माण सुविधा पर निर्भर है (पृष्ठ 48).",
-            "इसके ग्राहकों के साथ कोई दीर्घकालिक अनुबंध नहीं है, जिससे भविष्य के ऑर्डर प्रवाह अनिश्चित हो जाते हैं (पृष्ठ 40).",
-            "दीर्घकालिक आपूर्ति अनुबंधों के बिना कच्चे माल की कीमतें मौसमी और बाजार के उतार-चढ़ाव के अधीन हैं, जिससे मार्जिन को जोखिम है (पृष्ठ 31)."
+            "वित्त वर्ष 26 में ऑपरेटिंग कैश फ्लो नकारात्मक ₹-2.29 करोड़ पर बना रहा।",
+            "गुजरात से प्राप्त राजस्व के 100% के साथ भौगोलिक एकाग्रता (पृष्ठ 142)।",
+            "शीर्ष 5 ग्राहकों के साथ ग्राहक एकाग्रता वित्त वर्ष 26 में राजस्व का 45.24% उत्पन्न करती है (पृष्ठ 141)."
           ],
-          "study": {}
+          "study": {
+            "promoters": "प्रमोटर श्री अतुलभाई नथाभाई थेसिया, श्री रमेशभाई नथाभाई थेसिया, श्री राजेश वल्लभभाई थेसिया, श्रीमती भावनबेन संजयभाई थेसिया, श्री भरत नथालाल थेसिया, श्रीमती चेतनाबेन अतुलभाई थेसिया और श्री संजय वल्लभभाई थेसिया हैं, जिनकी प्री-इश्यू होल्डिंग 100.00% है और पोस्ट-इश्यू 69.95% होगी (पृष्ठ 23)।"
+          }
         },
         "gu": {
-          "bottom_line": "મુખ્ય આકર્ષણ કુલ આવક અને નફામાં સતત વૃદ્ધિ સાથે નાણાકીય વર્ષ ૨૦૨૬માં ઊંચું રિટર્ન ઓન ઇક્વિટી છે. મુખ્ય ચિંતા વેચાણ અને કાચા માલની ખરીદીનું ગુજરાત પર સંપૂર્ણ કેન્દ્રીકરણ તથા ઉચ્ચ ગ્રાહક સાંદ્રતા છે.",
-          "summary": "મધર એગ્રી ફૂડ લિમિટેડ પ્રારંભિક જાહેર ભરણા દ્વારા ₹૨૬.૫૭ કરોડ એકત્ર કરી રહી છે, જેમાં ₹૨૫.૨૪ કરોડનો નવો ઇશ્યુ સામેલ છે અને કોઈ ઓફર ફોર સેલ નથી. પ્રાઇસ બેન્ડ ₹૪૦.૦ થી ₹૪૨.૦ પ્રતિ શેર નક્કી કરવામાં આવી છે, લોટ સાઈઝ ૩,૦૦૦ શેરોની છે, અને ઇશ્યુ પછીનું બજાર મૂડીકરણ ₹૮૮.૪૩ કરોડ છે. નવા ઇશ્યુમાંથી પ્રાપ્ત નાણાંનો ઉપયોગ ઓઈલ મિલ સ્થાપવા, ઓફિસ અપગ્રેડેશન, સોલાર પાવર પ્લાન્ટની સ્થાપના, કાર્યશીલ મૂડીની જરૂરિયાતો અને સામાન્ય કોર્પોરેટ હેતુઓ માટે મૂડીગત ખર્ચ પાછળ કરવામાં આવશે.",
-          "business": "આ કંપની મુખ્યત્વે ગુજરાતમાં બિઝનેસ-ટુ-બિઝનેસ (B2B) સંસ્થાકીય અને વેપારી ગ્રાહકોને સેવા આપતી વખતે કૃષિ ઉપજનો સ્રોત, હેન્ડલિંગ, પ્રોસેસિંગ અને વિતરણમાં રોકાયેલી છે. તેની વસ્તુઓની શ્રેણીમાં ઘઉં, મગફળી, મગફળીના બીજ, મગફળીનું ભૂસું, જીરું, તલ, સોયાબીન, એરંડાના બીજ, કલૌંજી, ચણા અને ધાણાનો સમાવેશ થાય છે. તેના વ્યવસાયિક ઓપરેશન્સ ધોરાજી, રાજકોટ, ગુજરાતમાં અંદાજે ૪,૯૬૨.૦૩ ચોરસ મીટરમાં ફેલાયેલા એક સંકલિત કૃષિ પ્રોસેસિંગ યુનિટ દ્વારા સંચાલિત થાય છે. ૩૧ ઓક્ટોબર ૨૦૨૬ સુધી, કંપની પાસે ૧૯ કાયમી કર્મચારીઓ હતા અને તે સહાયક કાર્યો માટે આકસ્મિક શ્રમનો ઉપયોગ કરે છે.",
+          "bottom_line": "મુખ્ય આકર્ષણ ₹25.24 કરોડનો 100% ફ્રેશ ઇશ્યુ છે જે કેપિટલ ખર્ચ અને કાર્યશીલ મૂડીમાં જાય છે. મુખ્ય ચિંતા એ છે કે નાણાકીય વર્ષ 2026 માં નફો દર્શાવવા છતાં ઓપરેટિંગ કેશ ફ્લો નકારાત્મક ₹-2.29 કરોડ હતો.",
+          "summary": "મધર એગ્રી ફૂડ લિમિટેડ ₹26.57 કરોડનો એસએમઈ આઈપીઓ લાવી રહી છે, જેમાં મુખ્યત્વે ઓઈલ મિલ અને કાર્યશીલ મૂડીની સ્થાપના માટે ₹25.24 કરોડનો ફ્રેશ ઈશ્યુ સામેલ છે, અને પ્રાઇસ બેન્ડ ₹40.0 થી ₹42.0 પ્રતિ શેર 3,000 શેરના લોટ સાઈઝ સાથે છે.",
+          "business": "કંપની બી2બી મોડેલ દ્વારા ઘઉં, મગફળી, મસાલા અને કઠોળ સહિતના કૃષિ ઉત્પાદનોની પ્રક્રિયા અને વિતરણ કરે છે. તેની કામગીરી ધોરાજી, રાજકોટ, ગુજરાતમાં કેન્દ્રિત છે, જે સફાઈ, ગ્રેડિંગ, સોર્ટિંગ અને પેકેજિંગ માટે એકીકૃત સુવિધાનો ઉપયોગ કરે છે. તેનું ગ્રાહક આધાર સંસ્થાકીય ખરીદદારો, જથ્થાબંધ વેપારીઓ અને વેપારીઓ છે.",
           "strengths": [
-            "નાણાકીય વર્ષ ૨૪ થી નાણાકીય વર્ષ ૨૬ સુધી કુલ આવક વાર્ષિક અંદાજે ૩૩% વધીને ₹૮૮ કરોડથી ₹૧૫૪ કરોડ થઈ, જે ઝડપી વ્યવસાયિક વિસ્તરણ દર્શાવે છે.",
-            "વેરા પછીનો નફો (PAT) નાણાકીય વર્ષ ૨૫ ના ₹૫.૯ કરોડથી વધીને નાણાકીય વર્ષ ૨૬ માં ₹૭.૧ કરોડ થયો, જે મજબૂત કમાણી વૃદ્ધિ દર્શાવે છે.",
-            "નાણાકીય વર્ષ ૨૬ માં રિટર્ન ઓન ઇક્વિટી ૩૦.૨% પર પહોંચી ગયું, જે દર્શાવે છે કે કંપની શેરધારકોના નાણાં પર સારું વળતર મેળવે છે.",
-            "હાલના ઉત્પાદન પ્લાન્ટની ક્ષમતાનો ઉપયોગ નાણાકીય વર્ષ ૨૬ માં ૯૪.૨૫% અને ૩૦ જૂન ૨૦૨૬ સુધી ૯૫.૫૧% સુધી વધ્યો, જે મજબૂત ઓપરેશનલ આઉટપુટ દર્શાવે છે.",
-            "₹૨૭ કરોડના ઇશ્યુનો ૧૦૦% હિસ્સો તાજું ભંડોળ છે જે સીધો કંપની પાસે વિકાસ અને ઓપરેશન્સ માટે જાય છે."
+            "₹27 કરોડના ઇશ્યુના 100% તાજા પૈસા છે જે કંપનીમાં જાય છે.",
+            "આવકમાં દર વર્ષે લગભગ 33% નો વધારો થયો (નાણાકીય વર્ષ 24 થી નાણાકીય વર્ષ 26: ₹88 કરોડથી ₹154 કરોડ).",
+            "નફો ₹5.9 કરોડ (નાણાકીય વર્ષ 25) થી વધીને ₹7.1 કરોડ (નાણાકીય વર્ષ 26) થયો.",
+            "નાણાકીય વર્ષ 26 માં રિટર્ન ઓન ઇક્વિટી 30.2% છે: શેરધારકોના પૈસા પર સારી કમાણી થાય છે.",
+            "ખરીફ અને રબી પાકોમાં સંતુલિત ખરીદી ચક્ર, વિવિધ સત્રોમાં વ્યવસાય પ્રવૃત્તિને સરળ બનાવે છે."
           ],
           "risks": [
-            "આવક અને કાચા માલની ખરીદીનો ૧૦૦% હિસ્સો ગુજરાતમાં કેન્દ્રિત છે, તેથી કોઈપણ પ્રાદેશિક અવરોધ વ્યવસાયિક ઓપરેશન્સ પર ગંભીર અસર કરશે.",
-            "ટોચના ૧૦ ગ્રાહકોનો નાણાકીય વર્ષ ૨૬ માં કુલ આવકમાં ૭૦.૪૮% હિસ્સો હતો, એટલે કે મુખ્ય ખરીદદારોના નુકસાનથી વેચાણ પર significant અસર પડશે.",
-            "કંપની ધોરાજી, રાજકોટમાં સ્થિત એક જ મેન્યુફેક્ચરિંગ યુનિટનું સંચાલન કરે છે, જેના કારણે તે સંપૂર્ણપણે સ્થાનિક ઓપરેશનલ અને પર્યાવરણીય જોખમોના સંપર્કમાં છે.",
-            "કંપની, ડિરેક્ટરો અને પ્રમોટરો સામે બાકી કાનૂની કાર્યવાહી અસ્તિત્વમાં છે, જેમાં ટેક્સ અને અન્ય પેન્ડિંગ કાર્યવાહીઓ સામેલ છે.",
-            "એસએમઈ ઇશ્યુ જેમાં નાની કંપની સામેલ છે જેના મેઈનબોર્ડ કરતા હળવા એક્સચેન્જ-મંજૂર ચેક્સ છે, જ્યાં ટ્રેડિંગ પાતળું હોઈ શકે છે અને ન્યૂનતમ બોલી ₹૧.૨૬ લાખ છે."
+            "નાણાકીય વર્ષ 26 માં ₹7.1 કરોડનો નફો નોંધાયો હતો, પરંતુ ઓપરેટિંગ કેશ ફ્લો નકારાત્મક (₹-2.3 કરોડ, પૃષ્ઠ 60) હતો.",
+            "એસએમઈ ઇશ્યુ: નાની કંપની, એક્સચેંજ-મંજૂર (મેઈનબોર્ડ કરતાં હળવા ચેક્સ), અને લિસ્ટિંગ પછી ટ્રેડિંગ પાતળી હોઈ શકે છે (કેટલાક દિવસોમાં ઓછા ખરીદદારો). ન્યૂનતમ બોલી ₹1.26 લાખ છે.",
+            "અમારી કંપની, ડિરેક્ટરો, પ્રમોટરો અને જૂથ કંપનીઓ કેટલીક પેન્ડિંગ કાનૂની કાર્યવાહીમાં પક્ષકારો છે (પૃષ્ઠ 30).",
+            "કંપનીનો વ્યવસાય કેટલાક સપ્લાયર્સ પર નિર્ભર છે અને તેમાંથી એક અથવા વધુની ખોટનો વ્યવસાય પર પ્રતિકૂળ પ્રભાવ પડશે (પૃષ્ઠ 37).",
+            "અમારી આવકનો મોટો હિસ્સો કેટલાક ગ્રાહકો પર નિર્ભર રહ્યો છે. આપણા કોઈપણ મુખ્ય ગ્રાહકની ખોટની આપણા વ્યવસાયિક સંચાલન અને નફાકારકતા પર મહત્વપૂર્ણ અસર પડશે (પૃષ્ઠ 40)."
           ],
-          "beginner_note": "લોટ સાઈઝ એ શેરોની ન્યૂનતમ સંખ્યા છે જેના માટે તમારે આઈપીઓમાં અરજી કરવી આવશ્યક છે. આ કંપની માટે લોટ સાઈઝ ૩,૦૦૦ શેર છે, જેમાં ઉપલી પ્રાઇસ બેન્ડ પર ઓછામાં ઓછા ₹૧.૨૬ લાખથી વધુના રોકાણની જરૂર પડે છે.",
+          "beginner_note": "પી/ઈ ગુણોત્તર માપે છે કે રોકાણકારો કંપનીની દરેક રૂપિયાની કમાણી માટે કેટલું ચૂકવી રહ્યા છે, જે નક્કી કરવામાં મદદ કરે છે કે શેર મોંઘો છે કે સસ્તો.",
           "hidden_points": [
-            "ભાગીદારી પેઢીને કંપનીમાં રૂપાંતરિત કરતી વખતે એક અનિચ્છनीय પ્રક્રિયાગત ભૂલ થઈ હતી, જ્યાં તેની રજિસ્ટર્ડ સ્થિતિ અંગે ખોટો દસ્તાવેજ જોડવામાં આવ્યો હતો, જો કે પાછળથી आरओસી દ્વારા મંજૂર કરવામાં આવ્યો (પૃષ્ઠ ૩૦).",
-            "કંપની સામે બાકી ટેક્સ કાર્યવાહીમાં ૧ કેસ સામેલ છે, અને અન્ય પેન્ડિંગ મુકદ્દમાઓમાં ₹૦.૧૬ લાખની રકમ સામેલ છે (પૃષ્ઠ ૩૦).",
-            "પ્રમોટરો અને ડિરેક્ટરો કાનૂની કાર્યવાહીમાં સામેલ છે, જેમાં તેમના દ્વારા ₹૩૦.૦૦ લાખ અને તેમની સામે ₹૨.૭૧ લાખની રકમ સામેલ છે (પૃષ્ઠ ૩૦).",
-            "કંપનીને ભેજની વિવિધતા જેવા ગુણવત્તા-સંબંધિત માપદંડોને કારણે નાણાકીય વર્ષ ૨૫ માં ₹૭.૯૨ લાખના વેચાણ પરતનો અનુભવ થયો છે (પૃષ્ઠ ૩૪).",
-            "પ્રમોટરો દ્વારા ઇક્વિટી શેર મેળવવાની ભારિત સરેરાશ કિંમત ઇશ્યુ કિંમત કરતા ઓછી છે (પૃષ્ઠ ૪૩).",
-            "કંપનીના લોન કરારોમાં પ્રતિબંધિત કરારો છે જે વ્યવસાય અને ક્રેડિટ રેટિંગને પ્રતિકૂળ અસર કરી શકે છે (પૃષ્ઠ ૪૫).",
-            "પ્રમોટરોએ કંપની દ્વારા લેવાયેલી લોન માટે વ્યક્તિગત ગેરંટી પૂરી પાડી છે, જે લાગુ થઈ શકે છે (પૃષ્ઠ 47).",
-            "આ ઇશ્યુ દ્વારા એકત્ર કરાયેલા ભંડોળની જમાવટ કોઈપણ મોનિટરિંગ એજન્સીને આધીન રહેશે નહીં અને સંપૂર્ણપણે મેનેજમેન્ટના વિવેક પર નિર્ભર છે (પૃષ્ઠ ૪૭)."
+            "કંપનીનો ઓપરેટિંગ કેશ ફ્લો નાણાકીય વર્ષ 26 માં નકારાત્મક ₹-2.29 કરોડ અને નાણાકીય વર્ષ 25 માં ₹-3.03 કરોડ હતો (પૃષ્ઠ 60).",
+            "પ્રમોટરો દ્વારા ઇક્વિટી શેરની સરેરાશ હસ્તગત કિંમત ₹5.00 પ્રતિ શેર છે, જ્યારે ઇશ્યુ કિંમત ₹42.0 સુધી જાય છે (પૃષ્ઠ 27).",
+            "કંપની સામે અન્ય પેન્ડિંગ મુકદ્દમાઓમાં 1 ટેક્સ કાર્યવાહી અને 0.16 લાખ સામેલ છે (પૃષ્ઠ 30).",
+            "પ્રમોટર અને ડિરેક્ટર કાનૂની કાર્યવાહીમાં સામેલ છે જેમાં તેમના દ્વારા 30.00 લાખ અને તેમના વિરુદ્ધ 2.71 લાખ છે (પૃષ્ઠ 30).",
+            "નાણાકીય વર્ષ 26 માં કંપનીના ટોચના 10 ગ્રાહકોનો કુલ આવકમાં 70.48% હિસ્સો હતો (પૃષ્ઠ 141)."
           ],
           "moat": [
-            "કંપની સીસીડી કલર સોર્ટર્સ અને ગ્રેવિટી સેપરેટર્સ જેવી અદ્યતન ગ્રેઈન હેન્ડલિંગ, સફાઈ અને સોર્ટિંગ મશીનરી સાથે એક સંકલિત પ્રોસેસિંગ યુનિટ ચલાવે છે (પૃષ્ઠ ૧૩૫).",
-            "તેની પાસે ૧૮ જાન્યુઆરી ૨૦૨૭ સુધી માન્ય ફૂડ સેફ્ટી મેનેજમેન્ટ સિસ્ટમ માટે ISO 22000:2018 પ્રમાણપત્ર છે (પૃષ્ઠ ૧૩૬).",
-            "કંપની પાસે તેના બ્રાન્ડ 'FARMOLY' માટે ક્લાસ ૩૦ અને ૩૧ હેઠળ ટ્રેડમાર્ક નોંધણીઓ છે (પૃષ્ઠ ૩૫, ૧૪૫)."
+            "કંપનીનું કહેવું છે કે ધોરાજીમાં તેની એકીકૃત પ્રોસેસિંગ સુવિધા સફાઈ અને સોર્ટિંગ માટે સમર્પિત વિભાગો સાથે 4,962.03 ચોરસ મીટરમાં ફેલાયેલી છે (પૃષ્ઠ 132).",
+            "કંપનીનું કહેવું છે કે તે સીસીડી કલર સોર્ટર્સ, ગ્રેવીટી સેપરેટર્સ અને ડીસ્ટોનર્સ સહિતની અદ્યતન મશીનરીથી સજ્જ છે (પૃષ્ઠ 134).",
+            "કંપની તેની ખાદ્ય સુરક્ષા વ્યવસ્થાપન પ્રણાલી માટે ISO 22000:2018 પ્રમાણપત્ર ધરાવે છે (પૃષ્ઠ 136)."
           ],
           "long_term_positives": [
-            "ભારતીય ફૂડ પ્રોસેસિંગ ઉદ્યોગ ૨૦૩૦ સુધીમાં ₹૬૦,૨૨,૧૦0 કરોડ સુધી પહોંચવાનો અંદાજ છે, જે વધતું બજાર પૂરું પાડે છે (પૃષ્ઠ ૧૩૦).",
-            "૨૫,૨૦0 મેટ્રિક ટન પ્રતિ વર્ષ (MTPA) ની સ્થાપિત ક્ષમતા સાથે મગફળીના ઓઈલ મિલની સ્થાપના દ્વારા આગળના એકીકરણ માટે નાણાંનો ઉપયોગ કરવામાં આવી રહ્યો છે (પૃષ્ઠ ૩૨, ૯૩).",
-            "કંપની તેની કૃષિ કોમોડિટી સંગ્રહ ક્ષમતાને વિસ્તારવા માટે ૩૦,૦૦૦ મેટ્રિક ટન પ્રતિ વર્ષની સ્ટોરેજ સુવિધા અમલમાં મૂકી રહી છે (પૃષ્ઠ ૩૨, ૧૪૦).",
-            "ક્ષમતાના ઉપયોગમાં સતત સુધારો જોવા મળ્યો છે, જે નાણાકીય વર્ષ ૨૪ માં ૬૨.૩૮% થી વધીને નાણાકીય વર્ષ ૨૬ માં ૯૪.૨૫% થયો છે (પૃષ્ઠ ૩૨)."
+            "આવક નાણાકીય વર્ષ 24 માં ₹87.81 કરોડથી વધીને નાણાકીય વર્ષ 26 માં ₹154.23 કરોડ થઈ.",
+            "ક્ષમતા ઉપયોગ નાણાકીય વર્ષ 24 માં 62.38% થી વધીને નાણાકીય વર્ષ 26 માં 94.25% થયો.",
+            "ઓઈલ મિલ અને સોલર પાવર પ્લાન્ટની સ્થાપના માટે કેપિટલ ખર્ચ માટે ₹1,240.07 લાખના ફ્રેશ ઈશ્યુ આવકની ફાળવણી."
           ],
           "long_term_concerns": [
-            "વેચાણ અને કાચા માલની ખરીદી બંને માટે ગુજરાત પર સંપૂર્ણ ભૌગોલિક નિર્ભરતા ગંભીર પ્રાદેશિક નબળાઈ ઊભી કરે છે (પૃષ્ઠ ૪૨, ૧૪૮).",
-            "વ્યવસાય થોડા મુખ્ય ગ્રાહકો પર ભારે આધાર રાખે છે, જેમાં ટોચના ૧૦ એ નાણાકીય વર્ષ ૨૬ માં કુલ આવકનો ૭૦.૪૮% ફાળો આપ્યો છે (પૃષ્ઠ ૪૦, ૧૪૧).",
-            "કંપની ધોરાજી, રાજકોટમાં એક જ મેન્યુફેક્ચરિંગ યુનિટ પર નિર્ભર છે (પૃષ્ઠ ૪૮).",
-            "તેના ગ્રાહકો સાથે કોઈ લાંબા ગાળાના કરારો નથી, જેના કારણે ભવિષ્યના ઓર્ડર પ્રવાહ અનિશ્ચિત બને છે (પૃષ્ઠ ૪૦).",
-            "લાંબા ગાળાના પુરવઠા કરારો વિના કાચા માલની કિંમતો મોસમી અને બજારના उतार-चढ़ावને આધીન છે, જેનાથી માર્જિનને જોખમ છે (પૃષ્ઠ ૩૧)."
+            "નાણાકીય વર્ષ 26 માં ઓપરેટિંગ કેશ ફ્લો નકારાત્મક ₹-2.29 કરોડ પર રહ્યો.",
+            "ગુજરાતમાંથી મેળવેલ આવકના 100% સાથે ભૌગોલિક એકાગ્રતા (પૃષ્ઠ 142).",
+            "ટોચના 5 ગ્રાહકો સાથે ગ્રાહક એકાગ્રતા નાણાકીય વર્ષ 26 માં આવકનો 45.24% ઉત્પન્ન કરે છે (પૃષ્ઠ 141)."
           ],
-          "study": {}
+          "study": {
+            "promoters": "પ્રમોટરો શ્રી અતુલભાઈ નથાભાઈ થેસિયા, શ્રી રમેશભાઈ નથાભાઈ થેસિયા, શ્રી રાજેશ વલ્લભભાઈ થેસિયા, શ્રીમતી ભાવનાબેન સંજયભાઈ થેસિયા, શ્રી ભરત નથાલાલ થેસિયા, શ્રીમતી ચેતનાબેન અતુલભાઈ થેસિયા અને શ્રી સંજય વલ્લભભાઈ થેસિયા છે, જેઓ પ્રી-ઇશ્યુ હોલ્ડિંગ 100.00% ધરાવે છે અને પોસ્ટ-ઇશ્યુ 69.95% ધરાવશે (પૃષ્ઠ 23)."
+          }
         },
         "model": "gemini-3.5-flash-lite",
-        "generated_at": "2026-12-13T04:24:09Z",
-        "facts_hash": "f47b4b083577a6ad",
+        "generated_at": "2026-12-13T06:31:43Z",
+        "facts_hash": "96daba9fd7da6b53",
         "read_document": true,
         "draft": true,
         "why": "daily_limit",
@@ -11071,14 +11067,29 @@
           "text": "Return on equity 30.2% in FY26: earns well on shareholders' money."
         },
         {
+          "id": "cash_flow",
+          "tone": "watch",
+          "text": "Reported ₹7.1 Cr profit in FY26, but operating cash flow was negative (₹-2.3 Cr, p. 60)."
+        },
+        {
           "id": "pe",
           "tone": "info",
-          "text": "Priced at 9.9 times earnings after the issue (P/E), 8.7 before it. Compare with listed companies in the same business."
+          "text": "Priced at 9.9 times earnings after the issue (P/E), 8.7 before it; listed rivals named in the RHP trade at 23.9 on average (12.8 to 34.9, p. 113)."
         },
         {
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 100.0% to 70.0% after the IPO."
+        },
+        {
+          "id": "promoter_cost",
+          "tone": "info",
+          "text": "Promoters paid ₹5.00 a share on average (bonus shares included, p. 27); the issue price is ₹42, 8.4 times that."
+        },
+        {
+          "id": "money_use",
+          "tone": "info",
+          "text": "Fresh money (stated amounts, p. 23): 58% factory, machines or buildings, 42% day-to-day running (working capital)."
         },
         {
           "id": "sme",
@@ -11130,166 +11141,138 @@
     "mehta_hitech": {
       "ai": {
         "en": {
-          "bottom_line": "The main attraction is the 30% yearly income growth from ₹195 Cr in Fiscal 2024 to ₹329 Cr in Fiscal 2026, backed by 100% fresh issue proceeds of ₹153.24 Cr. The main worry is the drop in profit after tax from ₹18.53 Cr in Fiscal 2025 to ₹11.98 Cr in Fiscal 2026.",
-          "summary": "Mehta Hitech Industries Limited is raising ₹153.24 Cr through a 100% fresh issue of 6,396,000 equity shares with a price band of ₹225.0 to ₹240.0 per share and a lot size of 60 shares. The net proceeds will primarily fund capital expenditure for a new manufacturing facility at Sanand GIDC and working capital requirements, resulting in a post-issue market cap of ₹577.24 Cr at the upper price band.",
-          "business": "The company manufactures computer numerical control (CNC) machines, laser processing systems, and digital printing equipment, along with offering accessories, consumables, and repair services. Its primary product segments include fiber laser equipment, Co2 laser equipment, CNC routers, and digital printers, catering to diverse sectors such as textiles, automotive, aerospace, and woodworking. Operations are conducted through 16 manufacturing units in Gujarat and a distribution network spanning 18 sales offices and 8 distributors, serving both domestic and international customers.",
+          "bottom_line": "The main attraction is that 100% of the ₹153.24 Cr issue is fresh money going into the company, with income growing from ₹195.58 Cr in Fiscal 2024 to ₹330.27 Cr in Fiscal 2026. The main worry is that profit fell from ₹18.53 Cr in Fiscal 2025 to ₹11.98 Cr in Fiscal 2026.",
+          "summary": "Mehta Hitech offers an IPO of ₹153.24 Cr, entirely as a fresh issue of shares to fund factory expansion and working capital. The price band is set at ₹225.0 to ₹240.0 per share with a lot size of 60 shares, resulting in a post-issue market cap of ₹577.24 Cr.",
+          "business": "Mehta Hitech Industries Limited manufactures computer numerical control (CNC) machines, laser processing systems, and digital printing equipment for sectors like aerospace, automotive, and textiles. Its operations span CO2 laser machines, fibre laser machines, CNC routers, and digital printers, supported by 16 manufacturing facilities in Gujarat. The company sells its products to B2B customers across India and over 29 overseas countries through 18 sales and service offices and 8 distributors.",
           "strengths": [
-            "Income grew about 30% a year from ₹195 Cr in Fiscal 2024 to ₹329 Cr in Fiscal 2026, showing consistent business expansion.",
-            "Return on equity reached 17.4% in Fiscal 2026, indicating solid earnings on shareholders' capital.",
-            "100% of the ₹153.24 Cr issue is fresh money that goes directly into the company for growth and expansion.",
-            "The product portfolio expanded from 224 SKUs in Fiscal 2024 to 462 SKUs as of June 30, 2026, broadening market reach.",
-            "Established manufacturing presence across 16 production facilities in Gujarat supporting integrated operations."
+            "Income grew about 30% a year from ₹195.58 Cr in Fiscal 2024 to ₹330.27 Cr in Fiscal 2026, showing consistent business expansion.",
+            "100% of the ₹153.24 Cr issue is fresh money that goes directly into the company for growth.",
+            "Return on equity was 5.91% with a pre-issue P/E of 35.40x, compared to listed rivals averaging 66.13x.",
+            "More than 25 years of operating experience in the machinery and industrial equipment sector.",
+            "Broad distribution reach through 16 production facilities and 18 sales and service offices serving over 4,400 customers."
           ],
           "risks": [
-            "Profit after tax fell from ₹18.53 Cr in Fiscal 2025 to ₹11.98 Cr in Fiscal 2026, demonstrating earnings volatility.",
-            "The land and premises for the majority of manufacturing units and the registered office are held on leases for less than a year, risking operational continuity upon expiry.",
-            "Manufacturing operations are heavily concentrated in Kathwada GIDC and Sanand GIDC in Ahmedabad District, Gujarat, exposing the business to local disruptions.",
-            "The company experiences high working capital intensity with net working capital rising to ₹70.1 Cr in Fiscal 2026, driven by higher inventory holding.",
-            "Operating cash flows were negative at ₹(34.70) million for the three months ended June 30, 2026, and ₹(13.39) million in Fiscal 2025 due to inventory build-up."
+            "Profit fell from ₹18.53 Cr in Fiscal 2025 to ₹11.98 Cr in Fiscal 2026, indicating declining profitability despite growing income.",
+            "Promoters paid an average of ₹0.82 per share including bonus shares, while the issue price goes up to ₹240.0 per share (p. 149).",
+            "Total borrowings stood at ₹53.30 Cr as of June 30, 2026, which creates financial obligations.",
+            "Promoters hold a very high stake of 95.16% pre-issue, though it will drop to 69.85% post-issue.",
+            "EBITDA margin stood at 6.98% and PAT margin at 4.97% for the latest periods, showing thin operational margins."
           ],
-          "beginner_note": "P/E (Price-to-Earnings) ratio compares a company's share price to its per-share earnings, showing how much investors are paying for each rupee of profit.",
+          "beginner_note": "P/E (Price-to-Earnings ratio) compares a company's share price to its earnings per share, helping investors see how much they are paying for each rupee of profit.",
           "hidden_points": [
-            "The company depends on overseas suppliers in China, Japan, the United States, and Italy for raw materials, with Chinese suppliers accounting for 29.61% of supplies for the period ended June 30, 2026 (p. 42).",
-            "Outstanding contingent liabilities include tax matters in dispute under appeal of ₹0.28 Cr for sales tax, ₹0.02 Cr for customs, and ₹0.92 Cr for civil matters as of June 30, 2026 (p. 103).",
-            "Employee attrition rate stood at 45.48% in Fiscal 2026 and 38.26% in Fiscal 2025, which may disrupt steady operations (p. 45).",
-            "The company has historical missing corporate records including annual returns and balance sheet filings from 2001 to 2005, which could invite regulatory actions (p. 57).",
-            "Unsecured loans amounting to ₹1.94 Cr have been availed from promoters and promoter group members as of September 30, 2026, which may be recalled at any time (p. 36).",
-            "The company has not paid any dividends in the last three Fiscals and the current Fiscal (p. 85).",
-            "The objects of the issue have not been appraised by any bank or financial institution and are based entirely on management estimates (p. 67).",
-            "Capital commitments for estimated contracts remaining to be executed on capital account stood at ₹10.32 Cr as of June 30, 2026 (p. 103)."
+            "Promoters paid a weighted average cost of acquisition of ₹0.82 per share, including bonus shares issued, compared to the issue price (p. 149).",
+            "Fresh issue funds are allocated as 71% for factory, machines, or buildings, and 29% for day-to-day running or working capital (p. 152)."
           ],
-          "moat": [
-            "The company possesses over 25 years of industry experience, enabling it to accumulate specialized technical capabilities and process know-how across four business verticals that the company says are difficult to replicate (p. 324).",
-            "Manufacturing facilities are supported by nationally and internationally recognized certifications including ISO 9001:2015 and CE Mark Certification in line with CE Directive 2006/42/EC for machinery (p. 325).",
-            "The company registered one of the fastest revenue growths compared to selected peers in the same industry, expanding annual revenue at a CAGR of 30% between FY 2024-26, according to the D&B Report (p. 318)."
-          ],
+          "moat": [],
           "long_term_positives": [
-            "The Indian machine tools industry is expected to reach INR 1,058 billion by 2030, offering a growing market backdrop.",
-            "Fresh issue proceeds of ₹75 Cr are allocated for capital expenditure to set up a new manufacturing facility at Sanand GIDC, Gujarat.",
-            "The company has expanded its customer base from 2,822 customers in Fiscal 2024 to 4,536 customers in Fiscal 2026.",
-            "The SKU count grew from 224 in Fiscal 2024 to 462 as of June 30, 2026, demonstrating continuous product line expansion.",
-            "International reach extends to more than 29 countries, including the United States, Canada, and Saudi Arabia."
+            "Income grew at an approximate CAGR of 30% from Fiscal 2024 to Fiscal 2026, reaching ₹330.27 Cr.",
+            "Product range expanded significantly from 224 SKUs in Fiscal 2024 to 462 SKUs as of June 30, 2026.",
+            "Extensive global footprint with over 6,500 machines delivered to more than 4,400 customers across 29 countries.",
+            "Fresh issue proceeds will expand manufacturing capacity by funding factory, machines, and buildings.",
+            "Listed industry peers trade at an average P/E of 66.13x, while the company's post-issue P/E is 33.43x."
           ],
           "long_term_concerns": [
-            "Profit after tax declined from ₹18.53 Cr in Fiscal 2025 to ₹11.98 Cr in Fiscal 2026.",
-            "The business lacks long-term contracts with customers and does not have repeat orders on an annual basis, exposing it to customer attrition risks.",
-            "Geographic and facility concentration in Gujarat exposes operations to localized disruptions and regulatory policy changes.",
-            "High raw material consumption, representing 64.10% of total income in Fiscal 2026, exposes margins to price volatility and import restrictions.",
-            "High employee attrition rates of 45.48% in Fiscal 2026 could impact technical execution and operational stability."
+            "Profit after tax dropped from ₹18.53 Cr in Fiscal 2025 to ₹11.98 Cr in Fiscal 2026.",
+            "Total borrowings increased to ₹53.30 Cr as of June 30, 2026 from ₹32.57 Cr in Fiscal 2024.",
+            "Thin profit margins with PAT margin at 4.97% and EBITDA margin at 6.98%.",
+            "Promoter holding before the issue is exceptionally high at 95.16%, reducing public float initially.",
+            "Heavy reliance on manufacturing facilities situated entirely within Gujarat across 16 units."
           ],
           "study": {
-            "money_use": "The net proceeds from the fresh issue will be utilized to fund capital expenditure requirements for civil construction work and the purchase of equipment, plant, and machinery for setting up a new manufacturing facility at Sanand GIDC, Ahmedabad District, Gujarat (₹75 Cr), fund working capital requirements (₹30 Cr), and for general corporate purposes (p. 152).",
-            "product": "The company manufactures Co2 laser equipment (7.62% of revenue from operations for the period ended June 30, 2026), fiber laser equipment (46.41%), CNC routers (13.52%), and digital printers (9.36%), alongside consumables (21.87%) and service charges (1.09%) (p. 321).",
-            "demand": "Demand is evidenced by the growth in operating revenue from ₹195 Cr in Fiscal 2024 to ₹329 Cr in Fiscal 2026, an expanding customer count from 2,822 to 4,536 customers over the same period, and over 6,500 machines delivered across 29 countries (p. 318).",
-            "market_share": "The D&B Report states that Mehta Hitech registered one of the fastest revenue growths at a CAGR of 30% between FY 2024-26 compared to a selected set of peers operating in the same industry (p. 318).",
-            "future_growth": "The company plans to expand its manufacturing footprint by establishing a new unit at Sanand GIDC, introduce new models and variants across all four verticals, venture into trading imported key components, manufacture glass laser tubes domestically to replace imports, and intensify international marketing in the Middle East, North Africa, and Southeast Asia (p. 328).",
-            "promoters": "The promoters are Shailesh Narayanchand Mehta, Sangita Mehta, Riya Mehta, Raj Shailesh Mehta, and Spectron Lasers LLP, who collectively hold 92.78% of the pre-issue equity share capital, reducing to 69.85% post-issue (p. 397). Chairman and Managing Director Shailesh Narayanchand Mehta has over 25 years of experience in the machine and tool industry (p. 327)."
+            "product": "The company manufactures CNC machines, laser processing systems, and digital printing equipment, categorized into CO2 laser machines, fibre laser machines, CNC routers, and digital printers.",
+            "promoters": "The promoters have over 25 years of experience in the machinery sector, with pre-issue holding at 95.16% dropping to 69.85% post-issue."
           }
         },
         "hi": {
-          "bottom_line": "मुख्य आकर्षण यह है कि वित्त वर्ष 2024 के ₹195 Cr से वित्त वर्ष 2026 में ₹329 Cr तक आय में लगभग 30% वार्षिक वृद्धि हुई है, जिसे 100% फ्रेश इश्यू से मिलने वाले ₹153.24 Cr का समर्थन है। मुख्य चिंता यह है कि कर पश्चात लाभ वित्त वर्ष 2025 के ₹18.53 Cr से घटकर वित्त वर्ष 2026 में ₹11.98 Cr रह गया है।",
-          "summary": "मेहता हाईटेक इंडस्ट्रीज लिमिटेड ₹225.0 से ₹240.0 के मूल्य बैंड और 60 शेयरों के लॉट साइज के साथ 6,396,000 इक्विटी शेयरों के 100% फ्रेश इश्यू के जरिए ₹153.24 Cr जुटा रही है। शुद्ध आय का उपयोग मुख्य रूप से साणंद जीआईडीसी में एक नई विनिर्माण सुविधा के लिए पूंजीगत व्यय और कार्यशील पूंजी आवश्यकताओं को वित्तपोषित करने के लिए किया जाएगा, जिससे ऊपरी मूल्य बैंड पर पोस्ट-इश्यू बाजार पूंजीकरण ₹577.24 Cr हो जाएगा।",
-          "business": "कंपनी कंप्यूटर न्यूमेरिकल कंट्रोल (सीएनसी) मशीनें, लेजर प्रोसेसिंग सिस्टम और डिजिटल प्रिंटिंग उपकरण बनाती है, साथ ही सहायक उपकरण, उपभोग्य वस्तुएं और मरम्मत सेवाएं प्रदान करती है। इसके प्राथमिक उत्पाद खंडों में फाइबर लेजर उपकरण, CO2 लेजर उपकरण, सीएनसी राउटर और डिजिटल प्रिंटर शामिल हैं, जो वस्त्र, ऑटोमोटिव, एयरोस्पेस और लकड़ी के काम जैसे विविध क्षेत्रों को सेवा प्रदान करते हैं। संचालन गुजरात में 16 विनिर्माण इकाइयों और 18 बिक्री कार्यालयों तथा 8 वितरकों के वितरण नेटवर्क के माध्यम से किया जाता है, जो घरेलू और अंतरराष्ट्रीय ग्राहकों को सेवा देते हैं।",
+          "bottom_line": "मुख्य आकर्षण यह है कि ₹153.24 Cr के इश्यू का 100% हिस्सा फ्रेश मनी है जो कंपनी में जाएगा, और आय वित्त वर्ष 2024 के ₹195.58 Cr से बढ़कर वित्त वर्ष 2026 में ₹330.27 Cr हो गई। मुख्य चिंता यह है कि लाभ वित्त वर्ष 2025 के ₹18.53 Cr से घटकर वित्त वर्ष 2026 में ₹11.98 Cr रह गया।",
+          "summary": "मेघता हाइटेक ₹153.24 Cr का आईपीओ ला रहा है, जिसमें पूरी राशि नए शेयरों की फ्रेश इश्यू के रूप में कारखाने के विस्तार और कार्यशील पूंजी के लिए है। मूल्य दायरा ₹225.0 से ₹240.0 प्रति शेयर है और लॉट साइज 60 शेयरों का है, जिससे इश्यू के बाद बाजार पूंजीकरण ₹577.24 Cr होगा।",
+          "business": "मेघता हाइटेक इंडस्ट्रीज लिमिटेड एयरोस्पेस, ऑटोमोटिव और टेक्सटाइल जैसे विभिन्न औद्योगिक क्षेत्रों के लिए कंप्यूटर न्यूमेरिकल कंट्रोल (CNC) मशीनें, लेजर प्रोसेसिंग सिस्टम और डिजिटल प्रिंटिंग उपकरण बनाती है। इसके संचालन में CO2 लेजर मशीनें, फाइबर लेजर मशीनें, CNC राउटर और डिजिटल प्रिंटर शामिल हैं, जो गुजरात में 16 विनिर्माण सुविधाओं द्वारा समर्थित हैं। कंपनी भारत और 29 से अधिक विदेशी देशों में 18 बिक्री और सेवा कार्यालयों के माध्यम से B2B ग्राहकों को अपने उत्पाद बेचती है।",
           "strengths": [
-            "वित्त वर्ष 2024 में ₹195 Cr से वित्त वर्ष 2026 में ₹329 Cr तक आय में लगभग 30% वार्षिक वृद्धि हुई, जो निरंतर व्यापार विस्तार को दर्शाती है।",
-            "वित्त वर्ष 2026 में रिटर्न ऑन इक्विटी 17.4% तक पहुंच गया, जो शेयरधारकों के पूंजी पर ठोस कमाई को दर्शाता है।",
-            "₹153.24 Cr के इश्यू का 100% हिस्सा फ्रेश पैसा है जो विकास और विस्तार के लिए सीधे कंपनी में जाता है।",
-            "उत्पाद पोर्टफोलियो वित्त वर्ष 2024 में 224 एसकेयू से बढ़कर 30 जून, 2026 तक 462 एसकेयू हो गया, जिससे बाजार की पहुंच का विस्तार हुआ है।",
-            "गुजरात में 16 उत्पादन सुविधाओं में स्थापित विनिर्माण उपस्थिति एकीकृत संचालन का समर्थन करती है।"
+            "आय वित्त वर्ष 2024 में ₹195.58 Cr से बढ़कर वित्त वर्ष 2026 में ₹330.27 Cr हो गई, जो निरंतर व्यापार विस्तार को दर्शाता है।",
+            "₹153.24 Cr के इश्यू का 100% फ्रेश मनी है जो सीधे कंपनी में विकास के लिए जाता है।",
+            "वित्त वर्ष 2026 में आरओई 5.91% था और इश्यू से पहले पी/ई 35.40x था, जबकि सूचीबद्ध साथियों का औसत 66.13x है।",
+            "मशीनरी और औद्योगिक उपकरण क्षेत्र में 25 वर्षों से अधिक का परिचालन अनुभव।",
+            "16 उत्पादन सुविधाओं और 18 बिक्री कार्यालयों के माध्यम से 4,400 से अधिक ग्राहकों को सेवा देने वाली व्यापक वितरण पहुंच।"
           ],
           "risks": [
-            "कर पश्चात लाभ वित्त वर्ष 2025 के ₹18.53 Cr से घटकर वित्त वर्ष 2026 में ₹11.98 Cr हो गया, जो कमाई में अस्थिरता को प्रदर्शित करता है।",
-            "अधिकांश विनिर्माण इकाइयों और पंजीकृत कार्यालय की भूमि और परिसर एक वर्ष से कम की अवधि के पट्टे पर लिए गए हैं, जिससे समाप्ति पर संचालन निरंतरता का जोखिम है।",
-            "विनिर्माण संचालन अहमदाबाद जिले, गुजरात के काठवाड़ा जीआईडीसी और साणंद जीआईडीसी में भारी रूप से केंद्रित हैं, जिससे व्यवसाय स्थानीय व्यवधानों के संपर्क में आता है।",
-            "कंपनी उच्च कार्यशील पूंजी तीव्रता का अनुभव करती है, जिसमें उच्च इन्वेंट्री होल्डिंग के कारण वित्त वर्ष 2026 में शुद्ध कार्यशील पूंजी बढ़कर ₹70.1 Cr हो गई है।",
-            "इन्वेंट्री निर्माण के कारण 30 जून, 2026 को समाप्त तीन महीनों के लिए परिचालन नकदी प्रवाह नकारात्मक ₹(34.70) मिलियन और वित्त वर्ष 2025 में ₹(13.39) मिलियन रहा।"
+            "लाभ वित्त वर्ष 2025 के ₹18.53 Cr से गिरकर वित्त वर्ष 2026 में ₹11.98 Cr हो गया, जो बढ़ती आय के बावजूद घटती लाभप्रदता को दर्शाता है।",
+            "प्रमोटरों ने बोनस शेयरों सहित प्रति शेयर औसतन ₹0.82 का भुगतान किया, जबकि इश्यू मूल्य ₹240.0 प्रति शेयर है (पृष्ठ 149)।",
+            "30 जून 2026 तक कुल उधार ₹53.30 Cr था, जिससे वित्तीय दायित्व बनते हैं।",
+            "इश्यू से पहले प्रमोटरों की हिस्सेदारी 95.16% बहुत अधिक है, हालांकि यह इश्यू के बाद 69.85% हो जाएगी।",
+            "नवीनतम अवधियों के लिए EBITDA मार्जिन 6.98% और PAT मार्जिन 4.97% था, जो कम परिचालन मार्जिन को दर्शाता है।"
           ],
-          "beginner_note": "P/E (मूल्य-से-आय) अनुपात किसी कंपनी के शेयर मूल्य की उसके प्रति शेयर आय से तुलना करता है, यह दिखाता है कि निवेशक लाभ के प्रत्येक रुपये के लिए कितना भुगतान कर रहे हैं।",
+          "beginner_note": "पी/ई (मूल्य-से-आय अनुपात) किसी कंपनी के शेयर मूल्य की तुलना उसके प्रति शेयर लाभ से करता है, जिससे निवेशकों को यह देखने में मदद मिलती वे लाभ के प्रत्येक रुपये के लिए कितना भुगतान कर रहे हैं।",
           "hidden_points": [
-            "कंपनी कच्चे माल के लिए चीन, जापान, संयुक्त राज्य अमेरिका और इटली के विदेशी आपूर्तिकर्ताओं पर निर्भर करती है, जिसमें 30 जून, 2026 को समाप्त अवधि के लिए चीनी आपूर्तिकर्ताओं की हिस्सेदारी 29.61% है (पृष्ठ 42)।",
-            "30 जून, 2026 तक अपील के तहत विवादित कर मामलों में बिक्री कर के लिए ₹0.28 Cr, सीमा शुल्क के लिए ₹0.02 Cr और नागरिक मामलों के लिए ₹0.92 Cr की बकाया आकस्मिक देयताएं शामिल हैं (पृष्ठ 103)।",
-            "कर्मचारी एट्रिशन दर वित्त वर्ष 2026 में 45.48% और वित्त वर्ष 2025 में 38.26% थी, जो स्थिर संचालन को बाधित कर सकती है (पृष्ठ 45)।",
-            "कंपनी के पास 2001 से 2005 तक के वार्षिक रिटर्न और बैलेंस शीट फाइलिंग सहित ऐतिहासिक गायब कॉर्पोरेट रिकॉर्ड हैं, जो विनियामक कार्रवाई को आमंत्रित कर सकते हैं (पृष्ठ 57)।",
-            "30 सितंबर, 2026 तक प्रमोटरों और प्रमोटर समूह के सदस्यों से ₹1.94 Cr के असुरक्षित ऋण लिए गए हैं, जिन्हें किसी भी समय वापस बुलाया जा सकता है (पृष्ठ 36)।",
-            "कंपनी ने पिछले तीन वित्तीय वर्षों और वर्तमान वित्तीय वर्ष में कोई लाभांश नहीं दिया है (पृष्ठ 85)।",
-            "इश्यू के उद्देश्यों का मूल्यांकन किसी बैंक या वित्तीय संस्थान द्वारा नहीं किया गया है और यह पूरी तरह से प्रबंधन के अनुमानों पर आधारित हैं (पृष्ठ 67)।",
-            "30 जून, 2026 तक पूंजी खाते पर निष्पादित होने वाले शेष अनुमानित अनुबंधों के लिए पूंजीगत प्रतिबद्धताएं ₹10.32 Cr थीं (पृष्ठ 103)।"
+            "बोनस शेयरों सहित प्रमोटरों द्वारा भुगतान की गई भारित औसत लागत ₹0.82 प्रति शेयर थी, जबकि इश्यू मूल्य अलग है (पृष्ठ 149)।",
+            "फ्रेश इश्यू फंड का उपयोग कारखाने, मशीनों या इमारतों के लिए 71% और दिन-प्रतिदिन के कामकाज (कार्यशील पूंजी) के लिए 29% के रूप में आवंटित किया गया है (पृष्ठ 152)।"
           ],
-          "moat": [
-            "कंपनी के पास 25 वर्षों से अधिक का उद्योग अनुभव है, जिससे यह चार व्यावसायिक क्षेत्रों में विशेष तकनीकी क्षमताओं और प्रक्रिया जानकारी को संचित करने में सक्षम हुई है, जिसे कंपनी का कहना है कि दोहराना कठिन है (पृष्ठ 324)।",
-            "विनिर्माण सुविधाएं मशीनरी के लिए सीई निर्देश 2006/42/EC के अनुरूप ISO 9001:2015 और सीई मार्क प्रमाणन सहित राष्ट्रीय और अंतरराष्ट्रीय स्तर पर मान्यता प्राप्त प्रमाणपत्रों द्वारा समर्थित हैं (पृष्ठ 325)।",
-            "D&B रिपोर्ट के अनुसार, मेहता हाईटेक ने FY 2024-26 के बीच 30% के सीएजीआर पर वार्षिक राजस्व का विस्तार करते हुए समान उद्योग में चुनिंदा साथियों की तुलना में सबसे तेज राजस्व वृद्धि दर्ज की (पृष्ठ 318)।"
-          ],
+          "moat": [],
           "long_term_positives": [
-            "भारतीय मशीन टूल उद्योग के 2030 तक 1,058 बिलियन INR तक पहुंचने की उम्मीद है, जो एक बढ़ता हुआ बाजार पृष्ठभूमि प्रदान करता है।",
-            "साणंद जीआईडीसी, गुजरात में एक नई विनिर्माण सुविधा स्थापित करने के लिए पूंजीगत व्यय आवश्यकताओं को वित्तपोषित करने के लिए ₹75 Cr के फ्रेश इश्यू फंड आवंटित किए गए हैं।",
-            "कंपनी ने वित्त वर्ष 2024 में 2,822 ग्राहकों से अपने ग्राहक आधार को बढ़ाकर वित्त वर्ष 2026 में 4,536 ग्राहकों तक कर लिया है।",
-            "एसकेयू की संख्या वित्त वर्ष 2024 में 224 से बढ़कर 30 जून, 2026 तक 462 हो गई, जो निरंतर उत्पाद श्रृंखला विस्तार को प्रदर्शित करती है।",
-            "अंतरराष्ट्रीय पहुंच संयुक्त राज्य अमेरिका, कनाडा और सऊदी सहित 29 से अधिक देशों तक फैली हुई है।"
+            "वित्त वर्ष 2024 से वित्त वर्ष 2026 तक आय लगभग 30% की चक्रवृद्धि वार्षिक वृद्धि दर से बढ़कर ₹330.27 Cr हो गई।",
+            "उत्पाद श्रृंखला वित्त वर्ष 2024 में 224 SKU से बढ़कर 30 जून 2026 तक 462 SKU हो गई।",
+            "29 देशों में 4,400 से अधिक ग्राहकों को 6,500 से अधिक मशीनें पहुंचाई गईं।",
+            "फ्रेश इश्यू से प्राप्त राशि कारखाने, मशीनों और इमारतों के वित्तपोषण के माध्यम से विनिर्माण क्षमता का विस्तार करेगी।",
+            "सूचीबद्ध उद्योग समकक्षों का औसत पी/ई 66.13x है, जबकि कंपनी का इश्यू के बाद का पी/ई 33.43x है।"
           ],
           "long_term_concerns": [
-            "कर पश्चात लाभ वित्त वर्ष 2025 के ₹18.53 Cr से घटकर वित्त वर्ष 2026 में ₹11.98 Cr हो गया।",
-            "व्यवसाय में ग्राहकों के साथ दीर्घकालिक अनुबंधों का अभाव है और वार्षिक आधार पर पुनरावृत्ति आदेश नहीं हैं, जिससे यह ग्राहक एट्रिशन जोखिमों के संपर्क में आता है।",
-            "गुजरात में भौगोलिक और सुविधा एकाग्रता संचालन को स्थानीयकृत व्यवधानों और विनियामक नीति परिवर्तनों के संपर्क में रखती है।",
-            "उच्च कच्चा माल खपत, जो वित्त वर्ष 2026 में कुल आय का 64.10% है, मार्जिन को मूल्य अस्थिरता और आयात प्रतिबंधों के संपर्क में रखती है।",
-            "वित्त वर्ष 2026 में 45.48% की उच्च कर्मचारी एट्रिशन दर तकनीकी निष्पादन और परिचालन स्थिरता को प्रभावित कर सकती है।"
+            "कर के बाद का लाभ (PAT) वित्त वर्ष 2025 के ₹18.53 Cr से गिरकर वित्त वर्ष 2026 में ₹11.98 Cr हो गया।",
+            "कुल उधार वित्त वर्ष 2024 के ₹32.57 Cr से बढ़कर 30 जून 2026 तक ₹53.30 Cr हो गया।",
+            "कम लाभ मार्जिन, जिसमें PAT मार्जिन 4.97% और EBITDA मार्जिन 6.98% है।",
+            "इश्यू से पहले प्रमोटर की हिस्सेदारी 95.16% है, जिससे शुरुआती सार्वजनिक फ्लोट कम हो जाता है।",
+            "गुजरात राज्य में 16 इकाइयों में पूरी तरह से स्थित विनिर्माण सुविधाओं पर भारी निर्भरता।"
           ],
-          "study": {}
+          "study": {
+            "product": "कंपनी CNC मशीनें, लेजर प्रोसेसिंग सिस्टम और डिजिटल प्रिंटिंग उपकरण बनाती है, जिन्हें CO2 लेजर मशीनों, फाइबर लेजर मशीनों, CNC राउटर और डिजिटल प्रिंटर में वर्गीकृत किया गया है।",
+            "promoters": "प्रमोटरों के पास मशीनरी क्षेत्र में 25 वर्षों से अधिक का अनुभव है, इश्यू से पहले उनकी हिस्सेदारी 95.16% है जो इश्यू के बाद 69.85% हो जाती है।"
+          }
         },
         "gu": {
-          "bottom_line": "મુખ્ય આકર્ષણ એ છે કે નાણાકીય વર્ષ 2024 ના ₹195 Crથી નાણાકીય વર્ષ 2026 માં ₹329 Cr સુધીની આવકમાં આશરે 30% વાર્ષિક વૃદ્ધિ થઈ છે, જેને 100% ફ્રેશ ઇશ્યુ દ્વારા મળતા ₹153.24 Cr નો ટેકો છે. મુખ્ય ચિંતા એ છે કે કર પછીનો નફો નાણાકીય વર્ષ 2025 ના ₹18.53 Cr થી ઘટીને નાણાકીય વર્ષ 2026 માં ₹11.98 Cr થઈ ગયો છે.",
-          "summary": "મેહતા હાઇટેક ઇન્ડસ્ટ્રીઝ લિમિટેડ ₹225.0 થી ₹240.0 ના પ્રાઇસ બેન્ડ અને 60 શેરોના લોટ સાઈઝ સાથે 6,396,000 ઇક્विटी શેરોના 100% ફ્રેશ ઇશ્યુ દ્વારા ₹153.24 Cr એકત્ર કરી રહી છે. શુદ્ધ આવકનો ઉપયોગ મુખ્યત્વે સાણંદ જીઆઈડીસી ખાતે નવા ઉત્પાદન એકમ માટે કેપિટલ એક્સપેન્ડિચર અને વર્કિંગ કેપિટલ જરૂરિયાતો માટે થશે, જેનાથી ઉપરના પ્રાઇસ બેન્ડ પર પોસ્ટ-ઇશ્યુ માર્કેટ કેપ ₹577.24 Cr થશે.",
-          "business": "કંપની કોમ્પ્યુટર ન્યુમેરિકલ કંટ્રોલ (CNC) મશીનો, લેસર પ્રોસેસિંગ સિસ્ટમ્સ અને ડિજિટલ પ્રિન્ટિંગ સાધનોનું ઉત્પાદન કરે છે, સાથે જ એસેસરીઝ, કન્ઝ્યુમેબલ્સ અને રિપેરિંગ સેવાઓ પૂરી પાડે છે. તેના પ્રાથમિક ઉત્પાદન વિભાગોમાં ફાઇબર લેસર સાધનો, CO2 લેસર સાધનો, CNC રાઉટર્સ અને ડિજિટલ પ્રિન્ટર્સનો સમાવેશ થાય છે, જે ટેક્સટાઇલ, ઓટોમોટિવ, એરોસ્પેસ અને લાકડાના કામ જેવા વિવિધ ક્ષેત્રોને સેવા આપે છે. કામગીરી ગુજરાતમાં 16 મેન્યુફેક્ચરિંગ યુનિટ્સ અને 18 સેલ્સ ઓફિસ તથા 8 ડિસ્ટ્રિબ્યુટર્સના વિતરણ નેટવર્ક દ્વારા ચલાવવામાં આવે છે, જે ઘરેલું અને આંતરરાષ્ટ્રીય ગ્રાહકોને સેવા આપે છે.",
+          "bottom_line": "મુખ્ય આકર્ષણ એ છે કે ₹153.24 Cr ના ઇશ્યુનો 100% ભાગ ફ્રેશ મની છે જે કંપનીમાં જશે, અને આવક નાણાકીય વર્ષ 2024 માં ₹195.58 Cr થી વધીને નાણાકીય વર્ષ 2026 માં ₹330.27 Cr થઈ ગઈ. મુખ્ય ચિંતા એ છે કે નફો નાણાકીય વર્ષ 2025 ના ₹18.53 Cr થી ઘટીને નાણાકીય વર્ષ 2026 માં ₹11.98 Cr થઈ ગયો.",
+          "summary": "મેહતા હાઇટેક ફેક્ટરી વિસ્તરણ અને કાર્યશીલ મૂડી માટે નવા શેરના ફ્રેશ ઇશ્યુ તરીકે ₹153.24 Cr નો IPO લાવે છે. ભાવ બેન્ડ ₹225.0 થી ₹240.0 પ્રતિ શેર છે અને લોટ સાઈઝ 60 શેર છે, જે ઇશ્યુ પછીનું બજાર મૂડીકરણ ₹577.24 Cr દર્શાવે છે.",
+          "business": "મેહતા હાઇટેક ઇન્ડસ્ટ્રીઝ લિમિટેડ એરોસ્પેસ, ઓટોમોટિવ અને ટેક્સટાઇલ જેવા વિવિધ ઔદ્યોગિક ક્ષેત્રો માટે કમ્પ્યુટર ન્યુમેરિકલ કંટ્રોલ (CNC) મશીનો, લેસર પ્રોસેસિંગ સિસ્ટમ્સ અને ડિજિટલ પ્રિન્ટિંગ સાધનોનું ઉત્પાદન કરે છે. તેના કામકાજમાં CO2 લેસર મશીનો, ફાઇબર લેસર મશીનો, CNC રાઉટર્સ અને ડિજિટલ પ્રિન્ટર્સ સામેલ છે, જે ગુજરાતમાં 16 ઉત્પાદન સુવિધાઓ દ્વારા સમર્થિત છે. કંપની ભારત અને 29 થી વધુ વિદેશી દેશોમાં 18 વેચાણ અને સેવા કાર્યાલયો દ્વારા B2B ગ્રાહકોને તેના ઉત્પાદનો વેચે છે.",
           "strengths": [
-            "નાણાકીય વર્ષ 2024 માં ₹195 Crથી નાણાકીય વર્ષ 2026 માં ₹329 Cr સુધી આવકમાં આશરે 30% વાર્ષિક વૃદ્ધિ થઈ, જે સતત વ્યવસાયિક વિસ્તરણ દર્શાવે છે.",
-            "નાણાકીય વર્ષ 2026 માં રિટર્ન ઓન ઇક્વિટી 17.4% સુધી પહોંચ્યું, જે શેરધારકોના મૂડી પર મજબૂત કમાણી સૂચવે છે.",
-            "₹153.24 Cr ના ઇશ્યુનો 100% હિસ્સો ફ્રેશ નાણાં છે જે વૃદ્ધિ અને વિસ્તરણ માટે સીધા કંપનીમાં જાય છે.",
-            "પ્રોડક્ટ પોર્ટફોલિયો નાણાકીય વર્ષ 2024 માં 224 SKUs થી વધીને 30 જૂન, 2026 સુધીમાં 462 SKUs થયો, જેથી બજાર પહોંચ વિસ્તરી છે.",
-            "ગુજરાતમાં 16 પ્રોડક્શન સુવિધાઓમાં સ્થાપિત મેન્યુફેક્ચરિંગ હાજરી સંકલિત કામગીરીને સમર્થન આપે છે."
+            "નાણાકીય વર્ષ 2024 માં આવક ₹195.58 Cr થી વધીને નાણાકીય વર્ષ 2026 માં ₹330.27 Cr થઈ, જે સતત વ્યવસાયિક વિસ્તરણ દર્શાવે છે.",
+            "₹153.24 Cr ના ઇશ્યુનો 100% ભાગ ફ્રેશ મની છે જે સીધો કંપનીમાં વૃદ્ધિ માટે જાય છે.",
+            "નાણાકીય વર્ષ 2026 માં RoNW 5.91% હતો અને ઇશ્યુ પહેલાંનો P/E 35.40x હતો, જ્યારે સૂચિબદ્ધ હરીફોની સરેરાશ 66.13x છે.",
+            "મશીનરી અને ઔદ્યોગિક સાધનોના ક્ષેત્રમાં 25 વર્ષથી વધુનો ઓપરેશનલ અનુભવ.",
+            "16 ઉત્પાદન સુવિધાઓ અને 18 વેચાણ અને સેવા કાર્યાલયો દ્વારા 4,400 થી વધુ ગ્રાહકોને સેવા આપતી વ્યાપક વિતરણ પહોંચ."
           ],
           "risks": [
-            "કર પછીનો નફો નાણાકીય વર્ષ 2025 ના ₹18.53 Cr થી ઘટીને નાણાકીય વર્ષ 2026 માં ₹11.98 Cr થઈ ગયો, જે કમાણીમાં અસ્થિરતા દર્શાવે છે.",
-            "મોટાભાગના મેન્યુફેક્ચરિંગ યુનિટ્સ અને રજિસ્ટર્ડ ઓફિસ માટે જમીન અને પરિસર એક વર્ષથી ઓછા સમયના ભાડાપट्टे पर લીધેલા છે, જેનાથી સમાપ્તિ પર કામગીરીની સાતત્યતાનું જોખમ છે.",
-            "મેન્યુફેક્ચરિંગ ઓપરેશન્સ અમદાવાદ જિલ્લા, ગુજરાતના કાઠવાડા જીઆઈડીસી અને સાણંદ જીઆઈડીસીમાં ભારે કેન્દ્રિત છે, જે વ્યવસાયને સ્થાનિક વિક્ષેપો માટે ખુલ્લું પાડે છે.",
-            "કંપની ઉચ્ચ વર્કિંગ કેપિટલ તીવ્રતા અનુભવે છે, જેમાં ઊંચી ઇન્વેન્ટરી હોલ્ડિંગને કારણે નાણાકીય વર્ષ 2026 માં શુદ્ધ વર્કિંગ કેપિટલ વધીને ₹70.1 Cr થઈ ગઈ છે.",
-            "ઇન્વેન્ટરી નિર્માણને કારણે 30 જૂન, 2026 ના રોજ પૂરા થયેલા ત્રણ મહિના માટે ઓપરેટિંગ કેશ ફ્લો નકારાત્મક ₹(34.70) મિલિયન અને નાણાકીય વર્ષ 2025 માં ₹(13.39) મિલિયન હતો."
+            "નફો નાણાકીય વર્ષ 2025 ના ₹18.53 Cr થી ઘટીને નાણાકીય વર્ષ 2026 માં ₹11.98 Cr થઈ ગયો, જે વધતી આવક છતાં ઘટતી નફાકારકતા દર્શાવે છે.",
+            "પ્રમોટરોએ બોનસ શેર સહિત પ્રતિ શેર સરેરાશ ₹0.82 ચૂકવ્યા, જ્યારે ઇશ્યુ કિંમત ₹240.0 પ્રતિ શેર છે (પૃષ્ઠ 149).",
+            "30 જૂન 2026 સુધી કુલ દેવું ₹53.30 Cr હતું, જે નાણાકીય જવાબદારીઓ ઊભી કરે છે.",
+            "ઇશ્યુ પહેલાં પ્રમોટર્સનો હિસ્સો 95.16% ખૂબ જ ઊંચો છે, જો કે ઇશ્યુ પછી તે 69.85% થઈ જશે.",
+            "નવીનતમ સમયગાળા માટે EBITDA માર્જિન 6.98% અને PAT માર્જિન 4.97% હતું, જે પાતળા ઓપરેશનલ માર્જિન દર્શાવે છે."
           ],
-          "beginner_note": "P/E (પ્રાઇસ-ટુ-અર્નિંગ્સ) રેશિયો કંપનીના શેર ભાવની તેની પ્રતિ શેર કમાણી સાથે સરખામણી કરે છે, જે દર્શાવે છે કે રોકાણકારો નફાના દરેક રૂપિયા માટે કેટલું ચૂકવી રહ્યા છે.",
+          "beginner_note": "P/E (પ્રાઇસ-ટુ-અર્નિંગ્સ રેશિયો) કંપનીના શેરના ભાવની સરખામણી તેના પ્રી-શેર નફા સાથે કરે છે, જે રોકાણકારોને નફાના દરેક રૂપિયા માટે તેઓ કેટલું ચૂકવી રહ્યા છે તે જોવામાં મદદ કરે છે.",
           "hidden_points": [
-            "કંપની કાચા માલ માટે ચીન, જાપાન, યુનાઇટેડ સ્ટેટ્સ અને ઇટાલીના વિદેશી સપ્લાયર્સ પર આધાર રાખે છે, જેમાં 30 જૂન, 2026 ના રોજ પૂરા થયેલા સમયગાળા માટે ચીની સપ્લાયર્સનો હિસ્સો 29.61% છે (પૃષ્ઠ 42).",
-            "30 જૂન, 2026 ના રોજ અપીલ હેઠળ વિવાદિત કર બાબતોમાં વેચાણ કર માટે ₹0.28 Cr, કસ્ટમ્સ માટે ₹0.02 Cr અને સિવિલ બાબતો માટે ₹0.92 Crની બાકી આકસ્મિક જવાબદારીઓ સામેલ છે (પૃષ્ઠ 103).",
-            "કર્મચારી એથ્રિશન દર નાણાકીય વર્ષ 2026 માં 45.48% અને નાણાકીય વર્ષ 2025 માં 38.26% હતો, જે સ્થિર કામગીરીને જોખમમાં મૂકી શકે છે (પૃષ્ઠ 45).",
-            "કંપની પાસે 2001 થી 2005 સુધીના વાર્ષિક રિટર્ન અને બેલેન્સ શીટ ફાઇલિંગ સહિતના ઐતિહાસિક ગુમ થયેલા કોર્પોરેટ રેકોર્ડ્સ છે, જે નિયમનકારી કાર્યવાહીને આમંત્રિત કરી શકે છે (પૃષ્ઠ 57).",
-            "30 સપ્ટેમ્બર, 2026 સુધી પ્રમોટરો અને પ્રમોટર જૂથ પાસેથી ₹1.94 Crની અસુરક્ષિત લોન લેવામાં આવી છે, જેને કોઈપણ સમયે પાછી બોલાવી શકાય છે (પૃષ્ઠ 36).",
-            "કંપનીએ છેલ્લા ત્રણ નાણાકીય વર્ષો અને વર્તમાન નાણાકીય વર્ષમાં કોઈ ડિવિડન્ડ ચૂકવ્યું નથી (પૃષ્ઠ 85).",
-            "ઇશ્યુના હેતુઓનું મૂલ્યાંકન કોઈપણ બેંક અથવા નાણાકીય સંસ્થા દ્વારા કરવામાં આવ્યું નથી અને તે સંપૂર્ણપણે સંચાલન અંદાજો પર આધારિત છે (પૃષ્ઠ 67).",
-            "30 જૂન, 2026 સુધી કેપિટલ એકાઉન્ટ પર અમલીકરણ માટે બાકી રહેલા અંદાજિત કરારો માટેની કેપિટલ પ્રતિબદ્ધતાઓ ₹10.32 Cr હતી (પૃષ્ઠ 103)."
+            "બોનસ શેર સહિત પ્રમોટરો દ્વારા ચૂકવવામાં આવેલ ભારિત સરેરાશ કિંમત ₹0.82 પ્રતિ શેર હતી, જ્યારે ઇશ્યુ કિંમત અલગ છે (પૃષ્ઠ 149).",
+            "ફ્રેશ ઇશ્યુ ફંડ્સની ફાળવણી ફેક્ટરી, મશીનો અથવા ઇમારતો માટે 71% અને દૈનિક કામગીરી (વર્કિંગ કેપિટલ) માટે 29% તરીકે કરવામાં આવી છે (પૃષ્ઠ 152)."
           ],
-          "moat": [
-            "કંપની પાસે 25 વર્ષથી વધુનો ઉદ્યોગ અનુભવ છે, જેના કારણે તે ચાર વ્યવસાયિક વિભાગોમાં વિશિષ્ટ તકનીકી ક્ષમતાઓ અને પ્રક્રિયા જ્ઞાન એકત્રિત કરવામાં સક્ષમ બની છે જેને કંપની કહે છે કે નકલ કરવી મુશ્કેલ છે (પૃષ્ઠ 324).",
-            "મેન્યુફેક્ચરિંગ સુવિધાઓ મશીનરી માટેના CE ડાયરેક્ટિવ 2006/42/EC ના અનુસંધાનમાં ISO 9001:2015 અને CE માર્ક સર્ટિફિકેશન સહિત રાષ્ટ્રીય અને આંતરરાષ્ટ્રીય સ્તરે માન્ય પ્રમાણપત્રો દ્વારા સમર્થિત છે (પૃષ્ઠ 325).",
-            "D&B રિપોર્ટ અનુસાર, મેહતા હાઇટેકે FY 2024-26 વચ્ચે 30% ના CAGR પર વાર્ષિક આવક વધારીને સમાન ઉદ્યોગમાં પસંદગીના સમકક્ષોની તુલનામાં સૌથી ઝડપી આવક વૃદ્ધિ નોંધાવી છે (પૃષ્ઠ 318)."
-          ],
+          "moat": [],
           "long_term_positives": [
-            "ભારતીય મશીન ટૂલ્સ ઉદ્યોગ 2030 સુધીમાં 1,058 બિલિયન INR સુધી પહોંચવાની અપેક્ષા છે, જે વધતું બજાર પૃષ્ઠભૂમિ પૂરું પાડે છે.",
-            "સાણંદ જીઆઈડીસી, ગુજરાત ખાતે નવી મેન્યુફેક્ચરિંગ સુવિધા સ્થાપવા માટે કેપિટલ એક્સપેન્ડિચર જરૂરિયાતોને ભંડોળ પૂરું પાડવા માટે ₹75 Cr ફ્રેશ ઇશ્યુ ભંડોળ ફાળવવામાં આવ્યા છે.",
-            "કંપનીએ નાણાકીય વર્ષ 2024 માં 2,822 ગ્રાહકોથી તેના ગ્રાહક આધારને વધારીને નાણાકીય વર્ષ 2026 માં 4,536 ગ્રાહકો કર્યો છે.",
-            "SKU ની સંખ્યા નાણાકીય વર્ષ 2024 માં 224 થી વધીને 30 જૂન, 2026 સુધીમાં 462 થઈ ગઈ, જે સતત પ્રોડક્ટ શ્રેણી વિસ્તરણ દર્શાવે છે.",
-            "આંતરરાષ્ટ્રીય પહોંચ યુનાઇટેડ સ્ટેટ્સ, કેનેડા અને સાઉદી સહિત 29 થી વધુ દેશોમાં વિસ્તરેલી છે."
+            "નાણાકીય વર્ષ 2024 થી નાણાકીય વર્ષ 2026 સુધી આવક અંદાજે 30% ના CAGR સાથે વધીને ₹330.27 Cr થઈ.",
+            "ઉત્પાદન શ્રેણી નાણાકીય વર્ષ 2024 માં 224 SKU થી વધીને 30 જૂન 2026 સુધીમાં 462 SKU થઈ.",
+            "29 દેશોમાં 4,400 થી વધુ ગ્રાહકોને 6,500 થી વધુ મશીનો પહોંચાડવામાં આવ્યા છે.",
+            "ફ્રેશ ઇશ્યુમાંથી પ્રાપ્ત રકમ ફેક્ટરી, મશીનો અને ઇમારતોના वित्तपोषण દ્વારા ઉત્પાદન ક્ષમતાનો વિસ્તાર કરશે.",
+            "સૂચિબદ્ધ ઉદ્યોગ સમકક્ષોનો સરેરાશ P/E 66.13x છે, જ્યારે કંપનીનો ઇશ્યુ પછીનો P/E 33.43x છે."
           ],
           "long_term_concerns": [
-            "કર પછીનો નફો નાણાકીય વર્ષ 2025 ના ₹18.53 Cr થી ઘટીને નાણાકીય વર્ષ 2026 માં ₹11.98 Cr થઈ ગયો.",
-            "વ્યવસાયમાં ગ્રાહકો સાથે દીર્ઘકાલીન કરારોનો અભાવ છે અને વાર્ષિક ધોરણે પુનરાવર્તિત ઓર્ડર નથી, જે તેને ગ્રાહક એથ્રિશન જોખમો સામે ખુલ્લું પાડે છે.",
-            "ગુજરાતમાં ભૌગોલિક અને સુવિધા કેન્દ્રીકરણ કામગીરીને સ્થાનિક વિક્ષેપો અને નિયમનકારી નીતિ ફેરફારો માટે જોખમી બનાવે છે.",
-            "ઊંચો કાચો માલ વપરાશ, જે નાણાકીય વર્ષ 2026 માં કુલ આવકના 64.10% છે, માર્જિનને ભાવ અસ્થિરતા અને આયાત પ્રતિબંધો સામે જોખમી બનાવે છે.",
-            "નાણાકીય વર્ષ 2026 માં 45.48% નો ઉચ્ચ કર્મચારી એથ્રિશન દર તકનીકી અમલીકરણ અને ઓપરેશનલ સ્થિરતાને અસર કરી શકે છે."
+            "કર પછીનો નફો (PAT) નાણાકીય વર્ષ 2025 ના ₹18.53 Cr થી ઘટીને નાણાકીય વર્ષ 2026 માં ₹11.98 Cr થઈ ગયો.",
+            "કુલ દેવું નાણાકીય વર્ષ 2024 ના ₹32.57 Cr થી વધીને 30 જૂન 2026 સુધીમાં ₹53.30 Cr થયું.",
+            "પાતળા નફાના માર્જિન, જેમાં PAT માર્જિન 4.97% અને EBITDA માર્જિન 6.98% છે.",
+            "ઇશ્યુ પહેલાં પ્રમોટર હોલ્ડિંગ 95.16% જેટલું ઊંચું છે, જે શરૂઆતમાં પબ્લિક ફ્લોટ ઘટાડે છે.",
+            "ગુજરાત રાજ્યમાં 16 એકમોમાં સંપૂર્ણપણે સ્થિત ઉત્પાદન સુવિધાઓ પર ભારે નિર્ભરતા."
           ],
-          "study": {}
+          "study": {
+            "product": "કંપની CNC મશીનો, લેસર પ્રોસેસિંગ સિસ્ટમ્સ અને ડિજિટલ પ્રિન્ટિંગ સાધનોનું ઉત્પાદન કરે છે, જે CO2 લેસર મશીનો, ફાઇબર લેસર મશીનો, CNC રાઉટર્સ અને ડિજિટલ પ્રિન્ટર્સમાં વર્ગીકૃત થયેલ છે.",
+            "promoters": "પ્રમોટરો પાસે મશીનરી ક્ષેત્રમાં 25 વર્ષથી વધુનો અનુભવ છે, જેમાં ઇશ્યુ પહેલાંનું હોલ્ડિંગ 95.16% છે જે ઇશ્યુ પછી 69.85% થાય છે."
+          }
         },
         "model": "gemini-3.5-flash-lite",
-        "generated_at": "2026-12-13T04:24:09Z",
-        "facts_hash": "58f75c1ea58fe029",
-        "read_document": true,
+        "generated_at": "2026-12-13T06:31:43Z",
+        "facts_hash": "a7d6bc85dbad1c65",
+        "read_document": false,
         "draft": true,
         "why": "daily_limit",
         "tries": 1
@@ -11323,12 +11306,22 @@
         {
           "id": "pe",
           "tone": "info",
-          "text": "Priced at 33.4 times earnings after the issue (P/E), 35.4 before it. Compare with listed companies in the same business."
+          "text": "Priced at 33.4 times earnings after the issue (P/E), 35.4 before it; listed rivals named in the RHP trade at 66.1 on average (61.9 to 70.4, p. 218)."
         },
         {
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 95.2% to 69.8% after the IPO."
+        },
+        {
+          "id": "promoter_cost",
+          "tone": "info",
+          "text": "Promoters paid ₹0.82 a share on average (bonus shares included, p. 149); the issue price is ₹240, 292.7 times that."
+        },
+        {
+          "id": "money_use",
+          "tone": "info",
+          "text": "Fresh money (stated amounts, p. 152): 71% factory, machines or buildings, 29% day-to-day running (working capital)."
         }
       ],
       "prospectus": {
@@ -12363,7 +12356,7 @@
         "kind": "rhp",
         "page": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
         "facts_v": 4,
-        "read_fails": 3
+        "read_fails": 4
       },
       "lockin": {
         "half": "2027-01-17",
@@ -13135,6 +13128,239 @@
       "lockin": {
         "half": "2026-10-02",
         "rest": "2026-12-01"
+      }
+    },
+    "dasra_healthcare": {
+      "ai": {
+        "en": {
+          "bottom_line": "The main attraction is the steady income growth and high return on equity of 42.8% in FY26. The main worry is the high borrowing, with debt at 1.15 times the owners' money and 81% of fresh funds used to repay loans.",
+          "summary": "Dasra Healthcare is raising ₹72.75 Cr through an SME IPO on the NSE SME exchange, comprising a fresh issue of ₹69.08 Cr and an offer for sale. The price band is ₹184.0 to ₹194.0 per share with a lot size of 600 shares, resulting in a post-issue market cap of ₹221.72 Cr.",
+          "business": "The company operates multi-speciality healthcare services through Krishna Hospital in Bhilwara and a spoke unit in Shahpura, Rajasthan. Its offerings span inpatient and outpatient treatments across various medical and surgical specialties, with inpatient care contributing 93.54% to total revenue in FY26. It serves individual patients who pay via cash, third-party insurance, or government-sponsored health schemes.",
+          "strengths": [
+            "Income grew about 22% a year from FY25 to FY26, increasing from ₹51 Cr to ₹62 Cr, so business scale is expanding.",
+            "Profit rose from ₹11.3 Cr in FY25 to ₹15.2 Cr in FY26, showing higher earnings.",
+            "Return on equity was 42.8% in FY26, which means the company earns well on shareholders' money.",
+            "EBITDA margin reached 44.26% for the period ended September 30, 2026, reflecting strong operating efficiency.",
+            "100% of the ₹73 Cr issue is fresh money that goes directly into the company for growth and debt reduction."
+          ],
+          "risks": [
+            "High borrowing: debt is 1.15 times the owners' money (debt/equity), which increases financial risk.",
+            "Fresh money use: 81% is allocated to repaying loans and only 19% for working capital; repaying loans cuts interest but does not add new capacity (p. 88).",
+            "SME issue: smaller company with lighter checks than mainboard, and trading can be thin after listing with few buyers on some days.",
+            "The company has limited operating history as it was incorporated in March 2024 to acquire the proprietary concern Krishna Hospital (p. 26).",
+            "Dependence on a single hospital in Bhilwara for most revenues, making it vulnerable to local economic or political shifts (p. 38)."
+          ],
+          "beginner_note": "A lot size is the minimum number of shares you must bid for in an IPO. For Dasra Healthcare, the lot size is 600 shares, requiring a minimum investment of ₹1.16 lakh at the upper price band.",
+          "hidden_points": [
+            "The company faces outstanding legal claims against it, including tax proceedings of ₹574.95 lakhs and material civil litigations of ₹34.47 lakhs (p. 32).",
+            "Promoters have an average cost of acquisition of ₹11.82 per Equity Share, which is lower than the issue price (p. 40, 119).",
+            "The company has contingent liabilities including claims against the company not acknowledged as debts of ₹21.00 lakhs and income tax outstanding demand of ₹11.54 lakhs as of September 30, 2026 (p. 61).",
+            "Net proceeds allocate ₹2,600.00 lakhs to pre-payment or repayment of bank loans and ₹600.00 lakhs to working capital requirements (p. 88).",
+            "Related party transactions accounted for ₹640.75 lakhs in FY26, representing 10.27% of total revenue from operations (p. 34).",
+            "The company has not charged rent from Kabra Medicare Limited, a promoter group entity, since April 01, 2024, impacting net profits (p. 38).",
+            "The company relies on a limited number of external suppliers for medicines and consumables, with the top supplier accounting for 22.77% of purchases for the period ended September 30, 2026 (p. 154).",
+            "The company does not own its registered office or hospital premises, and the rental agreements are not registered as per requirements (p. 38)."
+          ],
+          "moat": [
+            "The company operates a 150-bed multi-speciality hospital in Bhilwara equipped with advanced diagnostic and therapeutic facilities like a Cath Lab with live stent booster and Dornier Lithotripsy machine (p. 135).",
+            "The hospital holds ISO 9001:2015 certification for performing laparoscopy surgeries (p. 136).",
+            "The company has secured empanelments and recognitions from government schemes such as ESIC as a super specialty healthcare provider, RGHS, and MAA (p. 136).",
+            "The company established a 50-bed spoke unit in Shahpura to bring secondary care closer to rural patients and improve local retention (p. 136)."
+          ],
+          "long_term_positives": [
+            "Strong historical growth in total income from ₹51.13 Cr in FY25 to ₹62.39 Cr in FY26.",
+            "High return on equity of 42.77% in FY26, demonstrating efficient generation of returns on net worth.",
+            "Healthy EBITDA margin of 43.05% in FY26 and 44.26% for the period ended September 30, 2026.",
+            "Deployment of fresh capital toward purchasing medical equipment and expanding bed capacity at the Bhilwara facility (p. 89).",
+            "Broad service portfolio spanning multiple clinical specialties and super-specialties under one roof."
+          ],
+          "long_term_concerns": [
+            "High financial leverage with total borrowings at ₹46.40 Cr as of September 30, 2026 (p. 265).",
+            "Heavy reliance on in-patient treatments, which constituted 93.54% of hospital revenue in FY26 (p. 30).",
+            "High attrition rate among employees, recorded at 14.29% for FY26 (p. 27).",
+            "Exposure to potential legal claims, medical malpractice, and negligence liabilities (p. 33).",
+            "Geographic concentration of revenues in a single hospital located in Bhilwara (p. 38)."
+          ],
+          "study": {
+            "money_use": "Net proceeds will be used to purchase capital equipment for the existing hospital (₹1,179.53 lakhs), undertake renovation and interiors (₹1,027.56 lakhs), fund working capital (₹600.00 lakhs), repay/pre-pay bank loans (₹2,600.00 lakhs), and for general corporate purposes. Offer-for-sale proceeds go to the selling shareholders (p. 88).",
+            "product": "The company provides inpatient, outpatient, day care, and emergency healthcare services across specialties such as Gynaecology, General Medicine, Surgery, Orthopaedics, and Paediatrics, along with diagnostic and pharmacy services (p. 136).",
+            "demand": "Inpatient volume grew from 14,288 in FY24 to 21,499 in FY25-26, with average bed occupancy rates at 66.00% in FY26 and 60.00% for the period ended September 30, 2026 (p. 137).",
+            "future_growth": "The company plans to expand bed capacity by adding 50 beds at the Bhilwara premises and acquiring advanced medical equipment to cater to increasing patient demand (p. 89).",
+            "promoters": "The promoters are Dr. Kailash Chandra Kabra, Prateek Kabra, Dr. Sangeeta Kabra, and Rutu Bhattad. Dr. Kailash Chandra Kabra is the Managing Director with over 30 years of experience, and Dr. Sangeeta Kabra is a Whole-Time Director with 25 years of experience (p. 140, 187). Promoter holding goes from 100.0% pre-issue to 67.19% post-issue."
+          }
+        },
+        "hi": {
+          "bottom_line": "मुख्य आकर्षण स्थिर आय वृद्धि और वित्त वर्ष 2026 में 42.8% का उच्च रिटर्न ऑन इक्विटी है। मुख्य चिंता यह है कि कर्ज अधिक है, कर्ज और मालिकों के पैसे का अनुपात 1.15 है और ताजे फंड का 81% कर्ज चुकाने में उपयोग होगा।",
+          "summary": "दासरा हेल्थकेयर एनएसई एसएमई एक्सचेंज पर एसएमई आईपीओ के जरिए ₹72.75 Cr जुटा रही है, जिसमें ₹69.08 Cr का फ्रेश इश्यू और ऑफर फॉर सेल शामिल है। मूल्य दायरा ₹184.0 से ₹194.0 प्रति शेयर है और लॉट साइज 600 शेयर है, जिससे इश्यू के बाद बाजार पूंजीकरण ₹221.72 Cr है.",
+          "business": "कंपनी राजस्थान के भीलवाड़ा में कृष्णा अस्पताल और शाहपुरा में एक अन्य यूनिट के जरिए मल्टी-स्पेशलिटी स्वास्थ्य सेवाएं देती है। इसकी सेवाएं विभिन्न चिकित्सा और सर्जिकल विशिष्टताओं में इनपेशेंट और आउटपेशेंट उपचार को कवर करती हैं, जिसमें वित्त वर्ष 2026 में कुल आय में इनपेशेंट देखभाल की हिस्सेदारी 93.54% थी। यह उन व्यक्तिगत मरीजों को सेवा देती है जो नकद, तीसरे पक्ष के बीमा या सरकारी प्रायोजित स्वास्थ्य योजनाओं के जरिए भुगतान करते हैं.",
+          "strengths": [
+            "वित्त वर्ष 25 से वित्त वर्ष 26 के दौरान आय में हर साल लगभग 22% की वृद्धि हुई, जो ₹51 Cr से बढ़कर ₹62 Cr हो गई, जिससे व्यवसाय का दायरा बढ़ रहा है.",
+            "लाभ वित्त वर्ष 25 के ₹11.3 Cr से बढ़कर वित्त वर्ष 26 में ₹15.2 Cr हो गया, जो बेहतर कमाई को दर्शाता है.",
+            "वित्त वर्ष 26 में रिटर्न ऑन इक्विटी 42.8% था, जिसका मतलब है कि कंपनी शेयरधारकों के पैसे पर अच्छा मुनाफा कमाती है.",
+            "30 सितंबर 2026 को समाप्त अवधि के लिए EBITDA मार्जिन 44.26% तक पहुंच गया, जो मजबूत परिचालन दक्षता को दर्शाता है.",
+            "₹73 Cr के इश्यू का 100% हिस्सा फ्रेश पैसा है जो सीधे कंपनी के पास विकास और कर्ज घटाने के लिए जाता है."
+          ],
+          "risks": [
+            "उच्च कर्ज: कर्ज मालिकों के पैसे का 1.15 गुना है (debt/equity), जिससे वित्तीय जोखिम बढ़ता है.",
+            "फ्रेश फंड का उपयोग: 81% कर्ज चुकाने में और केवल 19% कार्यशील पूंजी के लिए है; कर्ज चुकाने से ब्याज कम होता है लेकिन नई क्षमता नहीं जुड़ती (पृष्ठ 88).",
+            "एसएमई इश्यू: छोटी कंपनी, एक्सचेंज द्वारा स्वीकृत (मेनबोर्ड की तुलना में हल्की जांच), और लिस्टिंग के बाद कारोबार पतला हो सकता है (कुछ दिनों में कम खरीदार)। न्यूनतम बोली ₹1.16 लाख है.",
+            "कंपनी का संचालन इतिहास सीमित है क्योंकि इसे मार्च 2024 में प्रोप्राइटरशिप फर्म कृष्णा अस्पताल के अधिग्रहण के लिए बनाया गया था (पृष्ठ 26).",
+            "अधिकांश राजस्व के लिए भीलवाड़ा में एक ही अस्पताल पर निर्भरता, जिससे यह स्थानीय आर्थिक या राजनीतिक बदलावों के प्रति संवेदनशील हो जाता है (पृष्ठ 38)."
+          ],
+          "beginner_note": "लॉट साइज वह न्यूनतम शेयरों की संख्या है जिसके लिए आपको आईपीओ में बोली लगाने की आवश्यकता होती है। दासरा हेल्थकेयर के लिए, लॉट साइज 600 शेयर है, जिसके लिए ऊपरी मूल्य बैंड पर कम से कम ₹1.16 लाख के निवेश की आवश्यकता होती है।",
+          "hidden_points": [
+            "कंपनी के खिलाफ लंबित कानूनी दावे हैं, जिनमें ₹574.95 लाख की कर कार्यवाही और ₹34.47 लाख की सामग्री सिविल मुकदमेबाजी शामिल है (पृष्ठ 32).",
+            "प्रमोटरों की औसत अधिग्रहण लागत ₹11.82 प्रति इक्विटी शेयर है, जो इश्यू मूल्य से कम है (पृष्ठ 40, 119).",
+            "30 सितंबर 2026 तक कंपनी की आकस्मिक देनदारियों में कर्ज के रूप में स्वीकार न किए गए दावे ₹21.00 लाख और आयकर बकाया मांग ₹11.54 लाख शामिल हैं (पृष्ठ 61).",
+            "शुद्ध आय का उपयोग बैंक ऋणों के पूर्व-भुगतान या पुनर्भुगतान के लिए ₹2,600.00 लाख और कार्यशील पूंजी आवश्यकताओं के लिए ₹600.00 लाख आवंटित करता है (पृष्ठ 88).",
+            "संबंधित पक्ष के लेनदेन वित्त वर्ष 2026 में ₹640.75 लाख थे, जो परिचालन से कुल राजस्व का 10.27% था (पृष्ठ 34).",
+            "कंपनी ने 01 अप्रैल 2024 से प्रमोटर समूह की इकाई काबरा मेडिकेयर लिमिटेड से कोई किराया नहीं लिया है, जिससे शुद्ध लाभ प्रभावित हुआ है (पृष्ठ 38).",
+            "कंपनी दवाओं और उपभोग्य सामग्रियों के लिए सीमित बाहरी सप्लायर्स पर निर्भर है, जिसमें 30 सितंबर 2026 को समाप्त अवधि के लिए शीर्ष सप्लायर की हिस्सेदारी खरीफ का 22.77% थी (पृष्ठ 154).",
+            "कंपनी के पास अपना पंजीकृत कार्यालय या अस्पताल परिसर नहीं है, और किराए के समझौते आवश्यकताओं के अनुसार पंजीकृत नहीं हैं (पृष्ठ 38)."
+          ],
+          "moat": [
+            "कंपनी भीलवाड़ा में एक 150 बिस्तरों वाला मल्टी-स्पेशलिटी अस्पताल चलाती है जो लाइव स्टेंट बूस्टर और डॉर्नियर लिथोट्रिप्सी मशीन जैसी उन्नत डायग्नोस्टिक और चिकित्सीय सुविधाओं से सुसज्जित है (पृष्ठ 135).",
+            "अस्पताल के पास लैप्रोस्कोपी सर्जरी करने के लिए ISO 9001:2015 प्रमाणन है (पृष्ठ 136).",
+            "कंपनी ने ईएसआईसी (सुपर स्पेशलिटी स्वास्थ्य प्रदाता के रूप में), आरजीएचएस और एमएए जैसी सरकारी योजनाओं से मान्यताएं प्राप्त की हैं (पृष्ठ 136).",
+            "कंपनी ने ग्रामीण मरीजों के करीब सेकेंडरी केयर लाने और स्थानीय स्तर पर मरीजों को बनाए रखने के लिए शाहपुरा में 50 बिस्तरों वाली एक यूनिट स्थापित की है (पृष्ठ 136)."
+          ],
+          "long_term_positives": [
+            "वित्त वर्ष 25 में ₹51.13 Cr से बढ़कर वित्त वर्ष 26 में ₹62.39 Cr तक कुल आय में मजबूत ऐतिहासिक वृद्धि.",
+            "वित्त वर्ष 26 में 42.77% का उच्च रिटर्न ऑन इक्विटी, जो नेट वर्थ पर कुशल रिटर्न सृजन को दर्शाता है.",
+            "वित्त वर्ष 26 में 43.05% और 30 सितंबर 2026 को समाप्त अवधि के लिए 44.26% का स्वस्थ EBITDA मार्जिन.",
+            "भीलवाड़ा सुविधा में चिकित्सा उपकरण खरीदने और बिस्तर क्षमता का विस्तार करने के लिए ताजी पूंजी का उपयोग (पृष्ठ 89).",
+            "एक ही छत के नीचे कई नैदानिक विशेषज्ञताओं और सुपर-विशेषताओं को फैलाने वाला व्यापक सेवा पोर्टफोलियो."
+          ],
+          "long_term_concerns": [
+            "30 सितंबर 2026 तक ₹46.40 Cr के कुल उधार के साथ उच्च वित्तीय उत्तोलन (पृष्ठ 265).",
+            "इनपेशेंट उपचारों पर भारी निर्भरता, जिनका वित्त वर्ष 2026 में अस्पताल के राजस्व में 93.54% योगदान था (पृष्ठ 30).",
+            "कर्मचारियों के बीच उच्च एट्रिशन दर, जो वित्त वर्ष 2026 के लिए 14.29% दर्ज की गई (पृष्ठ 27).",
+            "संभावित कानूनी दावों, चिकित्सा कदाचार और लापरवाही की देनदारियों का जोखिम (पृष्ठ 33).",
+            "भीलवाड़ा में स्थित एक ही अस्पताल में राजस्व का भौगोलिक संकेंद्रण (पृष्ठ 38)."
+          ],
+          "study": {}
+        },
+        "gu": {
+          "bottom_line": "મુખ્ય આકર્ષણ સ્થિર આવક વૃદ્ધિ અને નાણાકીય વર્ષ 2026 માં 42.8% નો ઉચ્ચ રિટર્ન ઓન ઇક્વિટી છે. મુખ્ય ચિંતા એ છે કે દેવું વધારે છે, દેવું અને માલિકોના નાણાંનો ગુણોત્તર 1.15 છે અને તાજા ભંડોળનો 81% હિસ્સો લોન ચૂકવવામાં વપરાશે.",
+          "summary": "દસરા હેલ્થકેર એનએસઇ એસએમઇ એક્સચેન્જ પર એસએમઇ આઈપીઓ દ્વારા ₹72.75 Cr એકત્ર કરી રહી છે, જેમાં ₹69.08 Cr નો ફ્રેશ ઇશ્યુ અને ઓફર ફોર સેલ સામેલ છે. પ્રાઇસ બેન્ડ ₹184.0 થી ₹194.0 પ્રતિ શેર છે અને લોટ સાઈઝ 600 શેર છે, જેનાથી ઇશ્યુ પછીનું બજાર મૂડીકરણ ₹221.72 Cr છે.",
+          "business": "કંપની રાજસ્થાનના ભીલવાડામાં કૃષ્ણા હોસ્પિટલ અને શાહપુરામાં અન્ય યુનિટ દ્વારા મલ્ટી-સ્પેશિયાલિટી આરોગ્ય સેવાઓ પૂરી પાડે છે. તેની સેવાઓ વિવિધ તબીબી અને સર્જિકલ વિશેષતાઓમાં ઇનપેશન્ટ અને આઉટપેશન્ટ ઉપચારને આવરી લે છે, જેમાં નાણાકીય વર્ષ 2026 માં કુલ આવકમાં ઇનપેશન્ટ સંભાળનો હિસ્સો 93.54% હતો. તે વ્યક્તિગત દર્દીઓને સેવા આપે છે જેઓ રોકડ, તૃતીય પક્ષ વીમા અથવા સરકારી પ્રાયोजित આરોગ્ય યોજનાઓ દ્વારા ચૂકવણી કરે છે.",
+          "strengths": [
+            "નાણાકીય વર્ષ 25 થી નાણાકીય વર્ષ 26 દરમિયાન આવકમાં દર વર્ષે લગભગ 22% નો વધારો થયો, જે ₹51 Cr થી વધીને ₹62 Cr થઈ ગઈ, જેથી વ્યવસાયનો વ્યાપ વધી રહ્યો છે.",
+            "નફો નાણાકીય વર્ષ 25 ના ₹11.3 Cr થી વધીને નાણાકીય વર્ષ 26 માં ₹15.2 Cr થયો, જે વધુ સારી કમાણી દર્શાવે છે.",
+            "નાણાકીય વર્ષ 26 માં રિટર્ન ઓન ઇક્વિટી 42.8% હતો, જેનો અર્થ છે કે કંપની શેરધારકોના નાણાં પર સારું વળતર મેળવે છે.",
+            "30 સપ્ટેમ્બર 2026 ના રોજ પૂરા થયેલા સમયગાળા માટે EBITDA માર્જિન 44.26% સુધી પહોંચ્યું, જે મજબૂત ઓપરેશનલ કાર્યક્ષમતા દર્શાવે છે.",
+            "₹73 Cr ના ઇશ્યુનો 100% હિસ્સો તાજું ભંડોળ છે જે સીધો કંપનીમાં વૃદ્ધિ અને દેવું ઘટાડવા માટે જાય છે."
+          ],
+          "risks": [
+            "ઉચ્ચ દેવું: દેવું માલિકોના નાણાં કરતા 1.15 ગણું છે (debt/equity), જે નાણાકીય જોખમ વધારે છે.",
+            "તાજા ભંડોળનો ઉપયોગ: 81% લોન ચૂકવવામાં અને માત્ર 19% કાર્યશીલ મૂડી માટે છે; લોન ચૂકવવાથી વ્યાજ ઘટે છે પરંતુ નવી ક્ષમતા ઉમેરાતી નથી (પૃષ્ઠ 88).",
+            "એસએમઇ ઇશ્યુ: નાની કંપની, એક્સચેન્જ દ્વારા માન્ય (મેઈનબોર્ડ કરતા હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ પાતળું હોઈ શકે છે (કેટલાક દિવસો પર ઓછા ખરીદદારો). ન્યૂનતમ બોલી ₹1.16 લાખ છે.",
+            "કંપનીનો ઓપરેટિંગ ઇતિહાસ મર્યાદિત છે કારણ કે તેની સ્થાપના માર્ચ 2024 માં પ્રોપાઇટરશિપ ફર્મ કૃષ્ણા હોસ્પિટલના અધિગ્રહણ માટે કરવામાં આવી હતી (પૃષ્ઠ 26).",
+            "મોટાભાગની આવક માટે ભીલવાડામાં એક જ હોસ્પિટલ પર નિર્ભરતા, જે તેને સ્થાનિક આર્થિક અથવા રાજકીય ફેરફારો પ્રત્યે સંવેદનશીલ બનાવે છે (પૃષ્ઠ 38)."
+          ],
+          "beginner_note": "લોટ સાઈઝ એ શેરોની ન્યૂનતમ સંખ્યા છે જેના માટે તમારે આઈપીઓમાં બોલી લગાવવી આવશ્યક છે. દસરા હેલ્થકેર માટે, લોટ સાઈઝ 600 શેર છે, જેમાં ઉપરની પ્રાઇસ બેન્ડ પર ઓછામાં ઓછા ₹1.16 લાખના રોકાણની જરૂર પડે છે.",
+          "hidden_points": [
+            "કંપની સામે લંબિત કાનૂની દાવાઓ છે, જેમાં ₹574.95 લાખની કર કાર્યવાહી અને ₹34.47 લાખની ભૌતિક દીવાની મુકદ્દમેબાજી સામેલ છે (પૃષ્ઠ 32).",
+            "પ્રમોટર્સની સરેરાશ અધિગ્રહણ કિંમત ₹11.82 પ્રતિ ઇક્વિટી શેર છે, જે ઇશ્યુ કિંમત કરતાં ઓછી છે (પૃષ્ઠ 40, 119).",
+            "30 સપ્ટેમ્બર 2026 સુધી કંપનીની આકસ્મિક દેયતાઓમાં દેવા તરીકે સ્વીકારવામાં ન આવેલા દાવાઓ ₹21.00 લાખ અને આવકવેરા બાકી માંગ ₹11.54 લાખ સામેલ છે (પૃષ્ઠ 61).",
+            "શુદ્ધ આવકનો ઉપયોગ બેંક લોનના પૂર્વ-ચૂકવણી અથવા પુનઃચૂકવણી માટે ₹2,600.00 લાખ અને કાર્યશીલ મૂડીની જરૂરિયાતો માટે ₹600.00 લાખ ફાળવે છે (પૃષ્ઠ 88).",
+            "સંબંધિત પક્ષના વ્યવહારો નાણાકીય વર્ષ 2026 માં ₹640.75 લાખ હતા, જે ઓપરેશન્સમાંથી કુલ આવકના 10.27% હતા (પૃષ્ઠ 34).",
+            "કંપનીએ 01 એપ્રિલ 2024 થી પ્રમોટર ગ્રુપ એન્ટિટી કાબ્રા મેડિકેર લિમિટેડ પાસેથી કોઈ ભાડું વસૂલ્યું નથી, જેણે શુદ્ધ નફાને અસર કરી છે (પૃષ્ઠ 38).",
+            "કંપની દવાઓ અને ઉપભોજ્ય વસ્તુઓ માટે મર્યાદિત બાહ્ય સપ્લાયર્સ પર નિર્ભર છે, જેમાં 30 સપ્ટેમ્બર 2026 ના રોજ પૂરા થયેલા સમયગાળા માટે ટોચના સપ્લાયરનો હિસ્સો 22.77% હતો (પૃષ્ઠ 154).",
+            "કંપની તેની પોતાની નોંધાયેલ ઓફિસ કે હોસ્પિટલ પરિસર ધરાવતી નથી, અને ભાડાના કરારો આવશ્યકતાઓ મુજબ નોંધાયેલા નથી (પૃષ્ઠ 38)."
+          ],
+          "moat": [
+            "કંપની ભીલવાડામાં 150 બેડની મલ્ટી-સ્પેશિયાલિટી હોસ્પિટલ ચલાવે છે જે લાઇવ સ્ટેન્ટ બૂસ્ટર અને ડોર્નિયર લિથોટ્રિપ્સી મશીન જેવી ઉન્નત ડાયગ્નોસ્ટિક અને થેરાપ્યુટિક સુવિધાઓથી સજ્જ છે (પૃષ્ઠ 135).",
+            "હોસ્પિટલ લેપ્રોસ્કોપી સર્જરી કરવા માટે ISO 9001:2015 પ્રમાણપત્ર ધરાવે છે (પૃષ્ઠ 136).",
+            "કંપનીએ ESIC (સુપર સ્પેશિયાલિટી હેલ્થકેર પ્રદાતા તરીકે), RGHS અને MAA જેવી સરકારી યોજનાઓ પાસેથી માન્યતાઓ મેળવી છે (પૃષ્ઠ 136).",
+            "કંપનીએ ગ્રામીણ દર્દીઓની નજીક સેકેન્ડરી કેર લાવવા અને સ્થાનિક સ્તરે દર્દીઓને જાળવી રાખવા માટે શાહપુરામાં 50 બેડનું યુનિટ સ્થાપ્યું છે (પૃષ્ઠ 136)."
+          ],
+          "long_term_positives": [
+            "નાણાકીય વર્ષ 25 માં ₹51.13 Cr થી વધીને નાણાકીય વર્ષ 26 માં ₹62.39 Cr સુધી કુલ આવકમાં મજબૂત ऐतिहासिक વૃદ્ધિ.",
+            "નાણાકીય વર્ષ 26 માં 42.77% નો ઉચ્ચ રિટર્ન ઓન ઇક્વિટી, જે નેટ વર્થ પર કુશળ વળતર ઉત્પન્ન કરવાનું દર્શાવે છે.",
+            "નાણાકીય વર્ષ 26 માં 43.05% અને 30 સપ્ટેમ્બર 2026 ના રોજ પૂરા થયેલા સમયગાળા માટે 44.26% નું સ્વસ્થ EBITDA માર્જિન.",
+            "ભીલવાડા સુવિધામાં તબીબી સાધનો ખરીદવા અને બેડ ક્ષમતા વિસ્તારવા માટે તાજી મૂડીનો ઉપયોગ (પૃષ્ઠ 89).",
+            "એ જ છત નીચે અનેક ક્લિનિકલ વિશેષતાઓ અને સુપર-સ્પેશિયાલિટીઝને આવરી લેતી વ્યાપક સેવા પોર્ટફોલિયો."
+          ],
+          "long_term_concerns": [
+            "30 સપ્ટેમ્બર 2026 સુધી ₹46.40 Cr ના કુલ દેવા સાથે ઉચ્ચ નાણાકીય લીવરેજ (પૃષ્ઠ 265).",
+            "ઇનપેશન્ટ ઉપચાર પર ભારે નિર્ભરતા, જેનો નાણાકીય વર્ષ 2026 માં હોસ્પિટલની આવકમાં 93.54% ફાળો હતો (પૃષ્ઠ 30).",
+            "કર્મચારીઓ વચ્ચે ઉચ્ચ એથ્રિશન દર, જે નાણાકીય વર્ષ 2026 માટે 14.29% નોંધાયો હતો (પૃષ્ઠ 27).",
+            "સંભવિત કાનૂની દાવાઓ, તબીબી લાપરવાહી અને બેદરકારીની દેયતાઓનું જોખમ (પૃષ્ઠ 33).",
+            "ભીલવાડામાં સ્થિત એક જ હોસ્પિટલમાં આવકનું ભૌગોલિક કેન્દ્રીકરણ (પૃષ્ઠ 38)."
+          ],
+          "study": {}
+        },
+        "model": "gemini-3.5-flash-lite",
+        "generated_at": "2026-12-13T06:31:43Z",
+        "facts_hash": "d78405e7ae2504ba",
+        "read_document": true,
+        "draft": true,
+        "why": "daily_limit",
+        "tries": 1
+      },
+      "checks": [
+        {
+          "id": "ofs",
+          "tone": "strong",
+          "text": "100% of the ₹73 Cr issue is fresh money that goes into the company."
+        },
+        {
+          "id": "revenue",
+          "tone": "strong",
+          "text": "Income grew about 22% a year (FY25 to FY26: ₹51 Cr to ₹62 Cr)."
+        },
+        {
+          "id": "profit",
+          "tone": "strong",
+          "text": "Profit rose from ₹11.3 Cr (FY25) to ₹15.2 Cr (FY26)."
+        },
+        {
+          "id": "debt",
+          "tone": "watch",
+          "text": "High borrowing: debt is 1.15 times the owners' money (debt/equity)."
+        },
+        {
+          "id": "roe",
+          "tone": "strong",
+          "text": "Return on equity 42.8% in FY26: earns well on shareholders' money."
+        },
+        {
+          "id": "pe",
+          "tone": "info",
+          "text": "Priced at 13.0 times earnings after the issue (P/E), 9.8 before it. Compare with listed companies in the same business."
+        },
+        {
+          "id": "promoter",
+          "tone": "info",
+          "text": "Promoters go from 100.0% to 67.2% after the IPO."
+        },
+        {
+          "id": "money_use",
+          "tone": "watch",
+          "text": "Fresh money (stated amounts, p. 88): 81% repaying loans, 19% day-to-day running (working capital). Repaying loans cuts interest but does not add new capacity."
+        },
+        {
+          "id": "sme",
+          "tone": "watch",
+          "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.16 lakh."
+        }
+      ],
+      "prospectus": {
+        "checked_on": "2026-12-12",
+        "pdf": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
+        "kind": "rhp",
+        "page": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
+        "facts_v": 5,
+        "facts": {
+          "money_use": {
+            "shares": {
+              "working_capital": 19,
+              "loans": 81
+            },
+            "page": 88
+          }
+        }
       }
     }
   }

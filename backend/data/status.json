@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T06:16:03Z",
-  "full_run_at": "2026-12-13T04:24:09Z",
+  "generated_at": "2026-12-13T06:31:43Z",
+  "full_run_at": "2026-12-13T06:31:43Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
       "ok": false,
-      "summaries": 38,
+      "summaries": 39,
       "waiting": 0,
       "drafts": {
         "ndr_invit_trust_invit": "daily_limit",
@@ -19,6 +19,7 @@
         "svatantra_microfin": "daily_limit",
         "alps_digital_devices": "",
         "paptech_corp": "daily_limit",
+        "dasra_healthcare": "daily_limit",
         "oyo": "",
         "govindah_nutrition": "",
         "atomberg_technologies": "busy",
@@ -38,17 +39,17 @@
         "gemini-3.8-flash": "2026-12-13T08:00:00Z"
       },
       "warnings": [
-        "AI milestone_gears: dropped (gemini-3.5-flash-lite), amounts not given in Cr ['163.81', '163.81', '163.81']"
+        "AI milestone_gears: dropped (gemini-3.5-flash-lite), letters from another language مالمالما"
       ]
     },
     "listed_ai": {
       "ok": true,
-      "analysed": 75,
+      "analysed": 76,
       "warnings": []
     },
     "ai_quality": {
-      "checked": 113,
-      "clean": 108,
+      "checked": 115,
+      "clean": 110,
       "issues": {
         "paptech_corp": [
           "hi long_term_positives: 3 points, English has 4",
@@ -80,51 +81,61 @@
     "history": {
       "ok": true,
       "count": 354,
-      "last_success_at": "2026-12-13T04:24:43Z",
-      "errors": [],
+      "fresh_until": "2026-12-13T04:24:43Z",
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-13T06:16:03Z",
+      "last_success_at": "2026-12-13T06:31:43Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
         "bigshare: HTTP 403: Forbidden",
         "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
+        "Logo sillverton_industries: too large (> 300000 bytes)",
+        "Logo fx_multitech: too large (> 300000 bytes)",
+        "Logo ss_retail: too large (> 300000 bytes)",
+        "Logo lcc_projects: too large (> 300000 bytes)",
+        "Logo credent_connect: too large (> 300000 bytes)",
+        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
+        "Logo speciality_medicines: too large (> 300000 bytes)",
+        "Logo central_mine_planning: too large (> 300000 bytes)",
+        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)",
+        "rhp tables alps_digital_devices: document did not download",
+        "rhp tables paptech_corp: document did not download"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-13T06:16:03Z"
+          "at": "2026-12-13T06:31:43Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-13T06:16:03Z"
+          "at": "2026-12-13T06:31:43Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-13T06:16:03Z"
+          "at": "2026-12-13T06:31:43Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-13T06:16:03Z"
+          "at": "2026-12-13T06:31:43Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-13T06:16:03Z"
+          "at": "2026-12-13T06:31:43Z"
         }
       },
       "count": 40
@@ -141,43 +152,43 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-13T06:16:03Z",
+      "last_success_at": "2026-12-13T06:31:43Z",
       "errors": [],
       "events_tracked": 4
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-13T04:29:07Z",
+      "last_success_at": "2026-12-13T06:35:52Z",
       "warnings": [],
       "count": 128
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-13T04:24:09Z",
+      "last_success_at": "2026-12-13T06:31:43Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-13T04:24:09Z",
+      "last_success_at": "2026-12-13T06:31:43Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-13T04:24:09Z",
+      "last_success_at": "2026-12-13T06:31:43Z",
       "errors": []
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-13T06:16:03Z",
+      "last_success_at": "2026-12-13T06:31:43Z",
       "errors": []
     },
     "data_health": {
       "live_count": 40,
       "quotas_pct": 80,
       "financials_pct": 100,
-      "rhp_facts_pct": 40,
-      "ai_pct": 95,
-      "ai_study_pct": 39,
+      "rhp_facts_pct": 42,
+      "ai_pct": 98,
+      "ai_study_pct": 38,
       "registrars_ok": 3,
       "registrars_total": 5,
       "ok": true,
