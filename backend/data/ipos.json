@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-13T18:02:41Z",
+  "generated_at": "2026-12-13T18:17:39Z",
   "data_mode": "live",
   "ipos": [
     {
@@ -38,7 +38,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -134,7 +134,7 @@
       },
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-13",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "face_value": 2,
       "issue_type": "Bookbuilding IPO",
@@ -142,31 +142,6 @@
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
       "day_wise_subscription": [],
-      "ai_score": 38,
-      "probability_band": "28-48%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.36
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
-      "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
         "pdf": "https://www.icicisecurities.com/console/uploads/actual/NDR-INVIT-TRUST---OFFER-DOCUMENT_1796926291_81.pdf",
@@ -348,7 +323,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -472,7 +447,7 @@
       },
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-13",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "face_value": 2,
       "issue_type": "Bookbuilding IPO",
@@ -480,30 +455,38 @@
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
       "day_wise_subscription": [],
-      "ai_score": 40,
-      "probability_band": "30-50%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.453
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs",
+        "n": 131,
+        "up": 90,
+        "median": 6.5,
+        "worst": -38.1,
+        "best": 111.3,
+        "now_n": 131,
+        "above_now": 88,
+        "median_now": 18.6,
+        "chance": 0.687,
+        "range": "62-75%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Travelstack Tech",
+            "gain": -0.63,
+            "now": -3.38
+          }
+        ]
+      },
+      "ai_score": 69,
+      "probability_band": "62-75%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-13"
@@ -703,7 +686,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -846,37 +829,45 @@
       "face_value": 1.0,
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-13",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://investmentbank.kotak.com//kib-cms/sites/default/files/offer-documets/Carlsberg%20India%20Limited%20-%20RHP.pdf",
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
       "day_wise_subscription": [],
-      "ai_score": 30,
-      "probability_band": "20-40%",
-      "ai_drivers": [
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs",
+        "n": 131,
+        "up": 90,
+        "median": 6.5,
+        "worst": -38.1,
+        "best": 111.3,
+        "now_n": 131,
+        "above_now": 88,
+        "median_now": 18.6,
+        "chance": 0.687,
+        "range": "62-75%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Travelstack Tech",
+            "gain": -0.63,
+            "now": -3.38
+          }
+        ]
+      },
+      "ai_score": 69,
+      "probability_band": "62-75%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-12",
@@ -1147,7 +1138,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -1293,37 +1284,45 @@
       "face_value": 10.0,
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-13",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.smccapitals.com/uploads/compliancedocuments/7c299ef241434c41-uijnpharmarhp.pdf",
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
       "day_wise_subscription": [],
-      "ai_score": 38,
-      "probability_band": "28-48%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.372
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs",
+        "n": 131,
+        "up": 90,
+        "median": 6.5,
+        "worst": -38.1,
+        "best": 111.3,
+        "now_n": 131,
+        "above_now": 88,
+        "median_now": 18.6,
+        "chance": 0.687,
+        "range": "62-75%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Travelstack Tech",
+            "gain": -0.63,
+            "now": -3.38
+          }
+        ]
+      },
+      "ai_score": 69,
+      "probability_band": "62-75%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-12",
@@ -1520,7 +1519,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -1707,30 +1706,38 @@
           "min_amount": 1002456.0
         }
       },
-      "ai_score": 36,
-      "probability_band": "27-46%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.197
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.099
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 37,
+        "up": 25,
+        "median": 1.7,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 37,
+        "above_now": 23,
+        "median_now": 7.0,
+        "chance": 0.676,
+        "range": "54-79%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Swara Baby Products",
+            "gain": 0.99,
+            "now": -14.57
+          }
+        ]
+      },
+      "ai_score": 68,
+      "probability_band": "54-79%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
@@ -2018,7 +2025,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -2151,37 +2158,45 @@
       "face_value": 2.0,
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-13",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://cdn1.simplotel.com/generic_uploads/production/BXjNO7Xz/hotel_polo_towers_limited_red_herring_prospectus.pdf",
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
       "day_wise_subscription": [],
-      "ai_score": 44,
-      "probability_band": "34-54%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.598
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs",
+        "n": 131,
+        "up": 90,
+        "median": 6.5,
+        "worst": -38.1,
+        "best": 111.3,
+        "now_n": 131,
+        "above_now": 88,
+        "median_now": 18.6,
+        "chance": 0.687,
+        "range": "62-75%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Travelstack Tech",
+            "gain": -0.63,
+            "now": -3.38
+          }
+        ]
+      },
+      "ai_score": 69,
+      "probability_band": "62-75%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-12",
@@ -2341,7 +2356,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -2530,30 +2545,38 @@
           "min_amount": 1003392.0
         }
       },
-      "ai_score": 49,
-      "probability_band": "39-59%",
-      "ai_drivers": [
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.437
-        },
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.361
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 5 to 15%",
+        "n": 26,
+        "up": 22,
+        "median": 8.1,
+        "worst": 0.0,
+        "best": 24.9,
+        "now_n": 26,
+        "above_now": 16,
+        "median_now": 11.3,
+        "chance": 0.835,
+        "range": "68-92%",
+        "examples": [
+          {
+            "name": "Matangi Rubber",
+            "gain": 0.0,
+            "now": -0.49
+          },
+          {
+            "name": "Crystal Crop Protection",
+            "gain": 2.21,
+            "now": -11.07
+          },
+          {
+            "name": "Bombay Coated and Special Steels",
+            "gain": 10.98,
+            "now": -4.55
+          }
+        ]
+      },
+      "ai_score": 84,
+      "probability_band": "68-92%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
@@ -2820,7 +2843,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -3008,30 +3031,38 @@
           "min_amount": 1002320.0
         }
       },
-      "ai_score": 48,
-      "probability_band": "38-57%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.387
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.368
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 5 to 15%",
+        "n": 26,
+        "up": 22,
+        "median": 8.1,
+        "worst": 0.0,
+        "best": 24.9,
+        "now_n": 26,
+        "above_now": 16,
+        "median_now": 11.3,
+        "chance": 0.835,
+        "range": "68-92%",
+        "examples": [
+          {
+            "name": "Matangi Rubber",
+            "gain": 0.0,
+            "now": -0.49
+          },
+          {
+            "name": "Crystal Crop Protection",
+            "gain": 2.21,
+            "now": -11.07
+          },
+          {
+            "name": "Bombay Coated and Special Steels",
+            "gain": 10.98,
+            "now": -4.55
+          }
+        ]
+      },
+      "ai_score": 84,
+      "probability_band": "68-92%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
@@ -3078,6 +3109,11 @@
           "id": "pe",
           "tone": "info",
           "text": "Priced at 7.3 times earnings after the issue (P/E), 13.6 before it; listed rivals named in the RHP trade at 14.5 on average (8.0 to 20.1, p. 131)."
+        },
+        {
+          "id": "value",
+          "tone": "info",
+          "text": "Valued at ₹10,200 Cr at the top price: about 1.7 times the owners' money (FY26 net worth plus the fresh issue), the usual yardstick for a lender."
         },
         {
           "id": "promoter",
@@ -3300,7 +3336,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -3540,7 +3576,7 @@
         }
       ],
       "gmp_backfilled_on": "2026-12-13",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
@@ -3549,14 +3585,14 @@
       "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 1200,
-          "min_amount": 141600.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 2400,
           "min_amount": 283200.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 3600,
+          "min_amount": 424800.0
         },
         "bhni": {
           "lots": 8,
@@ -3564,30 +3600,38 @@
           "min_amount": 1132800.0
         }
       },
-      "ai_score": 44,
-      "probability_band": "34-54%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "SME IPOs",
+        "n": 223,
+        "up": 124,
+        "median": 1.5,
+        "worst": -20.0,
+        "best": 90.0,
+        "now_n": 223,
+        "above_now": 101,
+        "median_now": -3.4,
+        "chance": 0.556,
+        "range": "50-61%",
+        "examples": [
+          {
+            "name": "Shree Balajee Tapes & Packaging",
+            "gain": 0.0,
+            "now": 5.0
+          },
+          {
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 17.6
+          },
+          {
+            "name": "A J Packaging",
+            "gain": 11.11,
+            "now": 26.64
+          }
+        ]
+      },
+      "ai_score": 56,
+      "probability_band": "50-61%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
@@ -3791,7 +3835,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -4037,7 +4081,7 @@
         }
       ],
       "gmp_backfilled_on": "2026-12-13",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.afsl.co.in/pdfnew/Paptech%20RHP.pdf",
@@ -4046,14 +4090,14 @@
       "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 1200,
-          "min_amount": 120000.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 2400,
           "min_amount": 240000.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 3600,
+          "min_amount": 360000.0
         },
         "bhni": {
           "lots": 9,
@@ -4061,30 +4105,38 @@
           "min_amount": 1080000.0
         }
       },
-      "ai_score": 44,
-      "probability_band": "34-54%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "SME IPOs",
+        "n": 223,
+        "up": 124,
+        "median": 1.5,
+        "worst": -20.0,
+        "best": 90.0,
+        "now_n": 223,
+        "above_now": 101,
+        "median_now": -3.4,
+        "chance": 0.556,
+        "range": "50-61%",
+        "examples": [
+          {
+            "name": "Shree Balajee Tapes & Packaging",
+            "gain": 0.0,
+            "now": 5.0
+          },
+          {
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 17.6
+          },
+          {
+            "name": "A J Packaging",
+            "gain": 11.11,
+            "now": 26.64
+          }
+        ]
+      },
+      "ai_score": 56,
+      "probability_band": "50-61%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
@@ -4280,7 +4332,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -4466,7 +4518,7 @@
         }
       ],
       "gmp_backfilled_on": "2026-12-13",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.chittorgarh.net/reports/ipo_notes/metatech_venturesprospectus.pdf",
@@ -4475,14 +4527,14 @@
       "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 1600,
-          "min_amount": 123200.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 3200,
           "min_amount": 246400.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 4800,
+          "min_amount": 369600.0
         },
         "bhni": {
           "lots": 9,
@@ -4490,30 +4542,38 @@
           "min_amount": 1108800.0
         }
       },
-      "ai_score": 41,
-      "probability_band": "31-51%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.474
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "SME IPOs",
+        "n": 223,
+        "up": 124,
+        "median": 1.5,
+        "worst": -20.0,
+        "best": 90.0,
+        "now_n": 223,
+        "above_now": 101,
+        "median_now": -3.4,
+        "chance": 0.556,
+        "range": "50-61%",
+        "examples": [
+          {
+            "name": "Shree Balajee Tapes & Packaging",
+            "gain": 0.0,
+            "now": 5.0
+          },
+          {
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 17.6
+          },
+          {
+            "name": "A J Packaging",
+            "gain": 11.11,
+            "now": 26.64
+          }
+        ]
+      },
+      "ai_score": 56,
+      "probability_band": "50-61%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-10",
@@ -4759,7 +4819,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -4982,7 +5042,7 @@
         }
       ],
       "gmp_backfilled_on": "2026-12-13",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
@@ -4991,14 +5051,14 @@
       "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 600,
-          "min_amount": 116400.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 1200,
           "min_amount": 232800.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 1800,
+          "min_amount": 349200.0
         },
         "bhni": {
           "lots": 9,
@@ -5006,30 +5066,38 @@
           "min_amount": 1047600.0
         }
       },
-      "ai_score": 44,
-      "probability_band": "34-54%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "SME IPOs",
+        "n": 223,
+        "up": 124,
+        "median": 1.5,
+        "worst": -20.0,
+        "best": 90.0,
+        "now_n": 223,
+        "above_now": 101,
+        "median_now": -3.4,
+        "chance": 0.556,
+        "range": "50-61%",
+        "examples": [
+          {
+            "name": "Shree Balajee Tapes & Packaging",
+            "gain": 0.0,
+            "now": 5.0
+          },
+          {
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 17.6
+          },
+          {
+            "name": "A J Packaging",
+            "gain": 11.11,
+            "now": 26.64
+          }
+        ]
+      },
+      "ai_score": 56,
+      "probability_band": "50-61%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-12",
@@ -5299,7 +5367,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -5723,30 +5791,38 @@
           "min_amount": 1004263.0
         }
       },
-      "ai_score": 54,
-      "probability_band": "44-64%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.173
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.124
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.085
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 37,
+        "up": 25,
+        "median": 1.7,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 37,
+        "above_now": 23,
+        "median_now": 7.0,
+        "chance": 0.676,
+        "range": "54-79%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Swara Baby Products",
+            "gain": 0.99,
+            "now": -14.57
+          }
+        ]
+      },
+      "ai_score": 68,
+      "probability_band": "54-79%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-08",
@@ -5787,6 +5863,11 @@
           "id": "pe",
           "tone": "info",
           "text": "Priced at 16.2 times earnings after the issue (P/E), 19.7 before it. Compare with listed companies in the same business."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "32 anchor investors took ₹1,507 Cr a day before opening, among them 1 Indian mutual fund house and 3 insurers."
         }
       ],
       "ai": {
@@ -5932,7 +6013,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -6255,14 +6336,14 @@
       "lead_managers": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 800,
-          "min_amount": 142400.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 1600,
           "min_amount": 284800.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 2400,
+          "min_amount": 427200.0
         },
         "bhni": {
           "lots": 8,
@@ -6270,30 +6351,38 @@
           "min_amount": 1139200.0
         }
       },
-      "ai_score": 73,
-      "probability_band": "63-83%",
-      "ai_drivers": [
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.758
-        },
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.407
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.098
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with a GMP of 15 to 30%",
+        "n": 24,
+        "up": 22,
+        "median": 24.8,
+        "worst": -2.5,
+        "best": 90.0,
+        "now_n": 24,
+        "above_now": 14,
+        "median_now": 23.2,
+        "chance": 0.889,
+        "range": "74-96%",
+        "examples": [
+          {
+            "name": "HGS (India)",
+            "gain": 33.33,
+            "now": 38.25
+          },
+          {
+            "name": "Acme India Industries",
+            "gain": 12.76,
+            "now": -21.96
+          },
+          {
+            "name": "Sollfege Smart Electronics",
+            "gain": 89.82,
+            "now": 0.91
+          }
+        ]
+      },
+      "ai_score": 89,
+      "probability_band": "74-96%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-09",
@@ -6543,7 +6632,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -6988,30 +7077,38 @@
           "min_amount": 1004062.0
         }
       },
-      "ai_score": 92,
-      "probability_band": "82-100%",
-      "ai_drivers": [
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 2.303
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.391
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.211
-        },
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.192
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 30 to 60%",
+        "n": 21,
+        "up": 21,
+        "median": 37.8,
+        "worst": 13.8,
+        "best": 75.4,
+        "now_n": 21,
+        "above_now": 18,
+        "median_now": 37.8,
+        "chance": 0.973,
+        "range": "84-100%",
+        "examples": [
+          {
+            "name": "Encube Ethicals",
+            "gain": 43.84,
+            "now": 49.12
+          },
+          {
+            "name": "BLS Polymers",
+            "gain": 65.33,
+            "now": 105.47
+          },
+          {
+            "name": "SRIT India",
+            "gain": 13.85,
+            "now": -19.83
+          }
+        ]
+      },
+      "ai_score": 97,
+      "probability_band": "84-100%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-07",
@@ -7052,6 +7149,11 @@
           "text": "High borrowing: debt is 1.16 times the owners' money (debt/equity)."
         },
         {
+          "id": "value",
+          "tone": "info",
+          "text": "There is no profit, so P/E does not work here. At the top price the company is valued at ₹6,969 Cr, 5.3 times its FY26 income."
+        },
+        {
           "id": "promoter",
           "tone": "info",
           "text": "Promoters hold 25.9% after the IPO (from 27.6%). Some fall is normal in an IPO, because new shares are issued or existing ones are offered. Promoters were already below 50% before it, so other shareholders hold the majority."
@@ -7060,6 +7162,11 @@
           "id": "money_use",
           "tone": "watch",
           "text": "Fresh money (stated amounts, p. 187): 100% repaying loans. Repaying loans cuts interest but does not add new capacity."
+        },
+        {
+          "id": "anchor",
+          "tone": "strong",
+          "text": "52 anchor investors took ₹596 Cr a day before opening, among them 18 Indian mutual fund houses and 5 insurers."
         }
       ],
       "ai": {
@@ -7277,7 +7384,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -7692,30 +7799,38 @@
           "min_amount": 1004360.0
         }
       },
-      "ai_score": 71,
-      "probability_band": "61-81%",
-      "ai_drivers": [
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.874
-        },
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.422
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.231
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.208
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 15 to 30%",
+        "n": 15,
+        "up": 13,
+        "median": 19.4,
+        "worst": -10.1,
+        "best": 34.0,
+        "now_n": 15,
+        "above_now": 12,
+        "median_now": 46.0,
+        "chance": 0.846,
+        "range": "64-94%",
+        "examples": [
+          {
+            "name": "Monomark Engineering",
+            "gain": 18.46,
+            "now": 25.32
+          },
+          {
+            "name": "Jio Platforms",
+            "gain": 21.36,
+            "now": 24.23
+          },
+          {
+            "name": "HD Fire Protect",
+            "gain": 23.62,
+            "now": 18.65
+          }
+        ]
+      },
+      "ai_score": 85,
+      "probability_band": "64-94%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-13"
@@ -7756,6 +7871,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 100.0% to 80.7% after the IPO."
+        },
+        {
+          "id": "anchor",
+          "tone": "strong",
+          "text": "28 anchor investors took ₹290 Cr a day before opening, among them 10 Indian mutual fund houses and 4 insurers."
         }
       ],
       "ai": {
@@ -7908,7 +8028,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -8352,30 +8472,38 @@
           "min_amount": 1010276.0
         }
       },
-      "ai_score": 47,
-      "probability_band": "37-56%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.317
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.237
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.151
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.013
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 37,
+        "up": 25,
+        "median": 1.7,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 37,
+        "above_now": 23,
+        "median_now": 7.0,
+        "chance": 0.676,
+        "range": "54-79%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Swara Baby Products",
+            "gain": 0.99,
+            "now": -14.57
+          }
+        ]
+      },
+      "ai_score": 68,
+      "probability_band": "54-79%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-07",
@@ -8411,6 +8539,16 @@
           "id": "pe",
           "tone": "info",
           "text": "Priced at 15.1 times earnings after the issue (P/E), 23.5 before it. Compare with listed companies in the same business."
+        },
+        {
+          "id": "value",
+          "tone": "info",
+          "text": "Valued at ₹6,801 Cr at the top price: about 2.3 times the owners' money (FY26 net worth plus the fresh issue), the usual yardstick for a lender."
+        },
+        {
+          "id": "anchor",
+          "tone": "strong",
+          "text": "31 anchor investors took ₹424 Cr a day before opening, among them 9 Indian mutual fund houses and 2 insurers."
         }
       ],
       "ai": {
@@ -8562,7 +8700,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -9017,30 +9155,38 @@
           "min_amount": 1001650.0
         }
       },
-      "ai_score": 64,
-      "probability_band": "54-74%",
-      "ai_drivers": [
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.793
-        },
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.301
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.166
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.142
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 37,
+        "up": 25,
+        "median": 1.7,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 37,
+        "above_now": 23,
+        "median_now": 7.0,
+        "chance": 0.676,
+        "range": "54-79%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Swara Baby Products",
+            "gain": 0.99,
+            "now": -14.57
+          }
+        ]
+      },
+      "ai_score": 68,
+      "probability_band": "54-79%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-06",
@@ -9089,6 +9235,11 @@
           "text": "Priced at 14.8 times earnings after the issue (P/E), 21.0 before it; listed rivals named in the RHP trade at 31.2 on average (11.4 to 75.3, p. 162)."
         },
         {
+          "id": "value",
+          "tone": "info",
+          "text": "Valued at ₹9,474 Cr at the top price: about 1.9 times the owners' money (FY26 net worth plus the fresh issue), the usual yardstick for a lender."
+        },
+        {
           "id": "promoter",
           "tone": "info",
           "text": "Promoters hold 19.4% after the IPO (from 20.9%). Some fall is normal in an IPO, because new shares are issued or existing ones are offered. Promoters were already below 50% before it, so other shareholders hold the majority."
@@ -9097,6 +9248,11 @@
           "id": "promoter_cost",
           "tone": "info",
           "text": "Promoters paid ₹120.00 a share on average (bonus shares included, p. 139); the issue price is ₹130, 1.1 times that."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "19 anchor investors took ₹445 Cr a day before opening, among them 4 Indian mutual fund houses and 3 insurers."
         }
       ],
       "ai": {
@@ -9305,7 +9461,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -9690,7 +9846,7 @@
           "demand_cr": 910.55
         }
       ],
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.veritasfin.in/rhp/Project%20Phoenix%20-%20RHP%20(Filing%20version)%20(revised%20signed)%20December%203,%202026.pdf",
@@ -9712,30 +9868,38 @@
           "min_amount": 1002456.0
         }
       },
-      "ai_score": 53,
-      "probability_band": "43-63%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.456
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.425
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.07
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.035
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with no GMP",
+        "n": 27,
+        "up": 4,
+        "median": -3.6,
+        "worst": -38.1,
+        "best": 13.5,
+        "now_n": 27,
+        "above_now": 14,
+        "median_now": 2.1,
+        "chance": 0.185,
+        "range": "9-33%",
+        "examples": [
+          {
+            "name": "Travelstack Tech",
+            "gain": -0.63,
+            "now": -3.38
+          },
+          {
+            "name": "Acevector",
+            "gain": -11.5,
+            "now": -43.81
+          },
+          {
+            "name": "Runwal Enterprises",
+            "gain": 0.0,
+            "now": -9.23
+          }
+        ]
+      },
+      "ai_score": 18,
+      "probability_band": "9-33%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-06",
@@ -9771,6 +9935,16 @@
           "id": "pe",
           "tone": "info",
           "text": "Priced at 13.2 times earnings after the issue (P/E), 13.9 before it. Compare with listed companies in the same business."
+        },
+        {
+          "id": "value",
+          "tone": "info",
+          "text": "Valued at ₹5,508 Cr at the top price: about 1.4 times the owners' money (FY26 net worth plus the fresh issue), the usual yardstick for a lender."
+        },
+        {
+          "id": "anchor",
+          "tone": "strong",
+          "text": "18 anchor investors took ₹355 Cr a day before opening, among them 7 Indian mutual fund houses and 1 insurer."
         }
       ],
       "ai": {
@@ -9940,7 +10114,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -10208,14 +10382,14 @@
       "lead_managers": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 1600,
-          "min_amount": 129600.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 3200,
           "min_amount": 259200.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 4800,
+          "min_amount": 388800.0
         },
         "bhni": {
           "lots": 8,
@@ -10223,30 +10397,38 @@
           "min_amount": 1036800.0
         }
       },
-      "ai_score": 53,
-      "probability_band": "43-63%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.278
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.055
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.047
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with a GMP of up to 5%",
+        "n": 44,
+        "up": 15,
+        "median": 0.0,
+        "worst": -20.0,
+        "best": 19.2,
+        "now_n": 44,
+        "above_now": 13,
+        "median_now": -31.1,
+        "chance": 0.35,
+        "range": "24-47%",
+        "examples": [
+          {
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 17.6
+          },
+          {
+            "name": "Shree Siddhivinayak Greentech Industries",
+            "gain": -0.7,
+            "now": -33.98
+          },
+          {
+            "name": "Vedant Poly Fabs",
+            "gain": 0.0,
+            "now": -59.2
+          }
+        ]
+      },
+      "ai_score": 35,
+      "probability_band": "24-47%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-06",
@@ -10525,7 +10707,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -10919,14 +11101,14 @@
       "lead_managers": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 1200,
-          "min_amount": 127200.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 2400,
           "min_amount": 254400.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 3600,
+          "min_amount": 381600.0
         },
         "bhni": {
           "lots": 8,
@@ -10934,30 +11116,38 @@
           "min_amount": 1017600.0
         }
       },
-      "ai_score": 65,
-      "probability_band": "55-75%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.567
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.139
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.134
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with a GMP of up to 5%",
+        "n": 44,
+        "up": 15,
+        "median": 0.0,
+        "worst": -20.0,
+        "best": 19.2,
+        "now_n": 44,
+        "above_now": 13,
+        "median_now": -31.1,
+        "chance": 0.35,
+        "range": "24-47%",
+        "examples": [
+          {
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 17.6
+          },
+          {
+            "name": "Shree Siddhivinayak Greentech Industries",
+            "gain": -0.7,
+            "now": -33.98
+          },
+          {
+            "name": "Vedant Poly Fabs",
+            "gain": 0.0,
+            "now": -59.2
+          }
+        ]
+      },
+      "ai_score": 35,
+      "probability_band": "24-47%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-06",
@@ -11019,6 +11209,11 @@
           "id": "promoter_cost",
           "tone": "info",
           "text": "Promoters paid ₹5.55 a share on average (bonus shares included, p. 97); the issue price is ₹106, 19.1 times that."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "3 anchor investors took ₹6 Cr a day before opening. No Indian mutual fund or insurer is named among them."
         },
         {
           "id": "sme",
@@ -11230,7 +11425,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -11245,7 +11440,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         }
       },
       "data_origin": "live",
@@ -11620,7 +11815,7 @@
           "demand_cr": 67.28
         }
       ],
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://motheragrifood.com/wp-content/uploads/2026/09/RHP.pdf",
@@ -11628,14 +11823,14 @@
       "lead_managers": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 3000,
-          "min_amount": 126000.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 6000,
           "min_amount": 252000.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 9000,
+          "min_amount": 378000.0
         },
         "bhni": {
           "lots": 8,
@@ -11643,30 +11838,38 @@
           "min_amount": 1008000.0
         }
       },
-      "ai_score": 67,
-      "probability_band": "56-77%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.336
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.328
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.309
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with no GMP",
+        "n": 97,
+        "up": 35,
+        "median": 0.0,
+        "worst": -20.0,
+        "best": 11.8,
+        "now_n": 97,
+        "above_now": 32,
+        "median_now": -15.5,
+        "chance": 0.365,
+        "range": "29-45%",
+        "examples": [
+          {
+            "name": "Shree Balajee Tapes & Packaging",
+            "gain": 0.0,
+            "now": 5.0
+          },
+          {
+            "name": "Airpro Technology",
+            "gain": 0.91,
+            "now": -8.18
+          },
+          {
+            "name": "Antala Industries",
+            "gain": -20.0,
+            "now": -58.32
+          }
+        ]
+      },
+      "ai_score": 36,
+      "probability_band": "29-45%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-06",
@@ -11755,6 +11958,11 @@
           "id": "money_use",
           "tone": "info",
           "text": "Fresh money (stated amounts, p. 23): 58% factory, machines or buildings, 42% day-to-day running (working capital)."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "5 anchor investors took ₹7 Cr a day before opening. No Indian mutual fund or insurer is named among them."
         },
         {
           "id": "sme",
@@ -11948,7 +12156,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -11968,7 +12176,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         }
       },
       "data_origin": "live",
@@ -12398,30 +12606,38 @@
           "min_amount": 1011432.0
         }
       },
-      "ai_score": 58,
-      "probability_band": "48-68%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.492
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.406
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.162
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.064
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 37,
+        "up": 25,
+        "median": 1.7,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 37,
+        "above_now": 23,
+        "median_now": 7.0,
+        "chance": 0.676,
+        "range": "54-79%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Swara Baby Products",
+            "gain": 0.99,
+            "now": -14.57
+          }
+        ]
+      },
+      "ai_score": 68,
+      "probability_band": "54-79%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-06",
@@ -12498,6 +12714,11 @@
           "id": "promoter_cost",
           "tone": "info",
           "text": "Promoters paid ₹0.01 a share on average (bonus shares included, p. 112); the issue price is ₹222, 22,200.0 times that."
+        },
+        {
+          "id": "anchor",
+          "tone": "strong",
+          "text": "25 anchor investors took ₹292 Cr a day before opening, among them 6 Indian mutual fund houses and 5 insurers."
         }
       ],
       "ai": {
@@ -12705,7 +12926,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -12725,7 +12946,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         }
       },
       "data_origin": "live",
@@ -13171,30 +13392,38 @@
           "min_amount": 1008000.0
         }
       },
-      "ai_score": 96,
-      "probability_band": "86-100%",
-      "ai_drivers": [
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 1.258
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.869
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.791
-        },
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 5 to 15%",
+        "n": 26,
+        "up": 22,
+        "median": 8.1,
+        "worst": 0.0,
+        "best": 24.9,
+        "now_n": 26,
+        "above_now": 16,
+        "median_now": 11.3,
+        "chance": 0.835,
+        "range": "68-92%",
+        "examples": [
+          {
+            "name": "Matangi Rubber",
+            "gain": 0.0,
+            "now": -0.49
+          },
+          {
+            "name": "Crystal Crop Protection",
+            "gain": 2.21,
+            "now": -11.07
+          },
+          {
+            "name": "Bombay Coated and Special Steels",
+            "gain": 10.98,
+            "now": -4.55
+          }
+        ]
+      },
+      "ai_score": 84,
+      "probability_band": "68-92%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-06",
@@ -13270,6 +13499,11 @@
           "id": "money_use",
           "tone": "info",
           "text": "Fresh money (stated amounts, p. 152): 71% factory, machines or buildings, 29% day-to-day running (working capital)."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "8 anchor investors took ₹45 Cr a day before opening. No Indian mutual fund or insurer is named among them."
         }
       ],
       "ai": {
@@ -13448,7 +13682,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -13468,7 +13702,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         }
       },
       "data_origin": "live",
@@ -13882,30 +14116,38 @@
           "min_amount": 1012928.0
         }
       },
-      "ai_score": 56,
-      "probability_band": "46-66%",
-      "ai_drivers": [
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.309
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.282
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.269
-        },
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.211
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 37,
+        "up": 25,
+        "median": 1.7,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 37,
+        "above_now": 23,
+        "median_now": 7.0,
+        "chance": 0.676,
+        "range": "54-79%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Swara Baby Products",
+            "gain": 0.99,
+            "now": -14.57
+          }
+        ]
+      },
+      "ai_score": 68,
+      "probability_band": "54-79%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-06",
@@ -13967,6 +14209,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 99.9% to 74.9% after the IPO."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "7 anchor investors took ₹84 Cr a day before opening, among them 1 Indian mutual fund house."
         }
       ],
       "ai": {
@@ -14136,7 +14383,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -14151,7 +14398,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         }
       },
       "data_origin": "live",
@@ -14493,7 +14740,7 @@
           "demand_cr": 864.11
         }
       ],
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://cloudinteriors.in/Offer%20Documents/RHP_Cloud_01.12.2026.pdf",
@@ -14501,14 +14748,14 @@
       "lead_managers": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 2000,
-          "min_amount": 132000.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 4000,
           "min_amount": 264000.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 6000,
+          "min_amount": 396000.0
         },
         "bhni": {
           "lots": 8,
@@ -14516,30 +14763,38 @@
           "min_amount": 1056000.0
         }
       },
-      "ai_score": 80,
-      "probability_band": "70-90%",
-      "ai_drivers": [
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.761
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.697
-        },
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.503
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.269
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with no GMP",
+        "n": 97,
+        "up": 35,
+        "median": 0.0,
+        "worst": -20.0,
+        "best": 11.8,
+        "now_n": 97,
+        "above_now": 32,
+        "median_now": -15.5,
+        "chance": 0.365,
+        "range": "29-45%",
+        "examples": [
+          {
+            "name": "Shree Balajee Tapes & Packaging",
+            "gain": 0.0,
+            "now": 5.0
+          },
+          {
+            "name": "Airpro Technology",
+            "gain": 0.91,
+            "now": -8.18
+          },
+          {
+            "name": "Antala Industries",
+            "gain": -20.0,
+            "now": -58.32
+          }
+        ]
+      },
+      "ai_score": 36,
+      "probability_band": "29-45%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-06",
@@ -14801,7 +15056,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -15219,14 +15474,14 @@
       "lead_managers": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 2000,
-          "min_amount": 140000.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 4000,
           "min_amount": 280000.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 6000,
+          "min_amount": 420000.0
         },
         "bhni": {
           "lots": 8,
@@ -15234,30 +15489,38 @@
           "min_amount": 1120000.0
         }
       },
-      "ai_score": 78,
-      "probability_band": "68-88%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.47
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.453
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.418
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with a GMP of up to 5%",
+        "n": 44,
+        "up": 15,
+        "median": 0.0,
+        "worst": -20.0,
+        "best": 19.2,
+        "now_n": 44,
+        "above_now": 13,
+        "median_now": -31.1,
+        "chance": 0.35,
+        "range": "24-47%",
+        "examples": [
+          {
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 17.6
+          },
+          {
+            "name": "Shree Siddhivinayak Greentech Industries",
+            "gain": -0.7,
+            "now": -33.98
+          },
+          {
+            "name": "Vedant Poly Fabs",
+            "gain": 0.0,
+            "now": -59.2
+          }
+        ]
+      },
+      "ai_score": 35,
+      "probability_band": "24-47%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-06",
@@ -15323,6 +15586,11 @@
           "id": "promoter_cost",
           "tone": "info",
           "text": "Promoters paid ₹7.83 a share on average (bonus shares included, p. 102); the issue price is ₹70, 8.9 times that."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "5 anchor investors took ₹11 Cr a day before opening. No Indian mutual fund or insurer is named among them."
         },
         {
           "id": "sme",
@@ -15532,7 +15800,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
@@ -15552,7 +15820,7 @@
         "allotment_live": {
           "name": "Integrated Registry IPO list",
           "official": true,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         }
       },
       "data_origin": "live",
@@ -15835,14 +16103,14 @@
       "lead_managers": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 1600,
-          "min_amount": 129600.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 3200,
           "min_amount": 259200.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 4800,
+          "min_amount": 388800.0
         },
         "bhni": {
           "lots": 8,
@@ -15850,30 +16118,38 @@
           "min_amount": 1036800.0
         }
       },
-      "ai_score": 54,
-      "probability_band": "44-64%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.301
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.071
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.055
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with a GMP of up to 5%",
+        "n": 44,
+        "up": 15,
+        "median": 0.0,
+        "worst": -20.0,
+        "best": 19.2,
+        "now_n": 44,
+        "above_now": 13,
+        "median_now": -31.1,
+        "chance": 0.35,
+        "range": "24-47%",
+        "examples": [
+          {
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 17.6
+          },
+          {
+            "name": "Shree Siddhivinayak Greentech Industries",
+            "gain": -0.7,
+            "now": -33.98
+          },
+          {
+            "name": "Vedant Poly Fabs",
+            "gain": 0.0,
+            "now": -59.2
+          }
+        ]
+      },
+      "ai_score": 35,
+      "probability_band": "24-47%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11"
@@ -16076,12 +16352,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -16411,30 +16687,38 @@
           "min_amount": 1004088.0
         }
       },
-      "ai_score": 46,
-      "probability_band": "36-56%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.098
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 36,
+        "up": 24,
+        "median": 1.7,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 36,
+        "above_now": 22,
+        "median_now": 6.7,
+        "chance": 0.668,
+        "range": "53-78%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Swara Baby Products",
+            "gain": 0.99,
+            "now": -14.57
+          },
+          {
+            "name": "Foodlink F&B Holdings",
+            "gain": 0.52,
+            "now": 0.18
+          }
+        ]
+      },
+      "ai_score": 67,
+      "probability_band": "53-78%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/tmc_transformers_india.png",
       "checks": [
@@ -16467,6 +16751,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 93.9% to 83.8% after the IPO."
+        },
+        {
+          "id": "anchor",
+          "tone": "strong",
+          "text": "25 anchor investors took ₹247 Cr a day before opening, among them 7 Indian mutual fund houses."
         }
       ],
       "ai": {
@@ -16650,12 +16939,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -16923,7 +17212,7 @@
         }
       ],
       "registrar_company_id": "11979",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -16947,30 +17236,38 @@
           "min_amount": 1011500.0
         }
       },
-      "ai_score": 34,
-      "probability_band": "24-44%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.181
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with no GMP",
+        "n": 26,
+        "up": 4,
+        "median": -4.2,
+        "worst": -38.1,
+        "best": 13.5,
+        "now_n": 26,
+        "above_now": 14,
+        "median_now": 6.2,
+        "chance": 0.192,
+        "range": "10-35%",
+        "examples": [
+          {
+            "name": "Acevector",
+            "gain": -11.5,
+            "now": -43.81
+          },
+          {
+            "name": "Runwal Enterprises",
+            "gain": 0.0,
+            "now": -9.23
+          },
+          {
+            "name": "Sonaselection India",
+            "gain": 3.34,
+            "now": 53.13
+          }
+        ]
+      },
+      "ai_score": 19,
+      "probability_band": "10-35%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/travelstack_tech.jpg",
       "checks": [
@@ -17013,6 +17310,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters hold 18.3% after the IPO (from 25.5%). Some fall is normal in an IPO, because new shares are issued or existing ones are offered. Promoters were already below 50% before it, so other shareholders hold the majority."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "18 anchor investors took ₹298 Cr a day before opening, among them 4 Indian mutual fund houses and 1 insurer."
         }
       ],
       "ai": {
@@ -17191,12 +17493,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -17368,7 +17670,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -17377,14 +17679,14 @@
       "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 1200,
-          "min_amount": 136800.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 2400,
           "min_amount": 273600.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 3600,
+          "min_amount": 410400.0
         },
         "bhni": {
           "lots": 8,
@@ -17392,30 +17694,38 @@
           "min_amount": 1094400.0
         }
       },
-      "ai_score": 44,
-      "probability_band": "34-54%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with no GMP",
+        "n": 96,
+        "up": 35,
+        "median": 0.0,
+        "worst": -20.0,
+        "best": 11.8,
+        "now_n": 96,
+        "above_now": 31,
+        "median_now": -17.8,
+        "chance": 0.369,
+        "range": "29-45%",
+        "examples": [
+          {
+            "name": "Airpro Technology",
+            "gain": 0.91,
+            "now": -8.18
+          },
+          {
+            "name": "Antala Industries",
+            "gain": -20.0,
+            "now": -58.32
+          },
+          {
+            "name": "Vectras Enprocon",
+            "gain": 0.95,
+            "now": -0.9
+          }
+        ]
+      },
+      "ai_score": 37,
+      "probability_band": "29-45%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/shree_balajee_tapes_packaging.png",
       "checks": [
@@ -17596,12 +17906,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -17931,30 +18241,38 @@
           "min_amount": 1011747.0
         }
       },
-      "ai_score": 40,
-      "probability_band": "30-50%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.324
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.114
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 36,
+        "up": 24,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 36,
+        "above_now": 22,
+        "median_now": 7.4,
+        "chance": 0.668,
+        "range": "53-78%",
+        "examples": [
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Swara Baby Products",
+            "gain": 0.99,
+            "now": -14.57
+          },
+          {
+            "name": "Foodlink F&B Holdings",
+            "gain": 0.52,
+            "now": 0.18
+          }
+        ]
+      },
+      "ai_score": 67,
+      "probability_band": "53-78%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/integris_medtech.png",
       "checks": [
@@ -17997,6 +18315,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 83.5% to 66.8% after the IPO."
+        },
+        {
+          "id": "anchor",
+          "tone": "strong",
+          "text": "42 anchor investors took ₹501 Cr a day before opening, among them 7 Indian mutual fund houses and 1 insurer."
         }
       ],
       "ai": {
@@ -18169,12 +18492,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -18462,14 +18785,14 @@
       "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 1600,
-          "min_amount": 144000.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 3200,
           "min_amount": 288000.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 4800,
+          "min_amount": 432000.0
         },
         "bhni": {
           "lots": 7,
@@ -18477,30 +18800,38 @@
           "min_amount": 1008000.0
         }
       },
-      "ai_score": 47,
-      "probability_band": "37-56%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.125
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with a GMP of up to 5%",
+        "n": 43,
+        "up": 14,
+        "median": 0.0,
+        "worst": -20.0,
+        "best": 19.2,
+        "now_n": 43,
+        "above_now": 12,
+        "median_now": -31.2,
+        "chance": 0.336,
+        "range": "23-46%",
+        "examples": [
+          {
+            "name": "Shree Siddhivinayak Greentech Industries",
+            "gain": -0.7,
+            "now": -33.98
+          },
+          {
+            "name": "Vedant Poly Fabs",
+            "gain": 0.0,
+            "now": -59.2
+          },
+          {
+            "name": "Johnsoncab Electricals",
+            "gain": 19.25,
+            "now": 29.53
+          }
+        ]
+      },
+      "ai_score": 34,
+      "probability_band": "23-46%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/vishwas_refoils_consumer.png",
       "checks": [
@@ -18543,6 +18874,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 84.3% to 59.0% after the IPO."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "3 anchor investors took ₹7 Cr a day before opening. No Indian mutual fund or insurer is named among them."
         },
         {
           "id": "sme",
@@ -18671,12 +19007,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -19078,30 +19414,38 @@
           "min_amount": 1011780.0
         }
       },
-      "ai_score": 65,
-      "probability_band": "55-75%",
-      "ai_drivers": [
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 1.459
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "NII subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 30 to 60%",
+        "n": 20,
+        "up": 20,
+        "median": 37.7,
+        "worst": 13.8,
+        "best": 75.4,
+        "now_n": 20,
+        "above_now": 17,
+        "median_now": 32.1,
+        "chance": 0.971,
+        "range": "83-100%",
+        "examples": [
+          {
+            "name": "BLS Polymers",
+            "gain": 65.33,
+            "now": 105.47
+          },
+          {
+            "name": "SRIT India",
+            "gain": 13.85,
+            "now": -19.83
+          },
+          {
+            "name": "Orient Cables",
+            "gain": 65.44,
+            "now": 26.12
+          }
+        ]
+      },
+      "ai_score": 97,
+      "probability_band": "83-100%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/encube_ethicals.png",
       "checks": [
@@ -19139,6 +19483,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 80.6% to 71.5% after the IPO."
+        },
+        {
+          "id": "anchor",
+          "tone": "strong",
+          "text": "86 anchor investors took ₹847 Cr a day before opening, among them 20 Indian mutual fund houses and 7 insurers."
         }
       ],
       "ai": {
@@ -19323,12 +19672,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -19608,30 +19957,38 @@
           "min_amount": 1009125.0
         }
       },
-      "ai_score": 65,
-      "probability_band": "55-75%",
-      "ai_drivers": [
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.883
-        },
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.6
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 15 to 30%",
+        "n": 14,
+        "up": 12,
+        "median": 19.8,
+        "worst": -10.1,
+        "best": 34.0,
+        "now_n": 14,
+        "above_now": 11,
+        "median_now": 47.3,
+        "chance": 0.836,
+        "range": "62-94%",
+        "examples": [
+          {
+            "name": "Jio Platforms",
+            "gain": 21.36,
+            "now": 24.23
+          },
+          {
+            "name": "HD Fire Protect",
+            "gain": 23.62,
+            "now": 18.65
+          },
+          {
+            "name": "Karamtara Engineering",
+            "gain": 25.98,
+            "now": 46.02
+          }
+        ]
+      },
+      "ai_score": 84,
+      "probability_band": "62-94%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/monomark_engineering.png",
       "checks": [
@@ -19669,6 +20026,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 91.4% to 65.7% after the IPO."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "10 anchor investors took ₹53 Cr a day before opening, among them 1 Indian mutual fund house."
         }
       ],
       "ai": {
@@ -19798,12 +20160,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -20131,30 +20493,38 @@
           "min_amount": 1003995.0
         }
       },
-      "ai_score": 41,
-      "probability_band": "31-51%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.427
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.053
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 36,
+        "up": 24,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 36,
+        "above_now": 23,
+        "median_now": 7.4,
+        "chance": 0.668,
+        "range": "53-78%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Foodlink F&B Holdings",
+            "gain": 0.52,
+            "now": 0.18
+          }
+        ]
+      },
+      "ai_score": 67,
+      "probability_band": "53-78%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/swara_baby_products.png",
       "checks": [
@@ -20192,6 +20562,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 100.0% to 80.0% after the IPO."
+        },
+        {
+          "id": "anchor",
+          "tone": "strong",
+          "text": "13 anchor investors took ₹240 Cr a day before opening, among them 5 Indian mutual fund houses."
         }
       ],
       "ai": {
@@ -20375,12 +20750,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -20678,14 +21053,14 @@
       "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 800,
-          "min_amount": 144000.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 1600,
           "min_amount": 288000.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 2400,
+          "min_amount": 432000.0
         },
         "bhni": {
           "lots": 7,
@@ -20693,30 +21068,38 @@
           "min_amount": 1008000.0
         }
       },
-      "ai_score": 51,
-      "probability_band": "41-61%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.547
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.325
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with a GMP of 5 to 15%",
+        "n": 25,
+        "up": 19,
+        "median": 11.5,
+        "worst": -19.9,
+        "best": 53.4,
+        "now_n": 25,
+        "above_now": 17,
+        "median_now": 19.7,
+        "chance": 0.745,
+        "range": "58-86%",
+        "examples": [
+          {
+            "name": "Watrana Rentals",
+            "gain": -0.82,
+            "now": -1.53
+          },
+          {
+            "name": "Carver Roboweld",
+            "gain": 12.5,
+            "now": 32.88
+          },
+          {
+            "name": "Vaibhav Vyapaar",
+            "gain": -2.04,
+            "now": -8.43
+          }
+        ]
+      },
+      "ai_score": 74,
+      "probability_band": "58-86%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/a_j_packaging.png",
       "checks": [
@@ -20754,6 +21137,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 92.7% to 66.1% after the IPO."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "8 anchor investors took ₹15 Cr a day before opening. No Indian mutual fund or insurer is named among them."
         },
         {
           "id": "sme",
@@ -20861,12 +21249,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -21159,30 +21547,38 @@
           "min_amount": 1002588.0
         }
       },
-      "ai_score": 49,
-      "probability_band": "39-59%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.475
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.34
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 5 to 15%",
+        "n": 25,
+        "up": 22,
+        "median": 8.9,
+        "worst": 0.0,
+        "best": 24.9,
+        "now_n": 25,
+        "above_now": 16,
+        "median_now": 14.6,
+        "chance": 0.866,
+        "range": "72-94%",
+        "examples": [
+          {
+            "name": "Crystal Crop Protection",
+            "gain": 2.21,
+            "now": -11.07
+          },
+          {
+            "name": "Bombay Coated and Special Steels",
+            "gain": 10.98,
+            "now": -4.55
+          },
+          {
+            "name": "M.K.Sons Fine Jewels",
+            "gain": 5.56,
+            "now": -6.96
+          }
+        ]
+      },
+      "ai_score": 87,
+      "probability_band": "72-94%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/matangi_rubber.png",
       "checks": [
@@ -21220,6 +21616,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters go from 81.1% to 60.0% after the IPO."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "5 anchor investors took ₹38 Cr a day before opening. No Indian mutual fund or insurer is named among them."
         }
       ],
       "ai": {
@@ -21355,12 +21756,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -21538,7 +21939,7 @@
         }
       ],
       "registrar_company_id": "11974",
-      "gmp_updated_at": "2026-12-13T18:02:41Z",
+      "gmp_updated_at": "2026-12-13T18:17:39Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -21547,14 +21948,14 @@
       "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
-          "lots": 1,
-          "min_shares": 1200,
-          "min_amount": 118800.0
-        },
-        "shni": {
           "lots": 2,
           "min_shares": 2400,
           "min_amount": 237600.0
+        },
+        "shni": {
+          "lots": 3,
+          "min_shares": 3600,
+          "min_amount": 356400.0
         },
         "bhni": {
           "lots": 9,
@@ -21562,30 +21963,38 @@
           "min_amount": 1069200.0
         }
       },
-      "ai_score": 41,
-      "probability_band": "31-51%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.481
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "SME IPOs with no GMP",
+        "n": 96,
+        "up": 34,
+        "median": 0.0,
+        "worst": -20.0,
+        "best": 11.8,
+        "now_n": 96,
+        "above_now": 32,
+        "median_now": -17.8,
+        "chance": 0.358,
+        "range": "28-44%",
+        "examples": [
+          {
+            "name": "Shree Balajee Tapes & Packaging",
+            "gain": 0.0,
+            "now": 5.0
+          },
+          {
+            "name": "Antala Industries",
+            "gain": -20.0,
+            "now": -58.32
+          },
+          {
+            "name": "Vectras Enprocon",
+            "gain": 0.95,
+            "now": -0.9
+          }
+        ]
+      },
+      "ai_score": 36,
+      "probability_band": "28-44%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/airpro_technology.png",
       "checks": [
@@ -21769,12 +22178,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-13T18:02:41Z"
+          "at": "2026-12-13T18:17:39Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -22079,30 +22488,38 @@
           "min_amount": 1013064.0
         }
       },
-      "ai_score": 38,
-      "probability_band": "28-48%",
-      "ai_drivers": [
-        {
-          "factor": "Fresh issue %",
-          "impact": "positive",
-          "weight": 0.319
-        },
-        {
-          "factor": "GMP %",
-          "impact": "positive",
-          "weight": 0.036
-        },
-        {
-          "factor": "QIB subscription",
-          "impact": "positive",
-          "weight": 0.0
-        },
-        {
-          "factor": "Retail subscription",
-          "impact": "positive",
-          "weight": 0.0
-        }
-      ],
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 36,
+        "up": 24,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 36,
+        "above_now": 22,
+        "median_now": 7.4,
+        "chance": 0.668,
+        "range": "53-78%",
+        "examples": [
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 6.46
+          },
+          {
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 19.94
+          },
+          {
+            "name": "Swara Baby Products",
+            "gain": 0.99,
+            "now": -14.57
+          }
+        ]
+      },
+      "ai_score": 67,
+      "probability_band": "53-78%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/foodlink_f_b_holdings.jpg",
       "checks": [
@@ -22130,6 +22547,11 @@
           "id": "promoter",
           "tone": "info",
           "text": "Promoters hold 49.5% after the IPO (from 63.4%). Some fall is normal in an IPO, because new shares are issued or existing ones are offered."
+        },
+        {
+          "id": "anchor",
+          "tone": "info",
+          "text": "12 anchor investors took ₹162 Cr a day before opening, among them 2 Indian mutual fund houses."
         }
       ],
       "ai": {
