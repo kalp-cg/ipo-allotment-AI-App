@@ -1,7 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T04:45:05Z",
+  "generated_at": "2026-12-14T04:50:25Z",
   "alerts": [
+    {
+      "id": "new_apar_advertisers",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "apar_advertisers",
+      "ipo_name": "Apar Advertisers",
+      "category": "SME",
+      "title": "New IPO: Apar Advertisers (SME)",
+      "body": "₹71 – ₹75/share · 1600 shares/lot\nOpen 18 Dec to 22 Dec",
+      "detected_at": "2026-12-14T04:49:36Z",
+      "action": "open_detail"
+    },
     {
       "id": "ai_alps_digital_devices",
       "type": "ai_ready",

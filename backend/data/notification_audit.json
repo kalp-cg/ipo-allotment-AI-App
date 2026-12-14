@@ -1,8 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T04:44:17Z",
-  "generated_ist": "14 Dec 2026, 10:14:17 AM IST",
+  "generated_at": "2026-12-14T04:49:36Z",
+  "generated_ist": "14 Dec 2026, 10:19:36 AM IST",
   "events": [
+    {
+      "key": "new_ipo_apar_advertisers",
+      "type": "new_ipo",
+      "ipo_id": "apar_advertisers",
+      "title": "New IPO: Apar Advertisers",
+      "body": "SME · Price ₹75 · opens 18 Dec",
+      "ist_date": "2026-12-14",
+      "detected_at": "2026-12-14T04:49:36Z",
+      "detected_ist": "14 Dec 2026, 10:19:36 AM IST",
+      "pushed_at": "2026-12-14T04:49:36Z",
+      "pushed_ist": "14 Dec 2026, 10:19:36 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "InvestorGain listing (unofficial)",
+        "category": "sme",
+        "open_date": "2026-12-18",
+        "close_date": "2026-12-22"
+      }
+    },
     {
       "key": "ai_ready_alps_digital_devices",
       "type": "ai_ready",
@@ -254,38 +276,39 @@
   ],
   "daily_runs": {
     "2026-12-14": {
-      "runs": 71,
+      "runs": 72,
       "first_run_at": "2026-12-13T18:32:40Z",
       "first_run_ist": "14 Dec 2026, 12:02:40 AM IST",
-      "last_run_at": "2026-12-14T04:44:17Z",
-      "last_run_ist": "14 Dec 2026, 10:14:17 AM IST",
+      "last_run_at": "2026-12-14T04:49:36Z",
+      "last_run_ist": "14 Dec 2026, 10:19:36 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 71,
-        "skyline": 71,
-        "integrated": 71,
+        "mufg_intime": 72,
+        "skyline": 72,
+        "integrated": 72,
         "bigshare": 13,
         "kfintech": 13
       },
       "registrar_total_runs": {
-        "mufg_intime": 71,
-        "bigshare": 71,
-        "skyline": 71,
-        "integrated": 71,
-        "kfintech": 71
+        "mufg_intime": 72,
+        "bigshare": 72,
+        "skyline": 72,
+        "integrated": 72,
+        "kfintech": 72
       },
       "flows_checks": {
-        "runs": 71,
+        "runs": 72,
         "ok": 0,
-        "skipped": 71,
+        "skipped": 72,
         "sources": [
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "new_ipo": 1,
         "ai_ready": 8,
         "allotment_live": 1
       },
-      "sent_count": 9,
+      "sent_count": 10,
       "failed_count": 0
     },
     "2026-12-13": {
