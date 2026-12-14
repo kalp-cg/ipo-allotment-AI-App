@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T14:39:53Z",
-  "generated_ist": "14 Dec 2026, 08:09:53 PM IST",
+  "generated_at": "2026-12-14T14:44:10Z",
+  "generated_ist": "14 Dec 2026, 08:14:10 PM IST",
   "events": [
+    {
+      "key": "allotment_live_sobo_films_holdings",
+      "type": "allotment_live",
+      "ipo_id": "sobo_films_holdings",
+      "title": "Allotment out: Sobo Films Holdings",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-14",
+      "detected_at": "2026-12-14T14:44:10Z",
+      "detected_ist": "14 Dec 2026, 08:14:10 PM IST",
+      "pushed_at": "2026-12-14T14:44:10Z",
+      "pushed_ist": "14 Dec 2026, 08:14:10 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "bigshare",
+        "source_at": "2026-12-14T14:44:10Z"
+      }
+    },
     {
       "key": "market_flows_2026-12-14",
       "type": "market_flows",
@@ -362,43 +386,43 @@
   ],
   "daily_runs": {
     "2026-12-14": {
-      "runs": 187,
+      "runs": 188,
       "first_run_at": "2026-12-13T18:32:40Z",
       "first_run_ist": "14 Dec 2026, 12:02:40 AM IST",
-      "last_run_at": "2026-12-14T14:39:53Z",
-      "last_run_ist": "14 Dec 2026, 08:09:53 PM IST",
+      "last_run_at": "2026-12-14T14:44:10Z",
+      "last_run_ist": "14 Dec 2026, 08:14:10 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 167,
-        "skyline": 186,
-        "integrated": 186,
+        "mufg_intime": 168,
+        "skyline": 187,
+        "integrated": 187,
         "bigshare": 26,
         "kfintech": 26
       },
       "registrar_total_runs": {
-        "mufg_intime": 187,
-        "bigshare": 187,
-        "skyline": 187,
-        "integrated": 187,
-        "kfintech": 187
+        "mufg_intime": 188,
+        "bigshare": 188,
+        "skyline": 188,
+        "integrated": 188,
+        "kfintech": 188
       },
       "flows_checks": {
-        "runs": 187,
+        "runs": 188,
         "ok": 35,
-        "skipped": 152,
+        "skipped": 153,
         "sources": [
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)",
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "allotment_live": 2,
         "market_flows": 1,
         "anchor_list": 1,
         "last_day": 1,
         "new_ipo": 2,
-        "ai_ready": 8,
-        "allotment_live": 1
+        "ai_ready": 8
       },
-      "sent_count": 14,
+      "sent_count": 15,
       "failed_count": 0
     },
     "2026-12-13": {
