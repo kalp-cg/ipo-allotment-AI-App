@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T13:20:46Z",
+  "generated_at": "2026-12-14T14:21:58Z",
   "items": {
     "airpro_technology": {
       "tried_on": "2026-12-08",
@@ -11417,13 +11417,17 @@
         "pdf": "https://milestonegroup.co.in/wp-content/uploads/2026/12/Aradhna-RHP-Filing-Version-Signed.pdf",
         "kind": "rhp",
         "page": "https://milestonegroup.co.in/wp-content/uploads/2026/12/Aradhna-RHP-Filing-Version-Signed.pdf",
-        "facts_v": 5,
+        "facts_v": 6,
         "facts": {
           "peer_pe": {
             "high": 198.16,
             "low": 48.34,
             "average": 95.13,
             "page": 144
+          },
+          "promoter_cost": {
+            "average": 0.01,
+            "page": 112
           },
           "cash_flow": {
             "year": "FY26",
@@ -11434,6 +11438,10 @@
               "FY24": 79.98
             },
             "page": 85
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 110
           }
         }
       },
@@ -12976,6 +12984,11 @@
           "text": "₹44 Cr of the ₹54 Cr fresh money has a stated use (p. 94): 100% day-to-day running (working capital)."
         },
         {
+          "id": "anchor",
+          "tone": "info",
+          "text": "10 anchor investors took ₹16 Cr a day before opening, among them 1 Indian mutual fund house."
+        },
+        {
           "id": "sme",
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.42 lakh."
@@ -13669,7 +13682,7 @@
         "draft": true,
         "why": "",
         "tries": 1,
-        "tried_at": "2026-12-14T08:36:54Z"
+        "tried_at": "2026-12-14T14:21:58Z"
       },
       "checks": [
         {
@@ -14022,124 +14035,117 @@
     "ujin_pharma": {
       "ai": {
         "en": {
-          "bottom_line": "The main attraction is the steady top-line growth, with total income expanding from ₹1,497.33 Cr in FY24 to ₹2,211.26 Cr in FY26, alongside a return on equity of 25.4% in FY26. The main worry is the thin profit margin of 2.0% in FY26 and high borrowing, with debt at 1.63 times equity and total borrowing reaching ₹299.36 Cr as of 30 Jun 2026.",
-          "summary": "Ujin Pharma is raising ₹293.02 Cr with a price band set at ₹145.0 to ₹153.0 per share. The minimum bid lot size is 90 shares, and 100% of the ₹293 Cr issue is fresh money that goes into the company. The equity shares will be listed on both BSE and NSE.",
-          "business": "Ujin Pharma Limited sources, trades, and distributes a wide range of chemicals including solvents, specialty chemicals, acids, monomers, pharmaceutical ingredients, and nutraceutical products. It serves over 3,116 customers across sectors like pharmaceuticals, agrochemicals, paints, coatings, packaging, and automotive. The company operates warehousing facilities at Bhiwandi, Maharashtra, and Kandla, Gujarat, and has a supplier network of 1,363 suppliers. It also conducts solvent recovery, recycling, and printing chemical manufacturing via its subsidiary, Shiv Shakti Oxalate Private Limited, in Kurkumbh, Pune.",
+          "bottom_line": "The main attraction is the steady annual revenue growth of about 22% from ₹1,497 Cr in FY24 to ₹2,211 Cr in FY26, alongside a return on equity of 25.4% in FY26. The main worry is the thin profit margin of 2.0% in FY26 combined with high borrowings of ₹288.78 Cr (a debt-to-equity ratio of 1.63 times) and a sudden 3.2-fold profit jump right before the IPO.",
+          "summary": "The issue size is ₹293.02 Cr, consisting of a fresh issue of ₹181.6 Cr and an offer for sale of ₹111.42 Cr. The price band is ₹145 to ₹153 per share with a lot size of 90 shares. The post-issue market capitalization is ₹1,023.1 Cr.",
+          "business": "Ujin Pharma is engaged in the sourcing, trading, and distribution of industrial chemicals such as solvents, specialty chemicals, acids, monomers, and pharmaceutical ingredients. Through its subsidiary, Shiv Shakti Oxalate Private Limited, it operates a processing and solvent recovery facility at Kurkumbh, Pune. Supported by warehouses in Bhiwandi and Kandla, it distributed 931,734.98 MT of chemicals to over 3,116 B2B customers across pharmaceuticals, agrochemicals, paints, and packaging.",
           "strengths": [
-            "Total income grew about 22% a year, increasing from ₹1,497.33 Cr in FY24 to ₹2,211.26 Cr in FY26.",
-            "100% of the ₹293 Cr issue is fresh money that goes into the company rather than exiting shareholders.",
-            "Return on equity stood at 25.4% in FY26, indicating strong profitability on shareholders' equity.",
-            "Operating footprint is backed by a broad base of 1,363 suppliers and over 3,116 customers across multiple industrial sectors.",
-            "Diversified operational model integrating chemical distribution with value-added processing like solvent recovery and recycling."
+            "Total income grew at an annual rate of about 22%, increasing from ₹1,497.33 Cr in FY24 to ₹2,211.26 Cr in FY26, showing consistent scale expansion.",
+            "Return on equity stood at 25.4% in FY26, reflecting strong profitability generated on shareholders' invested capital.",
+            "EBITDA increased from ₹29.62 Cr in FY24 to ₹72.92 Cr in FY26, demonstrating expanding operating earnings.",
+            "Extensive supplier network of 1,363 suppliers and two warehousing hubs in Bhiwandi and Kandla help secure product supply.",
+            "Diversified client base of more than 3,116 customers prevents excessive concentration on a single industrial buyer."
           ],
           "risks": [
-            "Total borrowing stood high at ₹299.36 Cr as of 30 Jun 2026, with debt at 1.63 times equity.",
-            "Profit after tax jumped 3.2 times from ₹14.29 Cr in FY25 to ₹45.16 Cr in FY26 just before the IPO, raising questions on whether this pace can last.",
-            "Profit margins are thin, with a PAT margin of only 2.0% of income in FY26 (and 2.28% reported across key metrics).",
-            "Promoter holding drops from 98.5% pre-issue to 70.13% post-issue.",
-            "Operations remain exposed to chemical trading volatility, where small swings in product prices can quickly hurt thin margins."
+            "Total borrowings stood at ₹288.78 Cr in FY26 and rose to ₹299.36 Cr by June 30, 2026, creating high debt of 1.63 times owners' equity that requires steady interest payments.",
+            "Profit after tax surged 3.2 times from ₹14.29 Cr in FY25 to ₹45.16 Cr in FY26 just prior to the IPO, raising uncertainty about whether such profit acceleration can be sustained.",
+            "Profit margin was thin at 2.0% in FY26, meaning even small increases in procurement or logistics costs can significantly compress earnings.",
+            "Offer for sale of ₹111.42 Cr accounts for a significant portion of the ₹293.02 Cr issue, with proceeds going directly to selling shareholders rather than the business.",
+            "The business operates in chemical distribution and trading, which involves exposure to volatile commodity chemical prices."
           ],
-          "beginner_note": "Return on Equity (RoE) shows how much profit a company generates for every rupee invested by its shareholders. A higher RoE means the business creates more income from the capital owners have contributed.",
+          "beginner_note": "Offer for Sale (OFS) refers to existing shareholders selling a portion of their held shares, which means that the money raised from this portion goes directly to those sellers rather than into the company.",
           "hidden_points": [],
           "moat": [],
           "long_term_positives": [
-            "Extensive distribution presence having handled approximately 931,734.98 MT of chemical products over the last three financial years and period ended June 30, 2026.",
-            "Complementary manufacturing capability through its subsidiary for solvent recycling and recovery.",
-            "Broad exposure across diverse end-user industries including pharma, automotive, agrochemicals, and packaging."
+            "Extensive reach across 3,116 industrial buyers and 1,363 suppliers creates an established supply chain barrier against new entrants.",
+            "Addition of value-added solvent recycling and recovery capabilities via Shiv Shakti Oxalate Private Limited differentiates it from pure chemical trading firms."
           ],
           "long_term_concerns": [
-            "Sustained high debt levels with total borrowings rising from ₹147.22 Cr in FY24 to ₹299.36 Cr in June 2026.",
-            "Vulnerability to operating margin compression due to nature of chemical distribution and trading.",
-            "Sustainability of the sharp profit surge witnessed between FY25 and FY26."
+            "High debt levels exceeding ₹299 Cr as of June 30, 2026, could restrict capital allocation toward long-term growth.",
+            "Net profit margins below 2.5% provide limited cushion against cyclical commodity downturns in chemical prices."
           ],
           "study": {
-            "money_use": "100% of the ₹293 Cr issue is fresh money that goes into the company. Specific allocations across corporate purposes, working capital, or debt repayment are not stated in the provided facts.",
-            "product": "The business distributes and trades solvents, specialty chemicals, acids, monomers, pharmaceutical ingredients, and nutraceutical products. Its subsidiary also processes recycled solvents and manufacturing printing chemicals.",
-            "promoters": "The promoters held 98.5% equity before the issue, which will reduce to 70.13% post-issue. The leadership brings over 20 years of experience built from its predecessor partnership firm."
+            "money_use": "The offer includes a fresh issue of ₹181.6 Cr and an offer for sale of ₹111.42 Cr. The proceeds from the offer for sale will go directly to the selling shareholders and not to the company. Specific allocations for the fresh issue proceeds are not detailed in the provided facts.",
+            "product": "The company trades and distributes solvents, specialty chemicals, monomers, acids, and pharmaceutical ingredients. Additionally, its subsidiary provides solvent recovery, recycling, and printing chemical manufacturing services.",
+            "promoters": "The promoters held 98.5% of the equity share capital before the issue, which will reduce to 70.13% following the completion of the IPO."
           }
         },
         "hi": {
-          "bottom_line": "मुख्य आकर्षण कंपनी की आय में निरंतर वृद्धि है, जो वित्त वर्ष 2024 में ₹1,497.33 करोड़ से बढ़कर वित्त वर्ष 2026 में ₹2,211.26 करोड़ हो गई, साथ ही वित्त वर्ष 2026 में इक्विटी पर रिटर्न 25.4% रहा। मुख्य चिंता इसका कम मुनाफा मार्जिन (वित्त वर्ष 2026 में 2.0%) और उच्च कर्ज है, जहां कुल उधारी 30 जून 2026 तक ₹299.36 करोड़ रही और कर्ज इक्विटी का 1.63 गुना है।",
-          "summary": "उजिन फार्मा ₹145.0 से ₹153.0 प्रति शेयर के प्राइस बैंड पर ₹293.02 करोड़ जुटा रही है। लॉट साइज 90 शेयरों का है और ₹293 करोड़ के पूरे इश्यू का पैसा कंपनी में नई पूंजी के रूप में आ रहा है। यह शेयर बीएसई और एनएसई दोनों पर लिस्ट होंगे।",
-          "business": "उजिन फार्मा लिमिटेड सॉल्वेंट्स, स्पेशलिटी केमिकल्स, एसिड्स, मोनोमर्स, फार्मास्युटिकल सामग्री और न्यूट्रास्यूटिकल उत्पादों के सोर्सिंग, ट्रेडिंग और वितरण का कार्य करती है। यह फार्मा, एग्रोकेमिकल्स, पेंट्स, कोटिंग्स और ऑटोमोटिव जैसे क्षेत्रों में 3,116 से अधिक ग्राहकों को सेवाएं देती है। कंपनी के पास भिवंडी (महाराष्ट्र) और कांडला (गुजरात) में वेयरहाउसिंग सुविधाएं हैं और 1,363 सप्लायर्स का नेटवर्क है। इसकी सहायक कंपनी शिव शक्ति ऑक्सालेट प्राइवेट लिमिटेड कुरकुंभ, पुणे में सॉल्वेंट रिकवरी और रीसाइक्लिंग का कार्य करती है।",
+          "bottom_line": "मुख्य आकर्षण FY24 में ₹1,497 करोड़ से FY26 में ₹2,211 करोड़ तक लगभग 22% की वार्षिक आय वृद्धि और FY26 में 25.4% का रिटर्न ऑन इक्विटी है। मुख्य चिंता FY26 में 2.0% का पतला लाभ मार्जिन, ₹288.78 करोड़ का उच्च कर्ज (इक्विटी का 1.63 गुना) और IPO से ठीक पहले मुनाफे में 3.2 गुना का उछाल है।",
+          "summary": "यह IPO कुल ₹293.02 करोड़ का है, जिसमें ₹181.6 करोड़ का फ्रेश इश्यू और ₹111.42 करोड़ का ऑफर फॉर सेल शामिल है। इसका प्राइस बैंड ₹145 से ₹153 प्रति शेयर है और लॉट साइज 90 शेयरों का है। इश्यू के बाद कंपनी का मार्केट कैप ₹1,023.1 करोड़ है।",
+          "business": "उजिन फार्मा सॉल्वैंट्स, स्पेशलिटी केमिकल्स, एसिड, मोनोमर्स और फार्मास्यूटिकल सामग्री जैसे रसायनों के सोर्सिंग, ट्रेडिंग और वितरण का कार्य करती है। अपनी सहायक कंपनी शिव शक्ति ऑक्सालेट प्राइवेट लिमिटेड के माध्यम से यह कुर्किंभ, पुणे में सॉल्वेंट रीसाइक्लिंग का काम भी करती है। भिवंडी और कांडला में स्थित वेयरहाउस के जरिए इसने फार्मा, एग्रोकेमिकल्स और पेंट्स क्षेत्र के 3,116 से अधिक ग्राहकों को 931,734.98 मीट्रिक टन रसायन वितरित किए हैं।",
           "strengths": [
-            "कंपनी की कुल आय वित्त वर्ष 2024 में ₹1,497.33 करोड़ से बढ़कर वित्त वर्ष 2026 में ₹2,211.26 करोड़ हो गई, जो लगभग 22% की वार्षिक वृद्धि दर्शाती है।",
-            "₹293 करोड़ के इस इश्यू का 100% पैसा कंपनी के पास नई पूंजी के रूप में जा रहा है, बेचने वाले शेयरधारकों के पास नहीं।",
-            "वित्त वर्ष 2026 में इक्विटी पर रिटर्न (RoE) 25.4% रहा, जो शेयरधारकों की पूंजी पर मजबूत लाभप्रदता दर्शाता है।",
-            "कंपनी के पास 1,363 सप्लायर्स और 3,116 से अधिक ग्राहकों का मजबूत और विविध नेटवर्क मौजूद है।",
-            "केमिकल ट्रेडिंग के साथ-साथ सॉल्वेंट रिकवरी और रीसाइक्लिंग जैसी वैल्यू-एडेड सेवाओं का एकीकृत मॉडल है।"
+            "कुल आय FY24 के ₹1,497.33 करोड़ से बढ़कर FY26 में ₹2,211.26 करोड़ हो गई, जो लगभग 22% की वार्षिक वृद्धि दर्शाती है।",
+            "FY26 में रिटर्न ऑन इक्विटी 25.4% रहा, जो शेयरधारकों के निवेश पर मजबूत रिटर्न दिखाता है।",
+            "EBITDA FY24 के ₹29.62 करोड़ से बढ़कर FY26 में ₹72.92 करोड़ हो गया, जिससे परिचालन लाभ में सुधार हुआ है।",
+            "1,363 सप्लायर्स का नेटवर्क और भिवंडी व कांडला में वेयरहाउसिंग लॉजिस्टिक्स संचालन को मजबूती देते हैं।",
+            "3,116 से अधिक ग्राहकों का विविध आधार कंपनी को किसी एक औद्योगिक खरीदार पर निर्भर रहने से बचाता है।"
           ],
           "risks": [
-            "कंपनी पर उधारी का स्तर काफी अधिक है, 30 जून 2026 तक कुल कर्ज ₹299.36 करोड़ रहा और ऋण-इक्विटी अनुपात 1.63 गुना है।",
-            "आईपीओ से ठीक पहले वित्त वर्ष 2025 (₹14.29 करोड़) से वित्त वर्ष 2026 (₹45.16 करोड़) में मुनाफा 3.2 गुना बढ़ गया, जिसे आगे बनाए रखना चुनौती हो सकता है।",
-            "कंपनी का प्रॉफिट मार्जिन काफी कम है, वित्त वर्ष 2026 में आय का केवल 2.0% ही शुद्ध लाभ के रूप में बचा।",
-            "प्रमोटर की हिस्सेदारी आईपीओ से पहले 98.5% से घटकर बाद में 70.13% रह जाएगी।",
-            "केमिकल ट्रेडिंग में कीमतों में होने वाले मामूली उतार-चढ़ाव से भी कम मार्जिन पर सीधा प्रतिकूल असर पड़ सकता है।"
+            "कुल उधारी FY26 में ₹288.78 करोड़ थी और 30 जून 2026 तक ₹299.36 करोड़ हो गई, जिससे ऋण-इक्विटी अनुपात 1.63 गुना का उच्च स्तर बनाता है।",
+            "IPO से ठीक पहले FY25 में ₹14.29 करोड़ से FY26 में कर पश्चात लाभ 3.2 गुना बढ़कर ₹45.16 करोड़ हो गया, जिसके बने रहने पर अनिश्चितता है।",
+            "FY26 में शुद्ध लाभ मार्जिन केवल 2.0% का था, यानी लागत में थोड़ा सा भी बदलाव मुनाफे पर असर डाल सकता है।",
+            "कुल ₹293.02 करोड़ के इश्यू में से ₹111.42 करोड़ का ऑफर फॉर सेल है, जिसका पैसा कंपनी को न मिलकर बेचने वाले शेयरधारकों को जाएगा।",
+            "कंपनी केमिकल ट्रेडिंग और डिस्ट्रीब्यूशन में काम करती है, जो केमिकल्स की वैश्विक कीमतों में उतार-चढ़ाव के अधीन है।"
           ],
-          "beginner_note": "रिटर्न ऑन इक्विटी (RoE) यह मापता है कि कंपनी शेयरधारकों द्वारा लगाए गए हर रुपये पर कितना शुद्ध लाभ कमाती है। अधिक RoE का अर्थ है कि कंपनी पूंजी का कुशलतापूर्वक उपयोग कर रही है।",
+          "beginner_note": "ऑफर फॉर सेल (OFS) का अर्थ है कि कंपनी के मौजूदा शेयरधारक अपने शेयर बेच रहे हैं, जिससे प्राप्त राशि कंपनी के खाते में जाने के बजाय सीधे उन विक्रेताओं को मिलती है।",
           "hidden_points": [],
           "moat": [],
           "long_term_positives": [
-            "कंपनी ने पिछले तीन वित्तीय वर्षों और 30 जून 2026 तक लगभग 931,734.98 मीट्रिक टन केमिकल उत्पादों का वितरण किया है।",
-            "सहायक कंपनी के माध्यम से सॉल्वेंट रीसाइक्लिंग और रिकवरी की अतिरिक्त क्षमता मौजूद है।",
-            "फार्मा, ऑटोमोटिव, कोटिंग्स और पैकेजिंग जैसे विभिन्न उद्योगों से लगातार मांग मिलने का आधार है।"
+            "3,116 ग्राहकों और 1,363 सप्लायर्स का व्यापक नेटवर्क नए प्रतिस्पर्धियों के लिए प्रवेश को कठिन बनाता है।",
+            "सहायक कंपनी के माध्यम से सॉल्वेंट रीसाइक्लिंग और रिकवरी जैसी वैल्यू-एडेड सेवाओं का विस्तार कंपनी को केवल ट्रेडिंग करने वालों से अलग करता है।"
           ],
           "long_term_concerns": [
-            "उधारी में लगातार वृद्धि हुई है, जो वित्त वर्ष 2024 में ₹147.22 करोड़ से बढ़कर जून 2026 में ₹299.36 करोड़ हो गई।",
-            "ट्रेडिंग और डिस्ट्रीब्यूशन व्यवसाय होने के कारण मार्जिन पर हमेशा दबाव बना रह सकता है।",
-            "वित्त वर्ष 2025 से 2026 के बीच मुनाफे में आए तेज उछाल की निरंतरता को लेकर अनिश्चितता बनी रह सकती है।"
+            "30 जून 2026 तक ₹299 करोड़ से अधिक का कर्ज लंबी अवधि के विस्तार और नकदी प्रवाह पर दबाव डाल सकता है।",
+            "2.5% से कम का पतला शुद्ध लाभ मार्जिन कमोडिटी कीमतों में मंदी के दौरान मुनाफे को प्रभावित कर सकता है।"
           ],
           "study": {
-            "money_use": "₹293 करोड़ का 100% इश्यू फ्रेश मनी है जो सीधे कंपनी के पास जाएगा। इसके उपयोग का विस्तृत ब्योरा उपलब्ध तथ्यों में नहीं दिया गया है।",
-            "product": "कंपनी विभिन्न प्रकार के सॉल्वेंट्स, स्पेशलिटी केमिकल्स, एसिड्स, मोनोमर्स और फार्मा सामग्री का वितरण करती है। इसकी सहायक इकाई सॉल्वेंट रिकवरी और प्रिंटिंग केमिकल्स का निर्माण करती है।",
-            "promoters": "इश्यू से पहले प्रमोटर्स की हिस्सेदारी 98.5% थी, जो इश्यू के बाद 70.13% रह जाएगी। प्रमोटर्स के पास पूर्व पार्टनरशिप फर्म के माध्यम से 20 से अधिक वर्षों का उद्योग अनुभव है।"
+            "money_use": "इस इश्यू में ₹181.6 करोड़ का फ्रेश इश्यू और ₹111.42 करोड़ का ऑफर फॉर सेल शामिल है। ऑफर फॉर सेल का पैसा सीधे बेचने वाले शेयरधारकों को मिलेगा। फ्रेश इश्यू के उपयोग का विशिष्ट विवरण उपलब्ध तथ्यों में नहीं दिया गया है।",
+            "product": "कंपनी सॉल्वैंट्स, स्पेशलिटी केमिकल्स, एसिड, मोनोमर्स और फार्मास्यूटिकल सामग्री का वितरण करती है। इसके अलावा सहायक कंपनी सॉल्वेंट रिकवरी और प्रिंटिंग केमिकल्स का निर्माण करती है।",
+            "promoters": "इश्यू से पहले प्रमोटरों की हिस्सेदारी 98.5% थी, जो IPO पूरा होने के बाद घटकर 70.13% रह जाएगी।"
           }
         },
         "gu": {
-          "bottom_line": "મુખ્ય આકર્ષણ આવકમાં સતત વૃદ્ધિ છે, જે નાણાકીય વર્ષ 2024 માં ₹1,497.33 કરોડથી વધીને નાણાકીય વર્ષ 2026 માં ₹2,211.26 કરોડ થઈ ગઈ છે અને નાણાકીય વર્ષ 2026 માં રિટર્ન ઓન ઇક્વિટી 25.4% રહ્યું છે. મુખ્ય ચિંતા નાણાકીય વર્ષ 2026 માં માત્ર 2.0% નો પાતળો નફો માર્જિન અને ઊંચું દેવું છે, જ્યાં 30 જૂન 2026 ના રોજ કુલ ઉધાર ₹299.36 કરોડ હતું અને દેવું ઇક્વિટી કરતા 1.63 ગણું છે.",
-          "summary": "ઉજિન ફાર્મા ₹145.0 થી ₹153.0 ના ભાવ બેન્ડ પર ₹293.02 કરોડ એકત્ર કરી રહી છે. લૉટ સાઈઝ 90 શેરની છે અને ₹293 કરોડનો સંપૂર્ણ ઈશ્યુ ફ્રેશ ઇશ્યુ તરીકે કંપની પાસે જઈ રહ્યો છે. આ શેર બીએસઈ અને એનએસઈ પર લિસ્ટ થશે.",
-          "business": "ઉજિન ફાર્મા લિમિટેડ સોલ્વન્ટ્સ, સ્પેશિયાલિટી કેમિકલ્સ, એસિડ્સ, મોનોમર્સ, ફાર્માસ્યુટિકલ સામગ્રી અને ન્યુટ્રાસ્યુટિકલ ઉત્પાદનોના સોર્સિંગ, ટ્રેડિંગ અને વિતરણનું કામ કરે છે. તે ફાર્મા, એગ્રોકેમિકલ્સ, પેઇન્ટ્સ અને ઓટોમોટિવ જેવા ક્ષેત્રોમાં 3,116 થી વધુ ગ્રાહકોને માલ પૂરો પાડે છે. કંપની પાસે ભિવંડી (મહારાષ્ટ્ર) અને કંડલા (ગુજરાતમાં) વેરહાઉસિંગ સુવિધાઓ છે અને 1,363 સપ્લાયર્સનું નેટવર્ક છે. તેની પેટાકંપની શિવ શક્તિ ઓક્સાલેટ પ્રાઇવેટ લિમિટેડ કુર્કુંભ, પુણે ખાતે સોલ્વન્ટ રિકવરી અને રિસાયક્લિંગ કરે છે.",
+          "bottom_line": "મુખ્ય આકર્ષણ FY24 માં ₹1,497 કરોડથી વધીને FY26 માં ₹2,211 કરોડ સુધીની વાર્ષિક આશરે 22% આવક વૃદ્ધિ અને FY26 માં 25.4% નું રિટર્ન ઓન ઇક્વિટી છે. મુખ્ય ચિંતા FY26 માં 2.0% નો પાતળો નફા માર્જિન, ₹288.78 કરોડનું ઊંચું દેવું (ઇક્વિટી કરતાં 1.63 ગણું) અને IPO પહેલાં નફામાં 3.2 ગણો ઉછાળો છે.",
+          "summary": "આ IPO કુલ ₹293.02 કરોડનો છે, જેમાં ₹181.6 કરોડનો નવો ઇશ્યૂ અને ₹111.42 કરોડની ઑફર ફોર સેલ સામેલ છે. પ્રાઇસ બેન્ડ શેર દીઠ ₹145 થી ₹153 છે અને લૉટ સાઇઝ 90 શેરની છે. ઇશ્યૂ પછી માર્કેટ કેપ ₹1,023.1 કરોડ રહેશે.",
+          "business": "ઉજિન ફાર્મા સોલ્વન્ટ્સ, સ્પેશિયાલિટી કેમિકલ્સ, એસિડ્સ, મોનોમર્સ અને ફાર્માસ્યુટિકલ ઇન્ગ્રીડિયન્ટ્સ જેવા રસાયણોના સોર્સિંગ, ટ્રેડિંગ અને વિતરણમાં કાર્યરત છે. તેની પેટાકંપની શિવ શક્તિ ઓક્સાલેટ પ્રાઇવેટ લિમિટેડ દ્વારા તે પુણેના કુરકુંભ ખાતે સોલ્વન્ટ રિસાયક્લિંગ પ્રવૃત્તિઓ ચલાવે છે. ભિવંડી અને કંડલામાં વેરહાઉસિંગ સાથે, તેણે ફાર્મા અને એગ્રોકેમિકલ ક્ષેત્રના 3,116 થી વધુ ગ્રાહકોને 931,734.98 MT રસાયણોનું વિતરણ કર્યું છે.",
           "strengths": [
-            "કંપનીની આવક નાણાકીય વર્ષ 2024 માં ₹1,497.33 કરોડથી વધીને નાણાકીય વર્ષ 2026 માં ₹2,211.26 કરોડ થઈ, જે વાર્ષિક આશરે 22% નો વધારો દર્શાવે છે.",
-            "₹293 કરોડના ઈશ્યુના 100% નાણાં સીધા કંપનીમાં ફ્રેશ કેપિટલ તરીકે આવી રહ્યા છે.",
-            "નાણાકીય વર્ષ 2026 માં રિટર્ન ઓન ઇક્વિટી 25.4% રહ્યું હતું, જે શેરધારકોની મૂડી પર મજબૂત વળતર દર્શાવે છે.",
-            "કંપની પાસે 1,363 સપ્લાયર્સ અને 3,116 થી વધુ ગ્રાહકો સાથે વિવિધ ઉદ્યોગોમાં ફેલાયેલું મોટું નેટવર્ક છે.",
-            "કેમિકલ વિતરણ સાથે સોલ્વન્ટ રિસાયક્લિંગ અને પ્રોસેસિંગનું મૂલ્યવર્ધિત મોડેલ જોડાયેલું છે."
+            "કુલ આવક FY24 માં ₹1,497.33 કરોડથી વધીને FY26 માં ₹2,211.26 કરોડ થઈ છે, જે વાર્ષિક આશરે 22% નો વૃદ્ધિ દર દર્શાવે છે.",
+            "FY26 માં રિટર્ન ઓન ઇક્વિટી 25.4% નોંધાયું છે, જે શેરધારકોની મૂડી પર મજબૂત વળતર દર્શાવે છે.",
+            "EBITDA FY24 માં ₹29.62 કરોડથી વધીને FY26 માં ₹72.92 કરોડ થયો છે, જે ઓપરેટિંગ નફામાં સુધારો દર્શાવે છે.",
+            "1,363 સપ્લાયર્સનું નેટવર્ક અને ભિવંડી તેમજ કંડલામાં વેરહાઉસિંગ સુવિધા સપ્લાય ચેઇનને મજબૂતી આપે છે.",
+            "3,116 થી વધુ ગ્રાહકોનો વૈવિધ્યસભર આધાર કંપનીને કોઈ એક ઔદ્યોગિક ગ્રાહક પર નિર્ભર રહેવાથી બચાવે છે."
           ],
           "risks": [
-            "કંપની પર ઉધારી વધુ છે, 30 જૂન 2026 ના રોજ કુલ દેવું ₹299.36 કરોડ હતું અને ડેટ-ટુ-ઇક્વિટી રેશિયો 1.63 ગણો છે.",
-            "આઈપીઓ પહેલા નાણાકીય વર્ષ 2025 માં ₹14.29 કરોડથી નાણાકીય વર્ષ 2026 માં ચોખ્ખો નફો 3.2 ગણો વધીને ₹45.16 કરોડ થયો છે, જે આગળ જળવાઈ રહેશે કે નહીં તે પ્રશ્ન છે.",
-            "નફાનું માર્જિન ખૂબ પાતળું છે, નાણાકીય વર્ષ 2026 માં આવકમાંથી માત્ર 2.0% જ ચોખ્ખો નફો રહ્યો હતો.",
-            "પ્રમોટર્સનું હોલ્ડિંગ આઈપીઓ પહેલા 98.5% થી ઘટીને આઈપીઓ પછી 70.13% થશે.",
-            "કેમિકલ ટ્રેડિંગ આધારિત મોડેલમાં ભાવના સામાન્ય ફેરફારો પણ કંપનીના પાતળા માર્જિનને ઝડપથી અસર કરી શકે છે."
+            "કુલ ઉધાર FY26 માં ₹288.78 કરોડ હતી અને 30 જૂન 2026 સુધીમાં વધીને ₹299.36 કરોડ થઈ ગઈ, જે ઇક્વિટીના 1.63 ગણું ઊંચું દેવું બનાવે છે.",
+            "IPO પહેલાં જ FY25 માં ₹14.29 કરોડથી FY26 માં ચોખ્ખો નફો 3.2 ગણો વધીને ₹45.16 કરોડ થયો હતો, જે ભવિષ્યમાં જળવાઈ રહેવા અંગે અનિશ્ચિતતા ઊભી કરે છે.",
+            "FY26 માં ચોખ્ખો નફો માર્જિન માત્ર 2.0% હતો, જેથી ખર્ચમાં થોડો વધારો પણ નફા પર મોટો ફટકો પાડી શકે છે.",
+            "કુલ ₹293.02 કરોડના ઇશ્યૂમાંથી ₹111.42 કરોડ ઑફર ફોર સેલ છે, જે રકમ કંપનીને નહીં પણ શેર વેચનાર શેરધારકોને મળશે.",
+            "કંપની કેમિકલ ડિસ્ટ્રિબ્યુશન અને ટ્રેડિંગ વ્યવસાયમાં છે, જે કેમિકલના બજાર ભાવોના જોખમ હેઠળ રહે છે."
           ],
-          "beginner_note": "રિટર્ન ઓન ઇક્વિટી (RoE) દર્શાવે છે કે કંપની શેરધારકો દ્વારા રોકાયેલા દરેક રૂપિયા પર કેટલો નફો કમાઈ રહી છે. ઊંચો RoE એ દર્શાવે છે કે કંપની રોકાણકારોની મૂડીનો યોગ્ય ઉપયોગ કરે છે.",
+          "beginner_note": "ઑફર ફોર સેલ (OFS) એટલે કે કંપનીના હાલના શેરધારકો પોતાના શેર વેચી રહ્યા છે, જેથી આ ભાગમાંથી મળેલા નાણાં કંપનીના ખાતામાં જવાને બદલે સીધા તે વેચનારને મળે છે.",
           "hidden_points": [],
           "moat": [],
           "long_term_positives": [
-            "કંપનીએ છેલ્લા ત્રણ નાણાકીય વર્ષો અને 30 જૂન 2026 સુધીના સમયગાળા દરમિયાન આશરે 931,734.98 મેટ્રિક ટન કેમિકલ ઉત્પાદનોનું વિતરણ કર્યું છે.",
-            "પેટાકંપની દ્વારા સોલ્વન્ટ રિકવરી અને રિસાયક્લિંગની વધારાની પ્રોસેસિંગ ક્ષમતા ઉપલબ્ધ છે.",
-            "ફાર્મા, ઓટોમોટિવ અને પેકેજિંગ જેવા વિવિધ ઔદ્યોગિક ગ્રાહકો સાથે લાંબા ગાળાના સંબંધો છે."
+            "3,116 ગ્રાહકો અને 1,363 સપ્લાયર્સનું વિશાળ નેટવર્ક નવા સ્પર્ધકો માટે પ્રવેશમાં અડચણ ઊભી કરે છે.",
+            "પેટાકંપની દ્વારા સોલ્વન્ટ રિસાયક્લિંગ અને રિકવરી જેવી વેલ્યુ-એડેડ સેવાઓ તેને માત્ર કેમિકલ ટ્રેડિંગ કરતી કંપનીઓથી અલગ પાડે છે."
           ],
           "long_term_concerns": [
-            "ઉધાર સતત વધ્યું છે, જે નાણાકીય વર્ષ 2024 માં ₹147.22 કરોડથી વધીને જૂન 2026 માં ₹299.36 કરોડ થયું છે.",
-            "કેમિકલ ડિસ્ટ્રીબ્યુશન અને ટ્રેડિંગના સ્વભાવને કારણે ઓપરેટિંગ માર્જિન હંમેશા દબાણમાં રહી શકે છે.",
-            "નાણાકીય વર્ષ 2025 અને 2026 વચ્ચે નફામાં આવેલા મોટા ઉછાળાની સાતત્યતા અંગે અનિશ્ચિતતા રહી શકે છે."
+            "30 જૂન 2026 સુધીમાં ₹299 કરોડથી વધુનું દેવું લાંબા ગાળાના રોકાણ અને રોકડ પ્રવાહ પર દબાણ લાવી શકે છે.",
+            "2.5% કરતાં ઓછો નફો માર્જિન કેમિકલ ક્ષેત્રની મંદી દરમિયાન કંપનીની કમાણીને પ્રભાવિત કરી શકે છે."
           ],
           "study": {
-            "money_use": "₹293 કરોડના ઈશ્યુના 100% નાણાં કંપનીના ખાતામાં નવી મૂડી તરીકે જશે. આ નાણાં ક્યાં અને કેટલા વપરાશે તેની વિગતો ઉપલબ્ધ તથ્યોમાં દર્શાવેલ નથી.",
-            "product": "કંપની સોલ્વન્ટ્સ, સ્પેશિયાલિટી કેમિકલ્સ, એસિડ્સ, મોનોમર્સ અને ફાર્માસ્યુટિકલ સામગ્રીનું વિતરણ કરે છે. તેની પેટાકંપની સોલ્વન્ટ રિસાયક્લિંગ અને પ્રિન્ટિંગ કેમિકલ્સનું ઉત્પાદન કરે છે.",
-            "promoters": "ઈશ્યુ પહેલાં પ્રમોટર્સ 98.5% શેર ધરાવતા હતા, જે ઈશ્યુ પછી 70.13% થશે. પ્રમોટર્સ અગાઉની ભાગીદારી પેઢી થકી 20 થી વધુ વર્ષોનો ઉદ્યોગ અનુભવ ધરાવે છે."
+            "money_use": "આ ઑફરમાં ₹181.6 કરોડનો ફ્રેશ ઇશ્યૂ અને ₹111.42 કરોડની ઑફર ફોર સેલ છે. ઑફર ફોર સેલની રકમ સીધી શેર વેચનાર શેરધારકો પાસે જશે. ફ્રેશ ઇશ્યૂના ચોક્કસ ઉપયોગની વિગતો આપેલ માહિતીમાં સ્પષ્ટ નથી.",
+            "product": "કંપની સોલ્વન્ટ્સ, સ્પેશિયાલિટી કેમિકલ્સ, એસિડ્સ, મોનોમર્સ અને ફાર્મા ઘટકોનું ટ્રેડિંગ અને વિતરણ કરે છે. ઉપરાંત તેની પેટાકંપની સોલ્વન્ટ રિકવરી અને પ્રિન્ટિંગ કેમિકલ્સનું ઉત્પાદન કરે છે.",
+            "promoters": "ઇશ્યૂ પહેલાં પ્રમોટર્સ પાસે 98.5% શેરહોલ્ડિંગ હતું, જે IPO પછી ઘટીને 70.13% થશે."
           }
         },
         "model": "gemini-3.8-flash",
-        "generated_at": "2026-12-14T03:58:42Z",
-        "facts_hash": "2f83f3f6ff629bf1",
+        "generated_at": "2026-12-14T14:21:58Z",
+        "facts_hash": "5bee66046b292f60",
         "read_document": false,
         "draft": true,
         "why": "",
-        "tries": 2,
-        "tried_at": "2026-12-14T10:41:07Z"
+        "tries": 1
       },
       "checks": [
         {
