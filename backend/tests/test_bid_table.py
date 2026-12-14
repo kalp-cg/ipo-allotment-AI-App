@@ -65,6 +65,8 @@ class ProfileFactsTest(unittest.TestCase):
         integ = ipo()
         _apply_profile_facts(integ, {"registrar_name": "Integrated Registry Management Services"})
         self.assertEqual(integ["adapter_id"], "integrated")
+        # The old RegistrarsToSTA page stopped listing new IPOs (Aditya Creative Ornaments, 14 Dec 2026).
+        self.assertEqual(integ["registrar_url"], "https://www.integratedregistry.in/irms_v2/IPOListing.aspx")
         j = ipo(adapter_id="kfintech")
         _apply_profile_facts(j, {"registrar_name": "Bigshare"})
         self.assertEqual(j["adapter_id"], "kfintech")

@@ -55,7 +55,7 @@ REGISTRAR_LIST_ENDPOINTS: dict[str, dict[str, Any]] = {
     },
     "integrated": {
         "name": "Integrated Registry",
-        "url": "https://www.integratedregistry.in/RegistrarsToSTA.aspx?OD=1",
+        "url": "https://www.integratedregistry.in/irms_v2/IPOListing.aspx",
         "alt_urls": [
             "https://www.integratedregistry.in/",
             "https://ipostatus.integratedregistry.in/RegistrarsToSTALink.aspx",
