@@ -1,30 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T06:04:00Z",
+  "generated_at": "2026-12-14T08:04:33Z",
   "from": "2025-12-15",
-  "to": "2026-12-11",
-  "n": 354,
+  "to": "2026-12-14",
+  "n": 358,
   "boards": {
     "mainboard": {
-      "n": 131,
+      "n": 132,
       "up": 90,
-      "median": 6.5,
+      "median": 6.0,
       "worst": -38.1,
       "best": 111.3,
-      "now_n": 131,
+      "now_n": 132,
       "above_now": 88,
       "median_now": 18.6,
       "recent": {
         "n": 30,
-        "up": 24,
-        "median": 5.5,
+        "up": 23,
+        "median": 4.7,
         "worst": -11.5,
         "best": 65.7,
         "now_n": 30,
-        "above_now": 16,
-        "median_now": 3.3
+        "above_now": 15,
+        "median_now": 0.1
       },
-      "held_median": 3.6,
+      "held_median": 3.1,
       "gmp": [
         {
           "label": "a GMP above 60%",
@@ -72,14 +72,14 @@
         },
         {
           "label": "a GMP of up to 5%",
-          "n": 37,
+          "n": 38,
           "up": 25,
           "median": 1.7,
           "worst": -7.3,
           "best": 11.1,
-          "now_n": 37,
+          "now_n": 38,
           "above_now": 23,
-          "median_now": 7.0
+          "median_now": 6.7
         },
         {
           "label": "no GMP",
@@ -139,6 +139,17 @@
           "median_now": 34.5
         },
         {
+          "name": "ICICI Securities Ltd.",
+          "n": 6,
+          "up": 3,
+          "median": 0.8,
+          "worst": -11.2,
+          "best": 111.3,
+          "now_n": 6,
+          "above_now": 4,
+          "median_now": 7.2
+        },
+        {
           "name": "Motilal Oswal Investment Advisors...",
           "n": 6,
           "up": 4,
@@ -148,40 +159,29 @@
           "now_n": 6,
           "above_now": 3,
           "median_now": 1.9
-        },
-        {
-          "name": "ICICI Securities Ltd.",
-          "n": 5,
-          "up": 3,
-          "median": 1.7,
-          "worst": -2.4,
-          "best": 111.3,
-          "now_n": 5,
-          "above_now": 4,
-          "median_now": 8.0
         }
       ]
     },
     "sme": {
-      "n": 223,
-      "up": 124,
+      "n": 226,
+      "up": 125,
       "median": 1.5,
       "worst": -20.0,
       "best": 90.0,
-      "now_n": 223,
+      "now_n": 226,
       "above_now": 101,
-      "median_now": -3.4,
+      "median_now": -2.9,
       "recent": {
         "n": 30,
-        "up": 14,
+        "up": 12,
         "median": 0.0,
         "worst": -20.0,
         "best": 90.0,
         "now_n": 30,
-        "above_now": 12,
-        "median_now": -7.4
+        "above_now": 10,
+        "median_now": -4.0
       },
-      "held_median": -11.9,
+      "held_median": -11.6,
       "gmp": [
         {
           "label": "a GMP above 60%",
@@ -229,38 +229,60 @@
         },
         {
           "label": "a GMP of up to 5%",
-          "n": 44,
-          "up": 15,
+          "n": 46,
+          "up": 16,
           "median": 0.0,
           "worst": -20.0,
           "best": 19.2,
-          "now_n": 44,
+          "now_n": 46,
           "above_now": 13,
-          "median_now": -31.1
+          "median_now": -26.8
         },
         {
           "label": "no GMP",
-          "n": 97,
+          "n": 98,
           "up": 35,
           "median": 0.0,
           "worst": -20.0,
           "best": 11.8,
-          "now_n": 97,
+          "now_n": 98,
           "above_now": 32,
-          "median_now": -15.5
+          "median_now": -14.0
         }
       ],
       "leads": [
         {
           "name": "Hem Securities Ltd.",
-          "n": 10,
-          "up": 8,
-          "median": 27.7,
+          "n": 11,
+          "up": 9,
+          "median": 22.1,
           "worst": 0.0,
           "best": 90.0,
-          "now_n": 10,
+          "now_n": 11,
           "above_now": 5,
-          "median_now": 15.1
+          "median_now": -7.9
+        },
+        {
+          "name": "GYR Capital Advisors Pvt.Ltd.",
+          "n": 7,
+          "up": 6,
+          "median": 46.6,
+          "worst": 0.0,
+          "best": 90.0,
+          "now_n": 7,
+          "above_now": 6,
+          "median_now": 29.1
+        },
+        {
+          "name": "Finshore Management Services Ltd.",
+          "n": 7,
+          "up": 2,
+          "median": -3.9,
+          "worst": -17.5,
+          "best": 89.8,
+          "now_n": 7,
+          "above_now": 2,
+          "median_now": -33.8
         },
         {
           "name": "Corporate Makers Capital Ltd.",
@@ -285,26 +307,15 @@
           "median_now": 28.9
         },
         {
-          "name": "GYR Capital Advisors Pvt.Ltd.",
+          "name": "Wealth Mine Networks Ltd.",
           "n": 6,
-          "up": 5,
-          "median": 66.8,
-          "worst": 0.0,
-          "best": 90.0,
+          "up": 1,
+          "median": -9.8,
+          "worst": -20.0,
+          "best": 2.6,
           "now_n": 6,
-          "above_now": 5,
-          "median_now": 29.7
-        },
-        {
-          "name": "Finshore Management Services Ltd.",
-          "n": 5,
-          "up": 2,
-          "median": -3.9,
-          "worst": -17.5,
-          "best": 89.8,
-          "now_n": 5,
-          "above_now": 2,
-          "median_now": -44.5
+          "above_now": 1,
+          "median_now": -55.5
         }
       ]
     }
@@ -312,15 +323,15 @@
   "backtest": [
     {
       "label": "0-40%",
-      "n": 76,
+      "n": 79,
       "expected": 31,
-      "actual": 36
+      "actual": 35
     },
     {
       "label": "40-70%",
-      "n": 55,
+      "n": 56,
       "expected": 57,
-      "actual": 60
+      "actual": 59
     },
     {
       "label": "70-90%",
