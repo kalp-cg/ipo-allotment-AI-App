@@ -1,8 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T05:15:57Z",
-  "generated_ist": "14 Dec 2026, 10:45:57 AM IST",
+  "generated_at": "2026-12-14T05:21:10Z",
+  "generated_ist": "14 Dec 2026, 10:51:10 AM IST",
   "events": [
+    {
+      "key": "new_ipo_harit_industries",
+      "type": "new_ipo",
+      "ipo_id": "harit_industries",
+      "title": "New IPO: Harit Industries",
+      "body": "SME · Price ₹120 · opens 17 Dec",
+      "ist_date": "2026-12-14",
+      "detected_at": "2026-12-14T05:21:10Z",
+      "detected_ist": "14 Dec 2026, 10:51:10 AM IST",
+      "pushed_at": "2026-12-14T05:21:10Z",
+      "pushed_ist": "14 Dec 2026, 10:51:10 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "InvestorGain listing (unofficial)",
+        "category": "sme",
+        "open_date": "2026-12-17",
+        "close_date": "2026-12-21"
+      }
+    },
     {
       "key": "new_ipo_apar_advertisers",
       "type": "new_ipo",
@@ -276,39 +298,39 @@
   ],
   "daily_runs": {
     "2026-12-14": {
-      "runs": 77,
+      "runs": 78,
       "first_run_at": "2026-12-13T18:32:40Z",
       "first_run_ist": "14 Dec 2026, 12:02:40 AM IST",
-      "last_run_at": "2026-12-14T05:15:57Z",
-      "last_run_ist": "14 Dec 2026, 10:45:57 AM IST",
+      "last_run_at": "2026-12-14T05:21:10Z",
+      "last_run_ist": "14 Dec 2026, 10:51:10 AM IST",
       "registrar_ok_runs": {
         "mufg_intime": 74,
-        "skyline": 77,
-        "integrated": 77,
+        "skyline": 78,
+        "integrated": 78,
         "bigshare": 13,
         "kfintech": 13
       },
       "registrar_total_runs": {
-        "mufg_intime": 77,
-        "bigshare": 77,
-        "skyline": 77,
-        "integrated": 77,
-        "kfintech": 77
+        "mufg_intime": 78,
+        "bigshare": 78,
+        "skyline": 78,
+        "integrated": 78,
+        "kfintech": 78
       },
       "flows_checks": {
-        "runs": 77,
+        "runs": 78,
         "ok": 0,
-        "skipped": 77,
+        "skipped": 78,
         "sources": [
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "new_ipo": 1,
+        "new_ipo": 2,
         "ai_ready": 8,
         "allotment_live": 1
       },
-      "sent_count": 10,
+      "sent_count": 11,
       "failed_count": 0
     },
     "2026-12-13": {

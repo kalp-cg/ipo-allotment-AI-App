@@ -1,7 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T05:16:42Z",
+  "generated_at": "2026-12-14T05:22:22Z",
   "alerts": [
+    {
+      "id": "new_harit_industries",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "harit_industries",
+      "ipo_name": "Harit Industries",
+      "category": "SME",
+      "title": "New IPO: Harit Industries (SME)",
+      "body": "₹114 – ₹120/share · 1200 shares/lot\nOpen 17 Dec to 21 Dec",
+      "detected_at": "2026-12-14T05:21:10Z",
+      "action": "open_detail"
+    },
     {
       "id": "new_apar_advertisers",
       "type": "new_ipo",
@@ -12,6 +24,30 @@
       "title": "New IPO: Apar Advertisers (SME)",
       "body": "₹71 – ₹75/share · 1600 shares/lot\nOpen 18 Dec to 22 Dec",
       "detected_at": "2026-12-14T04:49:36Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "ai_dasra_healthcare",
+      "type": "ai_ready",
+      "severity": "info",
+      "ipo_id": "dasra_healthcare",
+      "ipo_name": "Dasra Healthcare",
+      "category": "SME",
+      "title": "AI has read the prospectus: Dasra Healthcare (SME)",
+      "body": "The main attraction is the company's strong operational profitability, delivering a return on net worth of 42.8% and profit after tax of ₹15.22 Cr in FY26. The main worry is high leverage with a debt-to-equity ratio of 1.15x and total borrowings of ₹46.40 Cr, alongside heavy reliance on a single hospital facility in Bhilwara.",
+      "detected_at": "2026-12-14T02:34:18Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "ai_meta_tech_ventures",
+      "type": "ai_ready",
+      "severity": "info",
+      "ipo_id": "meta_tech_ventures",
+      "ipo_name": "Meta Tech Ventures",
+      "category": "SME",
+      "title": "AI has read the prospectus: Meta Tech Ventures (SME)",
+      "body": "The main attraction is the rapid business expansion, with revenue growing about 63% annually from ₹6 Cr in FY24 to ₹15 Cr in FY26, alongside an FY26 return on equity of 38.5%. The main worry is the sudden 3.4 times surge in net profit from ₹1.2 Cr in FY25 to ₹4.2 Cr in FY26 right before the offer, alongside customer concentration where the top 10 clients contributed 35.05% of FY26 revenue (p. 24).",
+      "detected_at": "2026-12-14T02:34:18Z",
       "action": "open_detail"
     },
     {
@@ -39,42 +75,6 @@
       "action": "open_detail"
     },
     {
-      "id": "ai_meta_tech_ventures",
-      "type": "ai_ready",
-      "severity": "info",
-      "ipo_id": "meta_tech_ventures",
-      "ipo_name": "Meta Tech Ventures",
-      "category": "SME",
-      "title": "AI has read the prospectus: Meta Tech Ventures (SME)",
-      "body": "The main attraction is the rapid business expansion, with revenue growing about 63% annually from ₹6 Cr in FY24 to ₹15 Cr in FY26, alongside an FY26 return on equity of 38.5%. The main worry is the sudden 3.4 times surge in net profit from ₹1.2 Cr in FY25 to ₹4.2 Cr in FY26 right before the offer, alongside customer concentration where the top 10 clients contributed 35.05% of FY26 revenue (p. 24).",
-      "detected_at": "2026-12-14T02:34:18Z",
-      "action": "open_detail"
-    },
-    {
-      "id": "ai_dasra_healthcare",
-      "type": "ai_ready",
-      "severity": "info",
-      "ipo_id": "dasra_healthcare",
-      "ipo_name": "Dasra Healthcare",
-      "category": "SME",
-      "title": "AI has read the prospectus: Dasra Healthcare (SME)",
-      "body": "The main attraction is the company's strong operational profitability, delivering a return on net worth of 42.8% and profit after tax of ₹15.22 Cr in FY26. The main worry is high leverage with a debt-to-equity ratio of 1.15x and total borrowings of ₹46.40 Cr, alongside heavy reliance on a single hospital facility in Bhilwara.",
-      "detected_at": "2026-12-14T02:34:18Z",
-      "action": "open_detail"
-    },
-    {
-      "id": "ai_oyo",
-      "type": "ai_ready",
-      "severity": "info",
-      "ipo_id": "oyo",
-      "ipo_name": "OYO",
-      "category": "MAINBOARD",
-      "title": "AI has read the prospectus: OYO (Mainboard)",
-      "body": "The main attraction is rapid revenue growth of about 32% annually between FY24 and FY26, alongside a sharp turnaround in net profit to ₹994.18 Cr in FY26. The main worry is the heavy debt load of ₹7,800.73 Cr with 100% of promoter entity RA Co's shares pledged to a lender (p. 67). Additionally, ₹2,512.5 Cr of the fresh issue proceeds is ear-marked entirely for debt repayment rather than capacity expansion (p. 95, 312).",
-      "detected_at": "2026-12-14T02:34:18Z",
-      "action": "open_detail"
-    },
-    {
       "id": "ai_govindah_nutrition",
       "type": "ai_ready",
       "severity": "info",
@@ -95,6 +95,18 @@
       "category": "MAINBOARD",
       "title": "AI has read the prospectus: Atomberg Technologies (Mainboard)",
       "body": "The main attraction is the rapid top-line expansion, with total income growing at a CAGR of 27.41% from ₹825.93 Cr in FY24 to ₹1,324.03 Cr in FY26 alongside market leadership in premium fans. The main worry is ongoing unprofitability, having incurred a net loss of ₹148.88 Cr in FY26 and cumulative negative retained earnings of ₹675 Cr as of March 31, 2026.",
+      "detected_at": "2026-12-14T02:34:18Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "ai_oyo",
+      "type": "ai_ready",
+      "severity": "info",
+      "ipo_id": "oyo",
+      "ipo_name": "OYO",
+      "category": "MAINBOARD",
+      "title": "AI has read the prospectus: OYO (Mainboard)",
+      "body": "The main attraction is rapid revenue growth of about 32% annually between FY24 and FY26, alongside a sharp turnaround in net profit to ₹994.18 Cr in FY26. The main worry is the heavy debt load of ₹7,800.73 Cr with 100% of promoter entity RA Co's shares pledged to a lender (p. 67). Additionally, ₹2,512.5 Cr of the fresh issue proceeds is ear-marked entirely for debt repayment rather than capacity expansion (p. 95, 312).",
       "detected_at": "2026-12-14T02:34:18Z",
       "action": "open_detail"
     },
@@ -217,18 +229,6 @@
       "action": "open_queue"
     },
     {
-      "id": "new_ndr_invit_trust_invit",
-      "type": "new_ipo",
-      "severity": "info",
-      "ipo_id": "ndr_invit_trust_invit",
-      "ipo_name": "NDR InvIT Trust InvIT",
-      "category": "MAINBOARD",
-      "title": "New IPO: NDR InvIT Trust InvIT (Mainboard)",
-      "body": "Open 18 Dec to 22 Dec. Tap for details.",
-      "detected_at": "2026-12-11T06:48:18Z",
-      "action": "open_detail"
-    },
-    {
       "id": "new_anjali_labtech",
       "type": "new_ipo",
       "severity": "info",
@@ -236,6 +236,18 @@
       "ipo_name": "Anjali Labtech",
       "category": "MAINBOARD",
       "title": "New IPO: Anjali Labtech (Mainboard)",
+      "body": "Open 18 Dec to 22 Dec. Tap for details.",
+      "detected_at": "2026-12-11T06:48:18Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "new_ndr_invit_trust_invit",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "ndr_invit_trust_invit",
+      "ipo_name": "NDR InvIT Trust InvIT",
+      "category": "MAINBOARD",
+      "title": "New IPO: NDR InvIT Trust InvIT (Mainboard)",
       "body": "Open 18 Dec to 22 Dec. Tap for details.",
       "detected_at": "2026-12-11T06:48:18Z",
       "action": "open_detail"
