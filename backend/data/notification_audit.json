@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T17:21:55Z",
-  "generated_ist": "14 Dec 2026, 10:51:55 PM IST",
+  "generated_at": "2026-12-14T17:24:55Z",
+  "generated_ist": "14 Dec 2026, 10:54:55 PM IST",
   "events": [
+    {
+      "key": "allotment_live_aditya_creative_ornaments",
+      "type": "allotment_live",
+      "ipo_id": "aditya_creative_ornaments",
+      "title": "Allotment out: Aditya Creative Ornaments",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-14",
+      "detected_at": "2026-12-13T18:32:40Z",
+      "detected_ist": "14 Dec 2026, 12:02:40 AM IST",
+      "pushed_at": "2026-12-14T17:24:55Z",
+      "pushed_ist": "14 Dec 2026, 10:54:55 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 2,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "integrated",
+        "source_at": "2026-12-14T17:24:55Z"
+      }
+    },
     {
       "key": "allotment_live_sobo_films_holdings",
       "type": "allotment_live",
@@ -272,30 +296,6 @@
       "source_info": {}
     },
     {
-      "key": "allotment_live_aditya_creative_ornaments",
-      "type": "allotment_live",
-      "ipo_id": "aditya_creative_ornaments",
-      "title": "Allotment out: Aditya Creative Ornaments",
-      "body": "Tap to check every saved PAN in one go.",
-      "ist_date": "2026-12-14",
-      "detected_at": "2026-12-13T18:32:40Z",
-      "detected_ist": "14 Dec 2026, 12:02:40 AM IST",
-      "pushed_at": "2026-12-13T18:32:40Z",
-      "pushed_ist": "14 Dec 2026, 12:02:40 AM IST",
-      "delivery_status": "sent",
-      "wake_sent": true,
-      "attempts": 1,
-      "last_error": null,
-      "source_info": {
-        "source": "Integrated Registry IPO list",
-        "allotment_sources": [
-          "registrar_api_dropdown"
-        ],
-        "adapter_id": "integrated",
-        "source_at": "2026-12-13T18:32:40Z"
-      }
-    },
-    {
       "key": "new_ipo_carlsberg_india",
       "type": "new_ipo",
       "ipo_id": "carlsberg_india",
@@ -386,29 +386,29 @@
   ],
   "daily_runs": {
     "2026-12-14": {
-      "runs": 219,
+      "runs": 220,
       "first_run_at": "2026-12-13T18:32:40Z",
       "first_run_ist": "14 Dec 2026, 12:02:40 AM IST",
-      "last_run_at": "2026-12-14T17:21:55Z",
-      "last_run_ist": "14 Dec 2026, 10:51:55 PM IST",
+      "last_run_at": "2026-12-14T17:24:55Z",
+      "last_run_ist": "14 Dec 2026, 10:54:55 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 198,
-        "skyline": 218,
-        "integrated": 218,
+        "mufg_intime": 199,
+        "skyline": 219,
+        "integrated": 219,
         "bigshare": 31,
         "kfintech": 31
       },
       "registrar_total_runs": {
-        "mufg_intime": 219,
-        "bigshare": 219,
-        "skyline": 219,
-        "integrated": 219,
-        "kfintech": 219
+        "mufg_intime": 220,
+        "bigshare": 220,
+        "skyline": 220,
+        "integrated": 220,
+        "kfintech": 220
       },
       "flows_checks": {
-        "runs": 219,
+        "runs": 220,
         "ok": 35,
-        "skipped": 184,
+        "skipped": 185,
         "sources": [
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)",
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
