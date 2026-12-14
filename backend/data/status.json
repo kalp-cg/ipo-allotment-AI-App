@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T13:14:56Z",
-  "full_run_at": "2026-12-14T10:41:07Z",
+  "generated_at": "2026-12-14T13:20:46Z",
+  "full_run_at": "2026-12-14T13:20:46Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
-      "ok": false,
+      "ok": true,
       "summaries": 39,
-      "waiting": 0,
+      "waiting": 1,
       "drafts": {
         "apar_advertisers": "",
-        "hotel_polo_towers": "",
+        "hotel_polo_towers": "slow",
         "ujin_pharma": "",
         "carlsberg_india": "",
         "atomberg_technologies": "slow",
@@ -22,9 +22,7 @@
       },
       "rewrites": 0,
       "gemini_blocked": {},
-      "warnings": [
-        "AI apar_advertisers: dropped (gemini-3.8-flash), numbers not in the facts [40.56, 40.56, 40.56]; amounts not given in Cr ['50.06', '40.56', '50.06']"
-      ]
+      "warnings": []
     },
     "listed_ai": {
       "ok": true,
@@ -69,45 +67,53 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-14T13:14:56Z",
+      "last_success_at": "2026-12-14T13:20:46Z",
       "warnings": [
-        "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
-        "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
+        "Exchange https://www.nseindia.com/api/ipo-current-issue: Disallowed or unreachable robots.txt for https://www.nseindia.com/api/ipo-current-issue",
+        "Exchange https://www.nseindia.com/api/ipo-upcoming: Disallowed or unreachable robots.txt for https://www.nseindia.com/api/ipo-upcoming",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
-        "bigshare: HTTP 403: Forbidden",
-        "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
+        "Logo sillverton_industries: too large (> 300000 bytes)",
+        "Logo fx_multitech: too large (> 300000 bytes)",
+        "Logo ss_retail: too large (> 300000 bytes)",
+        "Logo lcc_projects: too large (> 300000 bytes)",
+        "Logo credent_connect: too large (> 300000 bytes)",
+        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
+        "Logo speciality_medicines: too large (> 300000 bytes)",
+        "Logo central_mine_planning: too large (> 300000 bytes)",
+        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)",
+        "rhp tables harit_industries: document did not download"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-14T13:14:56Z"
+          "at": "2026-12-14T13:20:46Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
-          "ok": false,
-          "error": "HTTP 403: Forbidden",
-          "at": "2026-12-14T13:14:56Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-14T13:20:46Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-14T13:14:56Z"
+          "at": "2026-12-14T13:20:46Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-14T13:14:56Z"
+          "at": "2026-12-14T13:20:46Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
-          "ok": false,
-          "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-14T13:14:56Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-14T13:20:46Z"
         }
       },
       "count": 40
@@ -115,7 +121,7 @@
     "flows": {
       "ok": true,
       "latest": "2026-12-11",
-      "last_success_at": "2026-12-14T13:15:41Z",
+      "last_success_at": "2026-12-14T13:29:15Z",
       "warnings": [
         "FII/DII Trendlyne: Disallowed or unreachable robots.txt for https://trendlyne.com/macro-data/fii-dii/latest/cash-pastmonth/"
       ]
@@ -128,29 +134,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-14T13:14:56Z",
+      "last_success_at": "2026-12-14T13:20:46Z",
       "errors": [],
       "events_tracked": 17
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-14T10:48:39Z",
+      "last_success_at": "2026-12-14T13:29:18Z",
       "warnings": [],
-      "count": 136
+      "count": 161
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-14T10:41:07Z",
+      "last_success_at": "2026-12-14T13:20:46Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-14T10:41:07Z",
+      "last_success_at": "2026-12-14T13:20:46Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-14T10:41:07Z",
+      "last_success_at": "2026-12-14T13:20:46Z",
       "errors": []
     },
     "track_record": {
@@ -159,7 +165,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-14T13:14:56Z",
+      "last_success_at": "2026-12-14T13:20:46Z",
       "errors": []
     },
     "data_health": {
@@ -169,7 +175,7 @@
       "rhp_facts_pct": 60,
       "ai_pct": 98,
       "ai_study_pct": 54,
-      "registrars_ok": 3,
+      "registrars_ok": 5,
       "registrars_total": 5,
       "ok": true,
       "warnings": []
