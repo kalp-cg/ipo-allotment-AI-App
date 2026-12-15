@@ -1,7 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T12:30:33Z",
+  "generated_at": "2026-12-15T12:32:47Z",
   "alerts": [
+    {
+      "id": "flows_2026-12-15",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 15 Dec",
+      "body": "🌍 FII bought ₹1,068 Cr net · 🇮🇳 DII sold ₹2,476 Cr net · Net −₹1,408 Cr (provisional).",
+      "flows": {
+        "date": "2026-12-15",
+        "fii_net": 1068.2,
+        "dii_net": -2475.95,
+        "combined_net": -1407.75
+      },
+      "detected_at": "2026-12-15T12:32:42Z",
+      "action": "none"
+    },
     {
       "id": "last_2026-12-15",
       "type": "last_day",
@@ -89,28 +107,6 @@
       "detected_at": "2026-12-14T14:44:10Z",
       "event_date": "2026-12-14",
       "action": "open_queue"
-    },
-    {
-      "id": "flows_2026-12-14",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 14 Dec",
-      "body": "🌍 FII bought ₹1,742 Cr net · 🇮🇳 DII bought ₹812 Cr net · Net +₹2,554 Cr (provisional).",
-      "flows": {
-        "date": "2026-12-14",
-        "fii_net": 1742.0,
-        "dii_net": 812.3,
-        "combined_net": 2554.3,
-        "fii_buy": 15806.2,
-        "fii_sell": 14064.2,
-        "dii_buy": 14303.4,
-        "dii_sell": 13491.0
-      },
-      "detected_at": "2026-12-14T14:01:34Z",
-      "action": "none"
     },
     {
       "id": "anchor_alps_digital_devices",
