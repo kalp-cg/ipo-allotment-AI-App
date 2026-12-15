@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T17:20:28Z",
+  "generated_at": "2026-12-15T17:23:05Z",
   "alerts": [
+    {
+      "id": "allot_lalbaba_engineering",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "lalbaba_engineering",
+      "ipo_name": "Lalbaba Engineering",
+      "category": "MAINBOARD",
+      "title": "Lalbaba Engineering (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-15T17:22:23Z",
+      "event_date": "2026-12-15",
+      "action": "open_queue"
+    },
     {
       "id": "anchor_svatantra_microfin",
       "type": "anchor_list",
