@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T17:27:29Z",
-  "generated_ist": "15 Dec 2026, 10:57:29 PM IST",
+  "generated_at": "2026-12-15T17:32:30Z",
+  "generated_ist": "15 Dec 2026, 11:02:30 PM IST",
   "events": [
+    {
+      "key": "allotment_live_social_worth_technologies",
+      "type": "allotment_live",
+      "ipo_id": "social_worth_technologies",
+      "title": "Allotment out: Social Worth Technologies",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-15",
+      "detected_at": "2026-12-15T17:32:30Z",
+      "detected_ist": "15 Dec 2026, 11:02:30 PM IST",
+      "pushed_at": "2026-12-15T17:32:30Z",
+      "pushed_ist": "15 Dec 2026, 11:02:30 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "MUFG Intime India IPO list",
+        "allotment_sources": [
+          "registrar_api_dropdown"
+        ],
+        "adapter_id": "mufg_intime",
+        "source_at": "2026-12-15T17:32:30Z"
+      }
+    },
     {
       "key": "allotment_live_lalbaba_engineering",
       "type": "allotment_live",
@@ -579,42 +603,42 @@
   ],
   "daily_runs": {
     "2026-12-15": {
-      "runs": 239,
+      "runs": 240,
       "first_run_at": "2026-12-14T18:30:38Z",
       "first_run_ist": "15 Dec 2026, 12:00:38 AM IST",
-      "last_run_at": "2026-12-15T17:27:29Z",
-      "last_run_ist": "15 Dec 2026, 10:57:29 PM IST",
+      "last_run_at": "2026-12-15T17:32:30Z",
+      "last_run_ist": "15 Dec 2026, 11:02:30 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 239,
-        "skyline": 236,
-        "integrated": 239,
+        "mufg_intime": 240,
+        "skyline": 237,
+        "integrated": 240,
         "bigshare": 39,
         "kfintech": 39
       },
       "registrar_total_runs": {
-        "mufg_intime": 239,
-        "bigshare": 239,
-        "skyline": 239,
-        "integrated": 239,
-        "kfintech": 239
+        "mufg_intime": 240,
+        "bigshare": 240,
+        "skyline": 240,
+        "integrated": 240,
+        "kfintech": 240
       },
       "flows_checks": {
-        "runs": 239,
+        "runs": 240,
         "ok": 20,
-        "skipped": 219,
+        "skipped": 220,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "allotment_live": 1,
+        "allotment_live": 2,
         "anchor_list": 2,
         "market_flows": 1,
         "last_day": 1,
         "ai_ready": 2
       },
-      "sent_count": 7,
+      "sent_count": 8,
       "failed_count": 0
     },
     "2026-12-14": {
