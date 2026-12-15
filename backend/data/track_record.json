@@ -1,30 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T04:07:27Z",
+  "generated_at": "2026-12-15T06:11:11Z",
   "from": "2025-12-15",
-  "to": "2026-12-14",
-  "n": 358,
+  "to": "2026-12-15",
+  "n": 361,
   "boards": {
     "mainboard": {
-      "n": 132,
-      "up": 90,
+      "n": 134,
+      "up": 92,
       "median": 6.0,
       "worst": -38.1,
       "best": 111.3,
-      "now_n": 132,
+      "now_n": 134,
       "above_now": 86,
-      "median_now": 16.7,
+      "median_now": 16.0,
       "recent": {
         "n": 30,
-        "up": 23,
-        "median": 4.7,
-        "worst": -11.5,
+        "up": 24,
+        "median": 5.5,
+        "worst": -2.3,
         "best": 65.7,
         "now_n": 30,
         "above_now": 14,
-        "median_now": -1.1
+        "median_now": 0.0
       },
-      "held_median": 2.6,
+      "held_median": 2.3,
       "gmp": [
         {
           "label": "a GMP above 60%",
@@ -61,25 +61,25 @@
         },
         {
           "label": "a GMP of 5 to 15%",
-          "n": 26,
-          "up": 22,
-          "median": 8.1,
+          "n": 27,
+          "up": 23,
+          "median": 8.9,
           "worst": 0.0,
           "best": 24.9,
-          "now_n": 26,
+          "now_n": 27,
           "above_now": 16,
-          "median_now": 13.5
+          "median_now": 11.6
         },
         {
           "label": "a GMP of up to 5%",
-          "n": 38,
-          "up": 25,
+          "n": 39,
+          "up": 26,
           "median": 1.7,
           "worst": -7.3,
           "best": 11.1,
-          "now_n": 38,
+          "now_n": 39,
           "above_now": 22,
-          "median_now": 4.9
+          "median_now": 2.8
         },
         {
           "label": "no GMP",
@@ -95,15 +95,15 @@
       ],
       "leads": [
         {
-          "name": "Kotak Mahindra Capital Co.Ltd.",
-          "n": 15,
-          "up": 13,
-          "median": 4.7,
+          "name": "JM Financial Ltd.",
+          "n": 16,
+          "up": 14,
+          "median": 4.5,
           "worst": -1.9,
           "best": 65.7,
-          "now_n": 15,
+          "now_n": 16,
           "above_now": 9,
-          "median_now": 39.1
+          "median_now": 23.1
         },
         {
           "name": "Motilal Oswal Investment Advisors...",
@@ -185,14 +185,14 @@
       ]
     },
     "sme": {
-      "n": 226,
-      "up": 125,
+      "n": 227,
+      "up": 126,
       "median": 1.5,
       "worst": -20.0,
       "best": 90.0,
-      "now_n": 226,
+      "now_n": 227,
       "above_now": 101,
-      "median_now": -4.8,
+      "median_now": -4.5,
       "recent": {
         "n": 30,
         "up": 12,
@@ -200,10 +200,10 @@
         "worst": -20.0,
         "best": 90.0,
         "now_n": 30,
-        "above_now": 11,
+        "above_now": 10,
         "median_now": -8.9
       },
-      "held_median": -11.8,
+      "held_median": -11.5,
       "gmp": [
         {
           "label": "a GMP above 60%",
@@ -262,14 +262,14 @@
         },
         {
           "label": "no GMP",
-          "n": 98,
-          "up": 35,
+          "n": 99,
+          "up": 36,
           "median": 0.0,
           "worst": -20.0,
           "best": 11.8,
-          "now_n": 98,
+          "now_n": 99,
           "above_now": 32,
-          "median_now": -18.8
+          "median_now": -17.1
         }
       ],
       "leads": [
@@ -308,14 +308,14 @@
         },
         {
           "name": "Finshore Management Services Ltd.",
-          "n": 10,
-          "up": 4,
+          "n": 11,
+          "up": 5,
           "median": 0.0,
           "worst": -17.5,
           "best": 89.8,
-          "now_n": 10,
+          "now_n": 11,
           "above_now": 3,
-          "median_now": -19.4
+          "median_now": -5.0
         },
         {
           "name": "Corporate Makers Capital Ltd.",
@@ -455,21 +455,21 @@
   "backtest": [
     {
       "label": "0-40%",
-      "n": 79,
+      "n": 80,
       "expected": 31,
-      "actual": 35
+      "actual": 36
     },
     {
       "label": "40-70%",
-      "n": 56,
-      "expected": 57,
-      "actual": 59
+      "n": 57,
+      "expected": 58,
+      "actual": 60
     },
     {
       "label": "70-90%",
-      "n": 39,
+      "n": 40,
       "expected": 82,
-      "actual": 87
+      "actual": 88
     },
     {
       "label": "90-100%",
