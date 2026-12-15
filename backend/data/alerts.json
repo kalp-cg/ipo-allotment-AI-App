@@ -1,7 +1,31 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T02:26:31Z",
+  "generated_at": "2026-12-15T02:31:18Z",
   "alerts": [
+    {
+      "id": "ai_sillverton_industries",
+      "type": "ai_ready",
+      "severity": "info",
+      "ipo_id": "sillverton_industries",
+      "ipo_name": "Sillverton Industries",
+      "category": "MAINBOARD",
+      "title": "AI has read the prospectus: Sillverton Industries (Mainboard)",
+      "body": "The main attraction is the company's Return on Equity of 18.9% in FY26 and post-issue P/E of 13.38x, which sits below its listed peer average of 20.77x. The main worry is an ongoing Competition Commission of India investigation involving search operations at its registered office and summons to top executives, alongside profit slipping from ₹103.81 Cr in FY25 to ₹101.57 Cr in FY26.",
+      "detected_at": "2026-12-15T02:30:47Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "ai_svatantra_microfin",
+      "type": "ai_ready",
+      "severity": "info",
+      "ipo_id": "svatantra_microfin",
+      "ipo_name": "Svatantra Microfin",
+      "category": "MAINBOARD",
+      "title": "AI has read the prospectus: Svatantra Microfin (Mainboard)",
+      "body": "The main attraction is the company's position as India's second-largest NBFC-MFI with AUM growing at a 20.87% CAGR from FY24 to FY26 while keeping its Gross Stage 3 Ratio at 1.12% as of September 30, 2026. The main worry is that unsecured microfinance loans form 88.13% of total AUM as of September 30, 2026, where credit losses can rise rapidly during macroeconomic or rural distress.",
+      "detected_at": "2026-12-15T02:30:47Z",
+      "action": "open_detail"
+    },
     {
       "id": "allot_incred_holdings",
       "type": "allotment_out",

@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T02:25:42Z",
-  "generated_ist": "15 Dec 2026, 07:55:42 AM IST",
+  "generated_at": "2026-12-15T02:30:47Z",
+  "generated_ist": "15 Dec 2026, 08:00:47 AM IST",
   "events": [
+    {
+      "key": "ai_ready_sillverton_industries",
+      "type": "ai_ready",
+      "ipo_id": "sillverton_industries",
+      "title": "AI has read the prospectus: Sillverton Industries",
+      "body": "The main attraction is the company's Return on Equity of 18.9% in FY26 and post-issue P/E of 13.38x, which sits below its listed peer average of 20.77x. The main worry is an ongoing Competition Commission of India investigation involving search operations at its registered office and summons to top executives, alongside profit slipping from ₹103.81 Cr in FY25 to ₹101.57 Cr in FY26.",
+      "ist_date": "2026-12-15",
+      "detected_at": "2026-12-15T02:30:47Z",
+      "detected_ist": "15 Dec 2026, 08:00:47 AM IST",
+      "pushed_at": "2026-12-15T02:30:47Z",
+      "pushed_ist": "15 Dec 2026, 08:00:47 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {}
+    },
+    {
+      "key": "ai_ready_svatantra_microfin",
+      "type": "ai_ready",
+      "ipo_id": "svatantra_microfin",
+      "title": "AI has read the prospectus: Svatantra Microfin",
+      "body": "The main attraction is the company's position as India's second-largest NBFC-MFI with AUM growing at a 20.87% CAGR from FY24 to FY26 while keeping its Gross Stage 3 Ratio at 1.12% as of September 30, 2026. The main worry is that unsecured microfinance loans form 88.13% of total AUM as of September 30, 2026, where credit losses can rise rapidly during macroeconomic or rural distress.",
+      "ist_date": "2026-12-15",
+      "detected_at": "2026-12-15T02:30:47Z",
+      "detected_ist": "15 Dec 2026, 08:00:47 AM IST",
+      "pushed_at": "2026-12-15T02:30:47Z",
+      "pushed_ist": "15 Dec 2026, 08:00:47 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {}
+    },
     {
       "key": "allotment_live_incred_holdings",
       "type": "allotment_live",
@@ -434,35 +468,37 @@
   ],
   "daily_runs": {
     "2026-12-15": {
-      "runs": 58,
+      "runs": 59,
       "first_run_at": "2026-12-14T18:30:38Z",
       "first_run_ist": "15 Dec 2026, 12:00:38 AM IST",
-      "last_run_at": "2026-12-15T02:25:42Z",
-      "last_run_ist": "15 Dec 2026, 07:55:42 AM IST",
+      "last_run_at": "2026-12-15T02:30:47Z",
+      "last_run_ist": "15 Dec 2026, 08:00:47 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 58,
-        "skyline": 58,
-        "integrated": 58,
-        "bigshare": 7,
-        "kfintech": 7
+        "mufg_intime": 59,
+        "skyline": 59,
+        "integrated": 59,
+        "bigshare": 8,
+        "kfintech": 8
       },
       "registrar_total_runs": {
-        "mufg_intime": 58,
-        "bigshare": 58,
-        "skyline": 58,
-        "integrated": 58,
-        "kfintech": 58
+        "mufg_intime": 59,
+        "bigshare": 59,
+        "skyline": 59,
+        "integrated": 59,
+        "kfintech": 59
       },
       "flows_checks": {
-        "runs": 58,
+        "runs": 59,
         "ok": 0,
-        "skipped": 58,
+        "skipped": 59,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "ai_ready": 2
+      },
+      "sent_count": 2,
       "failed_count": 0
     },
     "2026-12-14": {
