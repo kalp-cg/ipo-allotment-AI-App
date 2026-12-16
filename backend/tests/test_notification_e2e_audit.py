@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest import mock
 
@@ -78,7 +79,17 @@ class TestNotificationAuditAndE2EDay(unittest.TestCase):
                     sent_messages.append(msg)
                 return send
 
-            with mock.patch.object(rp, "collect_ipos", fake_collect_ipos), \
+            class SimulatedClock(datetime):
+                """The pipeline's datetime.now() follows the simulated run time, not the real clock: run at
+                2-4 PM IST on the day Alpha Corp closes (2026-12-16), this test sent a 'closes today' push."""
+
+                @classmethod
+                def now(cls, tz=None):
+                    at = datetime.fromisoformat(ts_box[0].replace("Z", "+00:00"))
+                    return at.astimezone(tz) if tz else at.replace(tzinfo=None)
+
+            with mock.patch.object(rp, "datetime", SimulatedClock), \
+                 mock.patch.object(rp, "collect_ipos", fake_collect_ipos), \
                  mock.patch.object(rp, "collect_flows", fake_collect_flows), \
                  mock.patch.object(rp, "active_announcements", side_effect=lambda *_: list(state["announcements"])), \
                  mock.patch.object(rp, "fcm_sender", fake_sender), \
