@@ -1,7 +1,37 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T12:46:22Z",
+  "generated_at": "2026-12-16T12:50:59Z",
   "alerts": [
+    {
+      "id": "anchor_appl_containers",
+      "type": "anchor_list",
+      "severity": "info",
+      "ipo_id": "appl_containers",
+      "ipo_name": "Appl Containers",
+      "category": "MAINBOARD",
+      "title": "Appl Containers (Mainboard)",
+      "body": "Anchor list is out. The official list is on this IPO's page.",
+      "detected_at": "2026-12-16T12:50:01Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "flows_2026-12-16",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 16 Dec",
+      "body": "🌍 FII bought ₹1,984 Cr net · 🇮🇳 DII sold ₹426 Cr net · Net +₹1,558 Cr (provisional).",
+      "flows": {
+        "date": "2026-12-16",
+        "fii_net": 1984.41,
+        "dii_net": -426.36,
+        "combined_net": 1558.05
+      },
+      "detected_at": "2026-12-16T12:50:55Z",
+      "action": "none"
+    },
     {
       "id": "new_sagar_defence_engineering",
       "type": "new_ipo",
@@ -171,28 +201,6 @@
       "body": "Anchor list is out. ₹127.50 Cr at ₹72 a share · 12 investors.",
       "detected_at": "2026-12-15T14:23:24Z",
       "action": "open_detail"
-    },
-    {
-      "id": "flows_2026-12-15",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 15 Dec",
-      "body": "🌍 FII bought ₹1,068 Cr net · 🇮🇳 DII sold ₹2,476 Cr net · Net −₹1,408 Cr (provisional).",
-      "flows": {
-        "date": "2026-12-15",
-        "fii_net": 1068.2,
-        "dii_net": -2476.0,
-        "combined_net": -1407.8,
-        "fii_buy": 16772.6,
-        "fii_sell": 15704.4,
-        "dii_buy": 11557.6,
-        "dii_sell": 14033.6
-      },
-      "detected_at": "2026-12-15T12:32:42Z",
-      "action": "none"
     },
     {
       "id": "ai_sillverton_industries",

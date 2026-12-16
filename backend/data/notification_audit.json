@@ -1,8 +1,55 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T12:45:16Z",
-  "generated_ist": "16 Dec 2026, 06:15:16 PM IST",
+  "generated_at": "2026-12-16T12:50:01Z",
+  "generated_ist": "16 Dec 2026, 06:20:01 PM IST",
   "events": [
+    {
+      "key": "anchor_list_appl_containers",
+      "type": "anchor_list",
+      "ipo_id": "appl_containers",
+      "title": "Anchor list out: Appl Containers",
+      "body": "The official list is on this IPO's page",
+      "ist_date": "2026-12-16",
+      "detected_at": "2026-12-16T12:50:01Z",
+      "detected_ist": "16 Dec 2026, 06:20:01 PM IST",
+      "pushed_at": "2026-12-16T12:50:01Z",
+      "pushed_ist": "16 Dec 2026, 06:20:01 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "InvestorGain IPO page (unofficial)",
+        "anchor_file": "https://assets.ipopremium.in/images/ipo/appl_containers_ltd_mainboard_anchor_1797425367.pdf",
+        "published": false,
+        "amount_cr": null,
+        "investors": null
+      }
+    },
+    {
+      "key": "market_flows_2026-12-16",
+      "type": "market_flows",
+      "ipo_id": "",
+      "title": "FII / DII today (16 Dec)",
+      "body": "🌍 FII bought ₹1,984 Cr · 🇮🇳 DII sold ₹426 Cr · Net +₹1,558 Cr",
+      "ist_date": "2026-12-16",
+      "detected_at": "2026-12-16T12:50:01Z",
+      "detected_ist": "16 Dec 2026, 06:20:01 PM IST",
+      "pushed_at": "2026-12-16T12:50:01Z",
+      "pushed_ist": "16 Dec 2026, 06:20:01 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "NiftyTrader FII/DII data (unofficial, exchange provisional figures)",
+        "flow_date": "2026-12-16",
+        "fii_net": 1984.41,
+        "dii_net": -426.36,
+        "combined_net": 1558.05,
+        "source_at": "2026-12-16T12:50:55Z"
+      }
+    },
     {
       "key": "new_ipo_sagar_defence_engineering",
       "type": "new_ipo",
@@ -804,39 +851,41 @@
   ],
   "daily_runs": {
     "2026-12-16": {
-      "runs": 178,
+      "runs": 179,
       "first_run_at": "2026-12-15T18:32:54Z",
       "first_run_ist": "16 Dec 2026, 12:02:54 AM IST",
-      "last_run_at": "2026-12-16T12:45:16Z",
-      "last_run_ist": "16 Dec 2026, 06:15:16 PM IST",
+      "last_run_at": "2026-12-16T12:50:01Z",
+      "last_run_ist": "16 Dec 2026, 06:20:01 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 171,
-        "skyline": 177,
-        "integrated": 178,
+        "mufg_intime": 172,
+        "skyline": 178,
+        "integrated": 179,
         "bigshare": 44,
         "kfintech": 44
       },
       "registrar_total_runs": {
-        "mufg_intime": 178,
-        "bigshare": 178,
-        "skyline": 178,
-        "integrated": 178,
-        "kfintech": 178
+        "mufg_intime": 179,
+        "bigshare": 179,
+        "skyline": 179,
+        "integrated": 179,
+        "kfintech": 179
       },
       "flows_checks": {
-        "runs": 178,
-        "ok": 19,
+        "runs": 179,
+        "ok": 20,
         "skipped": 159,
         "sources": [
-          "5paisa FII/DII data (unofficial, exchange provisional figures)"
+          "5paisa FII/DII data (unofficial, exchange provisional figures)",
+          "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "anchor_list": 2,
+        "market_flows": 1,
         "new_ipo": 5,
-        "anchor_list": 1,
         "ai_ready": 4
       },
-      "sent_count": 10,
+      "sent_count": 12,
       "failed_count": 0
     },
     "2026-12-15": {
