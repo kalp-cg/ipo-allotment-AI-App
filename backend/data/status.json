@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T11:10:02Z",
+  "generated_at": "2026-12-16T11:20:27Z",
   "full_run_at": "2026-12-16T11:10:02Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -76,7 +76,7 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-16T11:10:02Z",
+      "last_success_at": "2026-12-16T11:20:27Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -90,42 +90,38 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T11:10:02Z"
+          "at": "2026-12-16T11:20:27Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-16T11:10:02Z"
+          "at": "2026-12-16T11:20:27Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T11:10:02Z"
+          "at": "2026-12-16T11:20:27Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T11:10:02Z"
+          "at": "2026-12-16T11:20:27Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-16T11:10:02Z"
+          "at": "2026-12-16T11:20:27Z"
         }
       },
       "count": 39
     },
     "flows": {
       "ok": true,
-      "latest": "2026-12-15",
-      "last_success_at": "2026-12-16T11:18:33Z",
-      "warnings": [
-        "FII/DII Trendlyne: Disallowed or unreachable robots.txt for https://trendlyne.com/macro-data/fii-dii/latest/cash-pastmonth/"
-      ]
+      "skipped": "not due"
     },
     "push": {
       "configured": true,
@@ -135,7 +131,7 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-16T11:10:02Z",
+      "last_success_at": "2026-12-16T11:20:27Z",
       "errors": [],
       "events_tracked": 37
     },
@@ -166,16 +162,16 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-16T11:10:02Z",
+      "last_success_at": "2026-12-16T11:20:27Z",
       "errors": []
     },
     "data_health": {
       "live_count": 39,
-      "quotas_pct": 67,
-      "financials_pct": 100,
+      "quotas_pct": 64,
+      "financials_pct": 97,
       "rhp_facts_pct": 74,
       "ai_pct": 92,
-      "ai_study_pct": 67,
+      "ai_study_pct": 69,
       "registrars_ok": 3,
       "registrars_total": 5,
       "ok": true,
