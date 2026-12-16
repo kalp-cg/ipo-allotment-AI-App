@@ -36,7 +36,7 @@ REVISION = "2cfd0a20057756d756bf3e53528f492afc52f91a"  # pinned: a new upload is
 BEAMS = 5
 CANDIDATES = 3  # the best answer that passes every check is kept
 MAX_CHARS = 600  # longer points go in parts, so nothing is cut at the model's 256-token limit
-BUDGET_S = 35 * 60  # the job stops at 45 minutes; what is done by then is saved, the rest waits an hour
+BUDGET_S = 25 * 60  # the job stops at 45 minutes; what is done by then is saved, the rest waits for the next run
 
 
 def _load(path: Path, default: Any) -> Any:
@@ -77,10 +77,8 @@ class Translator:
         batch = self.ip.preprocess_batch(texts, src_lang="eng_Latn", tgt_lang=code)
         enc = self.tok(batch, padding="longest", truncation=True, max_length=256, return_tensors="pt")
         with self.torch.inference_mode():
-            # No cache: the model's own code expects the old tuple cache and crashes on the new one. Same
-            # output, only slower.
             out = self.model.generate(
-                **enc, num_beams=BEAMS, num_return_sequences=CANDIDATES, max_length=256, use_cache=False
+                **enc, num_beams=BEAMS, num_return_sequences=CANDIDATES, max_length=256, use_cache=True
             )
         decoded = self.tok.batch_decode(out, skip_special_tokens=True, clean_up_tokenization_spaces=True)
         done = self.ip.postprocess_batch(decoded, lang=code, num_return_sequences=CANDIDATES)
@@ -133,12 +131,13 @@ def main() -> int:
         translator = Translator()
         for n, (digest, english) in enumerate(todo.items(), 1):
             if time.monotonic() - started > BUDGET_S:
-                print(f"time is up: {len(todo) - n + 1} left for the next run")
+                print(f"time is up: {len(todo) - n + 1} left for the next run", flush=True)
                 break
             entry = translate_text(english, translator)
             table[digest] = {**entry, "model": MODEL.split("/")[-1], "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
             points = len(entry["hi"])
-            print(f"{n}/{len(todo)} {digest}: {points} points, kept in English: {entry['kept_english']}")
+            print(f"{n}/{len(todo)} {digest}: {points} points, kept in English: {entry['kept_english']}, "
+                  f"{time.monotonic() - started:.0f}s so far", flush=True)
     payload = {"schema_version": 1, "model": MODEL, "revision": REVISION, "items": dict(sorted(table.items()))}
     table_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0

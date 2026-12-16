@@ -40,6 +40,12 @@ class PlaceholderTest(unittest.TestCase):
         self.assertIn("IPO", restore(gu, found))
         self.assertEqual(restore("[ID90] અને < ID91 > અને <id92>", found).count("<"), 0)
 
+    def test_capital_codes_stay_in_english_and_plain_words_do_not(self):
+        text, found = protect("Anjali makes MPCVD systems for B2B buyers; NDR InvIT owns Tier-1 parks.")
+        self.assertEqual(sorted(found.values()), ["B2B", "InvIT", "MPCVD", "NDR"])
+        self.assertIn("Tier-1 parks", text)
+        self.assertIn("Anjali makes", text)
+
     def test_a_lost_placeholder_rejects_the_answer(self):
         _, found = protect("The IPO opens.")
         self.assertIsNone(restore("આઈપીઓ ખૂલે છે.", found))

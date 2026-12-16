@@ -19,7 +19,9 @@ KEEP_DAYS = 60  # a translation no IPO uses any more is dropped after this
 # Market words the app keeps in English in every language.
 TERMS = ("IPOs", "IPO", "GMP", "PAN", "P/E", "DRHP", "RHP", "SME", "NSE", "BSE", "SEBI", "QIB", "NII", "OFS",
          "EBITDA", "ROCE", "ROE", "CAGR")
-_TERM = re.compile(r"(?<![\w/])(" + "|".join(re.escape(t) for t in TERMS) + r")(?![\w/])")
+# ...and any other code in capitals (MPCVD, B2B, NDR, InvIT), which the model would spell out letter by letter.
+_CODE = r"[A-Za-z0-9&]*[A-Z][a-z0-9&]*[A-Z][A-Za-z0-9&]*"
+_TERM = re.compile(r"(?<![\w/])(" + "|".join(re.escape(t) for t in TERMS) + "|" + _CODE + r")(?![\w/])")
 
 # --- points, exactly as the app splits them (IndianFormatters.splitProseToBullets) ---
 _ABBREV = {"ltd", "pvt", "inc", "co", "corp", "no", "rs", "dr", "mr", "mrs", "ms", "st", "approx", "vs", "etc",
