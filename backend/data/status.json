@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T05:05:40Z",
-  "full_run_at": "2026-12-16T03:09:24Z",
+  "generated_at": "2026-12-16T05:11:45Z",
+  "full_run_at": "2026-12-16T05:11:45Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
       "ok": false,
       "summaries": 39,
-      "waiting": 0,
+      "waiting": 1,
       "drafts": {
         "anjali_labtech": "slow",
         "ndr_invit_trust_invit": "slow",
@@ -24,7 +24,7 @@
         "gemini-3.8-flash#1": "2026-12-16T08:00:00Z"
       },
       "warnings": [
-        "AI anjali_labtech: dropped (gemini-3.5-flash-lite), letters from another language ٦クション٢"
+        "AI anjali_labtech: dropped (gemini-3.5-flash-lite), amounts not given in Cr ['2,775.08', '2,775.08', '2,775.08']; letters from another language 义务"
       ]
     },
     "listed_ai": {
@@ -69,51 +69,60 @@
     },
     "history": {
       "ok": true,
-      "count": 361,
-      "fresh_until": "2026-12-15T10:06:09Z",
+      "count": 356,
+      "last_success_at": "2026-12-16T05:12:39Z",
+      "errors": [],
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-16T05:05:40Z",
+      "last_success_at": "2026-12-16T05:11:45Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
-        "bigshare: HTTP 403: Forbidden",
-        "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
+        "mufg_intime: HTTP 401: Unauthorized",
+        "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C",
+        "Logo sillverton_industries: too large (> 300000 bytes)",
+        "Logo fx_multitech: too large (> 300000 bytes)",
+        "Logo ss_retail: too large (> 300000 bytes)",
+        "Logo lcc_projects: too large (> 300000 bytes)",
+        "Logo credent_connect: too large (> 300000 bytes)",
+        "Logo silverstorm_parks_resorts: too large (> 300000 bytes)",
+        "Logo speciality_medicines: too large (> 300000 bytes)",
+        "Logo central_mine_planning: too large (> 300000 bytes)",
+        "Logo srinibas_pradhan_constructions: too large (> 300000 bytes)"
       ],
       "registrar_health": {
         "mufg_intime": {
           "name": "MUFG Intime India",
-          "ok": true,
-          "error": null,
-          "at": "2026-12-16T05:05:40Z"
+          "ok": false,
+          "error": "HTTP 401: Unauthorized",
+          "at": "2026-12-16T05:11:45Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
-          "ok": false,
-          "error": "HTTP 403: Forbidden",
-          "at": "2026-12-16T05:05:40Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-16T05:11:45Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T05:05:40Z"
+          "at": "2026-12-16T05:11:45Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T05:05:40Z"
+          "at": "2026-12-16T05:11:45Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
-          "ok": false,
-          "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-16T05:05:40Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-16T05:11:45Z"
         }
       },
       "count": 40
@@ -130,29 +139,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-16T05:05:40Z",
+      "last_success_at": "2026-12-16T05:11:45Z",
       "errors": [],
       "events_tracked": 33
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-16T03:16:45Z",
+      "last_success_at": "2026-12-16T05:19:04Z",
       "warnings": [],
       "count": 176
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-16T03:09:24Z",
+      "last_success_at": "2026-12-16T05:11:45Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-16T03:09:24Z",
+      "last_success_at": "2026-12-16T05:11:45Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-16T03:09:24Z",
+      "last_success_at": "2026-12-16T05:11:45Z",
       "errors": []
     },
     "track_record": {
@@ -161,7 +170,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-16T05:05:40Z",
+      "last_success_at": "2026-12-16T05:11:45Z",
       "errors": []
     },
     "data_health": {
@@ -171,7 +180,7 @@
       "rhp_facts_pct": 68,
       "ai_pct": 98,
       "ai_study_pct": 67,
-      "registrars_ok": 3,
+      "registrars_ok": 4,
       "registrars_total": 5,
       "ok": true,
       "warnings": []
