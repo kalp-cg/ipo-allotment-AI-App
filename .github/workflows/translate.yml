@@ -4,9 +4,10 @@ name: Translate company text
 # MIT). Its own job, apart from the pipeline: the model needs PyTorch and a 1 GB download, and only new
 # texts are translated, so most runs stop after a one-second check.
 on:
-  # The hourly schedule is switched on once a dry run's translations have been read and found right:
-  # schedule:
-  #   - cron: "41 * * * *"  # hourly; a new IPO's text is in Gujarati within about an hour
+  # The pipeline starts this as soon as it publishes company text not yet translated; the hourly run
+  # catches anything that start missed.
+  schedule:
+    - cron: "41 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:

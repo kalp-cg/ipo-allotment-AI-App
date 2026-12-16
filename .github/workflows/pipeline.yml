@@ -107,6 +107,23 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # New company text in English: start the translator now rather than at its next hourly run.
+      - name: Start the translator for new company text
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          waiting=$(cd backend && python3 translate_about.py --count) || exit 0
+          [ "$waiting" = "0" ] && exit 0
+          # One at a time. A run started in the last 30 minutes is still on it, or failed and the hourly one retries.
+          since=$(date -u -d '-30 min' +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh run list --workflow translate.yml --limit 5 --json status,createdAt \
+            --jq "[.[] | select(.status != \"completed\" or .createdAt > \"$since\")] | length") || exit 0
+          [ "$recent" = "0" ] && gh workflow run translate.yml --ref main
+          exit 0
+
       # Also when the unit tests failed (then nothing was published at all).
       - name: Open alert issue on failure (once)
         if: ${{ !cancelled() && (failure() || steps.pipeline.outcome != 'success') }}
