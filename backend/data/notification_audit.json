@@ -1,8 +1,31 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T16:58:08Z",
-  "generated_ist": "16 Dec 2026, 10:28:08 PM IST",
+  "generated_at": "2026-12-16T17:01:12Z",
+  "generated_ist": "16 Dec 2026, 10:31:12 PM IST",
   "events": [
+    {
+      "key": "anchor_list_carlsberg_india",
+      "type": "anchor_list",
+      "ipo_id": "carlsberg_india",
+      "title": "Anchor list out: Carlsberg India",
+      "body": "The official list is on this IPO's page",
+      "ist_date": "2026-12-16",
+      "detected_at": "2026-12-16T17:01:12Z",
+      "detected_ist": "16 Dec 2026, 10:31:12 PM IST",
+      "pushed_at": "2026-12-16T17:01:12Z",
+      "pushed_ist": "16 Dec 2026, 10:31:12 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "InvestorGain IPO page (unofficial)",
+        "anchor_file": "https://nsearchives.nseindia.com/content/ipo/ANCHOR_CARLINDIA.zip",
+        "published": false,
+        "amount_cr": null,
+        "investors": null
+      }
+    },
     {
       "key": "anchor_list_hotel_polo_towers",
       "type": "anchor_list",
@@ -898,42 +921,42 @@
   ],
   "daily_runs": {
     "2026-12-16": {
-      "runs": 228,
+      "runs": 229,
       "first_run_at": "2026-12-15T18:32:54Z",
       "first_run_ist": "16 Dec 2026, 12:02:54 AM IST",
-      "last_run_at": "2026-12-16T16:58:08Z",
-      "last_run_ist": "16 Dec 2026, 10:28:08 PM IST",
+      "last_run_at": "2026-12-16T17:01:12Z",
+      "last_run_ist": "16 Dec 2026, 10:31:12 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 220,
-        "skyline": 225,
-        "integrated": 228,
+        "mufg_intime": 221,
+        "skyline": 226,
+        "integrated": 229,
         "bigshare": 47,
         "kfintech": 47
       },
       "registrar_total_runs": {
-        "mufg_intime": 228,
-        "bigshare": 228,
-        "skyline": 228,
-        "integrated": 228,
-        "kfintech": 228
+        "mufg_intime": 229,
+        "bigshare": 229,
+        "skyline": 229,
+        "integrated": 229,
+        "kfintech": 229
       },
       "flows_checks": {
-        "runs": 228,
+        "runs": 229,
         "ok": 21,
-        "skipped": 207,
+        "skipped": 208,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "anchor_list": 3,
+        "anchor_list": 4,
         "allotment_live": 1,
         "market_flows": 1,
         "new_ipo": 5,
         "ai_ready": 4
       },
-      "sent_count": 14,
+      "sent_count": 15,
       "failed_count": 0
     },
     "2026-12-15": {
