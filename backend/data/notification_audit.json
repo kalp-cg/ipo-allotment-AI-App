@@ -1,8 +1,55 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T13:55:56Z",
-  "generated_ist": "16 Dec 2026, 07:25:56 PM IST",
+  "generated_at": "2026-12-16T13:59:23Z",
+  "generated_ist": "16 Dec 2026, 07:29:23 PM IST",
   "events": [
+    {
+      "key": "anchor_list_hotel_polo_towers",
+      "type": "anchor_list",
+      "ipo_id": "hotel_polo_towers",
+      "title": "Anchor list out: Hotel Polo Towers",
+      "body": "The official list is on this IPO's page",
+      "ist_date": "2026-12-16",
+      "detected_at": "2026-12-16T13:59:23Z",
+      "detected_ist": "16 Dec 2026, 07:29:23 PM IST",
+      "pushed_at": "2026-12-16T13:59:23Z",
+      "pushed_ist": "16 Dec 2026, 07:29:23 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "InvestorGain IPO page (unofficial)",
+        "anchor_file": "https://assets.ipopremium.in/images/ipo/hotel_polo_towers_ltd_mainboard_anchor_1797429552.pdf",
+        "published": false,
+        "amount_cr": null,
+        "investors": null
+      }
+    },
+    {
+      "key": "allotment_live_govindah_nutrition",
+      "type": "allotment_live",
+      "ipo_id": "govindah_nutrition",
+      "title": "Allotment out: Govindah Nutrition",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-16",
+      "detected_at": "2026-12-16T13:59:23Z",
+      "detected_ist": "16 Dec 2026, 07:29:23 PM IST",
+      "pushed_at": "2026-12-16T13:59:23Z",
+      "pushed_ist": "16 Dec 2026, 07:29:23 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "bigshare",
+        "source_at": "2026-12-16T13:59:23Z"
+      }
+    },
     {
       "key": "anchor_list_appl_containers",
       "type": "anchor_list",
@@ -851,41 +898,42 @@
   ],
   "daily_runs": {
     "2026-12-16": {
-      "runs": 192,
+      "runs": 193,
       "first_run_at": "2026-12-15T18:32:54Z",
       "first_run_ist": "16 Dec 2026, 12:02:54 AM IST",
-      "last_run_at": "2026-12-16T13:55:56Z",
-      "last_run_ist": "16 Dec 2026, 07:25:56 PM IST",
+      "last_run_at": "2026-12-16T13:59:23Z",
+      "last_run_ist": "16 Dec 2026, 07:29:23 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 184,
-        "skyline": 191,
-        "integrated": 192,
+        "mufg_intime": 185,
+        "skyline": 192,
+        "integrated": 193,
         "bigshare": 44,
         "kfintech": 44
       },
       "registrar_total_runs": {
-        "mufg_intime": 192,
-        "bigshare": 192,
-        "skyline": 192,
-        "integrated": 192,
-        "kfintech": 192
+        "mufg_intime": 193,
+        "bigshare": 193,
+        "skyline": 193,
+        "integrated": 193,
+        "kfintech": 193
       },
       "flows_checks": {
-        "runs": 192,
+        "runs": 193,
         "ok": 21,
-        "skipped": 171,
+        "skipped": 172,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "anchor_list": 2,
+        "anchor_list": 3,
+        "allotment_live": 1,
         "market_flows": 1,
         "new_ipo": 5,
         "ai_ready": 4
       },
-      "sent_count": 12,
+      "sent_count": 14,
       "failed_count": 0
     },
     "2026-12-15": {
