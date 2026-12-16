@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T19:32:49Z",
-  "generated_ist": "17 Dec 2026, 01:02:49 AM IST",
+  "generated_at": "2026-12-16T19:35:14Z",
+  "generated_ist": "17 Dec 2026, 01:05:14 AM IST",
   "events": [
+    {
+      "key": "allotment_live_oyo",
+      "type": "allotment_live",
+      "ipo_id": "oyo",
+      "title": "Allotment out: OYO",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-17",
+      "detected_at": "2026-12-16T19:35:14Z",
+      "detected_ist": "17 Dec 2026, 01:05:14 AM IST",
+      "pushed_at": "2026-12-16T19:35:14Z",
+      "pushed_ist": "17 Dec 2026, 01:05:14 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "mufg_intime",
+        "source_at": "2026-12-16T19:35:14Z"
+      }
+    },
     {
       "key": "allotment_live_atomberg_technologies",
       "type": "allotment_live",
@@ -945,37 +969,37 @@
   ],
   "daily_runs": {
     "2026-12-17": {
-      "runs": 13,
+      "runs": 14,
       "first_run_at": "2026-12-16T18:33:48Z",
       "first_run_ist": "17 Dec 2026, 12:03:48 AM IST",
-      "last_run_at": "2026-12-16T19:32:49Z",
-      "last_run_ist": "17 Dec 2026, 01:02:49 AM IST",
+      "last_run_at": "2026-12-16T19:35:14Z",
+      "last_run_ist": "17 Dec 2026, 01:05:14 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 13,
-        "skyline": 13,
-        "integrated": 13,
+        "mufg_intime": 14,
+        "skyline": 14,
+        "integrated": 14,
         "bigshare": 1,
         "kfintech": 1
       },
       "registrar_total_runs": {
-        "mufg_intime": 13,
-        "bigshare": 13,
-        "skyline": 13,
-        "integrated": 13,
-        "kfintech": 13
+        "mufg_intime": 14,
+        "bigshare": 14,
+        "skyline": 14,
+        "integrated": 14,
+        "kfintech": 14
       },
       "flows_checks": {
-        "runs": 13,
+        "runs": 14,
         "ok": 0,
-        "skipped": 13,
+        "skipped": 14,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "allotment_live": 1
+        "allotment_live": 2
       },
-      "sent_count": 1,
+      "sent_count": 2,
       "failed_count": 0
     },
     "2026-12-16": {
