@@ -168,6 +168,29 @@ def _slow_work(
     collectors_status["history"] = archive_status
 
 
+def write_app_files(output_dir: Path, ipos_payload: dict[str, Any]) -> list[str]:
+    """What the app downloads: ipos_app.json is ipos.json without the AI write-ups in Hindi and Gujarati,
+    which were two thirds of it and each reader needs only one language; those go to ai_hi.json and
+    ai_gu.json, fetched by readers of that language. ipos.json stays whole for app versions before this.
+    No timestamp in the language files, so they change, and are downloaded again, only when the text does.
+    """
+    app = {**ipos_payload, "ipos": []}
+    by_lang: dict[str, dict[str, Any]] = {lang: {} for lang in ("hi", "gu")}
+    for ipo in ipos_payload.get("ipos", []):
+        ai = ipo.get("ai")
+        if isinstance(ai, dict):
+            for lang, items in by_lang.items():
+                if isinstance(ai.get(lang), dict):
+                    items[ipo["id"]] = ai[lang]
+            ipo = {**ipo, "ai": {k: v for k, v in ai.items() if k not in by_lang}}
+        app["ipos"].append(ipo)
+    errors = write_json_failsafe(output_dir / "ipos_app.json", app, validate_ipos_payload)[1]
+    for lang, items in by_lang.items():
+        errors += write_json_failsafe(output_dir / f"ai_{lang}.json", {"schema_version": 1, "items": dict(sorted(items.items()))},
+                                      lambda d: [] if isinstance(d.get("items"), dict) else ["no items"])[1]
+    return errors
+
+
 WATCH_FIELDS = ("id", "name", "aliases", "status", "category", "dates", "data_origin", "allotment_live", "adapter_id",
                 "registrar_url", "registrar_company_id", "lot_size", "listing_price")
 
@@ -230,6 +253,8 @@ def run_pipeline(
         ipos_status = {"ok": False, "errors": ipos_errs, "last_attempt_at": ts}
         ipos_payload = load_previous_json(ipos_path, {"ipos": []})
     collectors_status["ipos"] = ipos_status
+    if app_errors := write_app_files(output_dir, ipos_payload):
+        ipos_status.setdefault("warnings", []).extend(f"app files: {e}" for e in app_errors[:5])
     # What phones need for their 15-minute background check: about 1 KB instead of 100+.
     watch = {"ipos": [{k: i[k] for k in WATCH_FIELDS if k in i} for i in ipos_payload.get("ipos", [])]}
     write_json_failsafe(output_dir / "watch.json", watch, lambda d: [] if d["ipos"] else ["no IPOs"])

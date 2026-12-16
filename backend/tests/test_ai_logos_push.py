@@ -86,7 +86,7 @@ class TestLogoMirror(unittest.TestCase):
             saved = (out / "logos" / "encube.png").read_bytes()
             self.assertLessEqual(len(saved), MAX_LOGO_BYTES)
             with Image.open(io.BytesIO(saved)) as img:
-                self.assertEqual(img.size, (512, 154))  # same shape, 512 px wide
+                self.assertEqual(img.size, (256, 77))  # same shape, 256 px wide
 
     def test_big_download_that_is_not_an_image_is_skipped(self) -> None:
         with tempfile.TemporaryDirectory() as d:

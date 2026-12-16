@@ -17,7 +17,7 @@ LOGO_DIR = "logos"
 MAX_DOWNLOADS_PER_RUN = 15
 MAX_LOGO_BYTES = 300_000  # what we publish (the app refuses over 400 KB)
 MAX_SOURCE_BYTES = 3_000_000  # what we download: some sites' logos are over 1 MB
-MAX_SIDE = 512  # px; the app shows logos in a 48 px tile
+MAX_SIDE = 256  # px; the app shows logos in a 40-48 px tile, about 150 px on a sharp screen
 _MAGIC = {b"\x89PNG\r\n\x1a\n": "png", b"\xff\xd8\xff": "jpg", b"RIFF": "webp", b"GIF8": "gif"}
 
 Fetcher = Callable[[str], tuple[bytes | None, str | None, str | None]]
@@ -46,6 +46,33 @@ def shrink(body: bytes) -> bytes | None:
         return None
     small = out.getvalue()
     return small if len(small) <= MAX_LOGO_BYTES else None
+
+
+def fit(path: Path) -> bool:
+    """Shrinks a published logo over MAX_SIDE px in place: same name and format, so a phone's saved copy
+    still matches its address. True when the file changed."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return False
+    try:
+        with Image.open(path) as img:
+            if max(img.size) <= MAX_SIDE or img.format not in ("PNG", "JPEG", "WEBP"):
+                return False
+            fmt = img.format
+            img.thumbnail((MAX_SIDE, MAX_SIDE))
+            out = io.BytesIO()
+            if fmt == "JPEG":
+                img.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
+            else:
+                img.save(out, fmt, optimize=True)
+    except Exception:
+        return False
+    small = out.getvalue()
+    if not small or len(small) >= path.stat().st_size:
+        return False
+    path.write_bytes(small)
+    return True
 
 
 def mirror_logos(
@@ -80,6 +107,7 @@ def mirror_logos(
             else:
                 warnings.append(f"Logo {ipo['id']}: {err or 'not an image'}")
         if existing is not None:
+            fit(existing)
             ipo["logo"] = f"{LOGO_DIR}/{existing.name}"
             keep.add(existing.name)
     for stale in logo_dir.iterdir():
