@@ -77,8 +77,10 @@ class Translator:
         batch = self.ip.preprocess_batch(texts, src_lang="eng_Latn", tgt_lang=code)
         enc = self.tok(batch, padding="longest", truncation=True, max_length=256, return_tensors="pt")
         with self.torch.inference_mode():
+            # No cache: the model's own code expects the old tuple cache and crashes on the new one. Same
+            # output, only slower.
             out = self.model.generate(
-                **enc, num_beams=BEAMS, num_return_sequences=CANDIDATES, max_length=256, use_cache=True
+                **enc, num_beams=BEAMS, num_return_sequences=CANDIDATES, max_length=256, use_cache=False
             )
         decoded = self.tok.batch_decode(out, skip_special_tokens=True, clean_up_tokenization_spaces=True)
         done = self.ip.postprocess_batch(decoded, lang=code, num_return_sequences=CANDIDATES)
