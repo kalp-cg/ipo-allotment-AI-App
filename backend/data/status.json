@@ -1,17 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T21:16:19Z",
-  "full_run_at": "2026-12-16T20:51:47Z",
+  "generated_at": "2026-12-16T21:32:23Z",
+  "full_run_at": "2026-12-16T21:32:23Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
-      "ok": true,
+      "ok": false,
       "summaries": 37,
-      "waiting": 2,
+      "waiting": 1,
       "drafts": {
         "sagar_defence_engineering": "slow",
-        "supreet_chemicals": "slow",
         "krishna_buildspace": "slow",
         "apar_advertisers": "busy",
         "ndr_invit_trust_invit": "slow",
@@ -23,12 +22,14 @@
         "yogiraj_powertech": "daily_limit",
         "gujarat_victory_forging": "daily_limit"
       },
-      "rewrites": 2,
+      "rewrites": 1,
       "gemini_blocked": {
         "gemini-3.8-flash#1": "2026-12-17T08:00:00Z",
         "gemini-3.8-flash#2": "2026-12-17T08:00:00Z"
       },
-      "warnings": []
+      "warnings": [
+        "AI krishna_buildspace: RuntimeError: gemini: slow: HTTP Error 503: Service Unavailable: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}; groq: incomplete answer"
+      ]
     },
     "listed_ai": {
       "ok": true,
@@ -81,7 +82,7 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-16T21:16:19Z",
+      "last_success_at": "2026-12-16T21:32:23Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -95,31 +96,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T21:16:19Z"
+          "at": "2026-12-16T21:32:23Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-16T21:16:19Z"
+          "at": "2026-12-16T21:32:23Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T21:16:19Z"
+          "at": "2026-12-16T21:32:23Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T21:16:19Z"
+          "at": "2026-12-16T21:32:23Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-16T21:16:19Z"
+          "at": "2026-12-16T21:32:23Z"
         }
       },
       "count": 39
@@ -136,29 +137,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-16T21:16:19Z",
+      "last_success_at": "2026-12-16T21:32:23Z",
       "errors": [],
       "events_tracked": 46
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-16T20:59:22Z",
+      "last_success_at": "2026-12-16T21:39:34Z",
       "warnings": [],
       "count": 171
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-16T20:51:47Z",
+      "last_success_at": "2026-12-16T21:32:23Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-16T20:51:47Z",
+      "last_success_at": "2026-12-16T21:32:23Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-16T20:51:47Z",
+      "last_success_at": "2026-12-16T21:32:23Z",
       "errors": []
     },
     "track_record": {
@@ -167,7 +168,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-16T21:16:19Z",
+      "last_success_at": "2026-12-16T21:32:23Z",
       "errors": []
     },
     "data_health": {
