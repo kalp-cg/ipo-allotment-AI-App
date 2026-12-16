@@ -1,8 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T05:11:45Z",
-  "generated_ist": "16 Dec 2026, 10:41:45 AM IST",
+  "generated_at": "2026-12-16T05:21:26Z",
+  "generated_ist": "16 Dec 2026, 10:51:26 AM IST",
   "events": [
+    {
+      "key": "new_ipo_neptune_holidays",
+      "type": "new_ipo",
+      "ipo_id": "neptune_holidays",
+      "title": "New IPO: Neptune Holidays",
+      "body": "SME · Price ₹72 · opens 21 Dec",
+      "ist_date": "2026-12-16",
+      "detected_at": "2026-12-16T05:21:26Z",
+      "detected_ist": "16 Dec 2026, 10:51:26 AM IST",
+      "pushed_at": "2026-12-16T05:21:26Z",
+      "pushed_ist": "16 Dec 2026, 10:51:26 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "InvestorGain listing (unofficial)",
+        "category": "sme",
+        "open_date": "2026-12-21",
+        "close_date": "2026-12-23"
+      }
+    },
     {
       "key": "ai_ready_hotel_polo_towers",
       "type": "ai_ready",
@@ -671,37 +693,38 @@
   ],
   "daily_runs": {
     "2026-12-16": {
-      "runs": 91,
+      "runs": 92,
       "first_run_at": "2026-12-15T18:32:54Z",
       "first_run_ist": "16 Dec 2026, 12:02:54 AM IST",
-      "last_run_at": "2026-12-16T05:11:45Z",
-      "last_run_ist": "16 Dec 2026, 10:41:45 AM IST",
+      "last_run_at": "2026-12-16T05:21:26Z",
+      "last_run_ist": "16 Dec 2026, 10:51:26 AM IST",
       "registrar_ok_runs": {
         "mufg_intime": 86,
-        "skyline": 91,
-        "integrated": 91,
+        "skyline": 92,
+        "integrated": 92,
         "bigshare": 23,
         "kfintech": 23
       },
       "registrar_total_runs": {
-        "mufg_intime": 91,
-        "bigshare": 91,
-        "skyline": 91,
-        "integrated": 91,
-        "kfintech": 91
+        "mufg_intime": 92,
+        "bigshare": 92,
+        "skyline": 92,
+        "integrated": 92,
+        "kfintech": 92
       },
       "flows_checks": {
-        "runs": 91,
+        "runs": 92,
         "ok": 0,
-        "skipped": 91,
+        "skipped": 92,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "new_ipo": 1,
         "ai_ready": 4
       },
-      "sent_count": 4,
+      "sent_count": 5,
       "failed_count": 0
     },
     "2026-12-15": {
