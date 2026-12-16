@@ -10,6 +10,7 @@ from typing import Any
 
 from collectors.adapters_builder import build_adapters_payload, validate_adapters_payload
 from collectors.ai_quality import quality_report
+from collectors.about_translator import attach as attach_about_translations
 from collectors.ai_writer import MAX_CALLS_PER_RUN, ai_facts, can_analyse, drafts_to_rewrite, facts_hash, free_caller, write_ai_summaries
 from collectors.alerts_builder import active_announcements, build_alerts_payload, validate_alerts_payload
 from collectors.base import (
@@ -220,6 +221,9 @@ def run_pipeline(
     for ipo in ipos_payload.get("ipos", []):
         if pdf := (ipo.get("prospectus") or {}).get("pdf"):
             ipo["rhp_url"] = pdf  # this IPO's own document, not SEBI's general list
+    # Company text in Hindi and Gujarati, written by translate_about.py (its own job).
+    about_tr = (load_previous_json(output_dir / "about_translations.json", {}) or {}).get("items") or {}
+    attach_about_translations(ipos_payload.get("ipos", []), about_tr)
     ok_ipos, ipos_errs = write_json_failsafe(ipos_path, ipos_payload, validate_ipos_payload)
     if not ok_ipos:
         all_ok = False

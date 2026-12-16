@@ -1,0 +1,88 @@
+name: Translate company text
+
+# Each company's 'about' text in Hindi and Gujarati (backend/translate_about.py, IndicTrans2: free, open,
+# MIT). Its own job, apart from the pipeline: the model needs PyTorch and a 1 GB download, and only new
+# texts are translated, so most runs stop after a one-second check.
+on:
+  # The hourly schedule is switched on once a dry run's translations have been read and found right:
+  # schedule:
+  #   - cron: "41 * * * *"  # hourly; a new IPO's text is in Gujarati within about an hour
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Translate but publish nothing; the result is kept as a run artifact to read first"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translate-about
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Anything new to translate?
+        id: need
+        working-directory: backend
+        run: echo "count=$(python3 translate_about.py --count)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pip packages and the model
+        if: steps.need.outputs.count != '0'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+          key: translate-${{ hashFiles('backend/requirements-translate.txt', 'backend/translate_about.py') }}
+          restore-keys: translate-
+
+      - name: Install the translator (CPU only)
+        if: steps.need.outputs.count != '0'
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r backend/requirements-translate.txt
+
+      - name: Translate
+        if: steps.need.outputs.count != '0'
+        working-directory: backend
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}  # the model asks for a free Hugging Face login
+        run: python3 translate_about.py
+
+      - name: Keep the result to read (dry run)
+        if: steps.need.outputs.count != '0' && inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: about-translations
+          path: backend/data/about_translations.json
+
+      # Only this file: the pipeline owns every other one in backend/data, so the two never clash.
+      - name: Publish translations
+        if: steps.need.outputs.count != '0' && !inputs.dry_run
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/data/about_translations.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(translate): company text in Hindi and Gujarati [skip ci]"
+            for i in 1 2 3 4 5; do
+              git pull --rebase --autostash && git push && break
+              [ "$i" = 5 ] && exit 1
+              sleep 10
+            done
+          fi

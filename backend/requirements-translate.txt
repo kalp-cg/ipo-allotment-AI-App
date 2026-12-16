@@ -1,0 +1,7 @@
+# translate_about.py only: its own GitHub job (.github/workflows/translate.yml). PyTorch is installed
+# first from the CPU-only index; the pipeline itself needs none of this.
+torch>=2.6,<3
+# 5.3+ has the fix for CVE-2026-4372. The model is loaded directly, which its card says works on v5.
+transformers>=5.3,<6
+IndicTransToolkit==1.1.1
+sentencepiece>=0.2,<0.3

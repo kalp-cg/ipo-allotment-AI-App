@@ -73,8 +73,8 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
     kpis = profile.get("kpis") or {}
     checks: list[dict[str, str]] = []
 
-    def add(cid: str, tone: str, text: str) -> None:
-        checks.append({"id": cid, "tone": tone, "text": text})
+    def add(cid: str, tone: str, text: str, hi: str, gu: str) -> None:
+        checks.append({"id": cid, "tone": tone, "text": text, "text_hi": hi, "text_gu": gu})
 
     # 1. Where the money goes
     issue = ipo.get("issue_size_cr") or profile.get("issue_size_cr")
@@ -84,13 +84,19 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
         ofs_share = 100 * ofs / issue
         if ofs_share >= 75:
             add("ofs", "watch", f"{_pct(ofs_share)} of the ₹{issue:,.0f} Cr issue is an offer for sale: "
-                "that money goes to existing shareholders, not into the company.")
+                "that money goes to existing shareholders, not into the company.",
+                f"₹{issue:,.0f} Cr के इश्यू का {_pct(ofs_share)} ऑफर फॉर सेल है: यह पैसा मौजूदा शेयरधारकों को जाता है, कंपनी में नहीं।",
+                f"₹{issue:,.0f} Cr ના ઇશ્યૂનો {_pct(ofs_share)} ઓફર ફોર સેલ છે: આ પૈસા હાલના શેરધારકોને જાય છે, કંપનીમાં નહીં.")
         elif ofs_share <= 25:
             add("ofs", "strong", f"{_pct(100 - ofs_share)} of the ₹{issue:,.0f} Cr issue is fresh money "
-                "that goes into the company.")
+                "that goes into the company.",
+                f"₹{issue:,.0f} Cr के इश्यू का {_pct(100 - ofs_share)} नया पैसा है, जो कंपनी में जाता है।",
+                f"₹{issue:,.0f} Cr ના ઇશ્યૂનો {_pct(100 - ofs_share)} નવા પૈસા છે, જે કંપનીમાં જાય છે.")
         else:
             add("ofs", "info", f"Issue of ₹{issue:,.0f} Cr: ₹{fresh:,.0f} Cr fresh money for the company, "
-                f"₹{ofs:,.0f} Cr offer for sale to existing shareholders.")
+                f"₹{ofs:,.0f} Cr offer for sale to existing shareholders.",
+                f"₹{issue:,.0f} Cr का इश्यू: ₹{fresh:,.0f} Cr कंपनी के लिए नया पैसा, ₹{ofs:,.0f} Cr मौजूदा शेयरधारकों के लिए ऑफर फॉर सेल।",
+                f"₹{issue:,.0f} Cr નો ઇશ્યૂ: ₹{fresh:,.0f} Cr કંપની માટે નવા પૈસા, ₹{ofs:,.0f} Cr હાલના શેરધારકો માટે ઓફર ફોર સેલ.")
 
     periods, rows = _rows(profile)
     revenue = _annual(periods, _find(rows, "total income", "revenue", "total revenue"))
@@ -104,29 +110,45 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
         years = len(revenue) - 1
         cagr = 100 * ((r1 / r0) ** (1 / years) - 1)
         span = f"{y0} to {y1}"
+        nums_hi = f"{y0} से {y1}: ₹{r0:,.0f} Cr से ₹{r1:,.0f} Cr"
+        nums_gu = f"{y0} થી {y1}: ₹{r0:,.0f} Cr થી ₹{r1:,.0f} Cr"
         if cagr >= 15:
-            add("revenue", "strong", f"Income grew about {_pct(cagr)} a year ({span}: ₹{r0:,.0f} Cr to ₹{r1:,.0f} Cr).")
+            add("revenue", "strong", f"Income grew about {_pct(cagr)} a year ({span}: ₹{r0:,.0f} Cr to ₹{r1:,.0f} Cr).",
+                f"आय हर साल लगभग {_pct(cagr)} बढ़ी ({nums_hi})।", f"આવક દર વર્ષે આશરે {_pct(cagr)} વધી ({nums_gu}).")
         elif cagr < 0:
-            add("revenue", "watch", f"Income fell ({span}: ₹{r0:,.0f} Cr to ₹{r1:,.0f} Cr).")
+            add("revenue", "watch", f"Income fell ({span}: ₹{r0:,.0f} Cr to ₹{r1:,.0f} Cr).",
+                f"आय घटी ({nums_hi})।", f"આવક ઘટી ({nums_gu}).")
         else:
-            add("revenue", "info", f"Income grew about {_pct(cagr)} a year ({span}: ₹{r0:,.0f} Cr to ₹{r1:,.0f} Cr).")
+            add("revenue", "info", f"Income grew about {_pct(cagr)} a year ({span}: ₹{r0:,.0f} Cr to ₹{r1:,.0f} Cr).",
+                f"आय हर साल लगभग {_pct(cagr)} बढ़ी ({nums_hi})।", f"આવક દર વર્ષે આશરે {_pct(cagr)} વધી ({nums_gu}).")
 
     # 3. Profit: losses, and a sudden jump right before the IPO
     if pat:
         losses = [y for y, v in pat if v < 0]
         if losses:
-            add("loss", "watch", f"Loss-making in {', '.join(losses)}.")
+            add("loss", "watch", f"Loss-making in {', '.join(losses)}.",
+                f"{', '.join(losses)} में घाटा।", f"{', '.join(losses)} માં ખોટ.")
         if len(pat) >= 2:
             (yp, prev), (yl, last) = pat[-2], pat[-1]
             if prev > 0 and last >= 3 * prev:
                 add("profit_jump", "watch", f"Profit jumped {last / prev:.1f} times in the year before the IPO "
-                    f"({yp} ₹{prev:,.1f} Cr to {yl} ₹{last:,.1f} Cr): check whether it can last.")
+                    f"({yp} ₹{prev:,.1f} Cr to {yl} ₹{last:,.1f} Cr): check whether it can last.",
+                    f"IPO से पहले वाले साल में मुनाफा {last / prev:.1f} गुना उछला ({yp} ₹{prev:,.1f} Cr से {yl} ₹{last:,.1f} Cr): "
+                    "जांचें कि यह टिक पाएगा या नहीं।",
+                    f"IPO પહેલાંના વર્ષમાં નફો {last / prev:.1f} ગણો ઉછળ્યો ({yp} ₹{prev:,.1f} Cr થી {yl} ₹{last:,.1f} Cr): "
+                    "તે ટકી શકશે કે નહીં તે ચકાસો.")
             elif prev > 0 and last > prev and not losses:
-                add("profit", "strong", f"Profit rose from ₹{prev:,.1f} Cr ({yp}) to ₹{last:,.1f} Cr ({yl}).")
+                add("profit", "strong", f"Profit rose from ₹{prev:,.1f} Cr ({yp}) to ₹{last:,.1f} Cr ({yl}).",
+                    f"मुनाफा ₹{prev:,.1f} Cr ({yp}) से बढ़कर ₹{last:,.1f} Cr ({yl}) हुआ।",
+                    f"નફો ₹{prev:,.1f} Cr ({yp}) થી વધીને ₹{last:,.1f} Cr ({yl}) થયો.")
             elif prev > 0 and last < prev:
-                add("profit", "watch", f"Profit fell from ₹{prev:,.1f} Cr ({yp}) to ₹{last:,.1f} Cr ({yl}).")
+                add("profit", "watch", f"Profit fell from ₹{prev:,.1f} Cr ({yp}) to ₹{last:,.1f} Cr ({yl}).",
+                    f"मुनाफा ₹{prev:,.1f} Cr ({yp}) से घटकर ₹{last:,.1f} Cr ({yl}) हुआ।",
+                    f"નફો ₹{prev:,.1f} Cr ({yp}) થી ઘટીને ₹{last:,.1f} Cr ({yl}) થયો.")
             elif prev <= 0 < last:
-                add("profit", "info", f"Turned profitable in {yl} (₹{last:,.1f} Cr) after a loss in {yp}.")
+                add("profit", "info", f"Turned profitable in {yl} (₹{last:,.1f} Cr) after a loss in {yp}.",
+                    f"{yp} में घाटे के बाद {yl} में मुनाफे में आई (₹{last:,.1f} Cr)।",
+                    f"{yp} માં ખોટ પછી {yl} માં નફામાં આવી (₹{last:,.1f} Cr).")
 
     # 4. Borrowing. Ratios come from the last full year: the source's KPIs can be for a quarter.
     last_worth = worth[-1][1] if worth and worth[-1][1] > 0 else None
@@ -134,28 +156,44 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
     if isinstance(de, (int, float)):
         if is_lender(profile):
             add("debt", "info", f"Debt is {de:.2f} times the owners' money. That is how a lender works (it borrows "
-                "to lend), so bad loans, cost of funds and capital adequacy tell you more.")
+                "to lend), so bad loans, cost of funds and capital adequacy tell you more.",
+                f"कर्ज़ मालिकों के पैसे का {de:.2f} गुना है। उधार देने वाली कंपनी ऐसे ही काम करती है (वह उधार लेकर उधार देती है), "
+                "इसलिए खराब कर्ज़, फंड की लागत और पूंजी पर्याप्तता ज़्यादा बताते हैं।",
+                f"દેવું માલિકોના પૈસાના {de:.2f} ગણું છે. ધિરાણ આપતી કંપની આ રીતે જ કામ કરે છે (તે ઉધાર લઈને ધિરાણ આપે છે), "
+                "એટલે ખરાબ લોન, ભંડોળની કિંમત અને મૂડી પર્યાપ્તતા વધુ કહે છે.")
         elif de > 1:
-            add("debt", "watch", f"High borrowing: debt is {de:.2f} times the owners' money (debt/equity).")
+            add("debt", "watch", f"High borrowing: debt is {de:.2f} times the owners' money (debt/equity).",
+                f"ज़्यादा कर्ज़: कर्ज़ मालिकों के पैसे का {de:.2f} गुना है (debt/equity)।",
+                f"વધુ દેવું: દેવું માલિકોના પૈસાના {de:.2f} ગણું છે (debt/equity).")
         elif de <= 0.3:
-            add("debt", "strong", f"Low borrowing: debt/equity {de:.2f}.")
+            add("debt", "strong", f"Low borrowing: debt/equity {de:.2f}.",
+                f"कम कर्ज़: debt/equity {de:.2f}।", f"ઓછું દેવું: debt/equity {de:.2f}.")
         else:
-            add("debt", "info", f"Debt/equity {de:.2f}.")
+            add("debt", "info", f"Debt/equity {de:.2f}.", f"Debt/equity {de:.2f}।", f"Debt/equity {de:.2f}.")
 
     # 5. Returns and margin
     if pat and last_worth and pat[-1][0] == worth[-1][0]:
         roe, year = 100 * pat[-1][1] / last_worth, pat[-1][0]
         if roe > 60:
             add("roe", "watch", f"Return on equity {roe:.0f}% in {year} is unusually high: often a sign of a "
-                "very small equity base. Read the balance sheet.")
+                "very small equity base. Read the balance sheet.",
+                f"{year} में इक्विटी पर रिटर्न {roe:.0f}% असामान्य रूप से ज़्यादा है: अक्सर यह बहुत छोटे इक्विटी आधार का संकेत होता है। "
+                "बैलेंस शीट पढ़ें।",
+                f"{year} માં ઇક્વિટી પર વળતર {roe:.0f}% અસામાન્ય રીતે વધુ છે: ઘણી વાર તે બહુ નાના ઇક્વિટી આધારની નિશાની હોય છે. "
+                "બેલેન્સ શીટ વાંચો.")
         elif roe >= 15:
-            add("roe", "strong", f"Return on equity {roe:.1f}% in {year}: earns well on shareholders' money.")
+            add("roe", "strong", f"Return on equity {roe:.1f}% in {year}: earns well on shareholders' money.",
+                f"{year} में इक्विटी पर रिटर्न {roe:.1f}%: शेयरधारकों के पैसे पर अच्छी कमाई।",
+                f"{year} માં ઇક્વિટી પર વળતર {roe:.1f}%: શેરધારકોના પૈસા પર સારી કમાણી.")
         elif 0 <= roe < 8:
-            add("roe", "watch", f"Return on equity only {roe:.1f}% in {year}.")
+            add("roe", "watch", f"Return on equity only {roe:.1f}% in {year}.",
+                f"{year} में इक्विटी पर रिटर्न सिर्फ {roe:.1f}%।", f"{year} માં ઇક્વિટી પર વળતર ફક્ત {roe:.1f}%.")
     if pat and revenue and pat[-1][0] == revenue[-1][0] and revenue[-1][1] > 0:
         margin, year = 100 * pat[-1][1] / revenue[-1][1], pat[-1][0]
         if 0 <= margin < 3:
-            add("margin", "watch", f"Thin profit margin: {margin:.1f}% of income was left as profit in {year}.")
+            add("margin", "watch", f"Thin profit margin: {margin:.1f}% of income was left as profit in {year}.",
+                f"कम मुनाफा मार्जिन: {year} में आय का सिर्फ {margin:.1f}% मुनाफे के रूप में बचा।",
+                f"ઓછું નફાનું માર્જિન: {year} માં આવકનો ફક્ત {margin:.1f}% નફા તરીકે બચ્યો.")
 
     rhp = (ipo.get("prospectus") or {}).get("facts") or {}
     ocf = _annual(periods, _find(rows, "operating cash flow", "cash from operating", "cash flow from operating", "net cash from operating"))
@@ -185,11 +223,17 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
             cite = f", p. {ocf_page}" if ocf_page else ""
             if not unit_outlier:
                 if pat_val > 0 and ocf_val < 0:
-                    add("cash_flow", "watch", f"Reported ₹{pat_val:,.1f} Cr profit in {year}, but operating cash flow was negative (₹{ocf_val:,.1f} Cr{cite}).")
+                    add("cash_flow", "watch", f"Reported ₹{pat_val:,.1f} Cr profit in {year}, but operating cash flow was negative (₹{ocf_val:,.1f} Cr{cite}).",
+                        f"{year} में ₹{pat_val:,.1f} Cr मुनाफा दिखाया, पर ऑपरेटिंग कैश फ्लो नेगेटिव था (₹{ocf_val:,.1f} Cr{cite})।",
+                        f"{year} માં ₹{pat_val:,.1f} Cr નફો બતાવ્યો, પણ ઓપરેટિંગ કેશ ફ્લો નેગેટિવ હતો (₹{ocf_val:,.1f} Cr{cite}).")
                 elif pat_val > 0 and ocf_val >= pat_val:
-                    add("cash_flow", "strong", f"Cash-backed profit in {year}: operating cash flow (₹{ocf_val:,.1f} Cr{cite}) covered net profit (₹{pat_val:,.1f} Cr).")
+                    add("cash_flow", "strong", f"Cash-backed profit in {year}: operating cash flow (₹{ocf_val:,.1f} Cr{cite}) covered net profit (₹{pat_val:,.1f} Cr).",
+                        f"{year} में नकदी वाला मुनाफा: ऑपरेटिंग कैश फ्लो (₹{ocf_val:,.1f} Cr{cite}) ने शुद्ध मुनाफे (₹{pat_val:,.1f} Cr) को पूरा किया।",
+                        f"{year} માં રોકડવાળો નફો: ઓપરેટિંગ કેશ ફ્લો (₹{ocf_val:,.1f} Cr{cite}) એ ચોખ્ખા નફા (₹{pat_val:,.1f} Cr) ને આવરી લીધો.")
                 elif pat_val > 0:
-                    add("cash_flow", "info", f"Operating cash flow in {year} was ₹{ocf_val:,.1f} Cr{cite} against net profit of ₹{pat_val:,.1f} Cr.")
+                    add("cash_flow", "info", f"Operating cash flow in {year} was ₹{ocf_val:,.1f} Cr{cite} against net profit of ₹{pat_val:,.1f} Cr.",
+                        f"{year} में ऑपरेटिंग कैश फ्लो ₹{ocf_val:,.1f} Cr{cite} था, जबकि शुद्ध मुनाफा ₹{pat_val:,.1f} Cr।",
+                        f"{year} માં ઓપરેટિંગ કેશ ફ્લો ₹{ocf_val:,.1f} Cr{cite} હતો, જ્યારે ચોખ્ખો નફો ₹{pat_val:,.1f} Cr.")
 
     # 6. Price, against the listed rivals the company itself names in its RHP
     peers = rhp.get("peer_pe")
@@ -197,19 +241,34 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
     if isinstance(pe_post, (int, float)) and pe_post > 0:
         priced = f"Priced at {pe_post:.1f} times earnings after the issue (P/E)" + (
             f", {pe_pre:.1f} before it" if isinstance(pe_pre, (int, float)) else "")
+        before = isinstance(pe_pre, (int, float))
+        priced_hi = f"इश्यू के बाद कमाई का {pe_post:.1f} गुना भाव (P/E)" + (f", पहले {pe_pre:.1f}" if before else "")
+        priced_gu = f"ઇશ્યૂ પછી કમાણીના {pe_post:.1f} ગણો ભાવ (P/E)" + (f", પહેલાં {pe_pre:.1f}" if before else "")
         if peers:
             rivals = (f"listed rivals named in the RHP trade at {peers['average']:.1f} on average "
                       f"({peers['low']:.1f} to {peers['high']:.1f}, p. {peers['page']})")
+            range_hi = f"{peers['low']:.1f} से {peers['high']:.1f}, p. {peers['page']}"
+            range_gu = f"{peers['low']:.1f} થી {peers['high']:.1f}, p. {peers['page']}"
+            rivals_hi = f"RHP में बताई गई लिस्टेड साथी कंपनियां औसतन {peers['average']:.1f} पर ट्रेड होती हैं ({range_hi})"
+            rivals_gu = f"RHP માં જણાવેલી લિસ્ટેડ સાથી કંપનીઓ સરેરાશ {peers['average']:.1f} પર ટ્રેડ થાય છે ({range_gu})"
             if pe_post > peers["high"]:
-                add("pe", "watch", f"{priced}: above every listed rival named in the RHP ({rivals}).")
+                add("pe", "watch", f"{priced}: above every listed rival named in the RHP ({rivals}).",
+                    f"{priced_hi}: RHP में बताई हर लिस्टेड साथी कंपनी से ऊपर ({rivals_hi})।",
+                    f"{priced_gu}: RHP માં જણાવેલી દરેક લિસ્ટેડ સાથી કંપની કરતાં ઉપર ({rivals_gu}).")
             else:
-                add("pe", "info", f"{priced}; {rivals}.")
+                add("pe", "info", f"{priced}; {rivals}.", f"{priced_hi}; {rivals_hi}।", f"{priced_gu}; {rivals_gu}.")
         else:
             add("pe", "watch" if pe_post >= 50 else "info",
-                f"{priced}. Compare with listed companies in the same business.")
+                f"{priced}. Compare with listed companies in the same business.",
+                f"{priced_hi}। इसी कारोबार की लिस्टेड कंपनियों से तुलना करें।",
+                f"{priced_gu}. આ જ ધંધાની લિસ્ટેડ કંપનીઓ સાથે સરખાવો.")
     elif peers:
         add("pe", "info", f"Listed rivals named in the RHP trade at {peers['average']:.1f} times earnings on "
-            f"average ({peers['low']:.1f} to {peers['high']:.1f}, p. {peers['page']}).")
+            f"average ({peers['low']:.1f} to {peers['high']:.1f}, p. {peers['page']}).",
+            f"RHP में बताई गई लिस्टेड साथी कंपनियां औसतन कमाई के {peers['average']:.1f} गुना पर ट्रेड होती हैं "
+            f"({peers['low']:.1f} से {peers['high']:.1f}, p. {peers['page']})।",
+            f"RHP માં જણાવેલી લિસ્ટેડ સાથી કંપનીઓ સરેરાશ કમાણીના {peers['average']:.1f} ગણા પર ટ્રેડ થાય છે "
+            f"({peers['low']:.1f} થી {peers['high']:.1f}, p. {peers['page']}).")
 
     # 6b. Price when P/E says nothing: a loss-maker against its income, a lender against its own money.
     cap = profile.get("market_cap_cr")
@@ -217,10 +276,18 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
         if is_lender(profile) and last_worth:
             book = last_worth + fresh
             add("value", "info", f"Valued at ₹{cap:,.0f} Cr at the top price: about {cap / book:.1f} times the owners' money "
-                f"({worth[-1][0]} net worth" + (" plus the fresh issue" if fresh else "") + "), the usual yardstick for a lender.")
+                f"({worth[-1][0]} net worth" + (" plus the fresh issue" if fresh else "") + "), the usual yardstick for a lender.",
+                f"टॉप प्राइस पर ₹{cap:,.0f} Cr का मूल्यांकन: मालिकों के पैसे का लगभग {cap / book:.1f} गुना "
+                f"({worth[-1][0]} नेट वर्थ" + (" और फ्रेश इश्यू" if fresh else "") + "), उधार देने वाली कंपनी के लिए आम पैमाना।",
+                f"ટોચના ભાવે ₹{cap:,.0f} Cr નું મૂલ્યાંકન: માલિકોના પૈસાના આશરે {cap / book:.1f} ગણું "
+                f"({worth[-1][0]} નેટ વર્થ" + (" વત્તા ફ્રેશ ઇશ્યૂ" if fresh else "") + "), ધિરાણ આપતી કંપની માટે સામાન્ય માપદંડ.")
         elif pat and pat[-1][1] < 0 and revenue and revenue[-1][1] > 0:
             add("value", "info", f"There is no profit, so P/E does not work here. At the top price the company is valued at "
-                f"₹{cap:,.0f} Cr, {cap / revenue[-1][1]:.1f} times its {revenue[-1][0]} income.")
+                f"₹{cap:,.0f} Cr, {cap / revenue[-1][1]:.1f} times its {revenue[-1][0]} income.",
+                f"मुनाफा नहीं है, इसलिए यहां P/E काम नहीं करता। टॉप प्राइस पर कंपनी का मूल्यांकन ₹{cap:,.0f} Cr है, "
+                f"जो उसकी {revenue[-1][0]} की आय का {cap / revenue[-1][1]:.1f} गुना है।",
+                f"નફો નથી, એટલે અહીં P/E કામ નથી કરતો. ટોચના ભાવે કંપનીનું મૂલ્યાંકન ₹{cap:,.0f} Cr છે, "
+                f"જે તેની {revenue[-1][0]} ની આવકના {cap / revenue[-1][1]:.1f} ગણું છે.")
 
     # 7. Promoters
     pre, post = profile.get("promoter_holding_pre"), profile.get("promoter_holding_post")
@@ -228,28 +295,49 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
         if post < 50:
             known = isinstance(pre, (int, float))
             # A fall at the IPO is normal: new shares and the offer for sale both lower it.
+            minority = known and pre < 50
             add("promoter", "watch" if known and pre - post > 15 else "info",
                 f"Promoters hold {post:.1f}% after the IPO" + (f" (from {pre:.1f}%)" if known else "")
                 + ". Some fall is normal in an IPO, because new shares are issued or existing ones are offered"
                 + (". Promoters were already below 50% before it, so other shareholders hold the majority."
-                   if known and pre < 50 else "."))
+                   if known and pre < 50 else "."),
+                f"IPO के बाद प्रमोटरों के पास {post:.1f}% है" + (f" ({pre:.1f}% से)" if known else "")
+                + "। IPO में कुछ गिरावट आम है, क्योंकि नए शेयर जारी होते हैं या मौजूदा शेयर ऑफर किए जाते हैं"
+                + ("। प्रमोटर पहले से ही 50% से नीचे थे, इसलिए बहुमत दूसरे शेयरधारकों के पास है।" if minority else "।"),
+                f"IPO પછી પ્રમોટરો પાસે {post:.1f}% છે" + (f" ({pre:.1f}% માંથી)" if known else "")
+                + ". IPO માં થોડો ઘટાડો સામાન્ય છે, કારણ કે નવા શેર બહાર પડે છે કે હાલના શેર ઓફર થાય છે"
+                + (". પ્રમોટરો પહેલેથી 50% થી નીચે હતા, એટલે બહુમતી બીજા શેરધારકો પાસે છે." if minority else "."))
         elif isinstance(pre, (int, float)):
-            add("promoter", "info", f"Promoters go from {pre:.1f}% to {post:.1f}% after the IPO.")
+            add("promoter", "info", f"Promoters go from {pre:.1f}% to {post:.1f}% after the IPO.",
+                f"IPO के बाद प्रमोटर {pre:.1f}% से {post:.1f}% पर आते हैं।",
+                f"IPO પછી પ્રમોટર {pre:.1f}% થી {post:.1f}% પર આવે છે.")
 
     pledge = rhp.get("pledge")
     if pledge and pledge["pledged"]:
         part = f"{pledge['percent']:g}% of the promoters' shares" if pledge.get("percent") else "shares linked to the promoters"
+        part_hi = f"प्रमोटरों के {pledge['percent']:g}% शेयर" if pledge.get("percent") else "प्रमोटरों से जुड़े शेयर"
+        part_gu = f"પ્રમોટરોના {pledge['percent']:g}% શેર" if pledge.get("percent") else "પ્રમોટરો સાથે જોડાયેલા શેર"
         add("pledge", "watch", f"The prospectus lists {part} as pledged to a lender (p. {pledge['page']}). If that loan is not repaid, "
-            "the lender can take or sell the pledged shares.")
+            "the lender can take or sell the pledged shares.",
+            f"प्रॉस्पेक्टस में {part_hi} किसी कर्ज़दाता के पास गिरवी दर्ज हैं (p. {pledge['page']})। अगर वह कर्ज़ नहीं चुका, "
+            "तो कर्ज़दाता गिरवी शेयर ले या बेच सकता है।",
+            f"પ્રોસ્પેક્ટસમાં {part_gu} કોઈ ધિરાણકર્તા પાસે ગીરવે નોંધાયેલા છે (p. {pledge['page']}). જો તે લોન ન ચૂકવાય, "
+            "તો ધિરાણકર્તા ગીરવે મૂકેલા શેર લઈ કે વેચી શકે છે.")
     elif pledge:
-        add("pledge", "info", f"The prospectus says promoters have not pledged their shares for loans (p. {pledge['page']}).")
+        add("pledge", "info", f"The prospectus says promoters have not pledged their shares for loans (p. {pledge['page']}).",
+            f"प्रॉस्पेक्टस कहता है कि प्रमोटरों ने कर्ज़ के लिए अपने शेयर गिरवी नहीं रखे (p. {pledge['page']})।",
+            f"પ્રોસ્પેક્ટસ કહે છે કે પ્રમોટરોએ લોન માટે પોતાના શેર ગીરવે મૂક્યા નથી (p. {pledge['page']}).")
 
     # 8. What the promoters paid, against the issue price (bonus shares lower the average)
     cost, price = rhp.get("promoter_cost"), ipo.get("price_max")
     if cost and cost.get("average", 0) > 0 and isinstance(price, (int, float)) and price > 0:
         add("promoter_cost", "info", f"Promoters paid ₹{cost['average']:,.2f} a share on average (bonus "
             f"shares included, p. {cost['page']}); the issue price is ₹{price:,.0f}, "
-            f"{price / cost['average']:,.1f} times that.")
+            f"{price / cost['average']:,.1f} times that.",
+            f"प्रमोटरों ने औसतन ₹{cost['average']:,.2f} प्रति शेयर चुकाया (बोनस शेयर मिलाकर, p. {cost['page']}); "
+            f"इश्यू प्राइस ₹{price:,.0f} है, यानी उसका {price / cost['average']:,.1f} गुना।",
+            f"પ્રમોટરોએ સરેરાશ ₹{cost['average']:,.2f} પ્રતિ શેર ચૂકવ્યા (બોનસ શેર સાથે, p. {cost['page']}); "
+            f"ઇશ્યૂ ભાવ ₹{price:,.0f} છે, એટલે તેના {price / cost['average']:,.1f} ગણા.")
 
     # 9. What the fresh money is for (amounts the RHP states; parts still blank are left out)
     use = rhp.get("money_use")
@@ -259,13 +347,29 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
                  "loans": "repaying loans", "acquisition": "buying or funding other companies",
                  "lending": "more capital to lend from", "marketing": "brand and marketing",
                  "technology": "research and technology", "general": "general purposes", "other": "other stated uses"}
+        names_hi = {"factory": "फैक्ट्री, मशीनें या इमारतें", "working_capital": "रोज़ का कामकाज (कार्यशील पूंजी)",
+                    "loans": "कर्ज़ चुकाना", "acquisition": "दूसरी कंपनियां खरीदना या उन्हें पैसा देना",
+                    "lending": "उधार देने के लिए और पूंजी", "marketing": "ब्रांड और मार्केटिंग",
+                    "technology": "रिसर्च और टेक्नोलॉजी", "general": "सामान्य काम", "other": "अन्य बताए गए उपयोग"}
+        names_gu = {"factory": "ફેક્ટરી, મશીનો કે ઇમારતો", "working_capital": "રોજનું કામકાજ (કાર્યકારી મૂડી)",
+                    "loans": "લોન ચૂકવવી", "acquisition": "બીજી કંપનીઓ ખરીદવી કે તેમને પૈસા આપવા",
+                    "lending": "ધિરાણ આપવા વધુ મૂડી", "marketing": "બ્રાન્ડ અને માર્કેટિંગ",
+                    "technology": "રિસર્ચ અને ટેક્નોલોજી", "general": "સામાન્ય કામ", "other": "અન્ય જણાવેલા ઉપયોગ"}
         parts = sorted(use["shares"].items(), key=lambda kv: -kv[1])
         text = ", ".join(f"{v}% {names.get(k, k)}" for k, v in parts)
+        text_hi = ", ".join(f"{v}% {names_hi.get(k, k)}" for k, v in parts)
+        text_gu = ", ".join(f"{v}% {names_gu.get(k, k)}" for k, v in parts)
         tone = "watch" if use["shares"].get("loans", 0) >= 50 else "info"
         head = (f"₹{stated:,.0f} Cr of the ₹{fresh:,.0f} Cr fresh money has a stated use (p. {use['page']})" if stated and fresh
                 else f"Fresh money (stated amounts, p. {use['page']})")
+        head_hi = (f"₹{fresh:,.0f} Cr के नए पैसे में से ₹{stated:,.0f} Cr का उपयोग बताया गया है (p. {use['page']})"
+                   if stated and fresh else f"नया पैसा (बताई गई रकम, p. {use['page']})")
+        head_gu = (f"₹{fresh:,.0f} Cr ના નવા પૈસામાંથી ₹{stated:,.0f} Cr નો ઉપયોગ જણાવેલો છે (p. {use['page']})"
+                   if stated and fresh else f"નવા પૈસા (જણાવેલી રકમ, p. {use['page']})")
         add("money_use", tone, f"{head}: {text}."
-            + (" Repaying loans cuts interest but does not add new capacity." if tone == "watch" else ""))
+            + (" Repaying loans cuts interest but does not add new capacity." if tone == "watch" else ""),
+            f"{head_hi}: {text_hi}।" + (" कर्ज़ चुकाने से ब्याज घटता है, पर नई क्षमता नहीं बढ़ती।" if tone == "watch" else ""),
+            f"{head_gu}: {text_gu}." + (" લોન ચૂકવવાથી વ્યાજ ઘટે છે, પણ નવી ક્ષમતા વધતી નથી." if tone == "watch" else ""))
 
     # 10. Anchor investors: who put money in the day before, judged by type and not by fame
     anchor = profile.get("anchor") or {}
@@ -274,14 +378,30 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
         houses, insurers = anchor_mix(names)
         took = f"{len(names)} anchor investor{'' if len(names) == 1 else 's'} took ₹{anchor['amount_cr']:,.0f} Cr a day before opening"
         kinds = [f"{n} {word}{'' if n == 1 else 's'}" for n, word in ((houses, "Indian mutual fund house"), (insurers, "insurer")) if n]
+        took_hi = f"{len(names)} एंकर निवेशकों ने खुलने से एक दिन पहले ₹{anchor['amount_cr']:,.0f} Cr लगाए"
+        took_gu = f"{len(names)} એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹{anchor['amount_cr']:,.0f} Cr રોક્યા"
+        kinds_hi = [w for w in (f"{houses} भारतीय म्यूचुअल फंड हाउस" if houses else "",
+                                f"{insurers} बीमा {'कंपनी' if insurers == 1 else 'कंपनियां'}" if insurers else "") if w]
+        kinds_gu = [w for w in (f"{houses} ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ" if houses else "",
+                                f"{insurers} વીમા {'કંપની' if insurers == 1 else 'કંપનીઓ'}" if insurers else "") if w]
         add("anchor", "strong" if houses >= 5 else "info",
             f"{took}, among them {' and '.join(kinds)}." if kinds
-            else f"{took}. No Indian mutual fund or insurer is named among them.")
+            else f"{took}. No Indian mutual fund or insurer is named among them.",
+            f"{took_hi}, इनमें {' और '.join(kinds_hi)} शामिल हैं।" if kinds_hi
+            else f"{took_hi}। इनमें कोई भारतीय म्यूचुअल फंड या बीमा कंपनी नहीं है।",
+            f"{took_gu}, તેમાં {' અને '.join(kinds_gu)} છે." if kinds_gu
+            else f"{took_gu}. તેમાં કોઈ ભારતીય મ્યુચ્યુઅલ ફંડ કે વીમા કંપની નથી.")
 
     # 11. SME
     if str(ipo.get("category", "")).lower() == "sme":
         price, lot = ipo.get("price_max"), ipo.get("lot_size")
         min_inv = f" Minimum bid is ₹{price * lot / 1e5:.2f} lakh." if price and lot else ""
+        min_hi = f" न्यूनतम बिड ₹{price * lot / 1e5:.2f} लाख है।" if price and lot else ""
+        min_gu = f" ઓછામાં ઓછી બિડ ₹{price * lot / 1e5:.2f} લાખ છે." if price and lot else ""
         add("sme", "watch", "SME issue: smaller company, exchange-approved (lighter checks than mainboard), "
-            "and trading can be thin after listing (few buyers on some days)." + min_inv)
+            "and trading can be thin after listing (few buyers on some days)." + min_inv,
+            "SME इश्यू: छोटी कंपनी, एक्सचेंज से मंज़ूर (मेनबोर्ड से हल्की जांच), और लिस्टिंग के बाद "
+            "ट्रेडिंग कम हो सकती है (कुछ दिनों में खरीदार कम)।" + min_hi,
+            "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી "
+            "ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર)." + min_gu)
     return checks
