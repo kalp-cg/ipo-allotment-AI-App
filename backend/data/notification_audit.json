@@ -1,8 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T12:24:54Z",
-  "generated_ist": "16 Dec 2026, 05:54:54 PM IST",
+  "generated_at": "2026-12-16T12:29:45Z",
+  "generated_ist": "16 Dec 2026, 05:59:45 PM IST",
   "events": [
+    {
+      "key": "new_ipo_sagar_defence_engineering",
+      "type": "new_ipo",
+      "ipo_id": "sagar_defence_engineering",
+      "title": "New IPO: Sagar Defence Engineering",
+      "body": "Mainboard · Price ₹98 · opens 22 Dec",
+      "ist_date": "2026-12-16",
+      "detected_at": "2026-12-16T12:29:45Z",
+      "detected_ist": "16 Dec 2026, 05:59:45 PM IST",
+      "pushed_at": "2026-12-16T12:29:45Z",
+      "pushed_ist": "16 Dec 2026, 05:59:45 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji Calendar (unofficial)",
+        "category": "mainboard",
+        "open_date": "2026-12-22",
+        "close_date": "2026-12-24"
+      }
+    },
     {
       "key": "anchor_list_ujin_pharma",
       "type": "anchor_list",
@@ -782,39 +804,39 @@
   ],
   "daily_runs": {
     "2026-12-16": {
-      "runs": 174,
+      "runs": 175,
       "first_run_at": "2026-12-15T18:32:54Z",
       "first_run_ist": "16 Dec 2026, 12:02:54 AM IST",
-      "last_run_at": "2026-12-16T12:24:54Z",
-      "last_run_ist": "16 Dec 2026, 05:54:54 PM IST",
+      "last_run_at": "2026-12-16T12:29:45Z",
+      "last_run_ist": "16 Dec 2026, 05:59:45 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 167,
-        "skyline": 173,
-        "integrated": 174,
+        "mufg_intime": 168,
+        "skyline": 174,
+        "integrated": 175,
         "bigshare": 44,
         "kfintech": 44
       },
       "registrar_total_runs": {
-        "mufg_intime": 174,
-        "bigshare": 174,
-        "skyline": 174,
-        "integrated": 174,
-        "kfintech": 174
+        "mufg_intime": 175,
+        "bigshare": 175,
+        "skyline": 175,
+        "integrated": 175,
+        "kfintech": 175
       },
       "flows_checks": {
-        "runs": 174,
-        "ok": 15,
+        "runs": 175,
+        "ok": 16,
         "skipped": 159,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "new_ipo": 5,
         "anchor_list": 1,
-        "new_ipo": 4,
         "ai_ready": 4
       },
-      "sent_count": 9,
+      "sent_count": 10,
       "failed_count": 0
     },
     "2026-12-15": {
