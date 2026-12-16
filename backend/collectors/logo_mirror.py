@@ -2,11 +2,12 @@
 
 The app loads logos from our own published data (never from the aggregator's CDN), so a
 change on their side cannot break the app, and each logo is downloaded once, not by every
-phone. Only real images within a size cap are kept.
+phone. Only real images within a size cap are kept: a bigger one is shrunk to fit (Pillow).
 """
 
 from __future__ import annotations
 
+import io
 from pathlib import Path
 from typing import Any, Callable
 
@@ -14,6 +15,9 @@ from .base import DomainRateLimiter, RobotsChecker, polite_fetch_bytes
 
 LOGO_DIR = "logos"
 MAX_DOWNLOADS_PER_RUN = 15
+MAX_LOGO_BYTES = 300_000  # what we publish (the app refuses over 400 KB)
+MAX_SOURCE_BYTES = 3_000_000  # what we download: some sites' logos are over 1 MB
+MAX_SIDE = 512  # px; the app shows logos in a 48 px tile
 _MAGIC = {b"\x89PNG\r\n\x1a\n": "png", b"\xff\xd8\xff": "jpg", b"RIFF": "webp", b"GIF8": "gif"}
 
 Fetcher = Callable[[str], tuple[bytes | None, str | None, str | None]]
@@ -24,6 +28,24 @@ def image_ext(body: bytes) -> str | None:
         if body.startswith(magic) and (ext != "webp" or body[8:12] == b"WEBP"):
             return ext
     return None
+
+
+def shrink(body: bytes) -> bytes | None:
+    """A big logo as a PNG at most MAX_SIDE px a side, or None if Pillow is missing, it is no image or
+    it still does not fit."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    try:
+        with Image.open(io.BytesIO(body)) as img:
+            img.thumbnail((MAX_SIDE, MAX_SIDE))
+            out = io.BytesIO()
+            img.convert("RGBA").save(out, "PNG", optimize=True)
+    except Exception:
+        return None
+    small = out.getvalue()
+    return small if len(small) <= MAX_LOGO_BYTES else None
 
 
 def mirror_logos(
@@ -38,7 +60,7 @@ def mirror_logos(
     logo_dir.mkdir(parents=True, exist_ok=True)
     if fetch is None:
         r, lim = robots or RobotsChecker(), limiter or DomainRateLimiter(1.5)
-        fetch = lambda url: polite_fetch_bytes(url, robots=r, limiter=lim)  # noqa: E731
+        fetch = lambda url: polite_fetch_bytes(url, robots=r, limiter=lim, max_bytes=MAX_SOURCE_BYTES)  # noqa: E731
     warnings: list[str] = []
     budget = MAX_DOWNLOADS_PER_RUN
     keep: set[str] = set()
@@ -48,7 +70,10 @@ def mirror_logos(
         if existing is None and url and budget > 0:
             budget -= 1
             body, _, err = fetch(url)
-            ext = image_ext(body) if body else None
+            if body and len(body) > MAX_LOGO_BYTES:
+                size, body = len(body), shrink(body)
+                err = None if body else f"too large ({size} bytes) and could not be shrunk"
+            ext =image_ext(body) if body else None
             if ext:
                 existing = logo_dir / f"{ipo['id']}.{ext}"
                 existing.write_bytes(body)  # type: ignore[arg-type]

@@ -56,6 +56,10 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pip-3.11-
 
+      # Shrinks logos over 300 KB (logo_mirror.py). Before the tests, so they check that too.
+      - name: Install Pillow
+        run: pip install -q "pillow>=11,<13"
+
       # Syntax check + failing test is a code bug, not a data outage: stop before publishing anything.
       - name: Compile check & unit tests
         if: ${{ !inputs.chained }}

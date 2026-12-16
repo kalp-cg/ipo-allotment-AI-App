@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import importlib.util
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
 
 from collectors.ai_writer import ai_facts, facts_hash, violations, write_ai_summaries
-from collectors.logo_mirror import image_ext, mirror_logos
+from collectors.logo_mirror import MAX_LOGO_BYTES, image_ext, mirror_logos
 from collectors.ipo_profile import parse_anchor
 from collectors.market_flows import parse_flows
 from collectors.ipo_collector import keep_allotment_out
@@ -63,6 +64,36 @@ class TestLogoMirror(unittest.TestCase):
             mirror_logos(again, out, fetch=fetch)
             self.assertEqual(calls, [])  # already mirrored: no second download
             self.assertEqual(again[0]["logo"], "logos/encube.png")
+
+    @unittest.skipUnless(importlib.util.find_spec("PIL"), "Pillow not installed")
+    def test_big_logo_is_shrunk_not_skipped(self) -> None:
+        import io
+        import os
+
+        from PIL import Image
+
+        # Noise does not compress: a real 2000 x 600 PNG of about 3.6 MB (Sillverton's logo is 1.1 MB).
+        buf = io.BytesIO()
+        Image.frombytes("RGB", (2000, 600), os.urandom(2000 * 600 * 3)).save(buf, "PNG")
+        big = buf.getvalue()
+        self.assertGreater(len(big), MAX_LOGO_BYTES)
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            ipos = [_ipo()]
+            warnings = mirror_logos(ipos, out, fetch=lambda u: (big, "image/png", None))
+            self.assertEqual(warnings, [])
+            self.assertEqual(ipos[0]["logo"], "logos/encube.png")
+            saved = (out / "logos" / "encube.png").read_bytes()
+            self.assertLessEqual(len(saved), MAX_LOGO_BYTES)
+            with Image.open(io.BytesIO(saved)) as img:
+                self.assertEqual(img.size, (512, 154))  # same shape, 512 px wide
+
+    def test_big_download_that_is_not_an_image_is_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            ipos = [_ipo()]
+            warnings = mirror_logos(ipos, Path(d), fetch=lambda u: (b"<html>" * 100_000, "text/html", None))
+            self.assertNotIn("logo", ipos[0])
+            self.assertTrue(any("too large" in w for w in warnings))
 
     def test_image_sniffing(self) -> None:
         self.assertEqual(image_ext(PNG), "png")
