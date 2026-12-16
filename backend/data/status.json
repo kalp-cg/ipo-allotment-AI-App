@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T07:03:27Z",
+  "generated_at": "2026-12-16T07:08:26Z",
   "full_run_at": "2026-12-16T06:13:01Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -75,7 +75,7 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-16T07:03:27Z",
+      "last_success_at": "2026-12-16T07:08:26Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -89,34 +89,34 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T07:03:27Z"
+          "at": "2026-12-16T07:08:26Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-16T07:03:27Z"
+          "at": "2026-12-16T07:08:26Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T07:03:27Z"
+          "at": "2026-12-16T07:08:26Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-16T07:03:27Z"
+          "at": "2026-12-16T07:08:26Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-16T07:03:27Z"
+          "at": "2026-12-16T07:08:26Z"
         }
       },
-      "count": 39
+      "count": 40
     },
     "flows": {
       "ok": true,
@@ -124,15 +124,15 @@
     },
     "push": {
       "configured": true,
-      "events": 0,
-      "sent": 0,
+      "events": 1,
+      "sent": 1,
       "errors": []
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-16T07:03:27Z",
+      "last_success_at": "2026-12-16T07:08:26Z",
       "errors": [],
-      "events_tracked": 35
+      "events_tracked": 36
     },
     "news": {
       "ok": true,
@@ -161,15 +161,15 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-16T07:03:27Z",
+      "last_success_at": "2026-12-16T07:08:26Z",
       "errors": []
     },
     "data_health": {
-      "live_count": 39,
-      "quotas_pct": 72,
-      "financials_pct": 100,
-      "rhp_facts_pct": 69,
-      "ai_pct": 95,
+      "live_count": 40,
+      "quotas_pct": 70,
+      "financials_pct": 98,
+      "rhp_facts_pct": 68,
+      "ai_pct": 92,
       "ai_study_pct": 68,
       "registrars_ok": 3,
       "registrars_total": 5,
