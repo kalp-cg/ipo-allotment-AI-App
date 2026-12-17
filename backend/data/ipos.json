@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T04:59:02Z",
+  "generated_at": "2026-12-17T05:04:02Z",
   "data_mode": "live",
   "ipos": [
     {
@@ -1534,7 +1534,7 @@
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T04:59:02Z"
+          "at": "2026-12-17T05:04:02Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -2154,7 +2154,7 @@
         "subscription": {
           "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T04:46:14Z"
+          "at": "2026-12-17T04:56:13Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -2479,7 +2479,7 @@
         },
         {
           "day": "Day 3",
-          "date": "17th Dec 2026 10:16",
+          "date": "17th Dec 2026 10:26",
           "qib": 4.51,
           "nii": 0.44,
           "snii": 0.28,
@@ -2958,7 +2958,7 @@
         "subscription": {
           "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T04:46:12Z"
+          "at": "2026-12-17T04:56:12Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -3262,7 +3262,7 @@
         },
         {
           "day": "Day 2",
-          "date": "17th Dec 2026 10:16",
+          "date": "17th Dec 2026 10:26",
           "qib": 0.75,
           "nii": 2.47,
           "snii": 1.03,
@@ -4454,9 +4454,9 @@
       "issue_size_cr": 70.0,
       "subscription": {
         "retail": 0.0,
-        "nii": 0.0,
+        "nii": 0.27,
         "qib": 0.0,
-        "total": 0.0
+        "total": 0.07
       },
       "gmp_inr": 0,
       "gmp_pct": 0.0,
@@ -4498,6 +4498,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-16T05:26:31Z"
+        },
+        "subscription": {
+          "name": "InvestorGain subscription (unofficial)",
+          "official": false,
+          "at": "2026-12-17T05:04:02Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/harit-industries-ipo/2221/",
@@ -4618,7 +4623,18 @@
       "rhp_url": "https://harit-pdfs.s3.us-east-1.amazonaws.com/pdf/1797101383087-rj837p.pdf",
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
-      "day_wise_subscription": [],
+      "day_wise_subscription": [
+        {
+          "day": "Day 1",
+          "date": "17th Dec 2026 10:21",
+          "qib": 0.0,
+          "nii": 0.27,
+          "snii": 0.0,
+          "bnii": 0.41,
+          "retail": 0.0,
+          "total": 0.07
+        }
+      ],
       "lot_distribution": {
         "retail": {
           "lots": 2,
@@ -4736,7 +4752,52 @@
           "text_hi": "SME इश्यू: छोटी कंपनी, एक्सचेंज से मंज़ूर (मेनबोर्ड से हल्की जांच), और लिस्टिंग के बाद ट्रेडिंग कम हो सकती है (कुछ दिनों में खरीदार कम)। न्यूनतम बिड ₹1.44 लाख है।",
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.44 લાખ છે."
         }
-      ]
+      ],
+      "subscription_detail": [
+        {
+          "category": "QIB",
+          "offered_shares": 54000,
+          "applied_shares": 0,
+          "times": 0.0,
+          "demand_cr": 0.0
+        },
+        {
+          "category": "HNI (total)",
+          "offered_shares": 1384800,
+          "applied_shares": 378000,
+          "times": 0.27,
+          "demand_cr": 4.54
+        },
+        {
+          "category": "HNI 2-10 lakh",
+          "offered_shares": 462000,
+          "applied_shares": 0,
+          "times": 0.0,
+          "demand_cr": 0.0
+        },
+        {
+          "category": "HNI 10 lakh+",
+          "offered_shares": 922800,
+          "applied_shares": 378000,
+          "times": 0.41,
+          "demand_cr": 4.54
+        },
+        {
+          "category": "Retail",
+          "offered_shares": 4101600,
+          "applied_shares": 0,
+          "times": 0.0,
+          "demand_cr": 0.0
+        },
+        {
+          "category": "Total",
+          "offered_shares": 5540400,
+          "applied_shares": 378000,
+          "times": 0.07,
+          "demand_cr": 4.54
+        }
+      ],
+      "subscription_final": false
     },
     {
       "id": "ujin_pharma",
@@ -4829,7 +4890,7 @@
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T04:59:02Z"
+          "at": "2026-12-17T05:04:02Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/ujin-pharma-ipo/2308/",
@@ -6093,7 +6154,7 @@
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T04:59:02Z"
+          "at": "2026-12-17T05:04:02Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/appl-containers-ipo/1913/",
@@ -7401,7 +7462,7 @@
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-17T04:59:02Z"
+          "at": "2026-12-17T05:04:02Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/apar-advertisers-ipo/2350/",
@@ -7583,7 +7644,7 @@
         },
         "face_value": 10.0,
         "price_low": 71.0,
-        "fetched_at": "2026-12-17T04:59:02Z",
+        "fetched_at": "2026-12-17T05:04:02Z",
         "source_url": "https://www.investorgain.com/ipo/apar-advertisers-ipo/2350/",
         "v": 5,
         "about_hi": [
@@ -8526,7 +8587,7 @@
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-17T04:59:02Z"
+          "at": "2026-12-17T05:04:02Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/anjali-labtech-ipo/2040/",
@@ -8645,7 +8706,7 @@
         },
         "face_value": 5.0,
         "price_low": 512.0,
-        "fetched_at": "2026-12-17T04:59:02Z",
+        "fetched_at": "2026-12-17T05:04:02Z",
         "source_url": "https://www.investorgain.com/ipo/anjali-labtech-ipo/2040/",
         "v": 5,
         "about_hi": [
