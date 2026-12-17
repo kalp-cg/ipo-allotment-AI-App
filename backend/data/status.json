@@ -1,27 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T03:43:18Z",
-  "full_run_at": "2026-12-17T02:46:54Z",
+  "generated_at": "2026-12-17T03:49:19Z",
+  "full_run_at": "2026-12-17T03:49:19Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
       "ok": false,
-      "summaries": 38,
+      "summaries": 23,
       "waiting": 1,
       "drafts": {
-        "sagar_defence_engineering": "daily_limit",
-        "ecofuel_systems_india": "busy",
-        "ndr_invit_trust_invit": "slow",
-        "apar_advertisers": "busy",
         "svatantra_microfin": "busy",
+        "apar_advertisers": "busy",
+        "ndr_invit_trust_invit": "slow",
+        "ecofuel_systems_india": "busy",
+        "sagar_defence_engineering": "daily_limit",
         "atomberg_technologies": "busy",
-        "lalbaba_engineering": "daily_limit",
-        "incred_holdings": "slow",
-        "mehta_hitech": "",
-        "milestone_gears": "slow",
-        "gujarat_victory_forging": "daily_limit",
-        "yogiraj_powertech": "daily_limit"
+        "lalbaba_engineering": "daily_limit"
       },
       "rewrites": 0,
       "gemini_blocked": {
@@ -31,7 +26,7 @@
         "gemini-3.8-flash": "2026-12-17T08:00:00Z"
       },
       "warnings": [
-        "AI neptune_holidays: dropped (gemini-3.5-flash-lite), amounts not given in Cr ['3.45', '3.45', '13.29']"
+        "AI neptune_holidays: dropped (gemini-3.5-flash-lite), amounts not given in Cr ['3.45', '3.45', '327.36']"
       ]
     },
     "listed_ai": {
@@ -40,27 +35,17 @@
       "warnings": []
     },
     "ai_quality": {
-      "checked": 121,
-      "clean": 113,
+      "checked": 106,
+      "clean": 98,
       "issues": {
-        "ndr_invit_trust_invit": [
-          "hard-to-copy point looks generic: The company says its strategic locations, on-site facility m"
+        "dasra_healthcare": [
+          "hard-to-copy point looks generic: Recognised by the Employees State Insurance Corporation (ESI"
         ],
         "svatantra_microfin": [
           "hard-to-copy point looks generic: It maintains a diversified lender base of 52 institutional l"
         ],
-        "dasra_healthcare": [
-          "hard-to-copy point looks generic: Recognised by the Employees State Insurance Corporation (ESI"
-        ],
-        "incred_holdings": [
-          "hard-to-copy point looks generic: The company claims to be India’s second fastest‑growing dive",
-          "hard-to-copy point looks generic: It offers a diversified product mix across personal, student"
-        ],
-        "mother_agri_food": [
-          "hard-to-copy point looks generic: Employs fungible processing lines capable of handling 11 dis"
-        ],
-        "milestone_gears": [
-          "hard-to-copy point looks generic: Long-standing relationships with top 10 customers averaging "
+        "ndr_invit_trust_invit": [
+          "hard-to-copy point looks generic: The company says its strategic locations, on-site facility m"
         ],
         "foodlink_f_b_holdings": [
           "no English bottom_line",
@@ -74,18 +59,29 @@
           "no English bottom_line",
           "no hi bottom_line",
           "no gu bottom_line"
+        ],
+        "incred_holdings": [
+          "hard-to-copy point looks generic: The company claims to be India’s second fastest‑growing dive",
+          "hard-to-copy point looks generic: It offers a diversified product mix across personal, student"
+        ],
+        "milestone_gears": [
+          "hard-to-copy point looks generic: Long-standing relationships with top 10 customers averaging "
+        ],
+        "mother_agri_food": [
+          "hard-to-copy point looks generic: Employs fungible processing lines capable of handling 11 dis"
         ]
       }
     },
     "history": {
-      "ok": true,
-      "count": 359,
-      "fresh_until": "2026-12-16T10:08:30Z",
+      "ok": false,
+      "errors": [
+        "IPO history: no rows parsed"
+      ],
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-17T03:43:18Z",
+      "last_success_at": "2026-12-17T03:49:19Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -105,31 +101,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-17T03:43:18Z"
+          "at": "2026-12-17T03:49:19Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-17T03:43:18Z"
+          "at": "2026-12-17T03:49:19Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-17T03:43:18Z"
+          "at": "2026-12-17T03:49:19Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-17T03:43:18Z"
+          "at": "2026-12-17T03:49:19Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-17T03:43:18Z"
+          "at": "2026-12-17T03:49:19Z"
         }
       },
       "count": 24
@@ -146,29 +142,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-17T03:43:18Z",
+      "last_success_at": "2026-12-17T03:49:19Z",
       "errors": [],
       "events_tracked": 47
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-17T02:50:52Z",
+      "last_success_at": "2026-12-17T03:51:13Z",
       "warnings": [],
       "count": 171
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-17T02:46:54Z",
+      "last_success_at": "2026-12-17T03:49:19Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-17T02:46:54Z",
+      "last_success_at": "2026-12-17T03:49:19Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-17T02:46:54Z",
+      "last_success_at": "2026-12-17T03:49:19Z",
       "errors": []
     },
     "track_record": {
@@ -177,7 +173,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-17T03:43:18Z",
+      "last_success_at": "2026-12-17T03:49:19Z",
       "errors": []
     },
     "data_health": {
