@@ -1,7 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T14:56:01Z",
+  "generated_at": "2026-12-17T14:58:46Z",
   "alerts": [
+    {
+      "id": "anchor_apar_advertisers",
+      "type": "anchor_list",
+      "severity": "info",
+      "ipo_id": "apar_advertisers",
+      "ipo_name": "Apar Advertisers",
+      "category": "SME",
+      "title": "Apar Advertisers (SME)",
+      "body": "Anchor list is out. The official list is on this IPO's page.",
+      "detected_at": "2026-12-17T14:57:55Z",
+      "action": "open_detail"
+    },
     {
       "id": "flows_2026-12-17",
       "type": "market_flows",
