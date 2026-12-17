@@ -1,19 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T00:11:44Z",
-  "full_run_at": "2026-12-16T22:17:43Z",
+  "generated_at": "2026-12-17T00:27:31Z",
+  "full_run_at": "2026-12-17T00:27:31Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
       "ok": false,
-      "summaries": 37,
-      "waiting": 0,
+      "summaries": 38,
+      "waiting": 1,
       "drafts": {
         "sagar_defence_engineering": "slow",
+        "ecofuel_systems_india": "busy",
         "apar_advertisers": "busy",
         "ndr_invit_trust_invit": "slow",
-        "svatantra_microfin": "slow",
+        "svatantra_microfin": "busy",
         "atomberg_technologies": "busy",
         "incred_holdings": "slow",
         "mehta_hitech": "",
@@ -24,20 +25,23 @@
       "rewrites": 0,
       "gemini_blocked": {
         "gemini-3.8-flash#1": "2026-12-17T08:00:00Z",
-        "gemini-3.8-flash#2": "2026-12-17T08:00:00Z"
+        "gemini-3.8-flash#2": "2026-12-17T08:00:00Z",
+        "gemini-3.8-flash#3": "2026-12-17T08:00:00Z",
+        "gemini-3.8-flash": "2026-12-17T08:00:00Z"
       },
       "warnings": [
-        "AI lalbaba_engineering: dropped (openai/gpt-oss-120b), numbers not in the facts [6800.0, 2870.0, 6800.0]; amounts given in Cr but written as million ['1,098', '967', '5,000.63']"
+        "AI svatantra_microfin: dropped (gemini-3.5-flash-lite), letters from another language ن٤٩이크٩٢٤",
+        "AI neptune_holidays: dropped (gemini-3.5-flash-lite), amounts not given in Cr ['3.45', '122.79', '5.46']"
       ]
     },
     "listed_ai": {
       "ok": true,
-      "analysed": 82,
+      "analysed": 83,
       "warnings": []
     },
     "ai_quality": {
-      "checked": 119,
-      "clean": 111,
+      "checked": 121,
+      "clean": 113,
       "issues": {
         "ndr_invit_trust_invit": [
           "hard-to-copy point looks generic: The company says its strategic locations, on-site facility m"
@@ -81,11 +85,13 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-17T00:11:44Z",
+      "last_success_at": "2026-12-17T00:27:31Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
+        "bigshare: HTTP 403: Forbidden",
+        "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
       "registrar_health": {
@@ -93,31 +99,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-17T00:11:44Z"
+          "at": "2026-12-17T00:27:31Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
-          "ok": true,
-          "error": null,
-          "at": "2026-12-17T00:11:44Z"
+          "ok": false,
+          "error": "HTTP 403: Forbidden",
+          "at": "2026-12-17T00:27:31Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-17T00:11:44Z"
+          "at": "2026-12-17T00:27:31Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-17T00:11:44Z"
+          "at": "2026-12-17T00:27:31Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
-          "ok": true,
-          "error": null,
-          "at": "2026-12-17T00:11:44Z"
+          "ok": false,
+          "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
+          "at": "2026-12-17T00:27:31Z"
         }
       },
       "count": 39
@@ -134,29 +140,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-17T00:11:44Z",
+      "last_success_at": "2026-12-17T00:27:31Z",
       "errors": [],
       "events_tracked": 46
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-16T22:24:53Z",
+      "last_success_at": "2026-12-17T00:34:56Z",
       "warnings": [],
       "count": 171
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-16T22:17:43Z",
+      "last_success_at": "2026-12-17T00:27:31Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-16T22:17:43Z",
+      "last_success_at": "2026-12-17T00:27:31Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-16T22:17:43Z",
+      "last_success_at": "2026-12-17T00:27:31Z",
       "errors": []
     },
     "track_record": {
@@ -165,17 +171,17 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-17T00:11:44Z",
+      "last_success_at": "2026-12-17T00:27:31Z",
       "errors": []
     },
     "data_health": {
       "live_count": 39,
       "quotas_pct": 69,
       "financials_pct": 100,
-      "rhp_facts_pct": 77,
-      "ai_pct": 95,
-      "ai_study_pct": 73,
-      "registrars_ok": 5,
+      "rhp_facts_pct": 82,
+      "ai_pct": 97,
+      "ai_study_pct": 74,
+      "registrars_ok": 3,
       "registrars_total": 5,
       "ok": true,
       "warnings": []

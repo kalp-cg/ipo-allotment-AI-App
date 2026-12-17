@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T22:17:43Z",
+  "generated_at": "2026-12-17T00:27:31Z",
   "items": {
     "airpro_technology": {
       "tried_on": "2026-12-08",
@@ -314,7 +314,7 @@
     },
     "shree_siddhivinayak_greentech_industries": {
       "tried_on": "2026-12-12",
-      "lockin_tried_on": "2026-12-16"
+      "lockin_tried_on": "2026-12-17"
     },
     "watrana_rentals": {
       "tried_on": "2026-12-06",
@@ -9375,8 +9375,9 @@
         "facts_hash": "d512f6fb26de99ae",
         "read_document": true,
         "draft": true,
-        "why": "slow",
-        "tries": 1
+        "why": "busy",
+        "tries": 2,
+        "tried_at": "2026-12-17T00:27:31Z"
       },
       "checks": [
         {
@@ -12784,7 +12785,7 @@
       "prospectus": {
         "checked_on": "2026-12-11"
       },
-      "lockin_tried_on": "2026-12-16"
+      "lockin_tried_on": "2026-12-17"
     },
     "cloud_interiors": {
       "ai": {
@@ -13016,7 +13017,7 @@
           }
         }
       },
-      "lockin_tried_on": "2026-12-16"
+      "lockin_tried_on": "2026-12-17"
     },
     "gujarat_victory_forging": {
       "ai": {
@@ -15712,6 +15713,13 @@
           "text_gu": "IPO પછી પ્રમોટર 100.0% થી 72.2% પર આવે છે."
         },
         {
+          "id": "pledge",
+          "tone": "info",
+          "text": "The prospectus says promoters have not pledged their shares for loans (p. 119).",
+          "text_hi": "प्रॉस्पेक्टस कहता है कि प्रमोटरों ने कर्ज़ के लिए अपने शेयर गिरवी नहीं रखे (p. 119)।",
+          "text_gu": "પ્રોસ્પેક્ટસ કહે છે કે પ્રમોટરોએ લોન માટે પોતાના શેર ગીરવે મૂક્યા નથી (p. 119)."
+        },
+        {
           "id": "sme",
           "tone": "watch",
           "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.15 lakh.",
@@ -15720,7 +15728,17 @@
         }
       ],
       "prospectus": {
-        "checked_on": "2026-12-16"
+        "checked_on": "2026-12-17",
+        "pdf": "https://neptuneholidays.com/investor-reports/RHP_Neptune_15.12.2026%20(1).pdf",
+        "kind": "rhp",
+        "page": "https://neptuneholidays.com/investor-reports/RHP_Neptune_15.12.2026%20(1).pdf",
+        "facts": {
+          "pledge": {
+            "pledged": false,
+            "page": 119
+          }
+        },
+        "facts_v": 6
       }
     },
     "krishna_buildspace": {
@@ -16459,6 +16477,248 @@
       "lockin": {
         "half": "2027-01-27",
         "rest": "2027-03-28"
+      }
+    },
+    "ecofuel_systems_india": {
+      "ai": {
+        "en": {
+          "bottom_line": "The main attraction is the 100% fresh issue size of ₹61.57 Cr, which brings direct capital into the business without selling existing shareholders' stakes. The main worry is the heavy customer concentration, with the top supplier Landi Renzo accounting for 30.44% of purchases and top suppliers taking 67.48% as of September 30, 2026.",
+          "summary": "Ecofuel Systems India is raising ₹64.83 Cr through an IPO on the NSE SME platform, comprising a fresh issue of ₹61.57 Cr and an offer for sale. The price band is ₹102.0 to ₹108.0 per share with a lot size of 1,200 shares, resulting in a post-issue market cap of ₹234.88 Cr. The fresh funds will be utilized for capital expenditure on vehicle purchases, modification, development and approval costs, and working capital requirements.",
+          "business": "The company trades, distributes, and provides retrofitment and testing solutions for LPG, CNG, and LNG conversion kits catering to three-wheelers, four-wheelers, and heavy-duty vehicles in India. It operates as the exclusive distributor of Lovato-branded alternative fuel kits imported from Landi Renzo S.p.A. in Italy, alongside sourcing empty cylinders and domestic ancillaries. Its revenue is segmented between B2B institutional customers including government transport corporations and B2C retail customers through a network of authorized dealers and retrofitment centres.",
+          "strengths": [
+            "100% of the ₹65 Cr issue is fresh money that goes into the company, providing direct capital for business operations.",
+            "Exclusive distribution agreement with Landi Renzo S.p.A. for Lovato brand products in India, establishing a long-term sole supplier relationship since 2012.",
+            "Diverse customer base comprising 132 total customers as of September 30, 2026, supporting stability alongside institutional government contracts.",
+            "Proven execution capabilities reflected in completing bus conversions for MSRTC and TNSTC through dedicated depots and retrofitment centres.",
+            "Strong historical top-line growth with revenue from operations growing at a CAGR of 12.05% between Financial Years 2024 and 2026."
+          ],
+          "risks": [
+            "Heavy reliance on a single primary supplier, Landi Renzo S.p.A., from whom imports accounted for 30.44% of total purchases for the six-month period ended September 30, 2026 (p. 26).",
+            "Absence of long-term contracts with customers, operating entirely on a purchase order basis that exposes the business to customer attrition and order fluctuations (p. 29).",
+            "Geographic concentration of business operations primarily in India, with warehouse facilities concentrated in Mumbai and Gujarat (p. 25, 32).",
+            "Outstanding contingent liabilities including unresolved sales tax demands of ₹69.66 lakhs for FY 2015-16 and various bank guarantees amounting to several crores (p. 61).",
+            "Managing Director Virendra Maneklal Vora was previously disqualified under Section 164(2) of the Companies Act, 2013, and filed a compounding application for signing financial statements while disqualified (p. 27).",
+            "SME issue: smaller company, exchange-approved with lighter checks than mainboard, and trading can be thin after listing with a minimum bid of ₹1.30 lakh."
+          ],
+          "beginner_note": "A lot size is the minimum number of shares you must bid for in an IPO. For Ecofuel Systems India, the lot size is 1,200 shares, requiring a minimum investment of ₹1.30 lakh at the upper price band.",
+          "hidden_points": [
+            "The company's subsidiary, Ecofuel Cylinders Private Limited, was incorporated on November 7, 2024, and lacks an established operational track record (p. 30).",
+            "Promoters paid an average of ₹1.58 per share (bonus shares included) against the issue price of ₹108, which is 68.4 times lower (p. 85).",
+            "Outstanding contingent liabilities include a Gujarat sales tax demand of ₹69.66 lakhs for FY 2015-16 which was dismissed by the appellate authority and appealed further (p. 61).",
+            "Bank guarantees totaling ₹350.00 lakhs to MSRTC and ₹121.68 lakhs to Tamil Nadu State Transport are outstanding among other guarantee commitments (p. 61).",
+            "The company shares its registered office, corporate office, and branch office with its group companies (p. 34).",
+            "Quotations for capital expenditure items such as modification, development, and approval costs from ICAT are currently unavailable and based on historical estimates (p. 30).",
+            "Related party transactions include remuneration paid to promoter directors Virendra Vora and Nemin Vora amounting to ₹12.00 lakhs each for the six months ended September 30, 2026 (p. 62)."
+          ],
+          "moat": [
+            "The company serves as the exclusive distributor in India for Lovato brand alternative fuel systems under a long-term sole distribution agreement originating in 2012 with Landi Renzo S.p.A. (p. 136).",
+            "Products are approved and accepted by Indian government testing agencies including ARAI, VRDE, ICAT, CIRT, and state RTOs for major vehicle makes and models (p. 138).",
+            "In-house vehicle testing and certification capabilities developed by procuring second-hand vehicles and conducting tests at certified facilities like ICAT for BS-VI compliance (p. 138)."
+          ],
+          "long_term_positives": [
+            "The Indian alternative fuel vehicle market is projected to reach US$ 180 Billion by 2027 growing at a CAGR of 12.5% (p. 136).",
+            "The Indian CNG market is valued at USD 22.7 billion in 2024 and projected to reach USD 48.45 billion by 2030 at a CAGR of 13.30% (p. 140).",
+            "Expansion plans into new states like Uttar Pradesh, Andhra Pradesh, and Telangana to capture heavy diesel vehicle conversion opportunities (p. 141).",
+            "Fresh issue proceeds directly fund capital expenditure for vehicle purchase, modification, and development costs to scale operations (p. 91).",
+            "Diversified customer channels spanning government institutional contracts and an authorized dealer network across multiple states (p. 137)."
+          ],
+          "long_term_concerns": [
+            "Income fluctuated in past periods, falling from ₹166.46 Cr in FY22 to ₹76.30 Cr in FY24.",
+            "Exclusive reliance on Landi Renzo S.p.A. in Italy, where any regulatory shifts, trade restrictions, or agreement termination would severely impact supply chains and operations (p. 26).",
+            "Handling and distribution of flammable alternative fuel products such as CNG, LPG, and LNG expose the company to safety, leakage, and explosion risks (p. 29).",
+            "Working capital intensive operations requiring substantial inventory management and trade receivables collection (p. 30).",
+            "Promoters' involvement in external business ventures including separate EV enterprises may divert attention and strategic focus (p. 27, 28)."
+          ],
+          "study": {
+            "money_use": "Net proceeds from the fresh issue will be utilized to fund capital expenditure requirements through investment in purchase of vehicles, modification, development, and approval costs amounting to ₹1,300.97 lakhs, to fund working capital requirements amounting to ₹3,258.50 lakhs, and for general corporate purposes (p. 91).",
+            "product": "The main products include CNG conversion kits (70.06% of six-month revenue to Sep 30, 2026), Diesel conversion solutions (17.37%), Cylinders (12.29%), and LPG conversion kits (0.28%), catering to three-wheelers, four-wheelers, and heavy-duty vehicles (p. 142).",
+            "demand": "Demand is evidenced by a growing customer base reaching 132 customers with 82 repeat customers as of September 30, 2026, and ongoing bus conversion orders for transport corporations including 250 buses for MSRTC and 342 buses for TNSTC (p. 29, 146).",
+            "future_growth": "The company plans to expand its operations into Uttar Pradesh, Andhra Pradesh, and Telangana for heavy diesel vehicle conversions, enter the two-wheeler electric vehicle segment, and collaborate with OEMs, supported by an Indian CNG market forecast to grow at a CAGR of 13.30% to reach USD 48.45 billion by 2030 (p. 28, 140, 141).",
+            "promoters": "The promoters are Virendra Maneklal Vora (Managing Director, holding 39.96%), Vibha Virendra Vora (Non-Executive Director, holding 41.68%), and Nemin Virendra Vora (CEO and Whole-Time Director, holding 16.64%) as pre-issue equity capital (p. 192)."
+          }
+        },
+        "hi": {
+          "bottom_line": "मुख्य आकर्षण ₹61.57 करोड़ का 100% फ्रेश इश्यू आकार है, जो मौजूदा शेयरधारकों की हिस्सेदारी बेचे बिना सीधे कंपनी को पूंजी देता है। मुख्य चिंता भारी ग्राहक एकाग्रता है, जिसमें 30 सितंबर 2026 तक शीर्ष सप्लायर लांडी रेंजो की खरीद में 30.44% हिस्सेदारी है।",
+          "summary": "इकोफ्यूल सिस्टम्स इंडिया एनएसई एसएमई प्लेटफॉर्म पर आईपीओ के जरिए ₹64.83 करोड़ जुटा रही है, जिसमें ₹61.57 करोड़ का फ्रेश इश्यू और ऑफर फॉर सेल शामिल है। मूल्य बैंड ₹102.0 से ₹108.0 प्रति शेयर है और लॉट साइज 1,200 शेयरों का है, जिससे पोस्ट-इश्यू मार्केट कैप ₹234.88 करोड़ है। ताज़ा फंड का उपयोग वाहन खरीद, संशोधन, विकास और अनुमोदन लागत पर पूंजीगत व्यय और कार्यशील पूंजी आवश्यकताओं के लिए किया जाएगा।",
+          "business": "कंपनी भारत में तिपहिया, चौपहिया और भारी वाहनों को पूरा करने वाले एलपीजी, सीएनजी और एलएनजी रूपांतरण किट के लिए व्यापार, वितरण, रेट्रोफिटमेंट और परीक्षण समाधान प्रदान करती है। यह इटली में लांडी रेंजो एस.पी.ए. से आयातित लोवाटो ब्रांड के वैकल्पिक ईंधन किट के अनन्य वितरक के रूप में काम करती है। इसका राजस्व सरकारी परिवहन निगमों जैसे बी2बी संस्थागत ग्राहकों और अधिकृत डीलरों के नेटवर्क के माध्यम से बी2सी खुदरा ग्राहकों के बीच विभाजित है।",
+          "strengths": [
+            "₹65 करोड़ के इश्यू का 100% ताज़ा पैसा है जो कंपनी में जाता है, जिससे व्यवसाय संचालन के लिए सीधी पूंजी मिलती है।",
+            "भारत में लोवाटो ब्रांड उत्पादों के लिए लांडी रेंजो एस.पी.ए. के साथ अनन्य वितरण समझौता, जो 2012 से एक दीर्घकालिक एकमात्र आपूर्तिकर्ता संबंध स्थापित करता है।",
+            "संस्थागत सरकारी अनुबंधों के साथ-साथ स्थिरता का समर्थन करते हुए, 30 सितंबर 2026 तक 132 कुल ग्राहकों वाला विविध ग्राहक आधार।",
+            "समर्पित डिपो और रेट्रोफिटमेंट केंद्रों के माध्यम से MSRTC और TNSTC के लिए बस रूपांतरण पूरा करने में सिद्ध निष्पादन क्षमताएं।",
+            "वित्तीय वर्ष 2024 और 2026 के बीच 12.05% के सीएजीआर से बढ़ते परिचालन राजस्व के साथ मजबूत ऐतिहासिक शीर्ष-लाइन वृद्धि।"
+          ],
+          "risks": [
+            "एक एकल प्राथमिक आपूर्तिकर्ता, लांडी रेंजो एस.पी.ए. पर भारी निर्भरता, जिससे 30 सितंबर 2026 को समाप्त छह महीने की अवधि के लिए कुल खरीद का 30.44% आयात हुआ (पृष्ठ 26)।",
+            "ग्राहकों के साथ दीर्घकालिक अनुबंधों की अनुपस्थिति, जो पूरी तरह से खरीद आदेश के आधार पर काम करता है और व्यवसाय को ग्राहक कम होने और आदेश उतार-चढ़ाव के जोखिम में डालता है (पृष्ठ 29)।",
+            "व्यापार संचालन की भौगोलिक एकाग्रता मुख्य रूप से भारत में है, जिसमें गोदाम सुविधाएं मुंबई और गुजरात में केंद्रित हैं (पृष्ठ 25, 32)।",
+            "वित्तीय वर्ष 2015-16 के लिए ₹69.66 लाख की अनसुलझी बिक्री कर मांगों और कई करोड़ रुपये के विभिन्न बैंक गारंटी सहित बकाया आकस्मिक देनदारियां (पृष्ठ 61)।",
+            "प्रबंध निदेशक वीरेंद्र मणिलाल वोरा को पहले कंपनी अधिनियम, 2013 की धारा 164(2) के तहत अयोग्य घोषित किया गया था, और अयोग्य होने पर वित्तीय विवरणों पर हस्ताक्षर करने के लिए एक समिश्रण आवेदन दायर किया गया था (पृष्ठ 27)।",
+            "एसएमई इश्यू: छोटी कंपनी, एक्सचेंज-अनुमोदित (मेनबोर्ड की तुलना में हल्के चेक), और लिस्टिंग के बाद ट्रेडिंग पतली हो सकती है। न्यूनतम बोली ₹1.30 लाख है।"
+          ],
+          "beginner_note": "लॉट साइज न्यूनतम शेयरों की संख्या है जिसके लिए आपको आईपीओ में बोली लगानी होगी। इकोफ्यूल सिस्टम्स इंडिया के लिए, लॉट साइज 1,200 शेयर है, जिसके लिए ऊपरी मूल्य बैंड पर कम से कम ₹1.30 लाख के निवेश की आवश्यकता होती है।",
+          "hidden_points": [
+            "कंपनी की सहायक कंपनी, इकोफ्यूल सिलिंडर्स प्राइवेट लिमिटेड, 7 नवंबर 2024 को शामिल की गई थी, और इसमें एक स्थापित परिचालन ट्रैक रिकॉर्ड का अभाव है (पृष्ठ 30)।",
+            "प्रमोटरों ने ₹108 के इश्यू मूल्य के मुकाबले औसतन ₹1.58 प्रति शेयर (बोनस शेयर शामिल) भुगतान किया, जो 68.4 गुना कम है (पृष्ठ 85)।",
+            "बकाया आकस्मिक देनदारियों में वित्तीय वर्ष 2015-16 के लिए गुजरात बिक्री कर की ₹69.66 लाख की मांग शामिल है जिसे अपीलीय प्राधिकारी द्वारा खारिज कर दिया गया था और आगे अपील की गई थी (पृष्ठ 61)।",
+            "अन्य गारंटी प्रतिबद्धताओं के बीच MSRTC को ₹350.00 लाख और तमिलनाडु राज्य परिवहन को ₹121.68 लाख कुल बैंक गारंटी बकाया हैं (पृष्ठ 61)।",
+            "कंपनी अपने पंजीकृत कार्यालय, कॉर्पोरेट कार्यालय और शाखा कार्यालय को अपनी समूह कंपनियों के साथ साझा करती है (पृष्ठ 34)।",
+            "ICAT से संशोधन, विकास और अनुमोदन लागत जैसे पूंजीगत व्यय मदों के लिए उद्धरण वर्तमान में अनुपलब्ध हैं और ऐतिहासिक अनुमानों पर आधारित हैं (पृष्ठ 30)।",
+            "संबंधित पक्ष के लेन-देन में 30 सितंबर 2026 को समाप्त छह महीनों के लिए प्रमोटर निदेशक वीरेंद्र वोरा और नेमिन वोरा को प्रत्येक ₹12.00 लाख का पारिश्रमिक भुगतान शामिल है (पृष्ठ 62)।"
+          ],
+          "moat": [
+            "कंपनी लांडी रेंजो एस.पी.ए. के साथ 2012 से शुरू होने वाले दीर्घकालिक एकमात्र वितरण समझौते के तहत भारत में लोवाटो ब्रांड वैकल्पिक ईंधन प्रणालियों के लिए अनन्य वितरक के रूप में कार्य करती है (पृष्ठ 136)।",
+            "उत्पादों को प्रमुख वाहन मेक और मॉडल के लिए ARAI, VRDE, ICAT, CIRT और राज्य RTO सहित भारतीय सरकारी परीक्षण एजेंसियों द्वारा अनुमोदित और स्वीकार किया जाता है (पृष्ठ 138)।",
+            "BS-VI अनुपालन के लिए ICAT जैसी प्रमाणित सुविधाओं पर परीक्षण आयोजित करके और सेकेंड-हैंड वाहन खरीदकर विकसित इन-हाउस वाहन परीक्षण और प्रमाणन क्षमताएं (पृष्ठ 138)।"
+          ],
+          "long_term_positives": [
+            "भारतीय वैकल्पिक ईंधन वाहन बाजार के 12.5% के सीएजीआर से बढ़कर 2027 तक 180 बिलियन अमेरिकी डॉलर तक पहुंचने का अनुमान है (पृष्ठ 136)।",
+            "भारतीय सीएनजी बाजार 2024 में 22.7 बिलियन अमेरिकी डॉलर है और 2030 तक 13.30% के सीएजीआर से 48.45 बिलियन अमेरिकी डॉलर तक पहुंचने का अनुमान है (पृष्ठ 140)।",
+            "भारी डीजल वाहन रूपांतरण के अवसरों को पकड़ने के लिए उत्तर प्रदेश, आंध्र प्रदेश और तेलंगाना जैसे नए राज्यों में विस्तार योजनाएं (पृष्ठ 141)।",
+            "फ्रेश इश्यू आय सीधे संचालन को बढ़ाने के लिए वाहन खरीद, संशोधन और विकास लागत के लिए पूंजीगत व्यय को निधि देती है (पृष्ठ 91)।",
+            "सरकारी संस्थागत अनुबंधों और कई राज्यों में अधिकृत डीलर नेटवर्क तक फैले विविध ग्राहक चैनल (पृष्ठ 137)।"
+          ],
+          "long_term_concerns": [
+            "पिछले अवधियों में आय में उतार-चढ़ाव आया, जो FY22 में ₹166.46 करोड़ से गिरकर FY24 में ₹76.30 करोड़ हो गई।",
+            "इटली में लांडी रेंजो एस.पी.ए. पर अनन्य निर्भरता, जहां कोई भी विनियामक बदलाव, व्यापार प्रतिबंध, या समझौता समाप्ति आपूर्ति श्रृंखला और संचालन को गंभीर रूप से प्रभावित करेगी (पृष्ठ 26)।",
+            "सीएनजी, एलपीजी और एलएनजी जैसे ज्वलनशील वैकल्पिक ईंधन उत्पादों को संभालना और वितरित करना कंपनी को सुरक्षा, रिसाव और विस्फोट के जोखिमों के संपर्क में लाता है (पृष्ठ 29)।",
+            "कार्यशील पूंजी गहन संचालन जिसमें पर्याप्त सूची प्रबंधन और व्यापार प्राप्य संग्रह की आवश्यकता होती है (पृष्ठ 30)।",
+            "अलग ईवी उद्यमों सहित बाहरी व्यावसायिक उद्यमों में प्रमोटरों की भागीदारी ध्यान और रणनीतिक फोकस को विचलित कर सकती है (पृष्ठ 27, 28)।"
+          ],
+          "study": {}
+        },
+        "gu": {
+          "bottom_line": "મુખ્ય આકર્ષણ ₹61.57 કરોડનો 100% ફ્રેશ ઇશ્યુ આકાર છે, જે હાલના શેરધારકોના હિસ્સાનું વેચાણ કર્યા વિના સીધી કંપનીમાં મૂડી લાવે છે. મુખ્ય ચિંતા ભારે ગ્રાહક એકાગ્રતા છે, જેમાં 30 સપ્ટેમ્બર 2026 સુધી ટોચના સપ્લાયર લાંડી રેન્ઝોની ખરીદીમાં 30.44% હિસ્સો છે.",
+          "summary": "ઇકોફ્યુઅલ સિસ્ટમ્સ ઇન્ડિયા NSE SME પ્લેટફોર્મ પર IPO દ્વારા ₹64.83 કરોડ એકત્ર કરી રહી છે, જેમાં ₹61.57 કરોડનો ફ્રેશ ઇશ્યુ અને ઓફર ફોર સેલ સામેલ છે. પ્રાઇસ બેન્ડ ₹102.0 થી ₹108.0 પ્રતિ શેર છે અને લોટ સાઈઝ 1,200 શેરની છે, જે પોસ્ટ-ઇશ્યુ માર્કેટ કેપ ₹234.88 કરોડ બનાવે છે. તાજા ભંડોળનો ઉપયોગ વાહન ખરીદી, ફેરફાર, વિકાસ અને મંજૂરી ખર્ચ પર મૂડી ખર્ચ અને કાર્યકારી મૂડી જરૂરિયાતો માટે કરવામાં આવશે.",
+          "business": "કંપની ભારતમાં ત્રિચક્રવાહન, ચારચક્રવાહન અને હેવી-ડ્યુટી વાહનોને આવરી લેતી LPG, CNG અને LNG રૂપાંતરણ કિટ માટે વેપાર, વિતરણ, રેત્રોફિટમેન્ટ અને પરીક્ષણ ઉકેલો પૂરા પાડે છે. તે ઇટાલીમાં Landi Renzo S.p.A. પાસેથી આયાત કરાયેલ Lovato બ્રાન્ડ વૈકલ્પિક ઇંધણ કિટ્સના વિશિષ્ટ વિતરક તરીકે કાર્ય કરે છે. તેની આવક B2B સંસ્તિગત ગ્રાહકો જેમાં સરકારી પરિવહન નિગમો અને અધિકૃત ડીલરોના નેટવર્ક દ્વારા B2C રિટેલ ગ્રાહકો વચ્ચે વિભાજિત છે.",
+          "strengths": [
+            "₹65 કરોડના ઇશ્યુનો 100% તાજો પૈસો છે જે કંપનીમાં જાય છે, જે વ્યવસાયિક કામગીરી માટે સીધી મૂડી પૂરી પાડે છે.",
+            "ભારતમાં Lovato બ્રાન્ડ ઉત્પાદનો માટે Landi Renzo S.p.A. સાથે વિશિષ્ટ વિતરણ કરાર, જે 2012 થી લાંબા ગાળાના એકમાત્ર સપ્લાયર સંબંધ સ્થાપિત કરે છે.",
+            "સંસ્થાગત સરકારી કરારોની સાથે સ્થિરતાને સમર્થન આપતા, 30 સપ્ટેમ્બર 2026 સુધીમાં 132 કુલ ગ્રાહકો ધરાવતો વિવિધ ગ્રાહક આધાર.",
+            "સમર્પિત ડિપો અને રેત્રોફિટમેન્ટ કેન્દ્રો દ્વારા MSRTC અને TNSTC માટે બસ રૂપાંતરણ પૂર્ણ કરવામાં સાબિત અમલીકરણ ક્ષમતાઓ.",
+            "નાણાકીય વર્ષ 2024 અને 2026 વચ્ચે 12.05% ના CAGR થી વધતી કામગીરીની આવક સાથે મજબૂતhistorical ટોપ-લાઇન વૃદ્ધિ."
+          ],
+          "risks": [
+            "એક જ પ્રાથમિક સપ્લાયર, Landi Renzo S.p.A. પર ભારે નિર્ભરતા, જેમાંથી 30 સપ્ટેમ્બર 2026 ના રોજ પૂરા થયેલા છ મહિનાના સમયગાળા માટે કુલ ખરીદીના 30.44% આયાત કરવામાં આવ્યા હતા (પૃષ્ઠ 26).",
+            "ગ્રાહકો સાથે લાંબા ગાળાના કરારોનો અભાવ, જે સંપૂર્ણપણે ખરીદી ઓર્ડરના ધોરણે કામ કરે છે જે વ્યવસાયને ગ્રાહક ઘટવા અને ઓર્ડરની અસ્થિરતાના જોખમમાં મૂકે છે (પૃષ્ઠ 29).",
+            "વ્યવસાયિક કામગીરીની ભૌગોલિક એકાગ્રતા મુખ્યત્વે ભારતમાં છે, જેમાં વેરહાઉસ સુવિધાઓ મુંબઈ અને ગુજરાતમાં કેન્દ્રિત છે (પૃષ્ઠ 25, 32).",
+            "નાણાકીય વર્ષ 2015-16 માટે ₹69.66 લાખની અનસુલઝેલી વેચાણ વેરાની માંગણીઓ અને અનેક કરોડ રૂપિયાની વિવિધ બેંક ગેરંટીઓ સહિત બાકી આકસ્મિક દેયતાઓ (પૃષ્ઠ 61).",
+            "મેનેજિંગ ડિરેક્ટર વીરેન્દ્ર મણિલાલ વોરા અગાઉ કંપની અધિનિયમ, 2013 ની કલમ 164(2) હેઠળ ગેરલાકાય લાયક ઠેરવવામાં આવ્યા હતા, અને અયોગ્ય હોવા પર નાણાકીય નિવેદનો પર હસ્તાક્ષર કરવા માટે સંયોજન અરજી દાખલ કરવામાં આવી હતી (પૃષ્ઠ 27).",
+            "SME ઇશ્યુ: નાની કંપની, એક્સચેન્જ-મંજૂર (મેઇનબોર્ડ કરતા હળવા ચેક), અને લિસ્ટિંગ પછી ટ્રેડિંગ પાતળી હોઈ શકે છે. ન્યૂનતમ બોલી ₹1.30 લાખ છે."
+          ],
+          "beginner_note": "લોટ સાઈઝ એ ન્યૂનતમ શેરોની સંખ્યા છે જેના માટે તમારે IPO માં બોલી લગાવવી પડશે. ઇકોફ્યુઅલ સિસ્ટમ્સ ઇન્ડિયા માટે, લોટ સાઈઝ 1,200 શેર છે, જેમાં ઉપરની પ્રાઇસ બેન્ડ પર ઓછામાં ઓછા ₹1.30 લાખના રોકાણની જરૂર પડે છે.",
+          "hidden_points": [
+            "કંપનીની પેટાકંપની, ઇકોફ્યુઅલ સિલિન્ડર્સ પ્રાઇવેટ લિમિટેડ, 7 નવેમ્બર 2024 ના રોજ સમાવિષ્ટ કરવામાં આવી હતી, અને તેમાં સ્થાપિત ઓપરેશનલ ટ્રેક રેકોર્ડનો અભાવ છે (પૃષ્ઠ 30).",
+            "પ્રમોટરોએ ₹108 ના ઇશ્યુ ભાવ સામે સરેરાશ ₹1.58 પ્રતિ શેર (બોનસ શેર સામેલ) ચૂકવ્યા, જે 68.4 ગણા ઓછા છે (પૃષ્ઠ 85).",
+            "બાકી આકસ્મિક દેયતાઓમાં નાણાકીય વર્ષ 2015-16 માટે ગુજરાત વેચાણ વેરાની ₹69.66 લાખની માંગણી સામેલ છે જેને અપીલ સત્તાધિકારી દ્વારા ફગાવી દેવામાં આવી હતી અને વધુ અપીલ કરવામાં આવી હતી (પૃષ્ઠ 61).",
+            "અન્ય ગેરંટી પ્રતિબદ્ધતાઓ વચ્ચે MSRTC ને ₹350.00 લાખ અને તમિલનાડુ સ્ટેટ ટ્રાન્સપોર્ટને ₹121.68 લાખ કુલ બેંક ગેરંટી બાકી છે (પૃષ્ઠ 61).",
+            "કંપની તેની નોંધાયેલ ઓફિસ, કોર્પોરેટ ઓફિસ અને શાખા ઓફિસ તેની ગ્રુપ કંપનીઓ સાથે શેર કરે છે (પૃષ્ઠ 34).",
+            "ICAT પાસેથી ફેરફાર, વિકાસ અને મંજૂરી ખર્ચ જેવી મૂડી ખર્ચ વસ્તુઓ માટેના ક્વોટેશન હાલમાં અનુપલબ્ધ છે અને ಐતિહાસિક અંદાજો પર આધારિત છે (પૃષ્ઠ 30).",
+            "સંબંધિત પક્ષના વ્યવહારોમાં 30 સપ્ટેમ્બર 2026 ના રોજ પૂરા થયેલા છ મહિના માટે પ્રમોટર ડિરેક્ટર વીરેન્દ્ર વોરા અને નેમિન વોરાને દરેક ₹12.00 લાખનું મહેનताना ચૂકવણી સામેલ છે (પૃષ્ઠ 62)."
+          ],
+          "moat": [
+            "કંપની Landi Renzo S.p.A. સાથે 2012 થી શરૂ થતા લાંબા ગાળાના એકમાત્ર વિતરણ કરાર હેઠળ ભારતમાં Lovato બ્રાન્ડ વૈકલ્પિક ઇંધણ સિસ્ટમ્સ માટે વિશિષ્ટ વિતરક તરીકે કાર્ય કરે છે (પૃષ્ઠ 136).",
+            "ઉત્પાદનોને મુખ્ય વાહન મેક અને મોડેલ માટે ARAI, VRDE, ICAT, CIRT અને રાજ્ય RTO સહિત ભારતીય સરકારી પરીક્ષણ એજન્સીઓ દ્વારા મંજૂર અને સ્વીકારવામાં આવે છે (પૃષ્ઠ 138).",
+            "BS-VI અનુપાલન માટે ICAT જેવી પ્રમાણિત સુવિધાઓ પર પરીક્ષણો યોજીને અને સેકન્ડ-હેન્ડ વાહનોની ખરીદી કરીને વિકસિત ઇન-હાઉસ વાહન પરીક્ષણ અને પ્રમાણપત્ર ક્ષમતાઓ (પૃષ્ઠ 138)."
+          ],
+          "long_term_positives": [
+            "ભારતીય વૈકલ્પિક ઇંધણ વાહન બજાર 12.5% ના CAGR થી વધીને 2027 સુધીમાં US$ 180 બિલિયન સુધી પહોંચવાનો અંદાજ છે (પૃષ્ઠ 136).",
+            "ભારતીય CNG બજાર 2024 માં USD 22.7 બિલિયન છે અને 2030 સુધીમાં 13.30% ના CAGR થી USD 48.45 બિલિયન સુધી પહોંચવાનો અંદાજ છે (પૃષ્ઠ 140).",
+            "હેવી ડીઝલ વાહન રૂપાંતરણ તકો મેળવવા માટે ઉત્તર પ્રદેશ, આંધ્ર પ્રદેશ અને તેલંગાણા જેવા નવા રાજ્યોમાં વિસ્તરણ યોજનાઓ (પૃષ્ઠ 141).",
+            "ફ્રેશ ઇશ્યુની આવક કામગીરીને સ્કેલ કરવા માટે વાહન ખરીદી, ફેરફાર અને વિકાસ ખર્ચ માટે મૂડી ખર્ચને સીધા ભંડોળ પૂરું પાડે છે (પૃષ્ઠ 91).",
+            "સરકારી સંસ્થાગત કરારો અને અનેક રાજ્યોમાં અધિકૃત ડીલર નેટવર્ક સુધી ફેલાયેલી વિવિધ ગ્રાહક ચેનલો (પૃષ્ઠ 137)."
+          ],
+          "long_term_concerns": [
+            "અગાઉના સમયગાળામાં આવકમાં उतार-ચढ़ाव आया, जो FY22 માં ₹166.46 કરોડથી ઘટીને FY24 માં ₹76.30 કરોડ થઈ ગઈ.",
+            "ઇટાલીમાં Landi Renzo S.p.A. પર વિશિષ્ટ નિર્ભરતા, જ્યાં કોઈપણ નિયમનકારી ફેરફારો, વેપાર પ્રતિબંધો, અથવા કરાર સમાપ્તિ પુરવઠા સાંકળ અને કામગીરીને ગંભીરપણે અસર કરશે (પૃષ્ઠ 26).",
+            "CNG, LPG અને LNG જેવા જ્વલનશીલ વૈકલ્પિક ઇંધણ ઉત્પાદનોને હેન્ડલ કરવા અને વિતરિત કરવાથી કંપની સલામતી, લિકેજ અને વિસ્ફોટના જોખમોના સંપર્કમાં આવે છે (પૃષ્ઠ 29).",
+            "કાર્યકારી મૂડી સઘન કામગીરી જેમાં નોંધપાત્ર ઇન્વેન્ટરી વ્યવસ્થાપન અને વેપાર પ્રાપ્ય સંગ્રહની જરૂર હોય છે (પૃષ્ઠ 30).",
+            "અન્ય EV સાહસો સહિત બાહ્ય વ્યવસાયિક સાહસોમાં પ્રમોટરોની ભાગીદારી ધ્યાન અને વ્યૂહાત્મક ધ્યાન ભટકાવી શકે છે (પૃષ્ઠ 27, 28)."
+          ],
+          "study": {}
+        },
+        "model": "gemini-3.5-flash-lite",
+        "generated_at": "2026-12-17T00:27:31Z",
+        "facts_hash": "b15fa8f4f0d41c86",
+        "read_document": true,
+        "draft": true,
+        "why": "busy",
+        "tries": 1
+      },
+      "checks": [
+        {
+          "id": "ofs",
+          "tone": "strong",
+          "text": "100% of the ₹65 Cr issue is fresh money that goes into the company.",
+          "text_hi": "₹65 Cr के इश्यू का 100% नया पैसा है, जो कंपनी में जाता है।",
+          "text_gu": "₹65 Cr ના ઇશ્યૂનો 100% નવા પૈસા છે, જે કંપનીમાં જાય છે."
+        },
+        {
+          "id": "revenue",
+          "tone": "watch",
+          "text": "Income fell (FY22 to FY24: ₹166 Cr to ₹76 Cr).",
+          "text_hi": "आय घटी (FY22 से FY24: ₹166 Cr से ₹76 Cr)।",
+          "text_gu": "આવક ઘટી (FY22 થી FY24: ₹166 Cr થી ₹76 Cr)."
+        },
+        {
+          "id": "profit_jump",
+          "tone": "watch",
+          "text": "Profit jumped 4.3 times in the year before the IPO (FY23 ₹1.8 Cr to FY24 ₹7.6 Cr): check whether it can last.",
+          "text_hi": "IPO से पहले वाले साल में मुनाफा 4.3 गुना उछला (FY23 ₹1.8 Cr से FY24 ₹7.6 Cr): जांचें कि यह टिक पाएगा या नहीं।",
+          "text_gu": "IPO પહેલાંના વર્ષમાં નફો 4.3 ગણો ઉછળ્યો (FY23 ₹1.8 Cr થી FY24 ₹7.6 Cr): તે ટકી શકશે કે નહીં તે ચકાસો."
+        },
+        {
+          "id": "debt",
+          "tone": "info",
+          "text": "Debt/equity 0.32.",
+          "text_hi": "Debt/equity 0.32।",
+          "text_gu": "Debt/equity 0.32."
+        },
+        {
+          "id": "pe",
+          "tone": "info",
+          "text": "Priced at 18.1 times earnings after the issue (P/E), 22.4 before it. Compare with listed companies in the same business.",
+          "text_hi": "इश्यू के बाद कमाई का 18.1 गुना भाव (P/E), पहले 22.4। इसी कारोबार की लिस्टेड कंपनियों से तुलना करें।",
+          "text_gu": "ઇશ્યૂ પછી કમાણીના 18.1 ગણો ભાવ (P/E), પહેલાં 22.4. આ જ ધંધાની લિસ્ટેડ કંપનીઓ સાથે સરખાવો."
+        },
+        {
+          "id": "pledge",
+          "tone": "info",
+          "text": "The prospectus says promoters have not pledged their shares for loans (p. 87).",
+          "text_hi": "प्रॉस्पेक्टस कहता है कि प्रमोटरों ने कर्ज़ के लिए अपने शेयर गिरवी नहीं रखे (p. 87)।",
+          "text_gu": "પ્રોસ્પેક્ટસ કહે છે કે પ્રમોટરોએ લોન માટે પોતાના શેર ગીરવે મૂક્યા નથી (p. 87)."
+        },
+        {
+          "id": "promoter_cost",
+          "tone": "info",
+          "text": "Promoters paid ₹1.58 a share on average (bonus shares included, p. 85); the issue price is ₹108, 68.4 times that.",
+          "text_hi": "प्रमोटरों ने औसतन ₹1.58 प्रति शेयर चुकाया (बोनस शेयर मिलाकर, p. 85); इश्यू प्राइस ₹108 है, यानी उसका 68.4 गुना।",
+          "text_gu": "પ્રમોટરોએ સરેરાશ ₹1.58 પ્રતિ શેર ચૂકવ્યા (બોનસ શેર સાથે, p. 85); ઇશ્યૂ ભાવ ₹108 છે, એટલે તેના 68.4 ગણા."
+        },
+        {
+          "id": "sme",
+          "tone": "watch",
+          "text": "SME issue: smaller company, exchange-approved (lighter checks than mainboard), and trading can be thin after listing (few buyers on some days). Minimum bid is ₹1.30 lakh.",
+          "text_hi": "SME इश्यू: छोटी कंपनी, एक्सचेंज से मंज़ूर (मेनबोर्ड से हल्की जांच), और लिस्टिंग के बाद ट्रेडिंग कम हो सकती है (कुछ दिनों में खरीदार कम)। न्यूनतम बिड ₹1.30 लाख है।",
+          "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.30 લાખ છે."
+        }
+      ],
+      "prospectus": {
+        "checked_on": "2026-12-17",
+        "pdf": "https://www.chittorgarh.net/reports/ipo_notes/ecofuel-systems-rhp.pdf",
+        "kind": "rhp",
+        "page": "https://www.chittorgarh.net/reports/ipo_notes/ecofuel-systems-rhp.pdf",
+        "facts": {
+          "promoter_cost": {
+            "average": 1.58,
+            "page": 85
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 87
+          }
+        },
+        "facts_v": 6
       }
     }
   }
