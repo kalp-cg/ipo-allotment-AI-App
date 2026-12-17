@@ -1,8 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T02:25:41Z",
-  "generated_ist": "17 Dec 2026, 07:55:41 AM IST",
+  "generated_at": "2026-12-17T02:30:45Z",
+  "generated_ist": "17 Dec 2026, 08:00:45 AM IST",
   "events": [
+    {
+      "key": "ai_ready_anjali_labtech",
+      "type": "ai_ready",
+      "ipo_id": "anjali_labtech",
+      "title": "AI has read the prospectus: Anjali Labtech",
+      "body": "The main attraction is the rapid business expansion, with total income growing by about 66% a year from ₹227.86 Cr in FY24 to ₹624.39 Cr in FY26 and return on equity reaching 38.7% in FY26. The main worry is the issue valuation, as the post-issue P/E of 29.03x trades above its listed peer Goldiam International at 24.49x (p. 157).",
+      "ist_date": "2026-12-17",
+      "detected_at": "2026-12-17T02:30:45Z",
+      "detected_ist": "17 Dec 2026, 08:00:45 AM IST",
+      "pushed_at": "2026-12-17T02:30:45Z",
+      "pushed_ist": "17 Dec 2026, 08:00:45 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {}
+    },
     {
       "key": "allotment_live_oyo",
       "type": "allotment_live",
@@ -969,37 +986,38 @@
   ],
   "daily_runs": {
     "2026-12-17": {
-      "runs": 59,
+      "runs": 60,
       "first_run_at": "2026-12-16T18:33:48Z",
       "first_run_ist": "17 Dec 2026, 12:03:48 AM IST",
-      "last_run_at": "2026-12-17T02:25:41Z",
-      "last_run_ist": "17 Dec 2026, 07:55:41 AM IST",
+      "last_run_at": "2026-12-17T02:30:45Z",
+      "last_run_ist": "17 Dec 2026, 08:00:45 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 59,
-        "skyline": 59,
-        "integrated": 59,
+        "mufg_intime": 60,
+        "skyline": 60,
+        "integrated": 60,
         "bigshare": 13,
         "kfintech": 13
       },
       "registrar_total_runs": {
-        "mufg_intime": 59,
-        "bigshare": 59,
-        "skyline": 59,
-        "integrated": 59,
-        "kfintech": 59
+        "mufg_intime": 60,
+        "bigshare": 60,
+        "skyline": 60,
+        "integrated": 60,
+        "kfintech": 60
       },
       "flows_checks": {
-        "runs": 59,
+        "runs": 60,
         "ok": 0,
-        "skipped": 59,
+        "skipped": 60,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "ai_ready": 1,
         "allotment_live": 2
       },
-      "sent_count": 2,
+      "sent_count": 3,
       "failed_count": 0
     },
     "2026-12-16": {
