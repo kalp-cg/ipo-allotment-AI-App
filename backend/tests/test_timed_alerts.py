@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timezone
 
 from collectors.alerts_builder import build_alerts_payload, validate_alerts_payload
-from collectors.push_notifier import CHANNELS, ai_ready_events, build_message, event_key, last_day_event
+from collectors.push_notifier import CHANNELS, TTL_HOURS, ai_ready_events, build_message, event_key, last_day_event, ttl
 
 AI = {"read_document": True, "en": {"bottom_line": "The main attraction is growth. The main worry is debt."}}
 
@@ -59,6 +59,23 @@ class TestAiReady(unittest.TestCase):
         self.assertIn("main worry", ai_ready_events(ipos, utc(13, 6))[0]["body"])
         bell = build_alerts_payload(ipos, utc(13, 6), push_log={"ai_ready_full": "2026-12-13T06:00:00Z"})
         self.assertEqual([(a["type"], a["ipo_id"]) for a in bell["alerts"]], [("ai_ready", "full")])
+
+
+
+class TestTtl(unittest.TestCase):
+    """A phone offline overnight gets what still matters in the morning, not what has gone stale."""
+
+    def test_every_push_type_has_one(self) -> None:
+        self.assertEqual(set(CHANNELS) - {"last_day"}, set(TTL_HOURS))
+
+    def test_closes_today_expires_at_the_5_pm_cut_off(self) -> None:
+        (event,) = last_day_event([ipo("a")], utc(15, 8, 45))  # 2:15 PM IST
+        self.assertEqual(build_message(event, utc(15, 8, 45))["android"]["ttl"], "9900s")  # 2 h 45 min
+        self.assertEqual(ttl("last_day", utc(15, 12)), "0s")  # 5:30 PM IST: now or never
+
+    def test_others_keep_for_hours(self) -> None:
+        self.assertEqual(ttl("market_flows"), "43200s")
+        self.assertEqual(ttl("allotment_live"), "259200s")
 
 
 if __name__ == "__main__":
