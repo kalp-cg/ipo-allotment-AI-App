@@ -1,8 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T16:46:08Z",
-  "generated_ist": "17 Dec 2026, 10:16:08 PM IST",
+  "generated_at": "2026-12-17T16:51:13Z",
+  "generated_ist": "17 Dec 2026, 10:21:13 PM IST",
   "events": [
+    {
+      "key": "new_ipo_transline_technologies",
+      "type": "new_ipo",
+      "ipo_id": "transline_technologies",
+      "title": "New IPO: Transline Technologies",
+      "body": "Mainboard · opens 28 Dec",
+      "ist_date": "2026-12-17",
+      "detected_at": "2026-12-17T16:51:13Z",
+      "detected_ist": "17 Dec 2026, 10:21:13 PM IST",
+      "pushed_at": "2026-12-17T16:51:13Z",
+      "pushed_ist": "17 Dec 2026, 10:21:13 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji Calendar (unofficial)",
+        "category": "mainboard",
+        "open_date": "2026-12-28",
+        "close_date": "2026-12-30"
+      }
+    },
     {
       "key": "anchor_list_anjali_labtech",
       "type": "anchor_list",
@@ -1095,43 +1117,43 @@
   ],
   "daily_runs": {
     "2026-12-17": {
-      "runs": 233,
+      "runs": 234,
       "first_run_at": "2026-12-16T18:33:48Z",
       "first_run_ist": "17 Dec 2026, 12:03:48 AM IST",
-      "last_run_at": "2026-12-17T16:46:08Z",
-      "last_run_ist": "17 Dec 2026, 10:16:08 PM IST",
+      "last_run_at": "2026-12-17T16:51:13Z",
+      "last_run_ist": "17 Dec 2026, 10:21:13 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 221,
-        "skyline": 233,
-        "integrated": 233,
+        "mufg_intime": 222,
+        "skyline": 234,
+        "integrated": 234,
         "bigshare": 44,
         "kfintech": 44
       },
       "registrar_total_runs": {
-        "mufg_intime": 233,
-        "bigshare": 233,
-        "skyline": 233,
-        "integrated": 233,
-        "kfintech": 233
+        "mufg_intime": 234,
+        "bigshare": 234,
+        "skyline": 234,
+        "integrated": 234,
+        "kfintech": 234
       },
       "flows_checks": {
-        "runs": 233,
+        "runs": 234,
         "ok": 22,
-        "skipped": 211,
+        "skipped": 212,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "new_ipo": 2,
         "anchor_list": 2,
         "market_flows": 1,
         "last_day": 1,
-        "new_ipo": 1,
         "ai_ready": 1,
         "allotment_live": 2
       },
-      "sent_count": 8,
+      "sent_count": 9,
       "failed_count": 0
     },
     "2026-12-16": {
