@@ -18,6 +18,9 @@ from .base import make_source
 
 GMP_REPORT_URL = "https://www.investorgain.com/report/ipo-gmp-live/331/"
 GMP_SOURCE_NAME = "InvestorGain GMP (unofficial)"
+# The backup: InvestorGain took GMP off its pages on 17 Dec 2026 (after SEBI's advisory of 23 Nov).
+IPOMARKET_GMP_URL = "https://www.ipomarket.in/gmp"
+IPOMARKET_SOURCE_NAME = "IPO Market GMP (unofficial)"
 IST = timezone(timedelta(hours=5, minutes=30))
 _MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 # CT = closing today. Dates decide upcoming/open/closed (effective_lifecycle_status); this is the fallback.
@@ -228,12 +231,72 @@ def merge_gmp_rows(
         if row["gmp_inr"] is None:
             ipo.setdefault("gmp_history", previous_history.get(ipo["id"], []))
             continue
+        _set_gmp(ipo, row, ts, previous_history, src)
 
-        ipo["gmp_inr"] = row["gmp_inr"]
-        ipo["gmp_pct"] = row["gmp_pct"]
-        ipo["gmp_updated_at"] = row["updated_at"] or ts
-        ipo["sources"]["gmp"] = dict(src, at=ipo["gmp_updated_at"])
-        label = _history_label(ts)
-        history = [p for p in previous_history.get(ipo["id"], []) if p.get("date") != label]
-        history.append({"date": label, "gmp_inr": row["gmp_inr"], "gmp_pct": row["gmp_pct"]})
-        ipo["gmp_history"] = history[-_HISTORY_CAP:]
+
+def _set_gmp(ipo: dict[str, Any], row: dict[str, Any], ts: str,
+             previous_history: dict[str, list[dict[str, Any]]], src: dict[str, Any]) -> None:
+    """Today's GMP on the IPO, and as today's point in its history."""
+    ipo["gmp_inr"] = row["gmp_inr"]
+    ipo["gmp_pct"] = row["gmp_pct"]
+    ipo["gmp_updated_at"] = row["updated_at"] or ts
+    ipo.setdefault("sources", {})["gmp"] = dict(src, at=ipo["gmp_updated_at"])
+    label = _history_label(ts)
+    history = [p for p in previous_history.get(ipo["id"], []) if p.get("date") != label]
+    history.append({"date": label, "gmp_inr": row["gmp_inr"], "gmp_pct": row["gmp_pct"]})
+    ipo["gmp_history"] = history[-_HISTORY_CAP:]
+
+
+def parse_ipomarket_gmp(page_html: str, now_utc: datetime | None = None) -> list[dict[str, Any]]:
+    """GMP rows from ipomarket.in/gmp: its Mainboard and SME tables, columns found by their headers."""
+    today = (now_utc or datetime.now(timezone.utc)).astimezone(IST).date()
+    rows: list[dict[str, Any]] = []
+    for table in re.findall(r"<table.*?</table>", page_html, re.S | re.I):
+        head = [_text(h).rstrip(" ↕▲▼") for h in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S | re.I)]
+        if not {"Company", "GMP (₹)", "GMP %"} <= set(head):
+            continue  # e.g. the listed IPOs' 'Final GMP %' table
+        col = {h: i for i, h in enumerate(head)}
+        for tr in re.findall(r"<tr.*?</tr>", table, re.S | re.I):
+            cells = [_text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S | re.I)]
+            if len(cells) != len(head):
+                continue
+            gmp, pct = _signed(cells[col["GMP (₹)"]]), _signed(cells[col["GMP %"]])
+            if not cells[col["Company"]] or gmp is None or pct is None:
+                continue
+            updated_iso = None
+            if "Updated" in col and (m := re.match(r"\s*(\d{1,2}) ([A-Za-z]{3}),\s*(\d{1,2}):(\d{2})", cells[col["Updated"]])):
+                if d := _day_month(f"{m.group(1)}-{m.group(2)}", today):
+                    local = datetime.fromisoformat(d).replace(hour=int(m.group(3)), minute=int(m.group(4)), tzinfo=IST)
+                    updated_iso = local.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            rows.append({"name": cells[col["Company"]], "gmp_inr": gmp, "gmp_pct": pct, "updated_at": updated_iso})
+    return rows
+
+
+def _signed(s: str) -> float | None:
+    """'₹90', '-₹5', '₹-5', '+21.18%', '−3%' -> number."""
+    return _num(s.replace("₹", "").replace("−", "-").replace(" ", ""))
+
+
+def fill_gmp_rows(
+    ipos: list[dict[str, Any]],
+    rows: list[dict[str, Any]],
+    ts: str,
+    previous_history: dict[str, list[dict[str, Any]]],
+    have: set[str],
+) -> int:
+    """GMP from the backup source for each IPO the first one gave none (`have`: normalized names it did).
+
+    Only IPOs already known are filled: the backup adds none. Returns how many were filled."""
+    src = make_source(IPOMARKET_SOURCE_NAME, False, ts)
+    by_norm = {normalize_name(r["name"]): r for r in rows}
+    filled = 0
+    for ipo in ipos:
+        names = {normalize_name(n) for n in [ipo.get("name") or "", *(ipo.get("aliases") or [])] if n}
+        if names & have:
+            continue
+        row = next((by_norm[n] for n in names if n in by_norm), None)
+        if row is None:
+            continue
+        _set_gmp(ipo, row, ts, previous_history, src)
+        filled += 1
+    return filled

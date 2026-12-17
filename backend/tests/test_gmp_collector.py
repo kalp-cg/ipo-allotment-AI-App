@@ -6,9 +6,20 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from collectors.gmp_collector import decode_cf_email, merge_gmp_rows, parse_gmp_report
+from collectors.base import FetchResult
+from collectors.gmp_collector import (
+    GMP_REPORT_URL,
+    IPOMARKET_GMP_URL,
+    decode_cf_email,
+    fill_gmp_rows,
+    merge_gmp_rows,
+    parse_gmp_report,
+    parse_ipomarket_gmp,
+)
+from collectors.ipo_aggregator_sync import _merge_live_gmp
 
 FIXTURE = (Path(__file__).parent / "fixtures" / "gmp_report.html").read_text(encoding="utf-8")
+IPOMARKET = (Path(__file__).parent / "fixtures" / "gmp_ipomarket.html").read_text(encoding="utf-8")
 NOW = datetime(2026, 12, 6, 6, 0, tzinfo=timezone.utc)
 
 
@@ -184,6 +195,47 @@ class TestRegistrarBinding(unittest.TestCase):
         _bind_registrar_matches([still_open], lists, "ts", now_utc=NOW)
         self.assertEqual(still_open["status"], "open")
         self.assertEqual(still_open["registrar_company_id"], "2201")
+
+
+
+class TestIpoMarketBackup(unittest.TestCase):
+    """InvestorGain dropped GMP from its pages on 17 Dec 2026; ipomarket.in fills it in."""
+
+    NOW = datetime(2026, 12, 17, 7, 0, tzinfo=timezone.utc)
+    TS = "2026-12-17T07:00:00Z"
+
+    def test_parses_both_tables_and_skips_the_rest(self) -> None:
+        rows = {r["name"]: r for r in parse_ipomarket_gmp(IPOMARKET, now_utc=self.NOW)}
+        self.assertEqual(set(rows), {"Carlsberg India", "Weak Start Ltd", "Dasra Healthcare"})  # no '—', no listed table
+        self.assertEqual(rows["Carlsberg India"], {"name": "Carlsberg India", "gmp_inr": 90.0, "gmp_pct": 21.18,
+                                                   "updated_at": "2026-12-17T06:00:00Z"})  # 11:30 IST
+        self.assertEqual((rows["Weak Start Ltd"]["gmp_inr"], rows["Weak Start Ltd"]["gmp_pct"]), (-5.0, -4.76))
+
+    def test_fills_only_ipos_the_first_source_gave_none(self) -> None:
+        ipos = [
+            {"id": "carlsberg", "name": "Carlsberg India Limited"},
+            {"id": "dasra", "name": "Dasra Healthcare", "gmp_inr": 40.0, "gmp_pct": 20.0},
+            {"id": "other", "name": "Not On The Page"},
+        ]
+        rows = parse_ipomarket_gmp(IPOMARKET, now_utc=self.NOW)
+        filled = fill_gmp_rows(ipos, rows, self.TS, {"carlsberg": [{"date": "Dec 16", "gmp_inr": 80, "gmp_pct": 18.8}]},
+                               have={"dasrahealthcare"})
+        self.assertEqual(filled, 1)
+        carlsberg, dasra, other = ipos
+        self.assertEqual((carlsberg["gmp_inr"], carlsberg["gmp_pct"]), (90.0, 21.18))
+        self.assertEqual(carlsberg["sources"]["gmp"]["name"], "IPO Market GMP (unofficial)")
+        self.assertEqual([p["date"] for p in carlsberg["gmp_history"]], ["Dec 16", "Dec 17"])
+        self.assertEqual(dasra["gmp_inr"], 40.0)  # the first source's own number stays
+        self.assertNotIn("gmp_inr", other)
+        self.assertEqual(len(ipos), 3)  # the backup adds no IPOs
+
+    def test_pipeline_step_uses_the_backup_when_the_report_has_no_gmp(self) -> None:
+        pages = {GMP_REPORT_URL: FetchResult(ok=False, error="HTTP 503"), IPOMARKET_GMP_URL: FetchResult(ok=True, text=IPOMARKET)}
+        ipos = [{"id": "dasra", "name": "Dasra Healthcare"}]
+        errors: list[str] = []
+        _merge_live_gmp(ipos, None, None, self.TS, errors, {}, now_utc=self.NOW, fetch_fn=lambda url, **_: pages[url])
+        self.assertEqual((ipos[0]["gmp_inr"], ipos[0]["gmp_pct"]), (35.0, 18.04))
+        self.assertEqual(errors, ["GMP report: HTTP 503"])
 
 
 if __name__ == "__main__":

@@ -9,7 +9,16 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
 
 from .base import DomainRateLimiter, FetchResult, RobotsChecker, make_source, polite_fetch
-from .gmp_collector import GMP_REPORT_URL, merge_gmp_rows, normalize_name, parse_gmp_day_rows, parse_gmp_report
+from .gmp_collector import (
+    GMP_REPORT_URL,
+    IPOMARKET_GMP_URL,
+    fill_gmp_rows,
+    merge_gmp_rows,
+    normalize_name,
+    parse_gmp_day_rows,
+    parse_gmp_report,
+    parse_ipomarket_gmp,
+)
 from .ipo_lifecycle import IST, _apply_profile_facts, _gmp_series, _normalize_company_name
 from .ipo_profile import anchor_file_url, detail_url_for, parse_ipo_detail
 from .ipo_ipoji_sync import find_anchor_file
@@ -126,16 +135,27 @@ def _merge_live_gmp(
     now_utc: datetime | None = None,
     fetch_fn: Callable[..., FetchResult] = polite_fetch,
 ) -> None:
-    """Unofficial GMP + gap-filling facts from the public GMP report (robots-checked, rate-limited)."""
+    """Unofficial GMP + gap-filling facts from the public GMP report (robots-checked, rate-limited);
+    a second site's GMP for any IPO the report gave none."""
+    have: set[str] = set()
     res = fetch_fn(GMP_REPORT_URL, robots=robots, limiter=limiter, timeout=10.0)
+    rows = parse_gmp_report(res.text, now_utc=now_utc) if res.ok else []
     if not res.ok:
         live_errors.append(f"GMP report: {res.error}")
-        return
-    rows = parse_gmp_report(res.text, now_utc=now_utc)
-    if not rows:
+    elif not rows:
         live_errors.append("GMP report: no rows parsed (layout changed?)")
-        return
-    merge_gmp_rows(ipos, rows, ts, previous_history=previous_history)
+    else:
+        merge_gmp_rows(ipos, rows, ts, previous_history=previous_history)
+        have = {normalize_name(r["name"]) for r in rows if r["gmp_inr"] is not None}
+
+    backup = fetch_fn(IPOMARKET_GMP_URL, robots=robots, limiter=limiter, timeout=10.0)
+    backup_rows = parse_ipomarket_gmp(backup.text, now_utc=now_utc) if backup.ok else []
+    if not backup.ok:
+        live_errors.append(f"GMP backup: {backup.error}")
+    elif not backup_rows:
+        live_errors.append("GMP backup: no rows parsed (layout changed?)")
+    else:
+        fill_gmp_rows(ipos, backup_rows, ts, previous_history, have)
 
 
 def _keep_missing(
