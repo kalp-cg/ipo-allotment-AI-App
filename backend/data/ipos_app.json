@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T05:04:02Z",
+  "generated_at": "2026-12-17T05:09:05Z",
   "data_mode": "live",
   "ipos": [
     {
@@ -1328,7 +1328,7 @@
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T05:04:02Z"
+          "at": "2026-12-17T05:09:05Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -2556,7 +2556,7 @@
         "subscription": {
           "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T04:56:12Z"
+          "at": "2026-12-17T05:06:02Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -2860,7 +2860,7 @@
         },
         {
           "day": "Day 2",
-          "date": "17th Dec 2026 10:26",
+          "date": "17th Dec 2026 10:36",
           "qib": 0.75,
           "nii": 2.47,
           "snii": 1.03,
@@ -3215,7 +3215,7 @@
         "subscription": {
           "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T04:56:10Z"
+          "at": "2026-12-17T05:06:01Z"
         },
         "gmp": {
           "name": "InvestorGain GMP (unofficial)",
@@ -3553,7 +3553,7 @@
         },
         {
           "day": "Day 2",
-          "date": "17th Dec 2026 10:26",
+          "date": "17th Dec 2026 10:36",
           "qib": 1.07,
           "nii": 0.05,
           "snii": 0.11,
@@ -3888,7 +3888,7 @@
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T05:04:02Z"
+          "at": "2026-12-17T05:09:05Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/harit-industries-ipo/2221/",
@@ -4276,7 +4276,7 @@
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T05:04:02Z"
+          "at": "2026-12-17T05:09:05Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/ujin-pharma-ipo/2308/",
@@ -4774,10 +4774,10 @@
       "price_max": 268.0,
       "issue_size_cr": 418.0,
       "subscription": {
-        "retail": 0.0,
-        "nii": 0.0,
+        "retail": 0.01,
+        "nii": 0.15,
         "qib": 0.0,
-        "total": 0.0
+        "total": 0.04
       },
       "gmp_inr": 0,
       "gmp_pct": 0.0,
@@ -4834,6 +4834,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-16T15:50:41Z"
+        },
+        "subscription": {
+          "name": "InvestorGain subscription (unofficial)",
+          "official": false,
+          "at": "2026-12-17T05:09:05Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/hotel-polo-towers-ipo/1918/",
@@ -5007,7 +5012,18 @@
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797232909370.pdf",
       "lead_managers": [],
-      "day_wise_subscription": [],
+      "day_wise_subscription": [
+        {
+          "day": "Day 1",
+          "date": "17th Dec 2026 10:22",
+          "qib": 0.0,
+          "nii": 0.15,
+          "snii": 0.0,
+          "bnii": 0.22,
+          "retail": 0.01,
+          "total": 0.04
+        }
+      ],
       "lot_distribution": {
         "retail": {
           "lots": 1,
@@ -5228,7 +5244,52 @@
         "generated_at": "2026-12-15T00:03:50Z",
         "facts_hash": "1bd445b51f1ef75c",
         "read_document": true
-      }
+      },
+      "subscription_detail": [
+        {
+          "category": "QIB",
+          "offered_shares": 3119403,
+          "applied_shares": 0,
+          "times": 0.0,
+          "demand_cr": 0.0
+        },
+        {
+          "category": "HNI (total)",
+          "offered_shares": 2339552,
+          "applied_shares": 346830,
+          "times": 0.15,
+          "demand_cr": 9.3
+        },
+        {
+          "category": "HNI 2-10 lakh",
+          "offered_shares": 779851,
+          "applied_shares": 3630,
+          "times": 0.0,
+          "demand_cr": 0.1
+        },
+        {
+          "category": "HNI 10 lakh+",
+          "offered_shares": 1559701,
+          "applied_shares": 343200,
+          "times": 0.22,
+          "demand_cr": 9.2
+        },
+        {
+          "category": "Retail",
+          "offered_shares": 5458954,
+          "applied_shares": 41305,
+          "times": 0.01,
+          "demand_cr": 1.11
+        },
+        {
+          "category": "Total",
+          "offered_shares": 10917909,
+          "applied_shares": 388135,
+          "times": 0.04,
+          "demand_cr": 10.4
+        }
+      ],
+      "subscription_final": false
     },
     {
       "id": "appl_containers",
@@ -5326,7 +5387,7 @@
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T05:04:02Z"
+          "at": "2026-12-17T05:09:05Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/appl-containers-ipo/1913/",
@@ -5804,10 +5865,10 @@
       "price_max": 425.0,
       "issue_size_cr": 3672.8,
       "subscription": {
-        "retail": 0.0,
-        "nii": 0.0,
+        "retail": 0.08,
+        "nii": 0.1,
         "qib": 0.0,
-        "total": 0.0
+        "total": 0.06
       },
       "gmp_inr": 90.0,
       "gmp_pct": 21.18,
@@ -5874,6 +5935,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-16T21:46:57Z"
+        },
+        "subscription": {
+          "name": "InvestorGain subscription (unofficial)",
+          "official": false,
+          "at": "2026-12-17T05:09:05Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/carlsberg-india-ipo/2343/",
@@ -6144,7 +6210,18 @@
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://investmentbank.kotak.com//kib-cms/sites/default/files/offer-documets/Carlsberg%20India%20Limited%20-%20RHP.pdf",
       "lead_managers": [],
-      "day_wise_subscription": [],
+      "day_wise_subscription": [
+        {
+          "day": "Day 1",
+          "date": "17th Dec 2026 10:21",
+          "qib": 0.0,
+          "nii": 0.1,
+          "snii": 0.14,
+          "bnii": 0.07,
+          "retail": 0.08,
+          "total": 0.06
+        }
+      ],
       "lot_distribution": {
         "retail": {
           "lots": 1,
@@ -6347,7 +6424,52 @@
         "generated_at": "2026-12-15T02:05:22Z",
         "facts_hash": "f465bed00419c52b",
         "read_document": true
-      }
+      },
+      "subscription_detail": [
+        {
+          "category": "QIB",
+          "offered_shares": 17283779,
+          "applied_shares": 2380,
+          "times": 0.0,
+          "demand_cr": 0.1
+        },
+        {
+          "category": "HNI (total)",
+          "offered_shares": 12962833,
+          "applied_shares": 1238825,
+          "times": 0.1,
+          "demand_cr": 52.65
+        },
+        {
+          "category": "HNI 2-10 lakh",
+          "offered_shares": 4320944,
+          "applied_shares": 619640,
+          "times": 0.14,
+          "demand_cr": 26.33
+        },
+        {
+          "category": "HNI 10 lakh+",
+          "offered_shares": 8641889,
+          "applied_shares": 619185,
+          "times": 0.07,
+          "demand_cr": 26.32
+        },
+        {
+          "category": "Retail",
+          "offered_shares": 30246610,
+          "applied_shares": 2446780,
+          "times": 0.08,
+          "demand_cr": 103.99
+        },
+        {
+          "category": "Total",
+          "offered_shares": 60493222,
+          "applied_shares": 3687985,
+          "times": 0.06,
+          "demand_cr": 156.74
+        }
+      ],
+      "subscription_final": false
     },
     {
       "id": "apar_advertisers",
@@ -6410,7 +6532,7 @@
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-17T05:04:02Z"
+          "at": "2026-12-17T05:09:05Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/apar-advertisers-ipo/2350/",
@@ -6592,7 +6714,7 @@
         },
         "face_value": 10.0,
         "price_low": 71.0,
-        "fetched_at": "2026-12-17T05:04:02Z",
+        "fetched_at": "2026-12-17T05:09:05Z",
         "source_url": "https://www.investorgain.com/ipo/apar-advertisers-ipo/2350/",
         "v": 5,
         "about_hi": [
@@ -7325,7 +7447,7 @@
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-17T05:04:02Z"
+          "at": "2026-12-17T05:09:05Z"
         }
       },
       "aggregator_url": "https://www.investorgain.com/gmp/anjali-labtech-ipo/2040/",
@@ -7444,7 +7566,7 @@
         },
         "face_value": 5.0,
         "price_low": 512.0,
-        "fetched_at": "2026-12-17T05:04:02Z",
+        "fetched_at": "2026-12-17T05:09:05Z",
         "source_url": "https://www.investorgain.com/ipo/anjali-labtech-ipo/2040/",
         "v": 5,
         "about_hi": [
