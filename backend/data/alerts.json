@@ -1,7 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T05:14:56Z",
+  "generated_at": "2026-12-17T05:20:27Z",
   "alerts": [
+    {
+      "id": "new_maharaja_polyfab",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "maharaja_polyfab",
+      "ipo_name": "Maharaja Polyfab",
+      "category": "SME",
+      "title": "New IPO: Maharaja Polyfab (SME)",
+      "body": "₹84/share · 1600 shares/lot\nOpen 22 Dec to 24 Dec",
+      "detected_at": "2026-12-17T05:19:14Z",
+      "action": "open_detail"
+    },
     {
       "id": "ai_anjali_labtech",
       "type": "ai_ready",
@@ -184,14 +196,14 @@
       "action": "open_detail"
     },
     {
-      "id": "ai_ujin_pharma",
+      "id": "ai_carlsberg_india",
       "type": "ai_ready",
       "severity": "info",
-      "ipo_id": "ujin_pharma",
-      "ipo_name": "Ujin Pharma",
+      "ipo_id": "carlsberg_india",
+      "ipo_name": "Carlsberg India",
       "category": "MAINBOARD",
-      "title": "AI has read the prospectus: Ujin Pharma (Mainboard)",
-      "body": "The main attraction is the steady top-line expansion, with total income growing at about 22% a year from ₹1,497 Cr in FY24 to ₹2,211 Cr in FY26, accompanied by a 25.4% return on equity in FY26. The main worry is the business's thin net margin of 2.0% in FY26 alongside negative operating cash flows of ₹-25.15 Cr despite reporting ₹45.2 Cr in profit, coupled with high borrowing of 1.63 times equity.",
+      "title": "AI has read the prospectus: Carlsberg India (Mainboard)",
+      "body": "The main attraction is the company's strong brand portfolio with low borrowing of 0.00 debt-to-equity and FY26 profit reaching ₹534.5 Cr. The main worry is that Tuborg Strong generates 72.60% of gross sales, while 100% of the ₹3,672.8 Cr issue is an offer for sale where the company receives no fresh funds.",
       "detected_at": "2026-12-16T02:32:53Z",
       "action": "open_detail"
     },
@@ -208,6 +220,18 @@
       "action": "open_detail"
     },
     {
+      "id": "ai_ujin_pharma",
+      "type": "ai_ready",
+      "severity": "info",
+      "ipo_id": "ujin_pharma",
+      "ipo_name": "Ujin Pharma",
+      "category": "MAINBOARD",
+      "title": "AI has read the prospectus: Ujin Pharma (Mainboard)",
+      "body": "The main attraction is the steady top-line expansion, with total income growing at about 22% a year from ₹1,497 Cr in FY24 to ₹2,211 Cr in FY26, accompanied by a 25.4% return on equity in FY26. The main worry is the business's thin net margin of 2.0% in FY26 alongside negative operating cash flows of ₹-25.15 Cr despite reporting ₹45.2 Cr in profit, coupled with high borrowing of 1.63 times equity.",
+      "detected_at": "2026-12-16T02:32:53Z",
+      "action": "open_detail"
+    },
+    {
       "id": "ai_appl_containers",
       "type": "ai_ready",
       "severity": "info",
@@ -216,18 +240,6 @@
       "category": "MAINBOARD",
       "title": "AI has read the prospectus: Appl Containers (Mainboard)",
       "body": "The main attraction is a return on equity of 16.8% in FY26 along with an order book of 5,074 containers worth ₹23,576.25 lakhs and lease orders of 2,200 containers worth ₹5,153.80 lakhs as of October 31, 2026. The main worry is the sharp decline in total income from ₹328.94 Cr in FY25 to ₹121.23 Cr in FY26, alongside heavy customer concentration where the top 10 customers drove 90.39% of revenue in the three months ended June 30, 2026.",
-      "detected_at": "2026-12-16T02:32:53Z",
-      "action": "open_detail"
-    },
-    {
-      "id": "ai_carlsberg_india",
-      "type": "ai_ready",
-      "severity": "info",
-      "ipo_id": "carlsberg_india",
-      "ipo_name": "Carlsberg India",
-      "category": "MAINBOARD",
-      "title": "AI has read the prospectus: Carlsberg India (Mainboard)",
-      "body": "The main attraction is the company's strong brand portfolio with low borrowing of 0.00 debt-to-equity and FY26 profit reaching ₹534.5 Cr. The main worry is that Tuborg Strong generates 72.60% of gross sales, while 100% of the ₹3,672.8 Cr issue is an offer for sale where the company receives no fresh funds.",
       "detected_at": "2026-12-16T02:32:53Z",
       "action": "open_detail"
     },
@@ -294,6 +306,45 @@
       "action": "open_detail"
     },
     {
+      "id": "allot_incred_holdings",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "incred_holdings",
+      "ipo_name": "InCred Holdings",
+      "category": "MAINBOARD",
+      "title": "InCred Holdings (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-14T18:20:31Z",
+      "event_date": "2026-12-14",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_veritas_finance",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "veritas_finance",
+      "ipo_name": "Veritas Finance",
+      "category": "MAINBOARD",
+      "title": "Veritas Finance (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-14T17:31:59Z",
+      "event_date": "2026-12-14",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_aditya_creative_ornaments",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "aditya_creative_ornaments",
+      "ipo_name": "Aditya Creative Ornaments",
+      "category": "SME",
+      "title": "Aditya Creative Ornaments (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-14T17:24:55Z",
+      "event_date": "2026-12-14",
+      "action": "open_queue"
+    },
+    {
       "id": "anchor_alps_digital_devices",
       "type": "anchor_list",
       "severity": "info",
@@ -330,14 +381,14 @@
       "action": "open_detail"
     },
     {
-      "id": "ai_paptech_corp",
+      "id": "ai_meta_tech_ventures",
       "type": "ai_ready",
       "severity": "info",
-      "ipo_id": "paptech_corp",
-      "ipo_name": "Paptech Corp",
+      "ipo_id": "meta_tech_ventures",
+      "ipo_name": "Meta Tech Ventures",
       "category": "SME",
-      "title": "AI has read the prospectus: Paptech Corp (SME)",
-      "body": "The main attraction is the rapid business growth, with revenue growing around 70% annually from ₹72.33 Cr in FY24 to ₹209.53 Cr in FY26 and profit rising to ₹7.12 Cr. The main worry is negative cash flow from operations of ₹-3.39 Cr in FY26 alongside heavy borrowing, where total debt stands at ₹40.75 Cr (debt-to-equity of 2.62 times).",
+      "title": "AI has read the prospectus: Meta Tech Ventures (SME)",
+      "body": "The main attraction is the rapid business expansion, with revenue growing about 63% annually from ₹6 Cr in FY24 to ₹15 Cr in FY26, alongside an FY26 return on equity of 38.5%. The main worry is the sudden 3.4 times surge in net profit from ₹1.2 Cr in FY25 to ₹4.2 Cr in FY26 right before the offer, alongside customer concentration where the top 10 clients contributed 35.05% of FY26 revenue (p. 24).",
       "detected_at": "2026-12-14T02:34:18Z",
       "action": "open_detail"
     },
@@ -354,14 +405,14 @@
       "action": "open_detail"
     },
     {
-      "id": "ai_meta_tech_ventures",
+      "id": "ai_paptech_corp",
       "type": "ai_ready",
       "severity": "info",
-      "ipo_id": "meta_tech_ventures",
-      "ipo_name": "Meta Tech Ventures",
+      "ipo_id": "paptech_corp",
+      "ipo_name": "Paptech Corp",
       "category": "SME",
-      "title": "AI has read the prospectus: Meta Tech Ventures (SME)",
-      "body": "The main attraction is the rapid business expansion, with revenue growing about 63% annually from ₹6 Cr in FY24 to ₹15 Cr in FY26, alongside an FY26 return on equity of 38.5%. The main worry is the sudden 3.4 times surge in net profit from ₹1.2 Cr in FY25 to ₹4.2 Cr in FY26 right before the offer, alongside customer concentration where the top 10 clients contributed 35.05% of FY26 revenue (p. 24).",
+      "title": "AI has read the prospectus: Paptech Corp (SME)",
+      "body": "The main attraction is the rapid business growth, with revenue growing around 70% annually from ₹72.33 Cr in FY24 to ₹209.53 Cr in FY26 and profit rising to ₹7.12 Cr. The main worry is negative cash flow from operations of ₹-3.39 Cr in FY26 alongside heavy borrowing, where total debt stands at ₹40.75 Cr (debt-to-equity of 2.62 times).",
       "detected_at": "2026-12-14T02:34:18Z",
       "action": "open_detail"
     },
@@ -412,6 +463,58 @@
       "body": "₹235 – ₹268/share · 55 shares/lot\nOpen 17 Dec to 21 Dec",
       "detected_at": "2026-12-12T00:49:04Z",
       "action": "open_detail"
+    },
+    {
+      "id": "allot_milestone_gears",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "milestone_gears",
+      "ipo_name": "Milestone Gears",
+      "category": "MAINBOARD",
+      "title": "Milestone Gears (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-11T15:48:57Z",
+      "event_date": "2026-12-11",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_mother_agri_food",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "mother_agri_food",
+      "ipo_name": "Mother Agri Food",
+      "category": "SME",
+      "title": "Mother Agri Food (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-11T15:19:42Z",
+      "event_date": "2026-12-11",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_mehta_hitech",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "mehta_hitech",
+      "ipo_name": "Mehta Hitech",
+      "category": "MAINBOARD",
+      "title": "Mehta Hitech (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-11T15:09:36Z",
+      "event_date": "2026-12-11",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_yogiraj_powertech",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "yogiraj_powertech",
+      "ipo_name": "Yogiraj Powertech",
+      "category": "SME",
+      "title": "Yogiraj Powertech (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-11T10:35:55Z",
+      "event_date": "2026-12-10",
+      "action": "open_queue"
     },
     {
       "id": "new_ndr_invit_trust_invit",
@@ -484,6 +587,45 @@
       "body": "₹104 – ₹110/share · 136 shares/lot\nOpen 16 Dec to 18 Dec",
       "detected_at": "2026-12-11T03:51:11Z",
       "action": "open_detail"
+    },
+    {
+      "id": "allot_gujarat_victory_forging",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "gujarat_victory_forging",
+      "ipo_name": "Gujarat Victory Forging",
+      "category": "MAINBOARD",
+      "title": "Gujarat Victory Forging (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-10T15:21:20Z",
+      "event_date": "2026-12-10",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_shreyas_fabtech",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "shreyas_fabtech",
+      "ipo_name": "Shreyas Fabtech",
+      "category": "SME",
+      "title": "Shreyas Fabtech (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-10T14:40:04Z",
+      "event_date": "2026-12-10",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_cloud_interiors",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "cloud_interiors",
+      "ipo_name": "Cloud Interiors",
+      "category": "SME",
+      "title": "Cloud Interiors (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-10T13:48:32Z",
+      "event_date": "2026-12-10",
+      "action": "open_queue"
     }
   ]
 }
