@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T08:31:49Z",
+  "generated_at": "2026-12-17T08:37:50Z",
   "data_mode": "live",
   "ipos": [
     {
@@ -37,7 +37,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -203,7 +203,7 @@
         }
       ],
       "gmp_backfilled_on": "2026-12-17",
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -271,10 +271,6 @@
       "ai_score": 55,
       "probability_band": "50-60%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-17"
-      },
-      "logo": "logos/maharaja_polyfab.png",
       "checks": [
         {
           "id": "ofs",
@@ -332,7 +328,11 @@
           "text_hi": "SME इश्यू: छोटी कंपनी, एक्सचेंज से मंज़ूर (मेनबोर्ड से हल्की जांच), और लिस्टिंग के बाद ट्रेडिंग कम हो सकती है (कुछ दिनों में खरीदार कम)। न्यूनतम बिड ₹1.34 लाख है।",
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.34 લાખ છે."
         }
-      ]
+      ],
+      "logo": "logos/maharaja_polyfab.png",
+      "prospectus": {
+        "checked_on": "2026-12-17"
+      }
     },
     {
       "id": "krishna_buildspace",
@@ -368,7 +368,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -520,7 +520,7 @@
       "face_value": 10.0,
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-17",
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797404463504.pdf",
@@ -577,36 +577,6 @@
       "ai_score": 68,
       "probability_band": "61-74%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-16",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/krishna-buildspace-limited-rhp_106295.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797404463504.pdf",
-        "kind": "rhp",
-        "facts": {
-          "peer_pe": {
-            "high": 743.57,
-            "low": 9.15,
-            "average": 194.48,
-            "page": 162,
-            "high_name": "B. L. Kashyap & Sons Ltd.",
-            "low_name": "Globe Civil Projects Ltd."
-          },
-          "money_use": {
-            "shares": {
-              "working_capital": 94,
-              "factory": 6
-            },
-            "page": 144,
-            "stated_cr": 85.17
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 133
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/krishna_buildspace.png",
       "checks": [
         {
           "id": "ofs",
@@ -665,6 +635,36 @@
           "text_gu": "પ્રોસ્પેક્ટસ કહે છે કે પ્રમોટરોએ લોન માટે પોતાના શેર ગીરવે મૂક્યા નથી (p. 133)."
         }
       ],
+      "logo": "logos/krishna_buildspace.png",
+      "prospectus": {
+        "checked_on": "2026-12-16",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/krishna-buildspace-limited-rhp_106295.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797404463504.pdf",
+        "kind": "rhp",
+        "facts": {
+          "peer_pe": {
+            "high": 743.57,
+            "low": 9.15,
+            "average": 194.48,
+            "page": 162,
+            "high_name": "B. L. Kashyap & Sons Ltd.",
+            "low_name": "Globe Civil Projects Ltd."
+          },
+          "money_use": {
+            "shares": {
+              "working_capital": 94,
+              "factory": 6
+            },
+            "page": 144,
+            "stated_cr": 85.17
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 133
+          }
+        },
+        "facts_v": 6
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady expansion in total income from ₹172.76 Cr in FY24 to ₹256.9 Cr in FY26, accompanied by a solid unexecuted order book of ₹704 Cr as of October 31, 2026 (p. 59). The main worry is client and geographic concentration, with the top 10 customers contributing 99.33% of revenue in the six months ended September 30, 2026 (p. 60) and persistent negative operating cash flows of -₹8.57 Cr in the same period (p. 37).",
@@ -761,7 +761,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -772,6 +772,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-16T16:20:41Z"
+        },
+        "ai": {
+          "name": "AI summary (gemini-3.8-flash) of the sources above",
+          "official": false,
+          "at": "2026-12-17T08:37:50Z"
         }
       },
       "data_origin": "live",
@@ -935,30 +940,6 @@
           "min_amount": 1004598.0
         }
       },
-      "prospectus": {
-        "checked_on": "2026-12-16",
-        "pdf": "https://live.jmfl.com/od/UploadedFiles/48F6B055-33A2-40A5-B3E0-5029D1F8A256.pdf",
-        "kind": "rhp",
-        "page": "https://live.jmfl.com/od/UploadedFiles/48F6B055-33A2-40A5-B3E0-5029D1F8A256.pdf",
-        "facts": {
-          "peer_pe": {
-            "high": 229.89,
-            "low": 30.35,
-            "average": 109.75,
-            "page": 148
-          },
-          "money_use": {
-            "shares": {
-              "technology": 92,
-              "factory": 8
-            },
-            "page": 124,
-            "stated_cr": 977.5
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/sagar_defence_engineering.png",
       "checks": [
         {
           "id": "ofs",
@@ -1010,71 +991,94 @@
           "text_gu": "₹1,200 Cr ના નવા પૈસામાંથી ₹978 Cr નો ઉપયોગ જણાવેલો છે (p. 124): 92% રિસર્ચ અને ટેક્નોલોજી, 8% ફેક્ટરી, મશીનો કે ઇમારતો."
         }
       ],
-      "ai": {
-        "en": {
-          "bottom_line": "The main attraction is rapid income growth of about 157% a year, reaching ₹265 Cr in FY26, and a low debt‑to‑equity ratio of 0.12. The main worry is that FY24 was loss‑making and the company relies heavily on the Government of India as its largest customer.",
-          "summary": "The issue size is ₹3,409 Cr, comprising ₹1,200 Cr fresh issue and ₹2,212 Cr offer‑for‑sale. The fresh money will be used mainly for research and technology (92%) and factory assets (8%). The price band is ₹93‑₹98 per share, lot size 153, and the post‑issue market cap is not disclosed.",
-          "business": "Sagar Defence Engineering designs, develops and sells autonomous defence platforms and systems. Revenue comes mainly from product sales (≈98% of operations) and a small share from services and government incentives. The company serves the Government of India through defence procurement processes and also offers after‑sales support. Its operations are India‑centric with manufacturing and R&D facilities.",
-          "strengths": [
-            "Income grew about 157% a year (FY24 to FY26: ₹40 Cr to ₹265 Cr) – shows strong top‑line momentum.",
-            "Low borrowing: debt/equity 0.12 – limits interest burden and financial risk.",
-            "Return on equity 19.5% in FY26 – indicates efficient use of shareholders' capital.",
-            "PAT margin of 45.72% and EBITDA margin of 60.29% – high profitability relative to revenue.",
-            "Fresh issue proceeds largely earmarked for R&D (92%) and factory expansion (8%) – supports future growth."
-          ],
-          "risks": [
-            "Loss‑making in FY24 – recent profitability was negative, indicating volatility.",
-            "Revenue is highly concentrated with the Government of India as the largest customer, and order volumes can be affected by budget changes.",
-            "Trade receivable days have increased significantly, raising liquidity concerns.",
-            "Working‑capital intensive business with dependence on inventory management and supplier credit terms.",
-            "No disclosed post‑issue market cap – limits visibility on valuation after listing."
-          ],
-          "beginner_note": "",
-          "hidden_points": [
-            "The top 10 customers are not disclosed due to defence confidentiality (p. 28).",
-            "Customers may pull back, defer or cancel orders at any time, affecting cash flow (p. 28).",
-            "Trade receivable days have increased significantly, which could affect liquidity (p. 41).",
-            "The company plans to strengthen verticals through acquisitions and strategic partnerships (p. 140).",
-            "Weighted average cost of acquisition for primary issuances is 9.18 (p. 159).",
-            "Autonomous platforms have been selected under iDEX DISC 7 / SPRINT and awarded a contract for autonomous boat swarms (p. 248).",
-            "The company acquired 100% of Sagar Ship Repairs Private Limited to expand MRO capabilities (p. 140).",
-            "The company acquired Endureair Systems Private Limited to expand unmanned aerial system capabilities (p. 140)."
-          ],
-          "moat": [
-            "The company designs and manufactures autonomous defence platforms in‑house, controlling the full technology stack (p. 248).",
-            "It has been selected under iDEX DISC 7 / SPRINT and awarded a contract for autonomous boat swarms, indicating government endorsement (p. 248).",
-            "Platforms have been co‑developed with government customers through structured trial‑and‑feedback cycles (p. 248).",
-            "Export‑control regimes limit foreign competition, increasing demand for domestic suppliers like Sagar Defence (p. 248).",
-            "The company holds patents and proprietary integration technology for autonomous systems (p. 248)."
-          ],
-          "long_term_positives": [
-            "Rapid revenue growth of 157% per year suggests strong market demand.",
-            "High profitability margins provide cash for reinvestment.",
-            "Fresh issue proceeds earmarked for R&D and capacity expansion support future product development.",
-            "Strategic acquisitions expand MRO and UAV capabilities, broadening the product portfolio.",
-            "Government contracts and defence approvals create a barrier to entry for new competitors."
-          ],
-          "long_term_concerns": [
-            "Dependence on a single large customer (Government of India) exposes the company to budgetary and policy risks.",
-            "Recent loss in FY24 indicates earnings volatility.",
-            "Increasing trade receivable days may strain cash flow.",
-            "Working‑capital intensity requires careful inventory and supplier credit management.",
-            "Valuation may be high relative to peers, as average peer P/E is 109.8 (p. 148)."
-          ],
-          "study": {
-            "money_use": "₹978 Cr of the ₹1,200 Cr fresh issue will be used for research and technology (92%) and factory, machines or buildings (8%) as stated (p. 124). Offer‑for‑sale proceeds go to the selling shareholders.",
-            "demand": "The company has been awarded a contract for autonomous boat swarms and selected under iDEX DISC 7 / SPRINT, showing government demand for its technology (p. 248).",
-            "future_growth": "The company plans to strengthen existing verticals through acquisitions and strategic partnerships, and to invest in engineering talent for future product development (p. 140).",
-            "promoters": "Promoter holding before the issue is 62.27%; no specific court, regulatory or tax cases against promoters are mentioned in the excerpt."
+      "logo": "logos/sagar_defence_engineering.png",
+      "prospectus": {
+        "checked_on": "2026-12-16",
+        "pdf": "https://live.jmfl.com/od/UploadedFiles/48F6B055-33A2-40A5-B3E0-5029D1F8A256.pdf",
+        "kind": "rhp",
+        "page": "https://live.jmfl.com/od/UploadedFiles/48F6B055-33A2-40A5-B3E0-5029D1F8A256.pdf",
+        "facts": {
+          "peer_pe": {
+            "high": 229.89,
+            "low": 30.35,
+            "average": 109.75,
+            "page": 148
+          },
+          "money_use": {
+            "shares": {
+              "technology": 92,
+              "factory": 8
+            },
+            "page": 124,
+            "stated_cr": 977.5
           }
         },
-        "model": "openai/gpt-oss-120b",
-        "generated_at": "2026-12-17T06:00:18Z",
+        "facts_v": 6
+      },
+      "ai": {
+        "en": {
+          "bottom_line": "The main attraction is rapid expansion in the defence deep-tech sector, with total income growing at 157% annually from ₹40 Cr in FY24 to ₹265 Cr in FY26 alongside a high EBITDA margin of 60.29%. The main worry is severe customer concentration and negative operating cash flows, with the Government of India contributing 96.83% of revenue in FY26 and operating cash flow standing at negative ₹165 Cr in the six-month period ended September 30, 2026.",
+          "summary": "Sagar Defence Engineering is raising ₹3409.29 Cr through an offer comprising a fresh issue of ₹1200.0 Cr and an offer for sale of ₹2212.0 Cr. Fresh proceeds will primarily fund a new manufacturing campus, machinery, and research and development. The equity shares are priced in a band of ₹93.0 to ₹98.0 per share with a minimum lot size of 153 shares.",
+          "business": "The company is a vertically integrated deep-tech business that designs, develops, and manufactures multi-domain unmanned systems across maritime surface, underwater, aerial, and land domains. Autonomous products account for the vast majority of income, generating 97.74% of revenue from operations in the six-month period ended September 30, 2026. Its manufacturing, testing, and integration footprint currently operates out of two facilities in Chakan, Pune, Maharashtra. Its primary client base is sovereign, serving departments and agencies of the Government of India through institutional procurement processes.",
+          "strengths": [
+            "Total income grew about 157% a year from ₹40 Cr in FY24 to ₹265 Cr in FY26, reflecting commercialisation of its unmanned platforms.",
+            "Healthy return on equity of 19.5% in FY26 demonstrates solid operational profitability on shareholders' funds.",
+            "The company maintains a low debt-to-equity ratio of 0.12 in FY26, keeping finance obligations manageable.",
+            "Unfilled order book stands at ₹890 Cr as of September 30, 2026, offering near-term revenue visibility (p. 32).",
+            "Proprietary AI autonomy stack GENISYS powers platforms across multiple domains, enabling faster development cycles without redesigning core architecture (p. 246)."
+          ],
+          "risks": [
+            "Revenue is heavily concentrated, with the Government of India accounting for 96.83% of revenue in FY26 and 85.53% in the six-month period ended September 30, 2026, meaning any budget deferral directly affects business (p. 27).",
+            "Top five customers accounted for 99.89% of operational revenue in FY26, leaving almost no customer diversification (p. 27).",
+            "Operating cash flows are negative, recording negative ₹31.71 Cr in FY26 and negative ₹165 Cr in the six-month period ended September 30, 2026, as working capital needs mounted (p. 28).",
+            "Trade receivable days widened significantly from 83 days in FY24 to 208 days in FY26 and 277 days by September 30, 2026, reflecting slow government milestone collections (p. 28).",
+            "Existing manufacturing facilities in Chakan are situated on land leased to a related party, and sub-lease deeds have not yet been executed (p. 31).",
+            "The company posted a net loss of ₹6.26 Cr in FY24, showing that profitable series production is relatively recent.",
+            "The offer is predominantly an offer for sale of ₹2212.0 Cr out of the total ₹3409.29 Cr issue size, with these proceeds going to selling shareholders rather than the company.",
+            "Total borrowings and lease liabilities increased to ₹199 Cr as at September 30, 2026, up from ₹82.42 Cr as at March 31, 2026 (p. 48)."
+          ],
+          "beginner_note": "An Offer for Sale (OFS) means existing shareholders are selling their shares to new investors. Unlike a fresh issue where money goes into the company's bank account to expand business, OFS money goes entirely to the selling shareholders.",
+          "hidden_points": [
+            "The weighted average cost of acquisition for primary issuances is ₹9.18 per share, which is considerably below the price band of ₹93.0 to ₹98.0 (p. 159).",
+            "The proposed coastal campus at Nellore, Andhra Pradesh requires an estimated capital expenditure of ₹725 Cr, but construction has not yet begun and the firm has no coastal operating experience (p. 29).",
+            "Cash flow from operations deteriorated to negative ₹165 Cr for the six months ended September 30, 2026, while trade receivable days extended to 277 days (p. 28).",
+            "Carrying amount of capitalised platform development expenditure stands at ₹39.18 Cr as of September 30, 2026, which would face impairment if projects are curtailed (p. 30).",
+            "Existing manufacturing facilities are on land leased by MIDC to a related party promoter group member, with Plant I mortgaged to a bank for loans (p. 31).",
+            "The company reported no contingent liabilities as of September 30, 2026 (p. 75).",
+            "As of the prospectus date, there are no outstanding legal proceedings against the company, promoters, or directors (p. 53)."
+          ],
+          "moat": [
+            "Proprietary autonomy platform GENISYS (patent US20240370040A1) provides unified multi-domain navigation and command capability across surface, sub-surface, air, and land (p. 243, 246).",
+            "The company says it is the only entity in India specializing in unmanned, integrated, and multi-domain systems across maritime surface, sub-surface, aerial, and land platforms (p. 243).",
+            "First company in India to deliver autonomous Unmanned Surface Vehicles in 2023 and an indigenous ship-launched tactical spotting drone in 2021 (p. 243).",
+            "Holds industrial licences for the manufacture of arms, ammunition, explosives, and vessels of war, creating a significant regulatory entry barrier (p. 248, 254).",
+            "Holds 13 granted patents as of September 30, 2026, including two granted European patents validated across 12 countries (p. 150, 250)."
+          ],
+          "long_term_positives": [
+            "Indian unmanned systems market presents an addressable opportunity of approximately US$18.4 billion over five years (p. 247).",
+            "Fresh issue allocates ₹725 Cr towards establishing a dedicated Autonomous Maritime Shipyard and Systems Centre in Andhra Pradesh (p. 124).",
+            "Order book stood at ₹890 Cr as of September 30, 2026, demonstrating continued defence customer adoption (p. 32).",
+            "Peers in the aerospace and defence sector trade at an average price-to-earnings multiple of 109.8x, ranging from 30.4x to 229.9x (p. 148)."
+          ],
+          "long_term_concerns": [
+            "Almost total dependence on Indian defence contracts, with 96.83% of FY26 revenue sourced from the Government of India (p. 27).",
+            "Operating cash outflows have persisted, amounting to negative ₹31.71 Cr in FY26 and negative ₹165 Cr in H1FY27 (p. 28).",
+            "Execution and cost overrun risks associated with setting up a greenfield ₹725 Cr waterfront manufacturing project in a new geography (p. 29).",
+            "All contracts are fixed-price contracts, making profit margins vulnerable to raw material cost escalation and delivery delays (p. 48)."
+          ],
+          "study": {
+            "money_use": "Out of the fresh issue, ₹725 Cr is allocated for setting up the Manufacturing and Technology Campus at Nellore, Andhra Pradesh, ₹82.72 Cr for new machinery at Chakan, Pune, and ₹170 Cr for research and development (p. 124). The remaining fresh proceeds fund inorganic acquisitions and general corporate purposes, while ₹2212.0 Cr goes directly to selling shareholders under the offer for sale.",
+            "product": "The business designs and produces autonomous platforms across four domains: maritime surface vessels, underwater vehicles, aerial drones, and land ordnance robotics (p. 245). Autonomous products contributed 97.74% of revenue from operations in the six-month period ended September 30, 2026, while after-sales services and repairs contributed 2.26% (p. 32).",
+            "demand": "The company's firm order book was ₹890 Cr as of September 30, 2026, driven by repeat orders and defence programmes such as autonomous boat swarms (p. 32, 248). Industry projections show the Indian unmanned systems market growing at a 19.5% CAGR between FY21 and FY26 to reach US$1,289.8 million (p. 247).",
+            "market_share": "The company says it is the only company in India specializing in unmanned and integrated systems across the maritime surface, maritime sub-surface, aerial, and land domains, citing the CAREEdge Report (p. 243). Specific numerical market share figures are not stated in the excerpt.",
+            "future_growth": "Growth plans center on constructing an Autonomous Maritime Shipyard on leased land in Andhra Pradesh to scale production and maritime testing (p. 29, 248). The broader Indian unmanned systems market is projected to offer an addressable opportunity of approximately US$18.4 billion over five years (p. 247).",
+            "promoters": "The promoters include Nikunj Parashar, who founded the company in 2015 and serves as Chairman and Managing Director, alongside Mridul Babbar, Lakshay Dang, Saurabh Avinash Patil, Ankit Kumar, Amit Singla, and Manoj Kanhaiyalal Agrawal (p. 249, 311). Promoters collectively hold 41.11% on a fully diluted basis, and there are no outstanding legal proceedings against them (p. 53, 311)."
+          }
+        },
+        "model": "gemini-3.8-flash",
+        "generated_at": "2026-12-17T08:37:50Z",
         "facts_hash": "196a831a9e669f15",
-        "read_document": true,
-        "draft": true,
-        "why": "daily_limit",
-        "tries": 1
+        "read_document": true
       }
     },
     {
@@ -1111,7 +1115,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -1282,7 +1286,7 @@
       "face_value": 2.0,
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-17",
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797404225618.pdf",
@@ -1350,26 +1354,6 @@
       "ai_score": 68,
       "probability_band": "61-74%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-16",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/supreet-chemicals-limited-rhp_106294.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797404225618.pdf",
-        "kind": "rhp",
-        "facts": {
-          "peer_pe": {
-            "high": 269.2,
-            "low": 15.22,
-            "average": 66.31,
-            "page": 117
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 95
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/supreet_chemicals.png",
       "checks": [
         {
           "id": "ofs",
@@ -1421,6 +1405,26 @@
           "text_gu": "પ્રોસ્પેક્ટસ કહે છે કે પ્રમોટરોએ લોન માટે પોતાના શેર ગીરવે મૂક્યા નથી (p. 95)."
         }
       ],
+      "logo": "logos/supreet_chemicals.png",
+      "prospectus": {
+        "checked_on": "2026-12-16",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/supreet-chemicals-limited-rhp_106294.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797404225618.pdf",
+        "kind": "rhp",
+        "facts": {
+          "peer_pe": {
+            "high": 269.2,
+            "low": 15.22,
+            "average": 66.31,
+            "page": 117
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 95
+          }
+        },
+        "facts_v": 6
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady top-line growth, with total income expanding from ₹243.27 Cr in FY24 to ₹416.30 Cr in FY26, alongside an issue structure where 100% of the ₹400.0 Cr represents fresh capital entering the company. The main worry is geographic and customer concentration, as all three manufacturing plants are situated in Vapi, Gujarat and the top 10 customers accounted for 55.53% of FY26 revenue under purchase orders without long-term contracts (p. 22, 24).",
@@ -1518,7 +1522,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -1805,24 +1809,6 @@
       "ai_score": 55,
       "probability_band": "50-60%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-17",
-        "pdf": "https://www.chittorgarh.net/reports/ipo_notes/ecofuel-systems-rhp.pdf",
-        "kind": "rhp",
-        "page": "https://www.chittorgarh.net/reports/ipo_notes/ecofuel-systems-rhp.pdf",
-        "facts": {
-          "promoter_cost": {
-            "average": 1.58,
-            "page": 85
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 87
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/ecofuel_systems_india.jpg",
       "checks": [
         {
           "id": "ofs",
@@ -1881,6 +1867,24 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.30 લાખ છે."
         }
       ],
+      "logo": "logos/ecofuel_systems_india.jpg",
+      "prospectus": {
+        "checked_on": "2026-12-17",
+        "pdf": "https://www.chittorgarh.net/reports/ipo_notes/ecofuel-systems-rhp.pdf",
+        "kind": "rhp",
+        "page": "https://www.chittorgarh.net/reports/ipo_notes/ecofuel-systems-rhp.pdf",
+        "facts": {
+          "promoter_cost": {
+            "average": 1.58,
+            "page": 85
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 87
+          }
+        },
+        "facts_v": 6
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady top-line growth where total income rose from ₹76.3 Cr in FY24 to ₹95.81 Cr in FY26, with an EBITDA margin of 19.71% and RoNW of 14.8%. The main worry is the heavy supplier dependence on Landi Renzo S.p.A., which accounted for 42.45% of total purchases in FY26 under an exclusive agreement that can be terminated on one month notice without reason.",
@@ -1975,7 +1979,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -1986,6 +1990,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-17T05:24:33Z"
+        },
+        "ai": {
+          "name": "AI summary (gemini-3.5-flash-lite) of the sources above",
+          "official": false,
+          "at": "2026-12-17T08:37:50Z"
         }
       },
       "data_origin": "live",
@@ -2302,20 +2311,6 @@
       "ai_score": 55,
       "probability_band": "50-60%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-17",
-        "pdf": "https://neptuneholidays.com/investor-reports/RHP_Neptune_15.12.2026%20(1).pdf",
-        "kind": "rhp",
-        "page": "https://neptuneholidays.com/investor-reports/RHP_Neptune_15.12.2026%20(1).pdf",
-        "facts": {
-          "pledge": {
-            "pledged": false,
-            "page": 119
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/neptune_holidays.png",
       "checks": [
         {
           "id": "ofs",
@@ -2388,73 +2383,82 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.15 લાખ છે."
         }
       ],
+      "logo": "logos/neptune_holidays.png",
+      "prospectus": {
+        "checked_on": "2026-12-17",
+        "pdf": "https://neptuneholidays.com/investor-reports/RHP_Neptune_15.12.2026%20(1).pdf",
+        "kind": "rhp",
+        "page": "https://neptuneholidays.com/investor-reports/RHP_Neptune_15.12.2026%20(1).pdf",
+        "facts": {
+          "pledge": {
+            "pledged": false,
+            "page": 119
+          }
+        },
+        "facts_v": 6
+      },
       "ai": {
         "en": {
-          "bottom_line": "The main attraction is that 80% of the ₹33.18 Cr issue is fresh capital entering the company to pay down borrowings. The main worry is that profit fell sharply from ₹6.87 Cr in FY25 to ₹1.01 Cr in FY26, alongside a thin PAT margin of 0.82% and low return on equity of 3.35%.",
-          "summary": "Neptune Holidays Limited is raising ₹33.18 Cr through an IPO consisting of a fresh issue of ₹24.03 Cr (to repay borrowings and invest in its subsidiary for debt repayment) and an offer for sale of ₹6.50 Cr by selling shareholders. The price band is ₹68.0 to ₹72.0 per share with a lot size of 1,600 shares, resulting in a post-issue market cap of ₹120.18 Cr.",
-          "business": "Neptune Holidays operates as a B2B and B2C travel solutions provider, offering customized domestic and international holiday packages, MICE events, destination weddings, cab services, air ticketing, and hotel bookings. Its revenue is generated primarily through travel agents and corporate clients across regions like Maharashtra, West Bengal, and Gujarat, supported by a network of third-party vendors and a wholly-owned subsidiary.",
+          "bottom_line": "The main attraction is the fresh issue size of ₹24.03 Cr, where 80% of the ₹33.18 Cr total issue brings primary money into the company. The main worry is that profit fell sharply from ₹6.9 Cr in FY25 to ₹1.0 Cr in FY26.",
+          "summary": "Neptune Holidays Limited is raising ₹33.18 Cr through an SME IPO on BSE SME, comprising a fresh issue of ₹24.03 Cr and an offer for sale of ₹6.5 Cr. The price band is set at ₹68.0 to ₹72.0 per share with a lot size of 1600 shares, resulting in a post-issue market cap of ₹120.18 Cr.",
+          "business": "The company operates as a B2B travel solutions provider offering customized travel management services, holiday packages, MICE events, and ticketing. Its operations span across Bhutan, Rajasthan, and East and North-East India, serving corporate clients, travel agents, and direct customers through its subsidiary.",
           "strengths": [
-            "80% of the ₹33.18 Cr issue is fresh money going directly into the company, providing capital for growth and debt reduction (p. 128).",
-            "Promoters and the Board are supported by an experienced senior management team with over 16 years of experience in the travel and tourism industry (p. 161).",
-            "The company has received industry recognition, including National Tourism Awards from the Ministry of Tourism, Government of India, and best performing tour operator from the Government of West Bengal (p. 161).",
-            "Diversified travel portfolio spanning domestic and international holiday packages, MICE events, cab facilities, air ticketing, and hotel bookings catering to varied customer needs (p. 170).",
-            "Stable employee retention with an attrition rate of 5.88% for the period ended June 30, 2026, ensuring continuity in customer service (p. 166)."
+            "Diversified portfolio of travel products and services catering to varied customer requirements.",
+            "Promoters and Board of Directors supported by an experienced senior management team with over 16 years of experience.",
+            "Skilled and experienced workforce with an employee count of 85 as of June 30, 2026.",
+            "Scalable business model with opportunities to expand into new markets and service segments.",
+            "Recognized with National Tourism Awards and certifications including ISO 9001:2015 for quality management systems."
           ],
           "risks": [
-            "Profit after tax fell significantly from ₹6.87 Cr in FY25 to ₹1.01 Cr in FY26, impacting recent earnings quality.",
-            "Return on equity was low at 3.35% for FY26, reflecting modest generation of returns on shareholder funds.",
-            "Thin profit margin of 0.82% of income left as profit in FY26, leaving little buffer against cost increases.",
-            "The company is dependent on travel agents, who contributed 70.16% of revenue in FY26, without long-term exclusive contracts, exposing it to volume and pricing volatility (p. 36).",
-            "Geographic concentration in Maharashtra, West Bengal, and Gujarat, which together contributed 60.48% of operating revenue in FY26 (p. 35).",
-            "Outstanding claims against the company not acknowledged as debt stood at ₹4.22 Cr as of June 30, 2026, including a GST audit demand order of ₹3.45 Cr (p. 93).",
-            "SME issue featuring smaller scale, lighter regulatory checks than mainboard issues, and potentially thin post-listing trading liquidity with a minimum bid of ₹1.15 lakh."
+            "SME issue: smaller company, exchange-approved with lighter checks than mainboard, and trading can be thin after listing with a minimum bid of ₹1.15 lakh.",
+            "Profit fell from ₹6.9 Cr in FY25 to ₹1.0 Cr in FY26.",
+            "Return on equity was only 3.5% in FY26.",
+            "Thin profit margin where only 0.8% of income was left as profit in FY26.",
+            "A significant portion of revenue is derived from key states such as Maharashtra, West Bengal and Gujarat, which contributed 60.48% of revenue in FY26 (p. 35)."
           ],
-          "beginner_note": "P/E (Price-to-Earnings ratio) compares a company's share price to its earnings per share, showing how much investors are paying for each rupee of profit.",
+          "beginner_note": "P/E (Price-to-Earnings) ratio compares a company's share price to its per-share earnings, showing how much investors are paying for each rupee of profit.",
           "hidden_points": [
-            "The company relies on third-party service providers without long-term contracts, exposing it to supplier pricing pressure and availability risks (p. 34).",
-            "Top 10 suppliers accounted for 32.44% of the total cost of operation in FY26 (p. 34).",
-            "Top 10 customers accounted for 18.41% of operating revenue in FY26 (p. 38).",
-            "The company filed Form GNL-1 applications with the RoC for incorporating omitted notes and regrouping line items in FY23 financial statements (p. 37).",
-            "Outstanding contingent liabilities include claims against the company not acknowledged as debt amounting to ₹4.22 Cr as of June 30, 2026 (p. 93).",
-            "A GST audit of the Sikkim branch resulted in a demand order of ₹3.45 Cr including tax and penalty under section 74 of the CGST Act (p. 93).",
-            "Income tax proceedings for AY 2015-16 assessed an additional income of ₹1.20 Cr as unexplained credit with penalty proceedings initiated involving ₹0.77 Cr (p. 93).",
-            "Weighted average cost of acquisition (WACA) for primary issuances by promoters is ₹0.81 per share compared to the issue price band of ₹68.0 to ₹72.0 (p. 142)."
+            "The company is dependent on third-party service providers and key suppliers without long-term contractual arrangements (p. 34).",
+            "Top 10 suppliers accounted for 32.44% of cost of operations in FY26 (p. 34).",
+            "Maharashtra, West Bengal and Gujarat contributed 60.48% of revenue in FY26 (p. 35).",
+            "Travel agents accounted for 70.16% of revenue in FY26 without long-term contracts (p. 36).",
+            "The company filed Form GNL-1 applications with the RoC regarding financial statements for Fiscal 2023 for incorporating omitted notes and regrouping (p. 37).",
+            "Top 10 customers contributed 18.41% of revenue in FY26 (p. 37).",
+            "Outstanding claims against the company not acknowledged as debt stood at ₹42,176.39 thousands as of June 30, 2026 (p. 93).",
+            "Weighted average cost of acquisition (WACA) for primary issuances is ₹0.81 per share compared to the issue price band of ₹68.0 to ₹72.0 (p. 142)."
           ],
           "moat": [
-            "The company holds ISO 9001:2015 certification for quality management systems across its operations (p. 161).",
-            "It is an accredited agent of the International Air Transport Association (IATA), enabling it to issue air tickets directly (p. 161).",
-            "The company received National Tourism Awards from the Ministry of Tourism, Government of India, as best domestic tour operator for the North East region and Rest of India (p. 161).",
-            "Recognized as a star preferred partner by Sterling Holiday Resorts Limited in FY 2023-24 (p. 161).",
-            "Awarded best performing tour operator by the Department of Tourism, Government of West Bengal in 2025 (p. 161)."
+            "The company holds ISO 9001:2015 certification for quality management systems (p. 161).",
+            "The company received National Tourism Awards from the Ministry of Tourism, Government of India in FY 2017-18 (p. 161).",
+            "The company is an accredited agent of the International Air Transport Association (IATA) (p. 161).",
+            "The company holds trademark registration under class 42 with application number 1709842 from the Intellectual Property of India (p. 177)."
           ],
           "long_term_positives": [
-            "Strategic deployment of ₹19.86 Cr from fresh issue proceeds towards repayment of borrowings for both the company and its subsidiary to reduce leverage (p. 169).",
-            "Expansion into new geographic locations such as Rajasthan and Bhutan to diversify revenue streams (p. 168).",
-            "Development of an online travel agency (OTA) platform and mobile application to capture digital booking demand (p. 169).",
-            "Initiatives in cross-selling holiday packages, hotel bookings, and transport services to increase revenue per customer (p. 168).",
-            "Scalable business model supporting systematic expansion into MICE, destination weddings, and charter flights (p. 168)."
+            "Fresh issue proceeds of ₹198,626.00 thousands are proposed to be utilized for repayment of borrowings of the company and its subsidiary (p. 169).",
+            "Expansion into new tour locations such as Rajasthan and Bhutan (p. 168).",
+            "Development of an online travel agency (OTA) platform and mobile applications to expand digital reach (p. 169).",
+            "Diversification of service offerings into air ticketing, MICE, and destination weddings (p. 168)."
           ],
           "long_term_concerns": [
-            "Sharp fluctuation in profitability, with profit after tax dropping from ₹6.87 Cr in FY25 to ₹1.01 Cr in FY26 (p. 161).",
-            "Heavy reliance on travel agents for over 70% of revenue without binding long-term contracts (p. 36).",
-            "Concentration of revenue in a few key states like Maharashtra, West Bengal, and Gujarat (p. 35).",
-            "Working capital intensity and historical periods of negative operating cash flows (p. 39).",
-            "Promoters retain 71.55% post-issue control, allowing them to determine shareholder resolution outcomes (p. 70)."
+            "Fluctuating revenue from operations and net profit over the past three fiscal years (p. 161).",
+            "Dependence on travel agents for over 70% of revenue without long-term contracts (p. 36).",
+            "Contingent liabilities and tax demand orders under challenge in courts (p. 93).",
+            "Geographic concentration in Maharashtra, West Bengal, and Gujarat (p. 35)."
           ],
           "study": {
-            "product": "The company offers domestic holiday packages (66.61% of FY26 revenue), international holiday packages (11.74%), MICE and wedding arrangements (14.48%), hotel bookings and ancillary services (3.91%), cab facilities (1.77%), and air ticketing (1.48%) (p. 170).",
-            "demand": "Demand is evidenced by handling 6,197 holiday packages, 3,059 hotel bookings, and serving 4,669 customers in FY26, alongside repeat engagements with corporate clients and travel agents (p. 165).",
-            "future_growth": "The company plans to expand its services across India, scale its presence in new destinations like Rajasthan and Bhutan, expand cross-selling initiatives, and develop its online travel agency (OTA) platform (p. 168).",
-            "promoters": "The promoters are Dinesh Kumar Bhatter, Chandra Prakash Bhatter, Santoshi Bhatter, Novelty Merchants Private Limited, Neptune Aviations Private Limited, Neptune Leisure & Holidays Private Limited, and Chandresh Investment Consultant LLP. Chandra Prakash Bhatter and Dinesh Kumar Bhatter have over 16 years of experience in the industry. Promoter holding pre-issue is 100.0% and post-issue is 71.55% (p. 211)."
+            "product": "The main products include domestic holiday packages (66.61% of revenue in FY26), international holiday packages (11.74%), MICE and wedding arrangements (14.48%), hotel bookings (3.91%), cab facilities (1.77%), and air ticketing (1.48%) (p. 170).",
+            "demand": "The company handled 6,197 holiday packages, 850 air ticket bookings, and 3,059 hotel bookings in FY25, serving 4,669 customers (p. 165).",
+            "future_growth": "The company plans to expand its services across India, scale its B2B and B2C offerings, enhance cross-selling, and launch an online travel agency platform (p. 168, 169).",
+            "promoters": "The promoters are Chandra Prakash Bhatter, Dinesh Kumar Bhatter, Santoshi Bhatter, Novelty Merchants Private Limited, Neptune Aviations Private Limited, Neptune Leisure & Holidays Private Limited, and Chandresh Investment Consultant LLP. Chandra Prakash Bhatter and Dinesh Kumar Bhatter have over 16 years of experience in the travel and tourism industry. Promoter holding pre-issue is 100.0% and post-issue will be 71.55%."
           }
         },
         "model": "gemini-3.5-flash-lite",
-        "generated_at": "2026-12-17T06:00:18Z",
+        "generated_at": "2026-12-17T08:37:50Z",
         "facts_hash": "f6029c86281ecb90",
         "read_document": true,
         "draft": true,
-        "why": "daily_limit",
-        "tries": 1
+        "why": "busy",
+        "tries": 2
       }
     },
     {
@@ -2491,7 +2495,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -2501,7 +2505,7 @@
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         }
       },
       "data_origin": "live",
@@ -2710,7 +2714,7 @@
         },
         "face_value": 10.0,
         "price_low": 71.0,
-        "fetched_at": "2026-12-17T08:31:49Z",
+        "fetched_at": "2026-12-17T08:37:50Z",
         "source_url": "https://www.investorgain.com/ipo/apar-advertisers-ipo/2350/",
         "v": 5,
         "about_hi": [
@@ -2849,43 +2853,6 @@
       "ai_score": 55,
       "probability_band": "50-60%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-14",
-        "pdf": "https://www.aparadvertisers.com/files/RHP-AAL-12122026.pdf",
-        "kind": "rhp",
-        "page": "https://www.aparadvertisers.com/files/RHP-AAL-12122026.pdf",
-        "read_fails": 1,
-        "fails_v": 6,
-        "sebi_checked_on": "2026-12-14",
-        "facts": {
-          "peer_pe": {
-            "high": 28.14,
-            "low": 16.26,
-            "average": 23.68,
-            "page": 99
-          },
-          "promoter_cost": {
-            "average": 0.01,
-            "page": 37
-          },
-          "cash_flow": {
-            "year": "FY26",
-            "ocf_cr": 3.62,
-            "series": {
-              "FY26": 3.62,
-              "FY25": 1.8,
-              "FY24": 4.56
-            },
-            "page": 235
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 79
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/apar_advertisers.png",
       "checks": [
         {
           "id": "ofs",
@@ -2965,6 +2932,43 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.20 લાખ છે."
         }
       ],
+      "logo": "logos/apar_advertisers.png",
+      "prospectus": {
+        "checked_on": "2026-12-14",
+        "pdf": "https://www.aparadvertisers.com/files/RHP-AAL-12122026.pdf",
+        "kind": "rhp",
+        "page": "https://www.aparadvertisers.com/files/RHP-AAL-12122026.pdf",
+        "read_fails": 1,
+        "fails_v": 6,
+        "sebi_checked_on": "2026-12-14",
+        "facts": {
+          "peer_pe": {
+            "high": 28.14,
+            "low": 16.26,
+            "average": 23.68,
+            "page": 99
+          },
+          "promoter_cost": {
+            "average": 0.01,
+            "page": 37
+          },
+          "cash_flow": {
+            "year": "FY26",
+            "ocf_cr": 3.62,
+            "series": {
+              "FY26": 3.62,
+              "FY25": 1.8,
+              "FY24": 4.56
+            },
+            "page": 235
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 79
+          }
+        },
+        "facts_v": 6
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady income growth from ₹43 Cr to ₹62 Cr between FY24 and FY26 alongside a low debt-to-equity ratio of 0.02. The main worry is the ongoing trademark infringement litigation before the Bombay High Court seeking an injunction and damages (p. 28).",
@@ -3068,7 +3072,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -3211,7 +3215,7 @@
       },
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-17",
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "face_value": 2,
       "issue_type": "Bookbuilding IPO",
@@ -3236,28 +3240,6 @@
           "min_amount": 1000645.0
         }
       },
-      "prospectus": {
-        "checked_on": "2026-12-11",
-        "pdf": "https://www.icicisecurities.com/console/uploads/actual/NDR-INVIT-TRUST---OFFER-DOCUMENT_1796926291_81.pdf",
-        "kind": "rhp",
-        "page": "https://www.icicisecurities.com/console/uploads/actual/NDR-INVIT-TRUST---OFFER-DOCUMENT_1796926291_81.pdf",
-        "facts_v": 6,
-        "read_fails": 5,
-        "sebi_checked_on": "2026-12-13",
-        "facts": {
-          "cash_flow": {
-            "year": "FY26",
-            "ocf_cr": -189.28,
-            "series": {
-              "FY26": -189.28,
-              "FY25": -55.56,
-              "FY24": 588.55
-            },
-            "page": 67
-          }
-        }
-      },
-      "logo": "logos/ndr_invit_trust_invit.png",
       "checks": [
         {
           "id": "ofs",
@@ -3288,6 +3270,28 @@
           "text_gu": "FY26 માં ₹113.4 Cr નફો બતાવ્યો, પણ ઓપરેટિંગ કેશ ફ્લો નેગેટિવ હતો (₹-189.3 Cr, p. 67)."
         }
       ],
+      "logo": "logos/ndr_invit_trust_invit.png",
+      "prospectus": {
+        "checked_on": "2026-12-11",
+        "pdf": "https://www.icicisecurities.com/console/uploads/actual/NDR-INVIT-TRUST---OFFER-DOCUMENT_1796926291_81.pdf",
+        "kind": "rhp",
+        "page": "https://www.icicisecurities.com/console/uploads/actual/NDR-INVIT-TRUST---OFFER-DOCUMENT_1796926291_81.pdf",
+        "facts_v": 6,
+        "read_fails": 5,
+        "sebi_checked_on": "2026-12-13",
+        "facts": {
+          "cash_flow": {
+            "year": "FY26",
+            "ocf_cr": -189.28,
+            "series": {
+              "FY26": -189.28,
+              "FY25": -55.56,
+              "FY24": 588.55
+            },
+            "page": 67
+          }
+        }
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the strong top-line expansion, with total income growing about 29% a year from ₹338 Cr in FY25 to ₹436 Cr in FY26. The main worry is that despite reporting a profit of ₹113.4 Cr in FY26, operating cash flow was negative at ₹-189.3 Cr (p. 67).",
@@ -3389,7 +3393,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -3399,7 +3403,7 @@
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         }
       },
       "data_origin": "live",
@@ -3559,7 +3563,7 @@
         },
         "face_value": 5.0,
         "price_low": 512.0,
-        "fetched_at": "2026-12-17T08:31:49Z",
+        "fetched_at": "2026-12-17T08:37:50Z",
         "source_url": "https://www.investorgain.com/ipo/anjali-labtech-ipo/2040/",
         "v": 5,
         "about_hi": [
@@ -3599,33 +3603,6 @@
           "min_amount": 1004157.0
         }
       },
-      "prospectus": {
-        "checked_on": "2026-12-16",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/anjali-labtech-limited-rhp_106285.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797332001156.PDF",
-        "kind": "rhp",
-        "facts": {
-          "peer_pe": {
-            "high": 24.49,
-            "low": 24.49,
-            "average": 24.49,
-            "page": 157
-          },
-          "money_use": {
-            "shares": {
-              "factory": 100
-            },
-            "page": 135,
-            "stated_cr": 589.24
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 119
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/anjali_labtech.png",
       "checks": [
         {
           "id": "ofs",
@@ -3691,6 +3668,33 @@
           "text_gu": "₹925 Cr ના નવા પૈસામાંથી ₹589 Cr નો ઉપયોગ જણાવેલો છે (p. 135): 100% ફેક્ટરી, મશીનો કે ઇમારતો."
         }
       ],
+      "logo": "logos/anjali_labtech.png",
+      "prospectus": {
+        "checked_on": "2026-12-16",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/anjali-labtech-limited-rhp_106285.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797332001156.PDF",
+        "kind": "rhp",
+        "facts": {
+          "peer_pe": {
+            "high": 24.49,
+            "low": 24.49,
+            "average": 24.49,
+            "page": 157
+          },
+          "money_use": {
+            "shares": {
+              "factory": 100
+            },
+            "page": 135,
+            "stated_cr": 589.24
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 119
+          }
+        },
+        "facts_v": 6
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the rapid business expansion, with total income growing by about 66% a year from ₹227.86 Cr in FY24 to ₹624.39 Cr in FY26 and return on equity reaching 38.7% in FY26. The main worry is the issue valuation, as the post-issue P/E of 29.03x trades above its listed peer Goldiam International at 24.49x (p. 157).",
@@ -3786,7 +3790,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -4188,24 +4192,6 @@
           "min_amount": 1011500.0
         }
       },
-      "prospectus": {
-        "checked_on": "2026-12-12",
-        "pdf": "https://investmentbank.kotak.com//kib-cms/sites/default/files/offer-documets/Carlsberg%20India%20Limited%20-%20RHP.pdf",
-        "kind": "rhp",
-        "page": "https://investmentbank.kotak.com//kib-cms/sites/default/files/offer-documets/Carlsberg%20India%20Limited%20-%20RHP.pdf",
-        "read_fails": 5,
-        "facts": {
-          "peer_pe": {
-            "high": 103.72,
-            "low": 59.83,
-            "average": 87.13,
-            "page": 127
-          }
-        },
-        "facts_v": 6,
-        "fails_v": 6
-      },
-      "logo": "logos/carlsberg_india.png",
       "checks": [
         {
           "id": "ofs",
@@ -4264,6 +4250,24 @@
           "text_gu": "98 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹1,102 Cr રોક્યા, તેમાં 21 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 12 વીમા કંપનીઓ છે."
         }
       ],
+      "logo": "logos/carlsberg_india.png",
+      "prospectus": {
+        "checked_on": "2026-12-12",
+        "pdf": "https://investmentbank.kotak.com//kib-cms/sites/default/files/offer-documets/Carlsberg%20India%20Limited%20-%20RHP.pdf",
+        "kind": "rhp",
+        "page": "https://investmentbank.kotak.com//kib-cms/sites/default/files/offer-documets/Carlsberg%20India%20Limited%20-%20RHP.pdf",
+        "read_fails": 5,
+        "facts": {
+          "peer_pe": {
+            "high": 103.72,
+            "low": 59.83,
+            "average": 87.13,
+            "page": 127
+          }
+        },
+        "facts_v": 6,
+        "fails_v": 6
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the company's strong brand portfolio with low borrowing of 0.00 debt-to-equity and FY26 profit reaching ₹534.5 Cr. The main worry is that Tuborg Strong generates 72.60% of gross sales, while 100% of the ₹3,672.8 Cr issue is an offer for sale where the company receives no fresh funds.",
@@ -4365,7 +4369,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -4714,34 +4718,6 @@
       "ai_score": 68,
       "probability_band": "61-74%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-15",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/hotel-polo-towers-limited-rhp_106258.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797232909370.pdf",
-        "kind": "rhp",
-        "facts": {
-          "peer_pe": {
-            "high": 62.3,
-            "low": 33.15,
-            "average": 46.05,
-            "page": 162
-          },
-          "promoter_cost": {
-            "average": 0.21,
-            "page": 123
-          },
-          "cash_flow": {
-            "year": "FY24",
-            "ocf_cr": 12.54,
-            "series": {
-              "FY24": 12.54
-            },
-            "page": 419
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/hotel_polo_towers.png",
       "checks": [
         {
           "id": "ofs",
@@ -4814,6 +4790,34 @@
           "text_gu": "14 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹125 Cr રોક્યા, તેમાં 5 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ છે."
         }
       ],
+      "logo": "logos/hotel_polo_towers.png",
+      "prospectus": {
+        "checked_on": "2026-12-15",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/hotel-polo-towers-limited-rhp_106258.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797232909370.pdf",
+        "kind": "rhp",
+        "facts": {
+          "peer_pe": {
+            "high": 62.3,
+            "low": 33.15,
+            "average": 46.05,
+            "page": 162
+          },
+          "promoter_cost": {
+            "average": 0.21,
+            "page": 123
+          },
+          "cash_flow": {
+            "year": "FY24",
+            "ocf_cr": 12.54,
+            "series": {
+              "FY24": 12.54
+            },
+            "page": 419
+          }
+        },
+        "facts_v": 6
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the company's established presence across Northeast India with operating revenues growing at a 20.81% CAGR between FY24 and FY26 to ₹131 Cr, supported by healthy FY26 return on equity of 16.6%. The main worry is that past notices and summons from SFIO, the Enforcement Directorate under PMLA (with restrictions on two bank accounts since June 2020), and CBI in connection with a 2011 Rose Valley transaction remain hanging without final resolution (p. 24-25).",
@@ -4909,12 +4913,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:26:29Z"
+          "at": "2026-12-17T08:35:51Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -5157,7 +5161,7 @@
       "day_wise_subscription": [
         {
           "day": "Day 1",
-          "date": "17th Dec 2026 13:56",
+          "date": "17th Dec 2026 14:05",
           "qib": 23.98,
           "nii": 1.75,
           "snii": 0.27,
@@ -5267,16 +5271,6 @@
       "ai_score": 55,
       "probability_band": "50-60%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-14",
-        "pdf": "https://harit-pdfs.s3.us-east-1.amazonaws.com/pdf/1797101383087-rj837p.pdf",
-        "kind": "rhp",
-        "page": "https://harit-pdfs.s3.us-east-1.amazonaws.com/pdf/1797101383087-rj837p.pdf",
-        "read_fails": 5,
-        "fails_v": 6,
-        "sebi_checked_on": "2026-12-17"
-      },
-      "logo": "logos/harit_industries.png",
       "checks": [
         {
           "id": "ofs",
@@ -5334,7 +5328,17 @@
           "text_hi": "SME इश्यू: छोटी कंपनी, एक्सचेंज से मंज़ूर (मेनबोर्ड से हल्की जांच), और लिस्टिंग के बाद ट्रेडिंग कम हो सकती है (कुछ दिनों में खरीदार कम)। न्यूनतम बिड ₹1.44 लाख है।",
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.44 લાખ છે."
         }
-      ]
+      ],
+      "logo": "logos/harit_industries.png",
+      "prospectus": {
+        "checked_on": "2026-12-14",
+        "pdf": "https://harit-pdfs.s3.us-east-1.amazonaws.com/pdf/1797101383087-rj837p.pdf",
+        "kind": "rhp",
+        "page": "https://harit-pdfs.s3.us-east-1.amazonaws.com/pdf/1797101383087-rj837p.pdf",
+        "read_fails": 5,
+        "fails_v": 6,
+        "sebi_checked_on": "2026-12-17"
+      }
     },
     {
       "id": "ujin_pharma",
@@ -5370,7 +5374,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -5677,50 +5681,6 @@
           "min_amount": 1005210.0
         }
       },
-      "prospectus": {
-        "checked_on": "2026-12-15",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/ujin-pharma-limited-rhp_106261.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245465831.pdf",
-        "kind": "rhp",
-        "facts": {
-          "peer_pe": {
-            "high": 45.93,
-            "low": 2.41,
-            "average": 30.76,
-            "page": 214,
-            "high_name": "Alkyl Amines Chemical Limited",
-            "low_name": "Shiv Texchem Limited 10"
-          },
-          "promoter_cost": {
-            "average": 0.77,
-            "page": 115
-          },
-          "money_use": {
-            "shares": {
-              "acquisition": 72,
-              "loans": 28
-            },
-            "page": 41,
-            "stated_cr": 115.37
-          },
-          "cash_flow": {
-            "year": "FY26",
-            "ocf_cr": -25.15,
-            "series": {
-              "FY26": -25.15,
-              "FY25": 36.78,
-              "FY24": -42.89
-            },
-            "page": 133
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 173
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/ujin_pharma.png",
       "checks": [
         {
           "id": "ofs",
@@ -5814,6 +5774,50 @@
           "text_gu": "4 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹88 Cr રોક્યા. તેમાં કોઈ ભારતીય મ્યુચ્યુઅલ ફંડ કે વીમા કંપની નથી."
         }
       ],
+      "logo": "logos/ujin_pharma.png",
+      "prospectus": {
+        "checked_on": "2026-12-15",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/ujin-pharma-limited-rhp_106261.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245465831.pdf",
+        "kind": "rhp",
+        "facts": {
+          "peer_pe": {
+            "high": 45.93,
+            "low": 2.41,
+            "average": 30.76,
+            "page": 214,
+            "high_name": "Alkyl Amines Chemical Limited",
+            "low_name": "Shiv Texchem Limited 10"
+          },
+          "promoter_cost": {
+            "average": 0.77,
+            "page": 115
+          },
+          "money_use": {
+            "shares": {
+              "acquisition": 72,
+              "loans": 28
+            },
+            "page": 41,
+            "stated_cr": 115.37
+          },
+          "cash_flow": {
+            "year": "FY26",
+            "ocf_cr": -25.15,
+            "series": {
+              "FY26": -25.15,
+              "FY25": 36.78,
+              "FY24": -42.89
+            },
+            "page": 133
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 173
+          }
+        },
+        "facts_v": 6
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady top-line expansion, with total income growing at about 22% a year from ₹1,497 Cr in FY24 to ₹2,211 Cr in FY26, accompanied by a 25.4% return on equity in FY26. The main worry is the business's thin net margin of 2.0% in FY26 alongside negative operating cash flows of ₹-25.15 Cr despite reporting ₹45.2 Cr in profit, coupled with high borrowing of 1.63 times equity.",
@@ -5909,7 +5913,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -6227,40 +6231,6 @@
           "min_amount": 1002456.0
         }
       },
-      "prospectus": {
-        "checked_on": "2026-12-11",
-        "pdf": "https://www.applcontainers.com/documents/investors-downloads/offer-documents/APPL_RHP_09.12.26_with_RFS.pdf",
-        "kind": "rhp",
-        "page": "https://www.applcontainers.com/documents/investors-downloads/offer-documents/APPL_RHP_09.12.26_with_RFS.pdf",
-        "facts_v": 6,
-        "facts": {
-          "peer_pe": {
-            "high": 48.64,
-            "low": 40.94,
-            "average": 44.79,
-            "page": 153,
-            "high_name": "Jupiter Wagons Limited",
-            "low_name": "Kalyani Cast-Tech Limited"
-          },
-          "promoter_cost": {
-            "average": 24.25,
-            "page": 112
-          },
-          "money_use": {
-            "shares": {
-              "working_capital": 77,
-              "loans": 23
-            },
-            "page": 128,
-            "stated_cr": 71.0
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 119
-          }
-        }
-      },
-      "logo": "logos/appl_containers.png",
       "checks": [
         {
           "id": "ofs",
@@ -6340,6 +6310,40 @@
           "text_gu": "8 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹92 Cr રોક્યા. તેમાં કોઈ ભારતીય મ્યુચ્યુઅલ ફંડ કે વીમા કંપની નથી."
         }
       ],
+      "logo": "logos/appl_containers.png",
+      "prospectus": {
+        "checked_on": "2026-12-11",
+        "pdf": "https://www.applcontainers.com/documents/investors-downloads/offer-documents/APPL_RHP_09.12.26_with_RFS.pdf",
+        "kind": "rhp",
+        "page": "https://www.applcontainers.com/documents/investors-downloads/offer-documents/APPL_RHP_09.12.26_with_RFS.pdf",
+        "facts_v": 6,
+        "facts": {
+          "peer_pe": {
+            "high": 48.64,
+            "low": 40.94,
+            "average": 44.79,
+            "page": 153,
+            "high_name": "Jupiter Wagons Limited",
+            "low_name": "Kalyani Cast-Tech Limited"
+          },
+          "promoter_cost": {
+            "average": 24.25,
+            "page": 112
+          },
+          "money_use": {
+            "shares": {
+              "working_capital": 77,
+              "loans": 23
+            },
+            "page": 128,
+            "stated_cr": 71.0
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 119
+          }
+        }
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is a return on equity of 16.8% in FY26 along with an order book of 5,074 containers worth ₹23,576.25 lakhs and lease orders of 2,200 containers worth ₹5,153.80 lakhs as of October 31, 2026. The main worry is the sharp decline in total income from ₹328.94 Cr in FY25 to ₹121.23 Cr in FY26, alongside heavy customer concentration where the top 10 customers drove 90.39% of revenue in the three months ended June 30, 2026.",
@@ -6433,12 +6437,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:26:27Z"
+          "at": "2026-12-17T08:35:49Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -6789,7 +6793,7 @@
         },
         {
           "day": "Day 2",
-          "date": "17th Dec 2026 13:56",
+          "date": "17th Dec 2026 14:05",
           "qib": 0.93,
           "nii": 3.08,
           "snii": 1.86,
@@ -6865,30 +6869,6 @@
           "min_amount": 1003392.0
         }
       },
-      "prospectus": {
-        "checked_on": "2026-12-11",
-        "pdf": "https://sillvertonindustries.com/assets/downloads/rhp/red-herring-prospectus.pdf",
-        "kind": "rhp",
-        "page": "https://sillvertonindustries.com/assets/downloads/rhp/red-herring-prospectus.pdf",
-        "facts_v": 6,
-        "facts": {
-          "peer_pe": {
-            "high": 27.67,
-            "low": 13.14,
-            "average": 20.77,
-            "page": 166
-          },
-          "promoter_cost": {
-            "average": 0.52,
-            "page": 123
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 117
-          }
-        }
-      },
-      "logo": "logos/sillverton_industries.png",
       "checks": [
         {
           "id": "ofs",
@@ -6961,6 +6941,30 @@
           "text_gu": "12 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹128 Cr રોક્યા, તેમાં 4 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ છે."
         }
       ],
+      "logo": "logos/sillverton_industries.png",
+      "prospectus": {
+        "checked_on": "2026-12-11",
+        "pdf": "https://sillvertonindustries.com/assets/downloads/rhp/red-herring-prospectus.pdf",
+        "kind": "rhp",
+        "page": "https://sillvertonindustries.com/assets/downloads/rhp/red-herring-prospectus.pdf",
+        "facts_v": 6,
+        "facts": {
+          "peer_pe": {
+            "high": 27.67,
+            "low": 13.14,
+            "average": 20.77,
+            "page": 166
+          },
+          "promoter_cost": {
+            "average": 0.52,
+            "page": 123
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 117
+          }
+        }
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the company's Return on Equity of 18.9% in FY26 and post-issue P/E of 13.38x, which sits below its listed peer average of 20.77x. The main worry is an ongoing Competition Commission of India investigation involving search operations at its registered office and summons to top executives, alongside profit slipping from ₹103.81 Cr in FY25 to ₹101.57 Cr in FY26.",
@@ -7059,7 +7063,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -7533,22 +7537,6 @@
           "min_amount": 1002320.0
         }
       },
-      "prospectus": {
-        "checked_on": "2026-12-11",
-        "pdf": "https://www.svatantramicrofin.com/uploads/Red_Herring_Prospectus_RHP_15646a2967.pdf",
-        "kind": "rhp",
-        "page": "https://www.svatantramicrofin.com/uploads/Red_Herring_Prospectus_RHP_15646a2967.pdf",
-        "facts_v": 6,
-        "facts": {
-          "peer_pe": {
-            "high": 20.07,
-            "low": 8.04,
-            "average": 14.52,
-            "page": 131
-          }
-        }
-      },
-      "logo": "logos/svatantra_microfin.png",
       "checks": [
         {
           "id": "ofs",
@@ -7607,6 +7595,22 @@
           "text_gu": "38 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹631 Cr રોક્યા, તેમાં 9 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 3 વીમા કંપનીઓ છે."
         }
       ],
+      "logo": "logos/svatantra_microfin.png",
+      "prospectus": {
+        "checked_on": "2026-12-11",
+        "pdf": "https://www.svatantramicrofin.com/uploads/Red_Herring_Prospectus_RHP_15646a2967.pdf",
+        "kind": "rhp",
+        "page": "https://www.svatantramicrofin.com/uploads/Red_Herring_Prospectus_RHP_15646a2967.pdf",
+        "facts_v": 6,
+        "facts": {
+          "peer_pe": {
+            "high": 20.07,
+            "low": 8.04,
+            "average": 14.52,
+            "page": 131
+          }
+        }
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the company's strong income growth, rising from ₹ 2,465 Cr in FY24 to ₹ 4,189 Cr in FY26, alongside profit increasing to ₹ 649.4 Cr in FY26. The main worry is its high reliance on the microfinance segment, which accounts for 92.29% of operating revenue as of September 30, 2026.",
@@ -7708,12 +7712,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -8018,30 +8022,6 @@
           "min_amount": 1108800.0
         }
       },
-      "prospectus": {
-        "checked_on": "2026-12-10",
-        "pdf": "https://www.chittorgarh.net/reports/ipo_notes/metatech_venturesprospectus.pdf",
-        "kind": "rhp",
-        "page": "https://www.chittorgarh.net/reports/ipo_notes/metatech_venturesprospectus.pdf",
-        "facts_v": 6,
-        "facts": {
-          "cash_flow": {
-            "year": "FY26",
-            "ocf_cr": 5.84,
-            "series": {
-              "FY26": 5.84,
-              "FY25": 2.08,
-              "FY24": 0.43
-            },
-            "page": 50
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 72
-          }
-        }
-      },
-      "logo": "logos/meta_tech_ventures.png",
       "checks": [
         {
           "id": "ofs",
@@ -8107,6 +8087,30 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.23 લાખ છે."
         }
       ],
+      "logo": "logos/meta_tech_ventures.png",
+      "prospectus": {
+        "checked_on": "2026-12-10",
+        "pdf": "https://www.chittorgarh.net/reports/ipo_notes/metatech_venturesprospectus.pdf",
+        "kind": "rhp",
+        "page": "https://www.chittorgarh.net/reports/ipo_notes/metatech_venturesprospectus.pdf",
+        "facts_v": 6,
+        "facts": {
+          "cash_flow": {
+            "year": "FY26",
+            "ocf_cr": 5.84,
+            "series": {
+              "FY26": 5.84,
+              "FY25": 2.08,
+              "FY24": 0.43
+            },
+            "page": 50
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 72
+          }
+        }
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the rapid business expansion, with revenue growing about 63% annually from ₹6 Cr in FY24 to ₹15 Cr in FY26, alongside an FY26 return on equity of 38.5%. The main worry is the sudden 3.4 times surge in net profit from ₹1.2 Cr in FY25 to ₹4.2 Cr in FY26 right before the offer, alongside customer concentration where the top 10 clients contributed 35.05% of FY26 revenue (p. 24).",
@@ -8195,7 +8199,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -8598,29 +8602,6 @@
           "min_amount": 1047600.0
         }
       },
-      "prospectus": {
-        "checked_on": "2026-12-12",
-        "pdf": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
-        "kind": "rhp",
-        "page": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
-        "facts_v": 6,
-        "facts": {
-          "money_use": {
-            "shares": {
-              "factory": 41,
-              "working_capital": 11,
-              "loans": 48
-            },
-            "page": 88,
-            "stated_cr": 54.07
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 83
-          }
-        }
-      },
-      "logo": "logos/dasra_healthcare.png",
       "checks": [
         {
           "id": "ofs",
@@ -8693,6 +8674,29 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.16 લાખ છે."
         }
       ],
+      "logo": "logos/dasra_healthcare.png",
+      "prospectus": {
+        "checked_on": "2026-12-12",
+        "pdf": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
+        "kind": "rhp",
+        "page": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
+        "facts_v": 6,
+        "facts": {
+          "money_use": {
+            "shares": {
+              "factory": 41,
+              "working_capital": 11,
+              "loans": 48
+            },
+            "page": 88,
+            "stated_cr": 54.07
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 83
+          }
+        }
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the company's strong financial return and growth, with profit increasing to ₹15.22 Cr in FY26 and a return on net worth of 42.77%. The main worry is high leverage with total borrowings at ₹46.40 Cr and heavy geographic dependence on its primary Bhilwara hospital.",
@@ -8788,7 +8792,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -9211,38 +9215,6 @@
       "ai_score": 55,
       "probability_band": "50-60%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-11",
-        "pdf": "https://www.afsl.co.in/pdfnew/Paptech%20RHP.pdf",
-        "kind": "rhp",
-        "page": "https://www.afsl.co.in/pdfnew/Paptech%20RHP.pdf",
-        "facts_v": 6,
-        "read_fails": 5,
-        "sebi_checked_on": "2026-12-13",
-        "facts": {
-          "peer_pe": {
-            "high": 11.83,
-            "low": 2.86,
-            "average": 7.35,
-            "page": 107
-          },
-          "cash_flow": {
-            "year": "FY26",
-            "ocf_cr": -3.39,
-            "series": {
-              "FY26": -3.39,
-              "FY25": -26.51,
-              "FY24": 0.64
-            },
-            "page": 219
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 90
-          }
-        }
-      },
-      "logo": "logos/paptech_corp.png",
       "checks": [
         {
           "id": "ofs",
@@ -9315,6 +9287,38 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.20 લાખ છે."
         }
       ],
+      "logo": "logos/paptech_corp.png",
+      "prospectus": {
+        "checked_on": "2026-12-11",
+        "pdf": "https://www.afsl.co.in/pdfnew/Paptech%20RHP.pdf",
+        "kind": "rhp",
+        "page": "https://www.afsl.co.in/pdfnew/Paptech%20RHP.pdf",
+        "facts_v": 6,
+        "read_fails": 5,
+        "sebi_checked_on": "2026-12-13",
+        "facts": {
+          "peer_pe": {
+            "high": 11.83,
+            "low": 2.86,
+            "average": 7.35,
+            "page": 107
+          },
+          "cash_flow": {
+            "year": "FY26",
+            "ocf_cr": -3.39,
+            "series": {
+              "FY26": -3.39,
+              "FY25": -26.51,
+              "FY24": 0.64
+            },
+            "page": 219
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 90
+          }
+        }
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the rapid business growth, with revenue growing around 70% annually from ₹72.33 Cr in FY24 to ₹209.53 Cr in FY26 and profit rising to ₹7.12 Cr. The main worry is negative cash flow from operations of ₹-3.39 Cr in FY26 alongside heavy borrowing, where total debt stands at ₹40.75 Cr (debt-to-equity of 2.62 times).",
@@ -9411,12 +9415,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:26:31Z"
+          "at": "2026-12-17T08:35:52Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -9794,7 +9798,7 @@
         },
         {
           "day": "Day 3",
-          "date": "17th Dec 2026 13:56",
+          "date": "17th Dec 2026 14:05",
           "qib": 4.61,
           "nii": 2.52,
           "snii": 1.84,
@@ -9903,33 +9907,6 @@
       "ai_score": 55,
       "probability_band": "50-60%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-11",
-        "pdf": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
-        "kind": "rhp",
-        "page": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
-        "facts_v": 6,
-        "read_fails": 5,
-        "sebi_checked_on": "2026-12-13",
-        "facts": {
-          "promoter_cost": {
-            "average": 0.77,
-            "page": 88
-          },
-          "money_use": {
-            "shares": {
-              "working_capital": 100
-            },
-            "page": 94,
-            "stated_cr": 43.5
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 87
-          }
-        }
-      },
-      "logo": "logos/alps_digital_devices.png",
       "checks": [
         {
           "id": "ofs",
@@ -10023,6 +10000,33 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.42 લાખ છે."
         }
       ],
+      "logo": "logos/alps_digital_devices.png",
+      "prospectus": {
+        "checked_on": "2026-12-11",
+        "pdf": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
+        "kind": "rhp",
+        "page": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
+        "facts_v": 6,
+        "read_fails": 5,
+        "sebi_checked_on": "2026-12-13",
+        "facts": {
+          "promoter_cost": {
+            "average": 0.77,
+            "page": 88
+          },
+          "money_use": {
+            "shares": {
+              "working_capital": 100
+            },
+            "page": 94,
+            "stated_cr": 43.5
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 87
+          }
+        }
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is rapid revenue growth from ₹587.05 Cr in FY24 to ₹1,160.76 Cr in FY26 with a high Return on Equity of 45.7% in FY26. The main worry is high supplier concentration with two suppliers supplying 99.96% of purchases in FY26 and thin profit margins of 1.4% in FY26. Investors also face high debt where borrowing stood at 1.17 times equity at ₹42.13 Cr in FY26.",
@@ -10121,7 +10125,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -10136,7 +10140,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         }
       },
       "data_origin": "live",
@@ -10508,7 +10512,7 @@
         }
       ],
       "symbol": "GOVIN",
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796715017672_1434.pdf",
@@ -10564,49 +10568,6 @@
       "ai_score": 55,
       "probability_band": "50-60%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-09",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/govindah-nutrition-limited_106135.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796715017672_1434.pdf",
-        "kind": "rhp",
-        "facts_v": 6,
-        "facts": {
-          "peer_pe": {
-            "high": 67.14,
-            "low": 21.91,
-            "average": 44.52,
-            "page": 132
-          },
-          "promoter_cost": {
-            "average": 5.69,
-            "page": 108
-          },
-          "money_use": {
-            "shares": {
-              "factory": 9,
-              "working_capital": 63,
-              "loans": 28
-            },
-            "page": 114,
-            "stated_cr": 52.22
-          },
-          "cash_flow": {
-            "year": "FY26",
-            "ocf_cr": -13.91,
-            "series": {
-              "FY26": -13.91,
-              "FY25": -0.08,
-              "FY24": -1.97
-            },
-            "page": 84
-          },
-          "pledge": {
-            "pledged": false,
-            "page": 107
-          }
-        }
-      },
-      "logo": "logos/govindah_nutrition.jpg",
       "checks": [
         {
           "id": "ofs",
@@ -10693,6 +10654,49 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.42 લાખ છે."
         }
       ],
+      "logo": "logos/govindah_nutrition.jpg",
+      "prospectus": {
+        "checked_on": "2026-12-09",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/govindah-nutrition-limited_106135.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796715017672_1434.pdf",
+        "kind": "rhp",
+        "facts_v": 6,
+        "facts": {
+          "peer_pe": {
+            "high": 67.14,
+            "low": 21.91,
+            "average": 44.52,
+            "page": 132
+          },
+          "promoter_cost": {
+            "average": 5.69,
+            "page": 108
+          },
+          "money_use": {
+            "shares": {
+              "factory": 9,
+              "working_capital": 63,
+              "loans": 28
+            },
+            "page": 114,
+            "stated_cr": 52.22
+          },
+          "cash_flow": {
+            "year": "FY26",
+            "ocf_cr": -13.91,
+            "series": {
+              "FY26": -13.91,
+              "FY25": -0.08,
+              "FY24": -1.97
+            },
+            "page": 84
+          },
+          "pledge": {
+            "pledged": false,
+            "page": 107
+          }
+        }
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady revenue expansion from ₹139.57 Cr in FY24 to ₹225.37 Cr in FY26, alongside an automated SCADA-controlled plant expandable to 2,00,000 litres per day without new civil works. The main worry is that operating cash flow stayed negative at ₹-13.91 Cr in FY26 despite reported profits, alongside heavy geographic reliance with 100% of procurement and revenue tied entirely to Madhya Pradesh.",
@@ -10790,7 +10794,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -11294,7 +11298,7 @@
         }
       ],
       "symbol": "ATOMBERG",
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796617177892.pdf",
@@ -11360,35 +11364,6 @@
       "ai_score": 68,
       "probability_band": "61-74%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-07",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796617177892.pdf",
-        "kind": "rhp",
-        "facts_v": 6,
-        "read_fails": 1,
-        "facts": {
-          "promoter_cost": {
-            "average": 3.51,
-            "page": 203
-          },
-          "money_use": {
-            "shares": {
-              "loans": 28,
-              "marketing": 41,
-              "technology": 31
-            },
-            "page": 187,
-            "stated_cr": 320.0
-          },
-          "pledge": {
-            "pledged": true,
-            "page": 40,
-            "percent": 13.48
-          }
-        }
-      },
-      "logo": "logos/atomberg_technologies.png",
       "checks": [
         {
           "id": "ofs",
@@ -11461,6 +11436,35 @@
           "text_gu": "52 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹596 Cr રોક્યા, તેમાં 18 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 5 વીમા કંપનીઓ છે."
         }
       ],
+      "logo": "logos/atomberg_technologies.png",
+      "prospectus": {
+        "checked_on": "2026-12-07",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796617177892.pdf",
+        "kind": "rhp",
+        "facts_v": 6,
+        "read_fails": 1,
+        "facts": {
+          "promoter_cost": {
+            "average": 3.51,
+            "page": 203
+          },
+          "money_use": {
+            "shares": {
+              "loans": 28,
+              "marketing": 41,
+              "technology": 31
+            },
+            "page": 187,
+            "stated_cr": 320.0
+          },
+          "pledge": {
+            "pledged": true,
+            "page": 40,
+            "percent": 13.48
+          }
+        }
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the company's strong revenue growth from ₹826 Cr to ₹1,324 Cr alongside leading market share in premium fans. The main worry is the persistent loss-making track record across FY24, FY25, and FY26.",
@@ -11566,7 +11570,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -11581,7 +11585,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         }
       },
       "data_origin": "live",
@@ -12019,7 +12023,7 @@
         }
       ],
       "symbol": "PRISMOYO",
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF",
@@ -12085,37 +12089,6 @@
       "ai_score": 68,
       "probability_band": "61-74%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-13",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF",
-        "kind": "rhp",
-        "facts": {
-          "peer_pe": {
-            "high": 65.97,
-            "low": 43.22,
-            "average": 55.44,
-            "page": 331
-          },
-          "promoter_cost": {
-            "average": 24.57,
-            "page": 295
-          },
-          "money_use": {
-            "shares": {
-              "loans": 100
-            },
-            "page": 95,
-            "stated_cr": 2512.5
-          },
-          "pledge": {
-            "pledged": true,
-            "page": 67
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/oyo.jpg",
       "checks": [
         {
           "id": "ofs",
@@ -12188,6 +12161,37 @@
           "text_gu": "32 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹1,507 Cr રોક્યા, તેમાં 1 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 3 વીમા કંપનીઓ છે."
         }
       ],
+      "logo": "logos/oyo.jpg",
+      "prospectus": {
+        "checked_on": "2026-12-13",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF",
+        "kind": "rhp",
+        "facts": {
+          "peer_pe": {
+            "high": 65.97,
+            "low": 43.22,
+            "average": 55.44,
+            "page": 331
+          },
+          "promoter_cost": {
+            "average": 24.57,
+            "page": 295
+          },
+          "money_use": {
+            "shares": {
+              "loans": 100
+            },
+            "page": 95,
+            "stated_cr": 2512.5
+          },
+          "pledge": {
+            "pledged": true,
+            "page": 67
+          }
+        },
+        "facts_v": 6
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is rapid revenue growth of about 32% annually between FY24 and FY26, alongside a sharp turnaround in net profit to ₹994.18 Cr in FY26. The main worry is the heavy debt load of ₹7,800.73 Cr with 100% of promoter entity RA Co's shares pledged to a lender (p. 67). Additionally, ₹2,512.5 Cr of the fresh issue proceeds is ear-marked entirely for debt repayment rather than capacity expansion (p. 95, 312).",
@@ -12287,7 +12291,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -12526,7 +12530,7 @@
         }
       ],
       "symbol": "SOBO",
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -12583,7 +12587,6 @@
       "ai_score": 55,
       "probability_band": "50-60%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/sobo_films_holdings.png",
       "checks": [
         {
           "id": "ofs",
@@ -12635,6 +12638,7 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.30 લાખ છે."
         }
       ],
+      "logo": "logos/sobo_films_holdings.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is that 100% of the ₹28 Cr issue is fresh money that goes directly into the company with a post-issue P/E of 16.23x. The main worry is that income fell from ₹68.83 Cr in FY25 to ₹22.35 Cr in FY26, accompanied by a drop in profit after tax from ₹4.27 Cr to ₹2.0 Cr.",
@@ -12720,7 +12724,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -13151,7 +13155,7 @@
         }
       ],
       "symbol": "LALBABA",
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -13217,10 +13221,6 @@
       "ai_score": 67,
       "probability_band": "60-74%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-15"
-      },
-      "logo": "logos/lalbaba_engineering.png",
       "checks": [
         {
           "id": "ofs",
@@ -13279,6 +13279,10 @@
           "text_gu": "28 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹290 Cr રોક્યા, તેમાં 10 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 4 વીમા કંપનીઓ છે."
         }
       ],
+      "logo": "logos/lalbaba_engineering.png",
+      "prospectus": {
+        "checked_on": "2026-12-15"
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady income growth from ₹600 Cr to ₹1,098 Cr between FY24 and FY26 alongside rising profit. The main worry is the high post-issue P/E of 85.1x and substantial debt where total borrowing is ₹369.22 Cr as of 31 Mar 2026.",
@@ -13367,7 +13371,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -13840,7 +13844,7 @@
         }
       ],
       "symbol": "FIBE",
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796704805689.pdf",
@@ -13906,22 +13910,6 @@
       "ai_score": 68,
       "probability_band": "61-74%",
       "ai_label": "historical-pattern estimate",
-      "prospectus": {
-        "checked_on": "2026-12-13",
-        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/social-worth-technologies-limited-rhp_106126.html",
-        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796704805689.pdf",
-        "kind": "rhp",
-        "facts": {
-          "peer_pe": {
-            "high": 73.16,
-            "low": 15.34,
-            "average": 36.61,
-            "page": 173
-          }
-        },
-        "facts_v": 6
-      },
-      "logo": "logos/social_worth_technologies.png",
       "checks": [
         {
           "id": "ofs",
@@ -13973,6 +13961,22 @@
           "text_gu": "31 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹424 Cr રોક્યા, તેમાં 9 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 2 વીમા કંપનીઓ છે."
         }
       ],
+      "logo": "logos/social_worth_technologies.png",
+      "prospectus": {
+        "checked_on": "2026-12-13",
+        "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/social-worth-technologies-limited-rhp_106126.html",
+        "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796704805689.pdf",
+        "kind": "rhp",
+        "facts": {
+          "peer_pe": {
+            "high": 73.16,
+            "low": 15.34,
+            "average": 36.61,
+            "page": 173
+          }
+        },
+        "facts_v": 6
+      },
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the platform's rapid scale and expanding profitability, with total income growing by about 43% a year from ₹780.09 Cr in FY24 to ₹1601.47 Cr in FY26 while Gross Stage 3 loans improved to 1.20% in Fiscal 2026 (p. 30). The main worry is that unsecured loans formed 98.73% of Total AUM as of September 30, 2026, leaving the loan book vulnerable to credit defaults without any underlying collateral backing (p. 29).",
@@ -14068,12 +14072,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -14374,7 +14378,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -14431,7 +14435,6 @@
       "ai_score": 55,
       "probability_band": "50-61%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/aditya_creative_ornaments.png",
       "checks": [
         {
           "id": "ofs",
@@ -14497,6 +14500,7 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.27 લાખ છે."
         }
       ],
+      "logo": "logos/aditya_creative_ornaments.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is rapid revenue growth of about 64% annually from FY24 to FY26 (₹58 Cr to ₹157 Cr) and a high return on equity of 41.9% in FY26. The main worry is significant customer concentration, with the top 10 customers contributing 91.19% of sales in the six months ended September 2026, alongside negative operating cash flows of ₹1,762.78 lakhs in FY26.",
@@ -14593,12 +14597,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -14879,7 +14883,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -14947,7 +14951,6 @@
       "ai_score": 68,
       "probability_band": "61-74%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/veritas_finance.png",
       "checks": [
         {
           "id": "ofs",
@@ -14999,6 +15002,7 @@
           "text_gu": "18 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹355 Cr રોક્યા, તેમાં 7 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 1 વીમા કંપની છે."
         }
       ],
+      "logo": "logos/veritas_finance.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady expansion in lending, with total income growing by about 19% from ₹1,557 Cr in FY25 to ₹1,849 Cr in FY26 and loan assets reaching ₹10,547 Cr by September 2026. The main worry is high regional concentration, with 92.49% of loan assets concentrated across just five states. Investors must weigh rapid MSME portfolio growth against asset quality risks in informal borrower segments.",
@@ -15095,12 +15099,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -15396,7 +15400,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -15464,7 +15468,6 @@
       "ai_score": 68,
       "probability_band": "61-74%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/incred_holdings.png",
       "checks": [
         {
           "id": "ofs",
@@ -15523,6 +15526,7 @@
           "text_gu": "19 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹445 Cr રોક્યા, તેમાં 4 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 3 વીમા કંપનીઓ છે."
         }
       ],
+      "logo": "logos/incred_holdings.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is strong income growth of about 41% YoY to ₹2,573 Cr and a post‑issue P/E of 14.8x. The main worry is that personal loans make up over 55% of assets and the company carries ₹14,115 Cr of debt, 2.48 times its net worth.",
@@ -15630,12 +15634,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -15973,7 +15977,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -16041,7 +16045,6 @@
       "ai_score": 67,
       "probability_band": "60-74%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/milestone_gears.png",
       "checks": [
         {
           "id": "ofs",
@@ -16100,6 +16103,7 @@
           "text_gu": "25 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹292 Cr રોક્યા, તેમાં 6 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 4 વીમા કંપનીઓ છે."
         }
       ],
+      "logo": "logos/milestone_gears.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady income growth averaging 17% a year and a strong return on equity of 20.9% in Fiscal 2026. The main worry is the high debt level, with total borrowing at 2.76 times the owners' money (debt/equity).",
@@ -16200,12 +16204,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -16510,7 +16514,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -16578,7 +16582,6 @@
       "ai_score": 55,
       "probability_band": "49-60%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/mother_agri_food.png",
       "checks": [
         {
           "id": "ofs",
@@ -16644,6 +16647,7 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.26 લાખ છે."
         }
       ],
+      "logo": "logos/mother_agri_food.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady top-line growth from ₹88 Cr in FY24 to ₹154 Cr in FY26 with a 30.2% return on equity and an issue P/E of 9.91x, well below listed peers averaging 23.86x. The main worry is that despite ₹7.11 Cr profit in FY26, cash flow from operations was negative at ₹-2.29 Cr, alongside 100% reliance on Gujarat for both purchases and sales.",
@@ -16745,12 +16749,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -17070,7 +17074,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -17127,7 +17131,6 @@
       "ai_score": 67,
       "probability_band": "60-74%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/mehta_hitech.png",
       "checks": [
         {
           "id": "ofs",
@@ -17186,6 +17189,7 @@
           "text_gu": "8 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹45 Cr રોક્યા. તેમાં કોઈ ભારતીય મ્યુચ્યુઅલ ફંડ કે વીમા કંપની નથી."
         }
       ],
+      "logo": "logos/mehta_hitech.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady top-line expansion, with total income growing at approximately 30% annually from ₹195.58 Cr in FY24 to ₹330.27 Cr in FY26, backed by a 100% fresh issue. The main worry is the drop in profitability, as profit after tax dropped from ₹18.53 Cr in FY25 to ₹11.98 Cr in FY26 despite rising revenues.",
@@ -17266,12 +17270,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -17550,7 +17554,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -17607,7 +17611,6 @@
       "ai_score": 68,
       "probability_band": "61-74%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/gujarat_victory_forging.png",
       "checks": [
         {
           "id": "ofs",
@@ -17666,6 +17669,7 @@
           "text_gu": "7 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹84 Cr રોક્યા, તેમાં 1 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ છે."
         }
       ],
+      "logo": "logos/gujarat_victory_forging.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the steady income growth from ₹515 Cr to ₹834 Cr and a profit jump to ₹49.9 Cr in FY26. The main worry is that operating cash flow was negative at ₹-32.8 Cr in FY26 despite the reported profit.",
@@ -17750,12 +17754,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -17954,7 +17958,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -18022,7 +18026,6 @@
       "ai_score": 55,
       "probability_band": "50-61%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/yogiraj_powertech.jpg",
       "checks": [
         {
           "id": "ofs",
@@ -18081,6 +18084,7 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.30 લાખ છે."
         }
       ],
+      "logo": "logos/yogiraj_powertech.jpg",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the fresh issue of ₹50.03 Cr, bringing all money into the company, alongside a profit rise to ₹11.41 Cr for FY26. The main worry is the high borrowing where total borrowing stands at ₹54.83 Cr against a net worth of ₹45.16 Cr.",
@@ -18162,12 +18166,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -18451,7 +18455,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -18508,7 +18512,6 @@
       "ai_score": 55,
       "probability_band": "49-60%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/shreyas_fabtech.png",
       "checks": [
         {
           "id": "ofs",
@@ -18567,6 +18570,7 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.40 લાખ છે."
         }
       ],
+      "logo": "logos/shreyas_fabtech.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the company's profitability and cash generation, with profit after tax reaching ₹13.08 Cr in FY26 alongside positive operating cash flow of ₹22.25 Cr. The main worry is high client and revenue concentration, with the top customer contributing 58.29% of FY26 revenue and the top 5 customers accounting for 93.19%. Investors must also weigh low capacity utilization, which stood at 25.66% in FY26.",
@@ -18663,12 +18667,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -18902,7 +18906,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -18959,7 +18963,6 @@
       "ai_score": 55,
       "probability_band": "50-61%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/cloud_interiors.png",
       "checks": [
         {
           "id": "ofs",
@@ -19018,6 +19021,7 @@
           "text_gu": "SME ઇશ્યૂ: નાની કંપની, એક્સચેન્જ દ્વારા મંજૂર (મેઇનબોર્ડ કરતાં હળવી ચકાસણી), અને લિસ્ટિંગ પછી ટ્રેડિંગ ઓછું હોઈ શકે (કેટલાક દિવસે ઓછા ખરીદાર). ઓછામાં ઓછી બિડ ₹1.32 લાખ છે."
         }
       ],
+      "logo": "logos/cloud_interiors.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the rapid business growth, with revenue rising from ₹28.28 Cr in FY24 to ₹51.19 Cr in FY26 and profit after tax jumping from ₹1.09 Cr to ₹8.49 Cr over the same period. The main worry is client concentration and rising debt, with the top 5 clients contributing 90.21% of revenue in the period ended June 30, 2026, alongside total borrowings rising to ₹24.99 Cr.",
@@ -19112,12 +19116,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -19403,7 +19407,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -19471,7 +19475,6 @@
       "ai_score": 68,
       "probability_band": "61-74%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/travelstack_tech.jpg",
       "checks": [
         {
           "id": "ofs",
@@ -19537,6 +19540,7 @@
           "text_gu": "18 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹298 Cr રોક્યા, તેમાં 4 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 1 વીમા કંપની છે."
         }
       ],
+      "logo": "logos/travelstack_tech.jpg",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the return on equity of 22.3% in FY26. The main worry is the price-to-earnings ratio of 233.3 after the issue.",
@@ -19622,12 +19626,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -19939,7 +19943,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -20007,7 +20011,6 @@
       "ai_score": 67,
       "probability_band": "60-74%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/integris_medtech.png",
       "checks": [
         {
           "id": "ofs",
@@ -20073,6 +20076,7 @@
           "text_gu": "42 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹501 Cr રોક્યા, તેમાં 7 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ અને 1 વીમા કંપની છે."
         }
       ],
+      "logo": "logos/integris_medtech.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is total income growing about 30% a year from ₹1,582 Cr in FY24 to ₹2,657 Cr in FY26. The main worry is that FY26 profit jumped 4.1 times to ₹291.6 Cr largely due to a non-recurring exceptional gain of ₹1,695.01 million (p. 26).",
@@ -20156,12 +20160,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-17T08:31:49Z"
+          "at": "2026-12-17T08:37:50Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -20470,7 +20474,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-17T08:31:49Z",
+      "gmp_updated_at": "2026-12-17T08:37:50Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -20527,7 +20531,6 @@
       "ai_score": 67,
       "probability_band": "60-74%",
       "ai_label": "historical-pattern estimate",
-      "logo": "logos/tmc_transformers_india.png",
       "checks": [
         {
           "id": "ofs",
@@ -20579,6 +20582,7 @@
           "text_gu": "25 એન્કર રોકાણકારોએ ખૂલવાના એક દિવસ પહેલાં ₹247 Cr રોક્યા, તેમાં 7 ભારતીય મ્યુચ્યુઅલ ફંડ હાઉસ છે."
         }
       ],
+      "logo": "logos/tmc_transformers_india.png",
       "ai": {
         "en": {
           "bottom_line": "The main attraction is the strong return on equity of 46.6% in FY26. The main worry is the dependence on the railways sector, which accounts for 87.87% of the order book.",
