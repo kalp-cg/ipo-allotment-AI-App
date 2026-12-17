@@ -48,6 +48,17 @@ IST = timezone(timedelta(hours=5, minutes=30))
 # before the 5 PM cut-off for UPI approval.
 LAST_DAY_HOURS = (14, 16)
 AI_READY_HOURS = (8, 21)
+# How long Firebase keeps a push for a phone that is offline (say, data off at night). Past this it is
+# dropped, not shown late. Without it Firebase keeps every push for 4 weeks.
+TTL_HOURS = {
+    "allotment_live": 72,
+    "important_update": 72,
+    "new_ipo": 72,
+    "anchor_list": 48,
+    "ai_ready": 24,
+    "market_flows": 12,  # tomorrow brings new numbers
+}
+LAST_DAY_CLOSE = 17  # 'Bidding closes today' is useless after the 5 PM UPI cut-off
 Sender = Callable[[dict[str, Any]], None]
 
 
@@ -252,7 +263,16 @@ def event_key(event: dict[str, Any]) -> str:
     return f"{event['type']}_{event.get('id') or event['ipo_id']}"
 
 
-def build_message(event: dict[str, Any]) -> dict[str, Any]:
+def ttl(event_type: str, now: datetime | None = None) -> str:
+    """Firebase's android.ttl for this kind of push."""
+    if event_type == "last_day":
+        now_ist = (now or datetime.now(timezone.utc)).astimezone(IST)
+        close = now_ist.replace(hour=LAST_DAY_CLOSE, minute=0, second=0, microsecond=0)
+        return f"{max(0, int((close - now_ist).total_seconds()))}s"
+    return f"{TTL_HOURS[event_type] * 3600}s"
+
+
+def build_message(event: dict[str, Any], now: datetime | None = None) -> dict[str, Any]:
     """One message per event: a phone subscribed to several of its topics still gets it once."""
     topics = event["topics"]
     target = {"topic": topics[0]} if len(topics) == 1 else {"condition": " || ".join(f"'{t}' in topics" for t in topics)}
@@ -262,6 +282,7 @@ def build_message(event: dict[str, Any]) -> dict[str, Any]:
         "data": {"type": event["type"], "ipo_id": event["ipo_id"]},
         "android": {
             "priority": "high",
+            "ttl": ttl(event["type"], now),
             "notification": {"channel_id": CHANNELS[event["type"]], "tag": event_key(event)},
         },
     }
@@ -274,7 +295,7 @@ def build_wake_message(event: dict[str, Any]) -> dict[str, Any]:
     return {
         **target,
         "data": {"type": "allotment_check", "ipo_id": event["ipo_id"]},
-        "android": {"priority": "high"},
+        "android": {"priority": "high", "ttl": ttl(event["type"])},
     }
 
 
