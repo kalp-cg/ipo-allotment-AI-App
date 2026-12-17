@@ -1,7 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T12:45:43Z",
+  "generated_at": "2026-12-17T12:48:41Z",
   "alerts": [
+    {
+      "id": "flows_2026-12-17",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 17 Dec",
+      "body": "🌍 FII bought ₹1,473 Cr net · 🇮🇳 DII bought ₹1,350 Cr net · Net +₹2,823 Cr (provisional).",
+      "flows": {
+        "date": "2026-12-17",
+        "fii_net": 1472.66,
+        "dii_net": 1350.49,
+        "combined_net": 2823.15
+      },
+      "detected_at": "2026-12-17T12:48:35Z",
+      "action": "none"
+    },
     {
       "id": "last_2026-12-17",
       "type": "last_day",
@@ -112,28 +130,6 @@
       "body": "Anchor list is out. ₹92.01 Cr at ₹819 a share · 8 investors.",
       "detected_at": "2026-12-16T12:50:01Z",
       "action": "open_detail"
-    },
-    {
-      "id": "flows_2026-12-16",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 16 Dec",
-      "body": "🌍 FII bought ₹1,984 Cr net · 🇮🇳 DII sold ₹426 Cr net · Net +₹1,558 Cr (provisional).",
-      "flows": {
-        "date": "2026-12-16",
-        "fii_net": 1984.4,
-        "dii_net": -426.4,
-        "combined_net": 1558.0,
-        "fii_buy": 15166.0,
-        "fii_sell": 13181.6,
-        "dii_buy": 16890.9,
-        "dii_sell": 17317.3
-      },
-      "detected_at": "2026-12-16T12:50:55Z",
-      "action": "none"
     },
     {
       "id": "new_sagar_defence_engineering",
