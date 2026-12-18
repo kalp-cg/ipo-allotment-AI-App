@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T14:28:58Z",
-  "generated_ist": "18 Dec 2026, 07:58:58 PM IST",
+  "generated_at": "2026-12-18T14:34:01Z",
+  "generated_ist": "18 Dec 2026, 08:04:01 PM IST",
   "events": [
+    {
+      "key": "allotment_live_meta_tech_ventures",
+      "type": "allotment_live",
+      "ipo_id": "meta_tech_ventures",
+      "title": "Allotment out: Meta Tech Ventures",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-18",
+      "detected_at": "2026-12-18T14:34:01Z",
+      "detected_ist": "18 Dec 2026, 08:04:01 PM IST",
+      "pushed_at": "2026-12-18T14:34:01Z",
+      "pushed_ist": "18 Dec 2026, 08:04:01 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "kfintech",
+        "source_at": "2026-12-18T14:34:01Z"
+      }
+    },
     {
       "key": "market_flows_2026-12-18",
       "type": "market_flows",
@@ -1158,39 +1182,40 @@
   ],
   "daily_runs": {
     "2026-12-18": {
-      "runs": 206,
+      "runs": 207,
       "first_run_at": "2026-12-17T18:32:35Z",
       "first_run_ist": "18 Dec 2026, 12:02:35 AM IST",
-      "last_run_at": "2026-12-18T14:28:58Z",
-      "last_run_ist": "18 Dec 2026, 07:58:58 PM IST",
+      "last_run_at": "2026-12-18T14:34:01Z",
+      "last_run_ist": "18 Dec 2026, 08:04:01 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 206,
-        "skyline": 206,
-        "integrated": 206,
+        "mufg_intime": 207,
+        "skyline": 207,
+        "integrated": 207,
         "bigshare": 31,
         "kfintech": 31
       },
       "registrar_total_runs": {
-        "mufg_intime": 206,
-        "bigshare": 206,
-        "skyline": 206,
-        "integrated": 206,
-        "kfintech": 206
+        "mufg_intime": 207,
+        "bigshare": 207,
+        "skyline": 207,
+        "integrated": 207,
+        "kfintech": 207
       },
       "flows_checks": {
-        "runs": 206,
+        "runs": 207,
         "ok": 28,
-        "skipped": 178,
+        "skipped": 179,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "allotment_live": 1,
         "market_flows": 1,
         "last_day": 1
       },
-      "sent_count": 2,
+      "sent_count": 3,
       "failed_count": 0
     },
     "2026-12-17": {
