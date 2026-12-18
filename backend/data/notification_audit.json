@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T15:00:59Z",
-  "generated_ist": "18 Dec 2026, 08:30:59 PM IST",
+  "generated_at": "2026-12-18T15:04:55Z",
+  "generated_ist": "18 Dec 2026, 08:34:55 PM IST",
   "events": [
+    {
+      "key": "allotment_live_alps_digital_devices",
+      "type": "allotment_live",
+      "ipo_id": "alps_digital_devices",
+      "title": "Allotment out: Alps Digital Devices",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-18",
+      "detected_at": "2026-12-18T15:04:55Z",
+      "detected_ist": "18 Dec 2026, 08:34:55 PM IST",
+      "pushed_at": "2026-12-18T15:04:55Z",
+      "pushed_ist": "18 Dec 2026, 08:34:55 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "cameo",
+        "source_at": "2026-12-18T15:04:55Z"
+      }
+    },
     {
       "key": "allotment_live_meta_tech_ventures",
       "type": "allotment_live",
@@ -1182,40 +1206,40 @@
   ],
   "daily_runs": {
     "2026-12-18": {
-      "runs": 213,
+      "runs": 214,
       "first_run_at": "2026-12-17T18:32:35Z",
       "first_run_ist": "18 Dec 2026, 12:02:35 AM IST",
-      "last_run_at": "2026-12-18T15:00:59Z",
-      "last_run_ist": "18 Dec 2026, 08:30:59 PM IST",
+      "last_run_at": "2026-12-18T15:04:55Z",
+      "last_run_ist": "18 Dec 2026, 08:34:55 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 213,
-        "skyline": 213,
-        "integrated": 213,
+        "mufg_intime": 214,
+        "skyline": 214,
+        "integrated": 214,
         "bigshare": 34,
         "kfintech": 34
       },
       "registrar_total_runs": {
-        "mufg_intime": 213,
-        "bigshare": 213,
-        "skyline": 213,
-        "integrated": 213,
-        "kfintech": 213
+        "mufg_intime": 214,
+        "bigshare": 214,
+        "skyline": 214,
+        "integrated": 214,
+        "kfintech": 214
       },
       "flows_checks": {
-        "runs": 213,
+        "runs": 214,
         "ok": 28,
-        "skipped": 185,
+        "skipped": 186,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "allotment_live": 1,
+        "allotment_live": 2,
         "market_flows": 1,
         "last_day": 1
       },
-      "sent_count": 3,
+      "sent_count": 4,
       "failed_count": 0
     },
     "2026-12-17": {
