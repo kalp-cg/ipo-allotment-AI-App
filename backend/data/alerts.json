@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T18:41:41Z",
+  "generated_at": "2026-12-18T18:44:20Z",
   "alerts": [
+    {
+      "id": "allot_paptech_corp",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "paptech_corp",
+      "ipo_name": "Paptech Corp",
+      "category": "SME",
+      "title": "Paptech Corp (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-18T18:43:32Z",
+      "event_date": "2026-12-18",
+      "action": "open_queue"
+    },
     {
       "id": "allot_dasra_healthcare",
       "type": "allotment_out",

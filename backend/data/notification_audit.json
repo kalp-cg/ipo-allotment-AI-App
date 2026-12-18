@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T18:40:49Z",
-  "generated_ist": "19 Dec 2026, 12:10:49 AM IST",
+  "generated_at": "2026-12-18T18:43:32Z",
+  "generated_ist": "19 Dec 2026, 12:13:32 AM IST",
   "events": [
+    {
+      "key": "allotment_live_paptech_corp",
+      "type": "allotment_live",
+      "ipo_id": "paptech_corp",
+      "title": "Allotment out: Paptech Corp",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-19",
+      "detected_at": "2026-12-18T18:43:32Z",
+      "detected_ist": "19 Dec 2026, 12:13:32 AM IST",
+      "pushed_at": "2026-12-18T18:43:32Z",
+      "pushed_ist": "19 Dec 2026, 12:13:32 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "MUFG Intime India IPO list",
+        "allotment_sources": [
+          "registrar_api_dropdown"
+        ],
+        "adapter_id": "mufg_intime",
+        "source_at": "2026-12-18T18:43:32Z"
+      }
+    },
     {
       "key": "allotment_live_dasra_healthcare",
       "type": "allotment_live",
@@ -1230,33 +1254,35 @@
   ],
   "daily_runs": {
     "2026-12-19": {
-      "runs": 3,
+      "runs": 4,
       "first_run_at": "2026-12-18T18:30:48Z",
       "first_run_ist": "19 Dec 2026, 12:00:48 AM IST",
-      "last_run_at": "2026-12-18T18:40:49Z",
-      "last_run_ist": "19 Dec 2026, 12:10:49 AM IST",
+      "last_run_at": "2026-12-18T18:43:32Z",
+      "last_run_ist": "19 Dec 2026, 12:13:32 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 3,
-        "skyline": 3,
-        "integrated": 3
+        "mufg_intime": 4,
+        "skyline": 4,
+        "integrated": 4
       },
       "registrar_total_runs": {
-        "mufg_intime": 3,
-        "bigshare": 3,
-        "skyline": 3,
-        "integrated": 3,
-        "kfintech": 3
+        "mufg_intime": 4,
+        "bigshare": 4,
+        "skyline": 4,
+        "integrated": 4,
+        "kfintech": 4
       },
       "flows_checks": {
-        "runs": 3,
+        "runs": 4,
         "ok": 0,
-        "skipped": 3,
+        "skipped": 4,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "allotment_live": 1
+      },
+      "sent_count": 1,
       "failed_count": 0
     },
     "2026-12-18": {
