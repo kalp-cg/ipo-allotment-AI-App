@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T18:26:03Z",
-  "generated_ist": "18 Dec 2026, 11:56:03 PM IST",
+  "generated_at": "2026-12-18T18:30:48Z",
+  "generated_ist": "19 Dec 2026, 12:00:48 AM IST",
   "events": [
     {
       "key": "allotment_live_dasra_healthcare",
@@ -1229,6 +1229,36 @@
     }
   ],
   "daily_runs": {
+    "2026-12-19": {
+      "runs": 1,
+      "first_run_at": "2026-12-18T18:30:48Z",
+      "first_run_ist": "19 Dec 2026, 12:00:48 AM IST",
+      "last_run_at": "2026-12-18T18:30:48Z",
+      "last_run_ist": "19 Dec 2026, 12:00:48 AM IST",
+      "registrar_ok_runs": {
+        "mufg_intime": 1,
+        "skyline": 1,
+        "integrated": 1
+      },
+      "registrar_total_runs": {
+        "mufg_intime": 1,
+        "bigshare": 1,
+        "skyline": 1,
+        "integrated": 1,
+        "kfintech": 1
+      },
+      "flows_checks": {
+        "runs": 1,
+        "ok": 0,
+        "skipped": 1,
+        "sources": [
+          "5paisa FII/DII data (unofficial, exchange provisional figures)"
+        ]
+      },
+      "counts_by_type": {},
+      "sent_count": 0,
+      "failed_count": 0
+    },
     "2026-12-18": {
       "runs": 254,
       "first_run_at": "2026-12-17T18:32:35Z",
