@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T21:14:36Z",
-  "full_run_at": "2026-12-18T19:19:45Z",
+  "generated_at": "2026-12-18T21:30:19Z",
+  "full_run_at": "2026-12-18T21:30:19Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
@@ -14,7 +14,7 @@
         "neptune_holidays": "busy",
         "apar_advertisers": "busy",
         "ndr_invit_trust_invit": "slow",
-        "ujin_pharma": "slow",
+        "ujin_pharma": "busy",
         "svatantra_microfin": "busy",
         "sobo_films_holdings": "daily_limit",
         "atomberg_technologies": "busy",
@@ -37,8 +37,18 @@
     },
     "ai_quality": {
       "checked": 122,
-      "clean": 115,
+      "clean": 114,
       "issues": {
+        "sagar_defence_engineering": [
+          "hidden point without page: Top 10 customers are not disclosed due to defence confidenti",
+          "hidden point without page: Revenue from product sales accounted for 97.74% of total rev",
+          "hidden point without page: Trade receivable days have increased significantly, raising ",
+          "hidden point without page: Weighted average cost of acquisition for primary issuances i",
+          "hidden point without page: The company acquired an MRO business for ₹75 Cr to expand ma",
+          "hard-to-copy point without page: The company says its GENISYS autonomy software and integrate",
+          "hard-to-copy point without page: Selection by the Indian Navy for the iDEX DISC 7 / SPRINT au",
+          "hard-to-copy point without page: Collaboration with Boeing’s Liquid Robotics for joint develo"
+        ],
         "ndr_invit_trust_invit": [
           "hard-to-copy point looks generic: The company says its strategic locations, on-site facility m"
         ],
@@ -78,7 +88,7 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-18T21:14:36Z",
+      "last_success_at": "2026-12-18T21:30:19Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -92,31 +102,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-18T21:14:36Z"
+          "at": "2026-12-18T21:30:19Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-18T21:14:36Z"
+          "at": "2026-12-18T21:30:19Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-18T21:14:36Z"
+          "at": "2026-12-18T21:30:19Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-18T21:14:36Z"
+          "at": "2026-12-18T21:30:19Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-18T21:14:36Z"
+          "at": "2026-12-18T21:30:19Z"
         }
       },
       "count": 40
@@ -133,29 +143,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-18T21:14:36Z",
+      "last_success_at": "2026-12-18T21:30:19Z",
       "errors": [],
       "events_tracked": 59
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-18T19:26:26Z",
+      "last_success_at": "2026-12-18T21:36:14Z",
       "warnings": [],
       "count": 159
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-18T19:19:45Z",
+      "last_success_at": "2026-12-18T21:30:19Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-18T19:19:45Z",
+      "last_success_at": "2026-12-18T21:30:19Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-18T19:19:45Z",
+      "last_success_at": "2026-12-18T21:30:19Z",
       "errors": []
     },
     "track_record": {
@@ -164,7 +174,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-18T21:14:36Z",
+      "last_success_at": "2026-12-18T21:30:19Z",
       "errors": []
     },
     "data_health": {
