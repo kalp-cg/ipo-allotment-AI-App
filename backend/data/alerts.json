@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T15:35:53Z",
+  "generated_at": "2026-12-18T15:41:10Z",
   "alerts": [
+    {
+      "id": "allot_dasra_healthcare",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "dasra_healthcare",
+      "ipo_name": "Dasra Healthcare",
+      "category": "SME",
+      "title": "Dasra Healthcare (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-18T15:40:30Z",
+      "event_date": "2026-12-18",
+      "action": "open_queue"
+    },
     {
       "id": "allot_alps_digital_devices",
       "type": "allotment_out",
