@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T05:53:51Z",
+  "generated_at": "2026-12-19T05:58:53Z",
   "alerts": [
     {
       "id": "allot_paptech_corp",
@@ -343,6 +343,45 @@
       "body": "Allotment is out. Tap to check all your PANs.",
       "detected_at": "2026-12-15T17:22:23Z",
       "event_date": "2026-12-15",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_incred_holdings",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "incred_holdings",
+      "ipo_name": "InCred Holdings",
+      "category": "MAINBOARD",
+      "title": "InCred Holdings (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-14T18:20:31Z",
+      "event_date": "2026-12-14",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_veritas_finance",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "veritas_finance",
+      "ipo_name": "Veritas Finance",
+      "category": "MAINBOARD",
+      "title": "Veritas Finance (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-14T17:31:59Z",
+      "event_date": "2026-12-14",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_aditya_creative_ornaments",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "aditya_creative_ornaments",
+      "ipo_name": "Aditya Creative Ornaments",
+      "category": "SME",
+      "title": "Aditya Creative Ornaments (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-14T17:24:55Z",
+      "event_date": "2026-12-14",
       "action": "open_queue"
     },
     {
