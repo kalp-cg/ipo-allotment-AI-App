@@ -1,8 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T02:26:41Z",
-  "generated_ist": "20 Dec 2026, 07:56:41 AM IST",
+  "generated_at": "2026-12-20T02:31:45Z",
+  "generated_ist": "20 Dec 2026, 08:01:45 AM IST",
   "events": [
+    {
+      "key": "ai_ready_ecofuel_systems_india",
+      "type": "ai_ready",
+      "ipo_id": "ecofuel_systems_india",
+      "title": "AI has read the prospectus: Ecofuel Systems India",
+      "body": "The main attraction is the steady top-line growth where total income rose from ₹76.3 Cr in FY24 to ₹95.81 Cr in FY26, with an EBITDA margin of 19.71% and RoNW of 14.8%. The main worry is the heavy supplier dependence on Landi Renzo S.p.A., which accounted for 42.45% of total purchases in FY26 under an exclusive agreement that can be terminated on one month notice without reason.",
+      "ist_date": "2026-12-20",
+      "detected_at": "2026-12-20T02:31:45Z",
+      "detected_ist": "20 Dec 2026, 08:01:45 AM IST",
+      "pushed_at": "2026-12-20T02:31:45Z",
+      "pushed_ist": "20 Dec 2026, 08:01:45 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {}
+    },
     {
       "key": "allotment_live_paptech_corp",
       "type": "allotment_live",
@@ -1254,35 +1271,37 @@
   ],
   "daily_runs": {
     "2026-12-20": {
-      "runs": 41,
+      "runs": 42,
       "first_run_at": "2026-12-19T18:37:20Z",
       "first_run_ist": "20 Dec 2026, 12:07:20 AM IST",
-      "last_run_at": "2026-12-20T02:26:41Z",
-      "last_run_ist": "20 Dec 2026, 07:56:41 AM IST",
+      "last_run_at": "2026-12-20T02:31:45Z",
+      "last_run_ist": "20 Dec 2026, 08:01:45 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 41,
-        "skyline": 41,
-        "integrated": 41,
+        "mufg_intime": 42,
+        "skyline": 42,
+        "integrated": 42,
         "bigshare": 4,
         "kfintech": 4
       },
       "registrar_total_runs": {
-        "mufg_intime": 41,
-        "bigshare": 41,
-        "skyline": 41,
-        "integrated": 41,
-        "kfintech": 41
+        "mufg_intime": 42,
+        "bigshare": 42,
+        "skyline": 42,
+        "integrated": 42,
+        "kfintech": 42
       },
       "flows_checks": {
-        "runs": 41,
+        "runs": 42,
         "ok": 0,
-        "skipped": 41,
+        "skipped": 42,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "ai_ready": 1
+      },
+      "sent_count": 1,
       "failed_count": 0
     },
     "2026-12-19": {
