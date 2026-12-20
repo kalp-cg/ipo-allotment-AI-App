@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T06:18:28Z",
-  "full_run_at": "2026-12-20T04:23:12Z",
+  "generated_at": "2026-12-20T06:34:09Z",
+  "full_run_at": "2026-12-20T06:34:09Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
@@ -73,16 +73,15 @@
     "history": {
       "ok": true,
       "count": 354,
-      "last_success_at": "2026-12-20T04:23:52Z",
-      "errors": [],
+      "fresh_until": "2026-12-20T04:23:52Z",
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-20T06:18:28Z",
+      "last_success_at": "2026-12-20T06:34:09Z",
       "warnings": [
-        "Exchange https://www.nseindia.com/api/ipo-current-issue: Disallowed or unreachable robots.txt for https://www.nseindia.com/api/ipo-current-issue",
-        "Exchange https://www.nseindia.com/api/ipo-upcoming: Disallowed or unreachable robots.txt for https://www.nseindia.com/api/ipo-upcoming",
+        "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
+        "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
@@ -91,31 +90,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-20T06:18:28Z"
+          "at": "2026-12-20T06:34:09Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-20T06:18:28Z"
+          "at": "2026-12-20T06:34:09Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-20T06:18:28Z"
+          "at": "2026-12-20T06:34:09Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-20T06:18:28Z"
+          "at": "2026-12-20T06:34:09Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": true,
           "error": null,
-          "at": "2026-12-20T06:18:28Z"
+          "at": "2026-12-20T06:34:09Z"
         }
       },
       "count": 40
@@ -132,29 +131,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-20T06:18:28Z",
+      "last_success_at": "2026-12-20T06:34:09Z",
       "errors": [],
       "events_tracked": 60
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-20T04:23:59Z",
+      "last_success_at": "2026-12-20T06:34:54Z",
       "warnings": [],
       "count": 159
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-20T04:23:12Z",
+      "last_success_at": "2026-12-20T06:34:09Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-20T04:23:12Z",
+      "last_success_at": "2026-12-20T06:34:09Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-20T04:23:12Z",
+      "last_success_at": "2026-12-20T06:34:09Z",
       "errors": []
     },
     "track_record": {
@@ -163,7 +162,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-20T06:18:28Z",
+      "last_success_at": "2026-12-20T06:34:09Z",
       "errors": []
     },
     "data_health": {
