@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T00:27:53Z",
+  "generated_at": "2026-12-21T00:43:02Z",
   "data_mode": "live",
   "ipos": [
     {
@@ -14,10 +14,10 @@
       "registrar": "Bigshare Services Pvt.Ltd.",
       "adapter_id": "bigshare",
       "registrar_url": "https://ipo.bigshareonline.com/IPO_Status.html",
-      "price_min": 0.0,
-      "price_max": 0.0,
-      "lot_size": 0,
-      "issue_size_cr": 0.0,
+      "price_min": 252.0,
+      "price_max": 265.0,
+      "lot_size": 56,
+      "issue_size_cr": 429.07,
       "subscription": {
         "retail": 0.0,
         "nii": 0.0,
@@ -35,9 +35,9 @@
       "allotment_sources": [],
       "sources": {
         "price_band": {
-          "name": "InvestorGain listing (unofficial)",
+          "name": "IPOji Calendar (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -183,13 +183,30 @@
       "face_value": 2.0,
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-21",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://translineindia.com/documents/ipo-documents/rhp.pdf",
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
       "day_wise_subscription": [],
+      "lot_distribution": {
+        "retail": {
+          "lots": 1,
+          "min_shares": 56,
+          "min_amount": 14840.0
+        },
+        "shni": {
+          "lots": 14,
+          "min_shares": 784,
+          "min_amount": 207760.0
+        },
+        "bhni": {
+          "lots": 68,
+          "min_shares": 3808,
+          "min_amount": 1009120.0
+        }
+      },
       "track": {
         "label": "Mainboard IPOs",
         "n": 135,
@@ -271,10 +288,10 @@
       "checks": [
         {
           "id": "ofs",
-          "tone": "watch",
-          "text": "100% of the ₹2 Cr issue is an offer for sale: that money goes to existing shareholders, not into the company.",
-          "text_hi": "₹2 Cr के इश्यू का 100% ऑफर फॉर सेल है: यह पैसा मौजूदा शेयरधारकों को जाता है, कंपनी में नहीं।",
-          "text_gu": "₹2 Cr ના ઇશ્યૂનો 100% ઓફર ફોર સેલ છે: આ પૈસા હાલના શેરધારકોને જાય છે, કંપનીમાં નહીં."
+          "tone": "strong",
+          "text": "100% of the ₹429 Cr issue is fresh money that goes into the company.",
+          "text_hi": "₹429 Cr के इश्यू का 100% नया पैसा है, जो कंपनी में जाता है।",
+          "text_gu": "₹429 Cr ના ઇશ્યૂનો 100% નવા પૈસા છે, જે કંપનીમાં જાય છે."
         },
         {
           "id": "revenue",
@@ -331,6 +348,13 @@
           "text": "The prospectus says promoters have not pledged their shares for loans (p. 115).",
           "text_hi": "प्रॉस्पेक्टस कहता है कि प्रमोटरों ने कर्ज़ के लिए अपने शेयर गिरवी नहीं रखे (p. 115)।",
           "text_gu": "પ્રોસ્પેક્ટસ કહે છે કે પ્રમોટરોએ લોન માટે પોતાના શેર ગીરવે મૂક્યા નથી (p. 115)."
+        },
+        {
+          "id": "promoter_cost",
+          "tone": "info",
+          "text": "Promoters paid ₹1.96 a share on average (bonus shares included, p. 118); the issue price is ₹265, 135.2 times that.",
+          "text_hi": "प्रमोटरों ने औसतन ₹1.96 प्रति शेयर चुकाया (बोनस शेयर मिलाकर, p. 118); इश्यू प्राइस ₹265 है, यानी उसका 135.2 गुना।",
+          "text_gu": "પ્રમોટરોએ સરેરાશ ₹1.96 પ્રતિ શેર ચૂકવ્યા (બોનસ શેર સાથે, p. 118); ઇશ્યૂ ભાવ ₹265 છે, એટલે તેના 135.2 ગણા."
         }
       ],
       "ai": {
@@ -535,12 +559,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -574,7 +598,7 @@
       ],
       "gmp_inr": 0.0,
       "gmp_pct": 0.0,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/maharaja-polyfab-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/maharaja-polyfab-logo.png",
@@ -904,17 +928,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         }
       },
       "data_origin": "live",
@@ -953,7 +977,7 @@
       ],
       "gmp_inr": 7.0,
       "gmp_pct": 5.15,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/krishna-buildspace-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/krishna-buildspace-logo.png",
@@ -1075,7 +1099,7 @@
         },
         "face_value": 10.0,
         "price_low": 129.0,
-        "fetched_at": "2026-12-21T00:27:53Z",
+        "fetched_at": "2026-12-21T00:43:02Z",
         "source_url": "https://www.investorgain.com/ipo/krishna-buildspace-ipo/2091/",
         "v": 5,
         "about_hi": [
@@ -1401,17 +1425,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         }
       },
       "data_origin": "live",
@@ -1455,7 +1479,7 @@
       ],
       "gmp_inr": 4.0,
       "gmp_pct": 4.08,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/sagar-defence-engineering-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/sagar-defence-engineering-limited-logo.png",
@@ -1580,7 +1604,7 @@
         },
         "face_value": 2.0,
         "price_low": 93.0,
-        "fetched_at": "2026-12-21T00:27:53Z",
+        "fetched_at": "2026-12-21T00:43:02Z",
         "source_url": "https://www.investorgain.com/ipo/sagar-defence-engineering-ipo/2387/",
         "v": 5,
         "about_hi": [
@@ -1959,17 +1983,17 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         }
       },
       "data_origin": "live",
@@ -2008,7 +2032,7 @@
       ],
       "gmp_inr": 10.0,
       "gmp_pct": 7.04,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/supreet-chemicals-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/logo-supreet.png",
@@ -2132,7 +2156,7 @@
         },
         "face_value": 2.0,
         "price_low": 134.0,
-        "fetched_at": "2026-12-21T00:27:53Z",
+        "fetched_at": "2026-12-21T00:43:02Z",
         "source_url": "https://www.investorgain.com/ipo/supreet-chemicals-ipo/1882/",
         "v": 5,
         "about_hi": [
@@ -2479,12 +2503,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -2528,7 +2552,7 @@
       ],
       "gmp_inr": 10.0,
       "gmp_pct": 9.26,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/ecofuel-systems-india-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/ecofuel-logo.jpg",
@@ -3030,12 +3054,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -3079,7 +3103,7 @@
       ],
       "gmp_inr": 0.0,
       "gmp_pct": 0.0,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/neptune-holidays-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/neptune-holidays-logo.png",
@@ -3664,7 +3688,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -3674,7 +3698,7 @@
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -3728,7 +3752,7 @@
       ],
       "gmp_inr": 1.0,
       "gmp_pct": 1.33,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/apar-advertisers-ipo",
       "anchor_file": "https://assets.ipopremium.in/images/ipo/apar_advertisers_ltd_bse_sme_anchor_1797519413.pdf",
       "anchor_url": "https://assets.ipopremium.in/images/ipo/apar_advertisers_ltd_bse_sme_anchor_1797519413.pdf",
@@ -4417,7 +4441,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -4639,7 +4663,7 @@
         }
       ],
       "symbol": "NDRINVIT",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "face_value": 2,
       "issue_type": "Bookbuilding IPO",
@@ -4931,7 +4955,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -4941,7 +4965,7 @@
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -5010,7 +5034,7 @@
       ],
       "gmp_inr": 266.0,
       "gmp_pct": 49.35,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/anjali-labtech-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/anjali-labtech-logo.png",
@@ -5672,7 +5696,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -5682,7 +5706,7 @@
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -5751,7 +5775,7 @@
       ],
       "gmp_inr": 88.0,
       "gmp_pct": 20.71,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/carlsberg-india-ipo",
       "anchor_file": "https://nsearchives.nseindia.com/content/ipo/ANCHOR_CARLINDIA.zip",
       "anchor_url": "https://nsearchives.nseindia.com/content/ipo/ANCHOR_CARLINDIA.zip",
@@ -6499,7 +6523,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -6509,7 +6533,7 @@
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -6578,7 +6602,7 @@
       ],
       "gmp_inr": 0.0,
       "gmp_pct": 0.0,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/hotel-polo-towers-ipo",
       "anchor_file": "https://assets.ipopremium.in/images/ipo/hotel_polo_towers_ltd_mainboard_anchor_1797429552.pdf",
       "anchor_url": "https://assets.ipopremium.in/images/ipo/hotel_polo_towers_ltd_mainboard_anchor_1797429552.pdf",
@@ -7279,7 +7303,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -7289,7 +7313,7 @@
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -7343,7 +7367,7 @@
       ],
       "gmp_inr": 0.0,
       "gmp_pct": 0.0,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/harit-industries-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/harit_industries_logo.png",
@@ -7770,7 +7794,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -7780,7 +7804,7 @@
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -7849,7 +7873,7 @@
       ],
       "gmp_inr": 6.0,
       "gmp_pct": 3.92,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/ujin-pharma-ipo",
       "anchor_file": "https://assets.ipopremium.in/images/ipo/ujin_pharma_ltd_mainboard_anchor_1797421726.pdf",
       "anchor_url": "https://assets.ipopremium.in/images/ipo/ujin_pharma_ltd_mainboard_anchor_1797421726.pdf",
@@ -8545,7 +8569,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -8555,7 +8579,7 @@
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:02:00Z"
+          "at": "2026-12-21T00:32:00Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -8629,7 +8653,7 @@
       ],
       "gmp_inr": 30.0,
       "gmp_pct": 3.66,
-      "gmp_updated_at": "2026-12-21T00:02:00Z",
+      "gmp_updated_at": "2026-12-21T00:32:00Z",
       "ipoji_url": "https://www.ipoji.com/ipo/appl-containers-ipo",
       "anchor_file": "https://assets.ipopremium.in/images/ipo/appl_containers_ltd_mainboard_anchor_1797425367.pdf",
       "anchor_url": "https://assets.ipopremium.in/images/ipo/appl_containers_ltd_mainboard_anchor_1797425367.pdf",
@@ -9303,7 +9327,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -9726,7 +9750,7 @@
         }
       ],
       "symbol": "SILLVERTON",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://sillvertonindustries.com/assets/downloads/rhp/red-herring-prospectus.pdf",
@@ -10089,7 +10113,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -10555,7 +10579,7 @@
         }
       ],
       "symbol": "SVATANTRA",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.svatantramicrofin.com/uploads/Red_Herring_Prospectus_RHP_15646a2967.pdf",
@@ -10917,7 +10941,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -10932,7 +10956,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         }
       },
       "data_origin": "live",
@@ -11207,7 +11231,7 @@
         }
       ],
       "symbol": "METATECH",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.chittorgarh.net/reports/ipo_notes/metatech_venturesprospectus.pdf",
@@ -11548,7 +11572,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -11563,7 +11587,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         }
       },
       "data_origin": "live",
@@ -11931,7 +11955,7 @@
         }
       ],
       "symbol": "DASRA",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
@@ -12276,7 +12300,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -12642,7 +12666,7 @@
       ],
       "symbol": "PAPTECH",
       "registrar_company_id": "11987",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.afsl.co.in/pdfnew/Paptech%20RHP.pdf",
@@ -13010,7 +13034,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -13025,7 +13049,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         }
       },
       "data_origin": "live",
@@ -13450,7 +13474,7 @@
         }
       ],
       "symbol": "ADD",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
@@ -13825,7 +13849,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -14064,7 +14088,7 @@
         }
       ],
       "symbol": "SOBO",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -14330,7 +14354,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -14713,7 +14737,7 @@
         }
       ],
       "symbol": "GOVIN",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796715017672_1434.pdf",
@@ -15097,7 +15121,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -15603,7 +15627,7 @@
       ],
       "symbol": "ATOMBERG",
       "registrar_company_id": "11986",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796617177892.pdf",
@@ -15981,7 +16005,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -16430,7 +16454,7 @@
         }
       ],
       "symbol": "PRISMOYO",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF",
@@ -16786,7 +16810,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -17218,7 +17242,7 @@
       ],
       "symbol": "LALBABA",
       "registrar_company_id": "11984",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -17514,7 +17538,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -17988,7 +18012,7 @@
       ],
       "symbol": "FIBE",
       "registrar_company_id": "11983",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796704805689.pdf",
@@ -18324,12 +18348,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -18630,7 +18654,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -18959,12 +18983,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -19245,7 +19269,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -19571,12 +19595,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -19872,7 +19896,7 @@
         }
       ],
       "registrar_company_id": "11982",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -20230,12 +20254,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -20572,7 +20596,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -20901,12 +20925,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -21210,7 +21234,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -21565,12 +21589,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -21890,7 +21914,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -22158,12 +22182,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -22442,7 +22466,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -22722,12 +22746,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -22926,7 +22950,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -23208,12 +23232,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -23498,7 +23522,7 @@
         }
       ],
       "registrar_company_id": "11981",
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -23808,12 +23832,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -24047,7 +24071,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -24349,12 +24373,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -24640,7 +24664,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -24949,12 +24973,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -25266,7 +25290,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -25569,12 +25593,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-21T00:27:53Z"
+          "at": "2026-12-21T00:43:02Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -25883,7 +25907,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-21T00:27:53Z",
+      "gmp_updated_at": "2026-12-21T00:43:02Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
