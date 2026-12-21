@@ -1,8 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T04:14:14Z",
-  "generated_ist": "21 Dec 2026, 09:44:14 AM IST",
+  "generated_at": "2026-12-21T04:19:10Z",
+  "generated_ist": "21 Dec 2026, 09:49:10 AM IST",
   "events": [
+    {
+      "key": "new_ipo_conceptia_technologies",
+      "type": "new_ipo",
+      "ipo_id": "conceptia_technologies",
+      "title": "New IPO: Conceptia Technologies",
+      "body": "SME · Price ₹81 · opens 28 Dec",
+      "ist_date": "2026-12-21",
+      "detected_at": "2026-12-21T04:19:10Z",
+      "detected_ist": "21 Dec 2026, 09:49:10 AM IST",
+      "pushed_at": "2026-12-21T04:19:10Z",
+      "pushed_ist": "21 Dec 2026, 09:49:10 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "InvestorGain listing (unofficial)",
+        "category": "sme",
+        "open_date": "2026-12-28",
+        "close_date": "2026-12-30"
+      }
+    },
     {
       "key": "ai_ready_krishna_buildspace",
       "type": "ai_ready",
@@ -1305,37 +1327,38 @@
   ],
   "daily_runs": {
     "2026-12-21": {
-      "runs": 59,
+      "runs": 60,
       "first_run_at": "2026-12-20T18:51:29Z",
       "first_run_ist": "21 Dec 2026, 12:21:29 AM IST",
-      "last_run_at": "2026-12-21T04:14:14Z",
-      "last_run_ist": "21 Dec 2026, 09:44:14 AM IST",
+      "last_run_at": "2026-12-21T04:19:10Z",
+      "last_run_ist": "21 Dec 2026, 09:49:10 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 59,
-        "skyline": 59,
-        "integrated": 59,
+        "mufg_intime": 60,
+        "skyline": 60,
+        "integrated": 60,
         "bigshare": 10,
         "kfintech": 10
       },
       "registrar_total_runs": {
-        "mufg_intime": 59,
-        "bigshare": 59,
-        "skyline": 59,
-        "integrated": 59,
-        "kfintech": 59
+        "mufg_intime": 60,
+        "bigshare": 60,
+        "skyline": 60,
+        "integrated": 60,
+        "kfintech": 60
       },
       "flows_checks": {
-        "runs": 59,
+        "runs": 60,
         "ok": 0,
-        "skipped": 59,
+        "skipped": 60,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "new_ipo": 1,
         "ai_ready": 2
       },
-      "sent_count": 2,
+      "sent_count": 3,
       "failed_count": 0
     },
     "2026-12-20": {
