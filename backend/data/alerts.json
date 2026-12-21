@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T15:30:31Z",
+  "generated_at": "2026-12-21T15:34:19Z",
   "alerts": [
+    {
+      "id": "allot_sillverton_industries",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "sillverton_industries",
+      "ipo_name": "Sillverton Industries",
+      "category": "MAINBOARD",
+      "title": "Sillverton Industries (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-21T15:33:32Z",
+      "event_date": "2026-12-21",
+      "action": "open_queue"
+    },
     {
       "id": "anchor_supreet_chemicals",
       "type": "anchor_list",

@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T15:29:42Z",
-  "generated_ist": "21 Dec 2026, 08:59:42 PM IST",
+  "generated_at": "2026-12-21T15:33:32Z",
+  "generated_ist": "21 Dec 2026, 09:03:32 PM IST",
   "events": [
+    {
+      "key": "allotment_live_sillverton_industries",
+      "type": "allotment_live",
+      "ipo_id": "sillverton_industries",
+      "title": "Allotment out: Sillverton Industries",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-21",
+      "detected_at": "2026-12-21T15:33:32Z",
+      "detected_ist": "21 Dec 2026, 09:03:32 PM IST",
+      "pushed_at": "2026-12-21T15:33:32Z",
+      "pushed_ist": "21 Dec 2026, 09:03:32 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "bigshare",
+        "source_at": "2026-12-21T15:33:32Z"
+      }
+    },
     {
       "key": "anchor_list_supreet_chemicals",
       "type": "anchor_list",
@@ -1414,42 +1438,43 @@
   ],
   "daily_runs": {
     "2026-12-21": {
-      "runs": 197,
+      "runs": 198,
       "first_run_at": "2026-12-20T18:51:29Z",
       "first_run_ist": "21 Dec 2026, 12:21:29 AM IST",
-      "last_run_at": "2026-12-21T15:29:42Z",
-      "last_run_ist": "21 Dec 2026, 08:59:42 PM IST",
+      "last_run_at": "2026-12-21T15:33:32Z",
+      "last_run_ist": "21 Dec 2026, 09:03:32 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 197,
-        "skyline": 197,
-        "integrated": 196,
+        "mufg_intime": 198,
+        "skyline": 198,
+        "integrated": 197,
         "bigshare": 31,
         "kfintech": 31
       },
       "registrar_total_runs": {
-        "mufg_intime": 197,
-        "bigshare": 197,
-        "skyline": 197,
-        "integrated": 197,
-        "kfintech": 197
+        "mufg_intime": 198,
+        "bigshare": 198,
+        "skyline": 198,
+        "integrated": 198,
+        "kfintech": 198
       },
       "flows_checks": {
-        "runs": 197,
+        "runs": 198,
         "ok": 24,
-        "skipped": 173,
+        "skipped": 174,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "allotment_live": 1,
         "anchor_list": 2,
         "market_flows": 1,
         "last_day": 1,
         "new_ipo": 1,
         "ai_ready": 2
       },
-      "sent_count": 7,
+      "sent_count": 8,
       "failed_count": 0
     },
     "2026-12-20": {
