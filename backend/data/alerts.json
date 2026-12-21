@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T19:05:24Z",
+  "generated_at": "2026-12-21T19:10:31Z",
   "alerts": [
     {
       "id": "allot_sillverton_industries",
@@ -74,18 +74,6 @@
       "action": "open_detail"
     },
     {
-      "id": "ai_supreet_chemicals",
-      "type": "ai_ready",
-      "severity": "info",
-      "ipo_id": "supreet_chemicals",
-      "ipo_name": "Supreet Chemicals",
-      "category": "MAINBOARD",
-      "title": "AI has read the prospectus: Supreet Chemicals (Mainboard)",
-      "body": "The main attraction is consistent revenue expansion from ₹243.27 Cr in FY24 to ₹416.3 Cr in FY26, alongside an attractive post-issue P/E of 13.87x compared to the peer average of 66.31x. The main worry is that all 3 existing manufacturing facilities and the proposed expansion are concentrated in Vapi, Gujarat, leaving operations vulnerable to regional disruptions. Investors must weigh the fully fresh capital infusion against significant customer concentration where the top 10 buyers drove 55.53% of FY26 revenue without long-term contracts.",
-      "detected_at": "2026-12-21T02:32:32Z",
-      "action": "open_detail"
-    },
-    {
       "id": "ai_krishna_buildspace",
       "type": "ai_ready",
       "severity": "info",
@@ -94,6 +82,18 @@
       "category": "MAINBOARD",
       "title": "AI has read the prospectus: Krishna Buildspace (Mainboard)",
       "body": "The main attraction is the steady growth in total income from ₹172.76 Cr in FY24 to ₹256.9 Cr in FY26, alongside an FY26 return on equity of 30.7% and an order book of ₹704 Cr as of October 2026. The main worry is high client concentration, with the top 10 customers contributing 99.33% of revenue in the six months ended September 2026, alongside persistent negative cash flows from operations of ₹8.57 Cr in that same period.",
+      "detected_at": "2026-12-21T02:32:32Z",
+      "action": "open_detail"
+    },
+    {
+      "id": "ai_supreet_chemicals",
+      "type": "ai_ready",
+      "severity": "info",
+      "ipo_id": "supreet_chemicals",
+      "ipo_name": "Supreet Chemicals",
+      "category": "MAINBOARD",
+      "title": "AI has read the prospectus: Supreet Chemicals (Mainboard)",
+      "body": "The main attraction is consistent revenue expansion from ₹243.27 Cr in FY24 to ₹416.3 Cr in FY26, alongside an attractive post-issue P/E of 13.87x compared to the peer average of 66.31x. The main worry is that all 3 existing manufacturing facilities and the proposed expansion are concentrated in Vapi, Gujarat, leaving operations vulnerable to regional disruptions. Investors must weigh the fully fresh capital infusion against significant customer concentration where the top 10 buyers drove 55.53% of FY26 revenue without long-term contracts.",
       "detected_at": "2026-12-21T02:32:32Z",
       "action": "open_detail"
     },
@@ -222,6 +222,45 @@
       "action": "open_detail"
     },
     {
+      "id": "allot_oyo",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "oyo",
+      "ipo_name": "OYO",
+      "category": "MAINBOARD",
+      "title": "OYO (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-16T19:35:14Z",
+      "event_date": "2026-12-16",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_atomberg_technologies",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "atomberg_technologies",
+      "ipo_name": "Atomberg Technologies",
+      "category": "MAINBOARD",
+      "title": "Atomberg Technologies (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-16T19:22:39Z",
+      "event_date": "2026-12-16",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_govindah_nutrition",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "govindah_nutrition",
+      "ipo_name": "Govindah Nutrition",
+      "category": "SME",
+      "title": "Govindah Nutrition (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-16T13:59:23Z",
+      "event_date": "2026-12-16",
+      "action": "open_queue"
+    },
+    {
       "id": "new_sagar_defence_engineering",
       "type": "new_ipo",
       "severity": "info",
@@ -280,6 +319,45 @@
       "body": "₹68 – ₹72/share · 1600 shares/lot\nOpen 21 Dec to 23 Dec",
       "detected_at": "2026-12-16T05:21:26Z",
       "action": "open_detail"
+    },
+    {
+      "id": "allot_social_worth_technologies",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "social_worth_technologies",
+      "ipo_name": "Social Worth Technologies",
+      "category": "MAINBOARD",
+      "title": "Social Worth Technologies (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-15T17:32:30Z",
+      "event_date": "2026-12-15",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_lalbaba_engineering",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "lalbaba_engineering",
+      "ipo_name": "Lalbaba Engineering",
+      "category": "MAINBOARD",
+      "title": "Lalbaba Engineering (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-15T17:22:23Z",
+      "event_date": "2026-12-15",
+      "action": "open_queue"
+    },
+    {
+      "id": "allot_sobo_films_holdings",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "sobo_films_holdings",
+      "ipo_name": "Sobo Films Holdings",
+      "category": "SME",
+      "title": "Sobo Films Holdings (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-14T14:44:10Z",
+      "event_date": "2026-12-14",
+      "action": "open_queue"
     }
   ]
 }
