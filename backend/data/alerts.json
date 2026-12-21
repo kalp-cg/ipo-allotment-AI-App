@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T11:25:59Z",
+  "generated_at": "2026-12-21T11:31:10Z",
   "alerts": [
     {
       "id": "last_2026-12-21",
@@ -223,18 +223,6 @@
       "action": "open_queue"
     },
     {
-      "id": "anchor_carlsberg_india",
-      "type": "anchor_list",
-      "severity": "info",
-      "ipo_id": "carlsberg_india",
-      "ipo_name": "Carlsberg India",
-      "category": "MAINBOARD",
-      "title": "Carlsberg India (Mainboard)",
-      "body": "Anchor list is out. ₹1,101.84 Cr at ₹425 a share · 98 investors.",
-      "detected_at": "2026-12-16T17:01:12Z",
-      "action": "open_detail"
-    },
-    {
       "id": "allot_govindah_nutrition",
       "type": "allotment_out",
       "severity": "high",
@@ -248,30 +236,6 @@
       "action": "open_queue"
     },
     {
-      "id": "anchor_hotel_polo_towers",
-      "type": "anchor_list",
-      "severity": "info",
-      "ipo_id": "hotel_polo_towers",
-      "ipo_name": "Hotel Polo Towers",
-      "category": "MAINBOARD",
-      "title": "Hotel Polo Towers (Mainboard)",
-      "body": "Anchor list is out. ₹125.40 Cr at ₹268 a share · 14 investors.",
-      "detected_at": "2026-12-16T13:59:23Z",
-      "action": "open_detail"
-    },
-    {
-      "id": "anchor_appl_containers",
-      "type": "anchor_list",
-      "severity": "info",
-      "ipo_id": "appl_containers",
-      "ipo_name": "Appl Containers",
-      "category": "MAINBOARD",
-      "title": "Appl Containers (Mainboard)",
-      "body": "Anchor list is out. ₹92.01 Cr at ₹819 a share · 8 investors.",
-      "detected_at": "2026-12-16T12:50:01Z",
-      "action": "open_detail"
-    },
-    {
       "id": "new_sagar_defence_engineering",
       "type": "new_ipo",
       "severity": "info",
@@ -281,18 +245,6 @@
       "title": "New IPO: Sagar Defence Engineering (Mainboard)",
       "body": "₹93 – ₹98/share · 153 shares/lot\nOpen 22 Dec to 24 Dec",
       "detected_at": "2026-12-16T12:29:45Z",
-      "action": "open_detail"
-    },
-    {
-      "id": "anchor_ujin_pharma",
-      "type": "anchor_list",
-      "severity": "info",
-      "ipo_id": "ujin_pharma",
-      "ipo_name": "Ujin Pharma",
-      "category": "MAINBOARD",
-      "title": "Ujin Pharma (Mainboard)",
-      "body": "Anchor list is out. ₹87.90 Cr at ₹153 a share · 4 investors.",
-      "detected_at": "2026-12-16T11:49:14Z",
       "action": "open_detail"
     },
     {
@@ -341,54 +293,6 @@
       "title": "New IPO: Neptune Holidays (SME)",
       "body": "₹68 – ₹72/share · 1600 shares/lot\nOpen 21 Dec to 23 Dec",
       "detected_at": "2026-12-16T05:21:26Z",
-      "action": "open_detail"
-    },
-    {
-      "id": "ai_hotel_polo_towers",
-      "type": "ai_ready",
-      "severity": "info",
-      "ipo_id": "hotel_polo_towers",
-      "ipo_name": "Hotel Polo Towers",
-      "category": "MAINBOARD",
-      "title": "AI has read the prospectus: Hotel Polo Towers (Mainboard)",
-      "body": "The main attraction is the company's established presence across Northeast India with operating revenues growing at a 20.81% CAGR between FY24 and FY26 to ₹131 Cr, supported by healthy FY26 return on equity of 16.6%. The main worry is that past notices and summons from SFIO, the Enforcement Directorate under PMLA (with restrictions on two bank accounts since June 2020), and CBI in connection with a 2011 Rose Valley transaction remain hanging without final resolution (p. 24-25).",
-      "detected_at": "2026-12-16T02:32:53Z",
-      "action": "open_detail"
-    },
-    {
-      "id": "ai_appl_containers",
-      "type": "ai_ready",
-      "severity": "info",
-      "ipo_id": "appl_containers",
-      "ipo_name": "Appl Containers",
-      "category": "MAINBOARD",
-      "title": "AI has read the prospectus: Appl Containers (Mainboard)",
-      "body": "The main attraction is a return on equity of 16.8% in FY26 along with an order book of 5,074 containers worth ₹23,576.25 lakhs and lease orders of 2,200 containers worth ₹5,153.80 lakhs as of October 31, 2026. The main worry is the sharp decline in total income from ₹328.94 Cr in FY25 to ₹121.23 Cr in FY26, alongside heavy customer concentration where the top 10 customers drove 90.39% of revenue in the three months ended June 30, 2026.",
-      "detected_at": "2026-12-16T02:32:53Z",
-      "action": "open_detail"
-    },
-    {
-      "id": "ai_carlsberg_india",
-      "type": "ai_ready",
-      "severity": "info",
-      "ipo_id": "carlsberg_india",
-      "ipo_name": "Carlsberg India",
-      "category": "MAINBOARD",
-      "title": "AI has read the prospectus: Carlsberg India (Mainboard)",
-      "body": "The main attraction is the company's strong profitability and presence in India's beer market, with profit rising to ₹534.51 Cr in FY26 and post-issue P/E of 39.94x sitting below the listed peer average of 87.13x. The main worry is high product concentration, as Tuborg Strong alone accounted for 72.60% of gross sales in FY26.",
-      "detected_at": "2026-12-16T02:32:53Z",
-      "action": "open_detail"
-    },
-    {
-      "id": "ai_ujin_pharma",
-      "type": "ai_ready",
-      "severity": "info",
-      "ipo_id": "ujin_pharma",
-      "ipo_name": "Ujin Pharma",
-      "category": "MAINBOARD",
-      "title": "AI has read the prospectus: Ujin Pharma (Mainboard)",
-      "body": "The main attraction is the steady expansion of total income from ₹1,497.33 Cr in FY24 to ₹2,211.26 Cr in FY26 alongside a healthy return on equity of 25.4% in FY26. The main worry is the sudden 3.2 times surge in profit right before the IPO from ₹14.29 Cr in FY25 to ₹45.16 Cr in FY26 coupled with negative operating cash flow of ₹-25.15 Cr in FY26. Investors also face high debt where total borrowings stood at ₹288.78 Cr in FY26, representing 1.63 times equity.",
-      "detected_at": "2026-12-16T02:32:53Z",
       "action": "open_detail"
     },
     {
