@@ -1,8 +1,42 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T02:27:28Z",
-  "generated_ist": "21 Dec 2026, 07:57:28 AM IST",
+  "generated_at": "2026-12-21T02:32:32Z",
+  "generated_ist": "21 Dec 2026, 08:02:32 AM IST",
   "events": [
+    {
+      "key": "ai_ready_krishna_buildspace",
+      "type": "ai_ready",
+      "ipo_id": "krishna_buildspace",
+      "title": "AI has read the prospectus: Krishna Buildspace",
+      "body": "The main attraction is the steady growth in total income from ₹172.76 Cr in FY24 to ₹256.9 Cr in FY26, alongside an FY26 return on equity of 30.7% and an order book of ₹704 Cr as of October 2026. The main worry is high client concentration, with the top 10 customers contributing 99.33% of revenue in the six months ended September 2026, alongside persistent negative cash flows from operations of ₹8.57 Cr in that same period.",
+      "ist_date": "2026-12-21",
+      "detected_at": "2026-12-21T02:32:32Z",
+      "detected_ist": "21 Dec 2026, 08:02:32 AM IST",
+      "pushed_at": "2026-12-21T02:32:32Z",
+      "pushed_ist": "21 Dec 2026, 08:02:32 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {}
+    },
+    {
+      "key": "ai_ready_supreet_chemicals",
+      "type": "ai_ready",
+      "ipo_id": "supreet_chemicals",
+      "title": "AI has read the prospectus: Supreet Chemicals",
+      "body": "The main attraction is consistent revenue expansion from ₹243.27 Cr in FY24 to ₹416.3 Cr in FY26, alongside an attractive post-issue P/E of 13.87x compared to the peer average of 66.31x. The main worry is that all 3 existing manufacturing facilities and the proposed expansion are concentrated in Vapi, Gujarat, leaving operations vulnerable to regional disruptions. Investors must weigh the fully fresh capital infusion against significant customer concentration where the top 10 buyers drove 55.53% of FY26 revenue without long-term contracts.",
+      "ist_date": "2026-12-21",
+      "detected_at": "2026-12-21T02:32:32Z",
+      "detected_ist": "21 Dec 2026, 08:02:32 AM IST",
+      "pushed_at": "2026-12-21T02:32:32Z",
+      "pushed_ist": "21 Dec 2026, 08:02:32 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {}
+    },
     {
       "key": "ai_ready_ecofuel_systems_india",
       "type": "ai_ready",
@@ -1271,35 +1305,37 @@
   ],
   "daily_runs": {
     "2026-12-21": {
-      "runs": 38,
+      "runs": 39,
       "first_run_at": "2026-12-20T18:51:29Z",
       "first_run_ist": "21 Dec 2026, 12:21:29 AM IST",
-      "last_run_at": "2026-12-21T02:27:28Z",
-      "last_run_ist": "21 Dec 2026, 07:57:28 AM IST",
+      "last_run_at": "2026-12-21T02:32:32Z",
+      "last_run_ist": "21 Dec 2026, 08:02:32 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 38,
-        "skyline": 38,
-        "integrated": 38,
+        "mufg_intime": 39,
+        "skyline": 39,
+        "integrated": 39,
         "bigshare": 7,
         "kfintech": 7
       },
       "registrar_total_runs": {
-        "mufg_intime": 38,
-        "bigshare": 38,
-        "skyline": 38,
-        "integrated": 38,
-        "kfintech": 38
+        "mufg_intime": 39,
+        "bigshare": 39,
+        "skyline": 39,
+        "integrated": 39,
+        "kfintech": 39
       },
       "flows_checks": {
-        "runs": 38,
+        "runs": 39,
         "ok": 0,
-        "skipped": 38,
+        "skipped": 39,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "ai_ready": 2
+      },
+      "sent_count": 2,
       "failed_count": 0
     },
     "2026-12-20": {
