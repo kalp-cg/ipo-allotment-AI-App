@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T19:50:46Z",
-  "generated_ist": "22 Dec 2026, 01:20:46 AM IST",
+  "generated_at": "2026-12-21T19:53:41Z",
+  "generated_ist": "22 Dec 2026, 01:23:41 AM IST",
   "events": [
+    {
+      "key": "allotment_live_svatantra_microfin",
+      "type": "allotment_live",
+      "ipo_id": "svatantra_microfin",
+      "title": "Allotment out: Svatantra Microfin",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-22",
+      "detected_at": "2026-12-21T19:53:41Z",
+      "detected_ist": "22 Dec 2026, 01:23:41 AM IST",
+      "pushed_at": "2026-12-21T19:53:41Z",
+      "pushed_ist": "22 Dec 2026, 01:23:41 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "MUFG Intime India IPO list",
+        "allotment_sources": [
+          "registrar_api_dropdown"
+        ],
+        "adapter_id": "mufg_intime",
+        "source_at": "2026-12-21T19:53:41Z"
+      }
+    },
     {
       "key": "allotment_live_sillverton_industries",
       "type": "allotment_live",
@@ -1438,33 +1462,35 @@
   ],
   "daily_runs": {
     "2026-12-22": {
-      "runs": 17,
+      "runs": 18,
       "first_run_at": "2026-12-21T18:33:23Z",
       "first_run_ist": "22 Dec 2026, 12:03:23 AM IST",
-      "last_run_at": "2026-12-21T19:50:46Z",
-      "last_run_ist": "22 Dec 2026, 01:20:46 AM IST",
+      "last_run_at": "2026-12-21T19:53:41Z",
+      "last_run_ist": "22 Dec 2026, 01:23:41 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 17,
-        "skyline": 17,
-        "integrated": 17
+        "mufg_intime": 18,
+        "skyline": 18,
+        "integrated": 18
       },
       "registrar_total_runs": {
-        "mufg_intime": 17,
-        "bigshare": 17,
-        "skyline": 17,
-        "integrated": 17,
-        "kfintech": 17
+        "mufg_intime": 18,
+        "bigshare": 18,
+        "skyline": 18,
+        "integrated": 18,
+        "kfintech": 18
       },
       "flows_checks": {
-        "runs": 17,
+        "runs": 18,
         "ok": 0,
-        "skipped": 17,
+        "skipped": 18,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "allotment_live": 1
+      },
+      "sent_count": 1,
       "failed_count": 0
     },
     "2026-12-21": {

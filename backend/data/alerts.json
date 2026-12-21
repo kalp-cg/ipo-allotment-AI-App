@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T19:51:44Z",
+  "generated_at": "2026-12-21T19:54:38Z",
   "alerts": [
+    {
+      "id": "allot_svatantra_microfin",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "svatantra_microfin",
+      "ipo_name": "Svatantra Microfin",
+      "category": "MAINBOARD",
+      "title": "Svatantra Microfin (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-21T19:53:41Z",
+      "event_date": "2026-12-21",
+      "action": "open_queue"
+    },
     {
       "id": "allot_sillverton_industries",
       "type": "allotment_out",
