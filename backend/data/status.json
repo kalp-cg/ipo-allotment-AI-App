@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T04:19:10Z",
-  "full_run_at": "2026-12-21T02:17:29Z",
+  "generated_at": "2026-12-21T04:25:23Z",
+  "full_run_at": "2026-12-21T04:25:23Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
@@ -10,6 +10,7 @@
       "summaries": 38,
       "waiting": 0,
       "drafts": {
+        "conceptia_technologies": "slow",
         "sagar_defence_engineering": "slow",
         "neptune_holidays": "busy",
         "apar_advertisers": "busy",
@@ -22,8 +23,8 @@
         "incred_holdings": "slow",
         "milestone_gears": "slow",
         "mehta_hitech": "",
-        "gujarat_victory_forging": "daily_limit",
-        "yogiraj_powertech": "daily_limit"
+        "yogiraj_powertech": "daily_limit",
+        "gujarat_victory_forging": "daily_limit"
       },
       "rewrites": 0,
       "gemini_blocked": {},
@@ -31,12 +32,12 @@
     },
     "listed_ai": {
       "ok": true,
-      "analysed": 84,
+      "analysed": 85,
       "warnings": []
     },
     "ai_quality": {
-      "checked": 122,
-      "clean": 114,
+      "checked": 123,
+      "clean": 115,
       "issues": {
         "ndr_invit_trust_invit": [
           "hard-to-copy point looks generic: The company says its strategic locations, on-site facility m"
@@ -75,13 +76,13 @@
     "history": {
       "ok": true,
       "count": 354,
-      "last_success_at": "2026-12-21T02:18:29Z",
+      "last_success_at": "2026-12-21T04:26:20Z",
       "errors": [],
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-21T04:19:10Z",
+      "last_success_at": "2026-12-21T04:25:23Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -95,31 +96,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-21T04:19:10Z"
+          "at": "2026-12-21T04:25:23Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-21T04:19:10Z"
+          "at": "2026-12-21T04:25:23Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-21T04:19:10Z"
+          "at": "2026-12-21T04:25:23Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-21T04:19:10Z"
+          "at": "2026-12-21T04:25:23Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-21T04:19:10Z"
+          "at": "2026-12-21T04:25:23Z"
         }
       },
       "count": 40
@@ -130,35 +131,35 @@
     },
     "push": {
       "configured": true,
-      "events": 1,
-      "sent": 1,
+      "events": 0,
+      "sent": 0,
       "errors": []
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-21T04:19:10Z",
+      "last_success_at": "2026-12-21T04:25:23Z",
       "errors": [],
       "events_tracked": 63
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-21T02:20:16Z",
+      "last_success_at": "2026-12-21T04:28:40Z",
       "warnings": [],
-      "count": 159
+      "count": 129
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-21T02:17:29Z",
+      "last_success_at": "2026-12-21T04:25:23Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-21T02:17:29Z",
+      "last_success_at": "2026-12-21T04:25:23Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-21T02:17:29Z",
+      "last_success_at": "2026-12-21T04:25:23Z",
       "errors": []
     },
     "track_record": {
@@ -167,7 +168,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-21T04:19:10Z",
+      "last_success_at": "2026-12-21T04:25:23Z",
       "errors": []
     },
     "data_health": {
@@ -175,8 +176,8 @@
       "quotas_pct": 85,
       "financials_pct": 100,
       "rhp_facts_pct": 58,
-      "ai_pct": 92,
-      "ai_study_pct": 70,
+      "ai_pct": 95,
+      "ai_study_pct": 68,
       "registrars_ok": 3,
       "registrars_total": 5,
       "ok": true,
