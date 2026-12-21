@@ -1,7 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T12:47:26Z",
+  "generated_at": "2026-12-21T12:51:05Z",
   "alerts": [
+    {
+      "id": "flows_2026-12-21",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 21 Dec",
+      "body": "🌍 FII sold ₹9,430 Cr net · 🇮🇳 DII bought ₹7,655 Cr net · Net −₹1,775 Cr (provisional).",
+      "flows": {
+        "date": "2026-12-21",
+        "fii_net": -9429.67,
+        "dii_net": 7654.64,
+        "combined_net": -1775.03
+      },
+      "detected_at": "2026-12-21T12:51:01Z",
+      "action": "none"
+    },
     {
       "id": "last_2026-12-21",
       "type": "last_day",
@@ -113,28 +131,6 @@
       "detected_at": "2026-12-18T14:34:01Z",
       "event_date": "2026-12-18",
       "action": "open_queue"
-    },
-    {
-      "id": "flows_2026-12-18",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 18 Dec",
-      "body": "🌍 FII bought ₹4,126 Cr net · 🇮🇳 DII sold ₹151 Cr net · Net +₹3,975 Cr (provisional).",
-      "flows": {
-        "date": "2026-12-18",
-        "fii_net": 4126.2,
-        "dii_net": -150.8,
-        "combined_net": 3975.4,
-        "fii_buy": 34773.4,
-        "fii_sell": 30647.2,
-        "dii_buy": 22763.4,
-        "dii_sell": 22914.2
-      },
-      "detected_at": "2026-12-18T13:20:56Z",
-      "action": "none"
     },
     {
       "id": "new_transline_technologies",
