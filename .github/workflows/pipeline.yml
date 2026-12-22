@@ -200,6 +200,22 @@ jobs:
       - id: retry
         if: ${{ steps.deploy.outcome == 'failure' }}
         uses: actions/deploy-pages@v4
+      # The same files on Cloudflare (data.allotlyapp.workers.dev): plain files, no request limit. Runs even when
+      # Pages failed. A failure here fails the job: the app would otherwise keep reading old data from there.
+      - name: Publish to Cloudflare
+        if: ${{ !cancelled() }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          printf '%s\n' .nojekyll push_log.json notification_audit.json > _site/.assetsignore
+          # Without the charset, the app could garble the rupee sign, Hindi and Gujarati.
+          printf '/*.json\n  Content-Type: application/json; charset=utf-8\n' > _site/_headers
+          for try in 1 2 3; do
+            npx --yes wrangler@4.176.2 deploy --name data --assets _site --compatibility-date 2026-12-01 && exit 0
+            sleep 15
+          done
+          exit 1
 
   # Start the next run, day and night: about 5 minutes after this one started on weekdays 7:30 AM to
   # 2:30 AM IST (new IPOs, bids, then allotment results) and weekend mornings 7:30 to 11:30 AM IST (new
