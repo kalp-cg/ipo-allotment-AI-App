@@ -129,6 +129,7 @@ def _check_allotment_badges(
     fetch_fn: Callable[..., FetchResult] = polite_fetch,
     ipoji_url_fn: Callable[[dict[str, Any]], str] = _ipoji_url,
     ipoji_cards: list[dict[str, Any]] | None = None,
+    live_errors: list[str] | None = None,
 ) -> None:
     """Backup for registrars that block us: IPOji's own "Allotment Out" label, from the allotment day on."""
     if ipoji_cards:
@@ -145,6 +146,8 @@ def _check_allotment_badges(
             continue
         url = ipoji_url_fn(ipo)
         res = fetch_fn(url, robots=robots, limiter=limiter, timeout=10.0)
+        if not res.ok and live_errors is not None:
+            live_errors.append(f"IPOji status {ipo['id']}: {res.error}")
         slug = url.rsplit("/", 1)[1]
         if res.ok and re.search(rf'data-ipo-slug="{re.escape(slug)}"\s+data-ipo-status="Allotment Out"', res.text):
             ipo["allotment_live"] = True

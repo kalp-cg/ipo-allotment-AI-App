@@ -26,8 +26,8 @@ class TestEstimate(unittest.TestCase):
         self.assertEqual((hot["track"]["n"], hot["track"]["up"], hot["track"]["median"]), (20, 20, 35))
         self.assertEqual(hot["track"]["label"], "Mainboard IPOs with a GMP of 30 to 60%")
         self.assertTrue(85 < hot["ai_score"] < 100)  # 20 of 20 is still not a certainty
-        cold = score_ipo({"id": "b", "name": "B", "category": "mainboard", "status": "allotment_out"}, past)
-        self.assertEqual((cold["track"]["n"], cold["track"]["up"]), (20, 5))  # closed and no GMP: there is none
+        cold = score_ipo({"id": "b", "name": "B", "category": "mainboard", "status": "allotment_out", "gmp_pct": 0.0}, past)
+        self.assertEqual((cold["track"]["n"], cold["track"]["up"]), (20, 5))
         early = score_ipo({"id": "c", "name": "C", "category": "mainboard", "status": "upcoming"}, past)
         self.assertEqual((early["track"]["label"], early["track"]["n"]), ("Mainboard IPOs", 43))  # not quoted yet
 

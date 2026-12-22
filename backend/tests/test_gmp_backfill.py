@@ -47,5 +47,23 @@ class TestGmpBackfill(unittest.TestCase):
         self.assertEqual(self.run_backfill(many)[0], ipo_collector.GMP_BACKFILL_PER_RUN)
 
 
+
+class TestCleanGmpHistory(unittest.TestCase):
+    def test_order_placeholders_and_weekend_zeros(self) -> None:
+        from datetime import date
+
+        from collectors.gmp_collector import clean_gmp_history
+
+        def pt(d: str, g: float) -> dict:
+            return {"date": d, "gmp_inr": g, "gmp_pct": g / 10}
+
+        # Fri Dec 18 is 90; Sat 19 / Sun 20 come back 0 (no quotes); "Latest" placeholder; out of order.
+        raw = [pt("Dec 17", 80), pt("Latest", 0), pt("Dec 21", 0), pt("Dec 20", 0), pt("Dec 18", 90), pt("Dec 19", 0),
+               pt("Dec 13", 0), pt("Dec 30", 5)]
+        got = [(p["date"], p["gmp_inr"]) for p in clean_gmp_history(raw, date(2027, 1, 2))]
+        # Sun Dec 13 with nothing before it is dropped; Mon Dec 21 zero is a real weekday zero; Dec 30 is last year.
+        self.assertEqual(got, [("Dec 17", 80), ("Dec 18", 90), ("Dec 19", 90), ("Dec 20", 90), ("Dec 21", 0), ("Dec 30", 5)])
+
+
 if __name__ == "__main__":
     unittest.main()

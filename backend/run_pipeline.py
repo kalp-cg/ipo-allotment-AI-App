@@ -25,7 +25,8 @@ from collectors.base import (
 from collectors.glossary_builder import build_glossary_payload, validate_glossary_payload
 from collectors.ipo_checks import analyst_checks
 from collectors.ipo_collector import collect_ipos, compute_data_health, keep_allotment_out, validate_ipos_payload
-from collectors.ipo_history import backfill_logo_urls, carry_registrar_metadata, collect_history, validate_history_payload
+from collectors.gmp_collector import keep_last_gmp
+from collectors.ipo_history import backfill_logo_urls, carry_registrar_metadata, collect_history, fill_archive_gmp, validate_history_payload
 from collectors.logo_mirror import mirror_logos
 from collectors.news_collector import collect_news, validate_news_payload
 from collectors.listed_analysis import keep_analyses, validate_listed_payload
@@ -97,6 +98,7 @@ def _slow_work(
             mirror_logos(ipos_payload.get("ipos", []) + archive_payload["ipos"], output_dir)
         )
     carry_registrar_metadata(archive_payload["ipos"], ipos_payload.get("ipos", []), list(previous_by_id.values()))
+    fill_archive_gmp(archive_payload["ipos"], ipos_payload.get("ipos", []), _gmp_last_seen("archive"))
     excerpt_loader = None
     if use_live_network:
         # Offer-document links (once a day per IPO until found); the PDF itself is read only
@@ -191,6 +193,10 @@ def write_app_files(output_dir: Path, ipos_payload: dict[str, Any]) -> list[str]
     return errors
 
 
+def _gmp_last_seen(part: str) -> dict[str, Any]:
+    return load_previous_json(Path(__file__).parent / "gmp_last_seen.json", {}).get(part) or {}
+
+
 WATCH_FIELDS = ("id", "name", "aliases", "status", "category", "dates", "data_origin", "allotment_live", "adapter_id",
                 "registrar_url", "registrar_company_id", "lot_size", "listing_price")
 
@@ -225,7 +231,10 @@ def run_pipeline(
         backfill=backfill,
     )
     keep_allotment_out(ipos_payload.get("ipos", []), previous_by_id, datetime.now(IST).date())
-    past = listed((load_previous_json(output_dir / "ipos_archive.json", None) or {}).get("ipos") or [])
+    keep_last_gmp(ipos_payload.get("ipos", []), previous_by_id, _gmp_last_seen("live"))
+    archive = (load_previous_json(output_dir / "ipos_archive.json", None) or {}).get("ipos") or []
+    fill_archive_gmp(archive, [], _gmp_last_seen("archive"))
+    past = listed(archive)
     for ipo in ipos_payload.get("ipos", []):
         ipo.update(score_ipo(ipo, past))
         if quick:
@@ -296,6 +305,7 @@ def run_pipeline(
         ts,
         include_wake=True,
         delivery_details=delivery_details,
+        now=datetime.now(timezone.utc),
     )
     write_json_failsafe(push_log_path, push_log, lambda d: [] if isinstance(d, dict) else ["invalid push log"])
     audit_path = output_dir / "notification_audit.json"
@@ -322,8 +332,10 @@ def run_pipeline(
     if not quick:
         # 2. News
         news_path = output_dir / "news.json"
+        previous_news = (load_previous_json(news_path, None) or {}).get("items", [])
         news_payload, news_status = collect_news(
-            ipos_payload.get("ipos", []), use_live_network=use_live_network, include_samples=include_samples
+            ipos_payload.get("ipos", []), use_live_network=use_live_network, include_samples=include_samples,
+            previous=previous_news,
         )
         ok_news, news_errs = write_json_failsafe(news_path, news_payload, validate_news_payload)
         if not ok_news:

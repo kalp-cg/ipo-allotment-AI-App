@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable
 
 from .base import DomainRateLimiter, FetchResult, RobotsChecker, make_source, polite_fetch, utc_now_iso
-from .gmp_collector import _num, _text, normalize_name
+from .gmp_collector import _num, _text, has_gmp, normalize_name
 from .ipo_profile import _logo, detail_url_for, parse_ipo_detail
 
 HISTORY_URL = "https://www.investorgain.com/report/ipo-gmp-performance-tracker/377/?year={year}"
@@ -154,6 +154,8 @@ def collect_history(
         for key in _CARRIED:
             if key in previous_by_id.get(ipo["id"], {}):
                 ipo[key] = previous_by_id[ipo["id"]][key]
+        if ipo["gmp_inr"] is None:  # the report no longer shows GMP (since 17 Dec 2026)
+            ipo["gmp_inr"] = previous_by_id.get(ipo["id"], {}).get("gmp_inr")
     if not ipos:
         errors.append("IPO history: no rows parsed")
         return previous or {"schema_version": 1, "generated_at": ts, "ipos": []}, {"ok": False, "errors": errors}
@@ -244,6 +246,19 @@ def carry_registrar_metadata(
         reg_name = (ipo.get("profile") or {}).get("registrar_name")
         if reg_name:
             _apply_registrar_name(ipo, reg_name)
+
+
+def fill_archive_gmp(archive_ipos: list[dict[str, Any]], live_ipos: list[dict[str, Any]], seed: dict[str, float]) -> None:
+    """Last GMP before listing for past IPOs without one: from the live list, else gmp_last_seen.json's "archive"."""
+    quoted = [i for i in live_ipos if has_gmp(i) and i.get("data_origin") != "sample"]
+    by_id = {i["id"]: i for i in quoted}
+    by_norm = {normalize_name(i["name"]): i for i in quoted}
+    for ipo in archive_ipos:
+        if ipo.get("gmp_inr") is None:
+            live = by_id.get(ipo["id"]) or by_norm.get(normalize_name(ipo["name"])) or {}
+            ipo["gmp_inr"] = seed.get(ipo["id"], live.get("gmp_inr"))
+        if ipo["gmp_inr"] is not None and ipo.get("price_max"):
+            ipo["gmp_pct"] = round(100 * ipo["gmp_inr"] / ipo["price_max"], 2)
 
 
 def validate_history_payload(data: Any) -> list[str]:

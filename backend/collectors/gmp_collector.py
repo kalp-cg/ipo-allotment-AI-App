@@ -300,3 +300,51 @@ def fill_gmp_rows(
         _set_gmp(ipo, row, ts, previous_history, src)
         filled += 1
     return filled
+
+
+def clean_gmp_history(history: list[dict[str, Any]], today: date) -> list[dict[str, Any]]:
+    """Chart points in date order: no 'Latest' placeholders, and a weekend ₹0 (no grey-market
+    quotes on Sat/Sun) shows the last weekday's GMP instead of dropping the line to zero."""
+    dated = []
+    for p in history:
+        try:
+            day = datetime.strptime(f"{p.get('date')} {today.year}", "%b %d %Y").date()
+        except (TypeError, ValueError):
+            continue  # "Latest" and other undated placeholders
+        if day > today + timedelta(days=7):  # "Dec 30" seen in January
+            day = day.replace(year=today.year - 1)
+        dated.append((day, p))
+    out: list[dict[str, Any]] = []
+    for day, p in sorted(dated, key=lambda x: x[0]):
+        if day.weekday() >= 5 and not p.get("gmp_inr"):
+            if not out:
+                continue
+            p = {**out[-1], "date": p["date"]}
+        out.append(p)
+    return out
+
+
+def has_gmp(ipo: dict[str, Any]) -> bool:
+    """A quoted GMP (₹0 counts), not the 0 an IPO gets while no source quotes it."""
+    source = ((ipo.get("sources") or {}).get("gmp") or {}).get("name")
+    return ipo.get("gmp_inr") is not None and source not in (None, "Not Available")
+
+
+def keep_last_gmp(ipos: list[dict[str, Any]], previous_by_id: dict[str, dict[str, Any]], seed: dict[str, dict[str, Any]]) -> None:
+    """The sources drop an IPO's GMP once bidding closes: keep the last one, with the time it was quoted.
+
+    `seed`: gmp_last_seen.json's "live" part, for IPOs whose GMP was already lost from the last file."""
+    for ipo in ipos:
+        if ipo.get("data_origin") == "sample":
+            continue
+        old = previous_by_id.get(ipo["id"]) or {}
+        saved = seed.get(ipo["id"]) or {}
+        if not has_gmp(ipo):
+            if has_gmp(old):
+                ipo.update({k: old.get(k) for k in ("gmp_inr", "gmp_pct", "gmp_updated_at")})
+                ipo.setdefault("sources", {})["gmp"] = dict(old["sources"]["gmp"])
+            elif saved:
+                ipo.update(gmp_inr=saved["gmp_inr"], gmp_pct=saved["gmp_pct"], gmp_updated_at=saved["at"])
+                ipo.setdefault("sources", {})["gmp"] = make_source(saved["source"], False, saved["at"])
+        if not ipo.get("gmp_history"):
+            ipo["gmp_history"] = old.get("gmp_history") or saved.get("gmp_history") or []

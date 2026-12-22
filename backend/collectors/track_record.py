@@ -33,7 +33,7 @@ def listed(archive: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if i.get("category") in BOARD and price and isinstance(gain, (int, float)):
             rows.append({
                 "id": i["id"], "name": i["name"], "board": i["category"], "date": (i.get("dates") or {}).get("listing") or "",
-                "gmp": 100 * (i.get("gmp_inr") or 0) / price, "gain": gain, "now": i.get("ltp_gain_pct"),
+                "gmp": None if i.get("gmp_inr") is None else 100 * i["gmp_inr"] / price, "gain": gain, "now": i.get("ltp_gain_pct"),
                 "sub": i.get("subscription_total"), "lead": i.get("lead_manager"),
             })
     return sorted(rows, key=lambda r: r["date"])
@@ -52,7 +52,9 @@ def _stats(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def _band(gmp: float) -> int:
+def _band(gmp: float | None) -> int:
+    if gmp is None:
+        return -1  # not known: in no GMP group, which is not the same as "no GMP"
     return next(k for k, (low, _) in enumerate(GMP_BANDS) if gmp >= low)
 
 
@@ -92,10 +94,8 @@ def _interval(p: float, n: int) -> tuple[int, int]:
 
 
 def live_gmp(ipo: dict[str, Any]) -> float | None:
-    """GMP % of a live IPO. None: nobody quotes one yet; after bidding closes that means there is none."""
-    if isinstance(ipo.get("gmp_pct"), (int, float)):
-        return float(ipo["gmp_pct"])
-    return None if ipo.get("status") in ("upcoming", "open") else 0.0
+    """GMP % of a live IPO. None: no source gave one, which does not mean there is no GMP."""
+    return float(ipo["gmp_pct"]) if isinstance(ipo.get("gmp_pct"), (int, float)) else None
 
 
 def similar(ipo: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any] | None:

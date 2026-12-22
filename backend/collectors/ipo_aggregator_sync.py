@@ -12,6 +12,7 @@ from .base import DomainRateLimiter, FetchResult, RobotsChecker, make_source, po
 from .gmp_collector import (
     GMP_REPORT_URL,
     IPOMARKET_GMP_URL,
+    clean_gmp_history,
     fill_gmp_rows,
     merge_gmp_rows,
     normalize_name,
@@ -221,7 +222,7 @@ def _backfill_gmp_history(
         if days:
             ours = {p.get("date"): p for p in ipo.get("gmp_history") or []}
             merged = [ours.pop(d["date"], d) for d in days] + list(ours.values())
-            ipo["gmp_history"] = merged[-20:]
+            ipo["gmp_history"] = clean_gmp_history(merged, now.astimezone(IST).date())[-20:]
         ipo["gmp_backfilled_on"] = today_ist
 
 

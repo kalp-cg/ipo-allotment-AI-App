@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       chained:
-        description: "Started by the previous run (same code, so its tests are skipped)"
+        description: "Started by the previous run (no effect; kept because a running chain still sends it)"
         type: boolean
         default: false
       backfill:
@@ -62,7 +62,6 @@ jobs:
 
       # Syntax check + failing test is a code bug, not a data outage: stop before publishing anything.
       - name: Compile check & unit tests
-        if: ${{ !inputs.chained }}
         working-directory: backend
         run: |
           python3 -m py_compile collectors/*.py run_pipeline.py watch_now.py
@@ -160,6 +159,15 @@ jobs:
                 owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, state: 'closed',
               });
             }
+
+      # Watched from outside GitHub: healthchecks.io (or similar) alerts when these pings stop.
+      - name: Tell the outside monitor this run finished
+        if: ${{ success() && steps.pipeline.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+        run: |
+          [ -z "$HEALTHCHECK_URL" ] || curl -fsS -m 10 --retry 3 -o /dev/null "$HEALTHCHECK_URL"
 
   # The app reads the data from GitHub Pages (a CDN); the raw repository files stay as its fallback.
   pages:

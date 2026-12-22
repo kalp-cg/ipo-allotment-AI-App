@@ -58,6 +58,8 @@ TTL_HOURS = {
     "ai_ready": 24,
     "market_flows": 12,  # tomorrow brings new numbers
 }
+QUIET_TYPES = {"new_ipo", "anchor_list"}  # can wait for the morning; allotment results cannot
+QUIET_HOURS = (22, 8)  # IST
 LAST_DAY_CLOSE = 17  # 'Bidding closes today' is useless after the 5 PM UPI cut-off
 Sender = Callable[[dict[str, Any]], None]
 
@@ -299,6 +301,18 @@ def build_wake_message(event: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _quiet(event: dict[str, Any], now: datetime | None) -> bool:
+    hour = now.astimezone(IST).hour if now else 12
+    return event["type"] in QUIET_TYPES and (hour >= QUIET_HOURS[0] or hour < QUIET_HOURS[1])
+
+
+def _held_in_time(event: dict[str, Any], now: datetime | None) -> bool:
+    """Held overnight, so possibly from the day before: still news within a day."""
+    if not event.get("held") or now is None:
+        return False
+    return now - datetime.fromisoformat(event["since"].replace("Z", "+00:00")) < timedelta(days=1)
+
+
 def push_events(
     events: list[dict[str, Any]],
     sender: Sender | None,
@@ -306,20 +320,28 @@ def push_events(
     ts: str,
     include_wake: bool = False,
     delivery_details: dict[str, dict[str, Any]] | None = None,
+    now: datetime | None = None,
 ) -> dict[str, Any]:
     """Sends events not in `log` (event key -> when sent) and adds each one sent to it.
 
     An event is only detected once, so one that could not be sent is returned under "retry" for the
     next run to try again, until the end of the (UTC) day: late news is worse than none.
+    With `now`, QUIET_TYPES are held the same way through QUIET_HOURS and sent in the morning.
     """
     sent, errors, retry = 0, [], []
     events = list({event_key(e): e for e in events
-                   if event_key(e) not in log and e.get("since", ts)[:10] == ts[:10]}.values())
+                   if event_key(e) not in log
+                   and (e.get("since", ts)[:10] == ts[:10] or _held_in_time(e, now))}.values())
     for event in events:
         key = event_key(event)
         if sender is None:
             if delivery_details is not None:
                 delivery_details[key] = {"status": "dry_run", "wake_sent": False, "error": None, "event": event}
+            continue
+        if _quiet(event, now):
+            retry.append({"since": ts, **event, "held": True})
+            if delivery_details is not None:
+                delivery_details[key] = {"status": "held", "wake_sent": False, "error": None, "event": event}
             continue
         try:
             sender(build_message(event))

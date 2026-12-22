@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from .base import DomainRateLimiter, RobotsChecker, make_source, polite_fetch, utc_now_iso
+from .gmp_collector import IST, clean_gmp_history
 from .ipo_aggregator_sync import (
     BSE_LIVE_ENDPOINT,
     GMP_BACKFILL_PER_RUN,
@@ -108,6 +109,7 @@ def _check_allotment_badges(
     previous_by_id: dict[str, dict[str, Any]],
     now_utc: datetime | None = None,
     ipoji_cards: list[dict[str, Any]] | None = None,
+    live_errors: list[str] | None = None,
 ) -> None:
     _impl_check_allotment_badges(
         ipos,
@@ -119,6 +121,7 @@ def _check_allotment_badges(
         fetch_fn=polite_fetch,
         ipoji_url_fn=_ipoji_url,
         ipoji_cards=ipoji_cards,
+        live_errors=live_errors,
     )
 
 
@@ -299,6 +302,9 @@ def collect_ipos(
         gmp_cap = max(100, len(ipos)) if backfill else GMP_BACKFILL_PER_RUN
         _attach_profiles(ipos, r, lim, ts, live_errors, previous_by_id, now_utc=now_utc, budget=profile_cap, force=backfill)
         _backfill_gmp_history(ipos, r, lim, live_errors, previous_by_id, now_utc or datetime.now(timezone.utc), budget=gmp_cap, force=backfill)
+        today_ist = (now_utc or datetime.now(timezone.utc)).astimezone(IST).date()
+        for ipo in ipos:
+            ipo["gmp_history"] = clean_gmp_history(ipo.get("gmp_history") or [], today_ist)
         attach_subscriptions(
             ipos,
             lambda u: polite_fetch(u, robots=r, limiter=lim, timeout=10.0),
@@ -309,7 +315,7 @@ def collect_ipos(
         )
         _sync_live_registrar_dropdowns(ipos, ts, registrar_health, live_errors, now_utc=now_utc)
         _check_bse_allotment_notices(ipos, r, lim, ts, live_errors)
-        _check_allotment_badges(ipos, r, lim, ts, previous_by_id, now_utc=now_utc, ipoji_cards=ipoji_cards)
+        _check_allotment_badges(ipos, r, lim, ts, previous_by_id, now_utc=now_utc, ipoji_cards=ipoji_cards, live_errors=live_errors)
         for ipo in ipos:
             prev = previous_by_id.get(ipo["id"], {})
             if prev.get("allotment_live") and ipo.get("allotment_live") and prev.get("detected_at"):

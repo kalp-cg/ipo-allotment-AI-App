@@ -71,13 +71,17 @@ def infer_tag(headline: str) -> str:
 _POSITIVE = re.compile(
     r"\b(bags?|bagged|wins?|won|secures?|secured|bags? .*order|order win|profit (rises|jumps|surges|soars|grows|doubles|up)"
     r"|net profit up|record (high|profit|revenue|sales)|upgrades?d?|dividend|bonus|buyback|nod|approval for|receives approval"
-    r"|jumps?|surges?|soars?|rall(y|ies)|zooms?|hits 52-week high|upper circuit|beats estimates|turnaround|expands?|commissions?)\b",
+    r"|jumps?|surges?|soars?|rall(y|ies)|zooms?|hits 52-week high|upper circuit|beats estimates|turnaround|expands?|commissions?"
+    r"|climbs?|surging|soaring|jumping|rallying|bounces? back|ends? [\d.]+ ?(pc|%) higher|multibaggers?|52-week highs?|fully (booked|subscribed)"
+    r"|(booked|subscribed) [\d.]+ ?(x|times)|gets sebi approval|investment plan|plans? .{0,25}investment|capacity expansion)\b",
     re.IGNORECASE,
 )
 _NEGATIVE = re.compile(
     r"\b(loss (widens|narrows)?|net loss|profit (falls|declines|drops|slumps|down|dips)|falls?|slumps?|tanks?|crash(es|ed)?"
     r"|plunges?|declines?|penalty|fined?|raids?|probe|downgrades?d?|resigns?|default|fraud|lower circuit|hits 52-week low"
-    r"|misses estimates|layoffs?|bans?|show-cause|tax demand|gst notice|crashed)\b",
+    r"|misses estimates|layoffs?|bans?|show-cause|tax demand|gst notice|crashed"
+    r"|drops?|dropped|falling|slipping|tumbling|plunging|sinking|crashing|slips?|slipped|tumbles?|sinks?|skids?|wipeout|wealth eroders?|protests?|woes|unpaid|quits|exodus"
+    r"|blocks|aborts?|laggards|52-week lows?|tepid|sell .{0,30}shares worth|insolvency|ed (raid|probe|attaches))\b",
     re.IGNORECASE,
 )
 # Tip-sheet stories ("3 stocks to buy") are recommendations, not news: never published.
@@ -86,11 +90,12 @@ _COMPANY_LEAD = re.compile(
     r"^([A-Z][\w&.'-]*(?:\s+(?:[A-Z0-9][\w&.'-]*|&|of)){0,4}?)\s+(?:shares?\b|stock\b|Q[1-4]\b|results?\b|bags?\b|bagged\b"
     r"|wins?\b|won\b|secures?\b|board\b|gets?\b|receives?\b|announces?\b|reports?\b|posts?\b|signs?\b|acquires?\b"
     r"|hits?\b|jumps?\b|surges?\b|falls?\b|rall(?:y|ies)\b|slumps?\b|tanks?\b|declares?\b|net\b|profit\b|arm\b|unit\b"
-    r"|plans?\b|launches?\b|to\b|says?\b|approves?\b)"
+    r"|plans?\b|launches?\b|to\b|says?\b|approves?\b|IPO\b|SME\b|unveils?\b|fixes\b|sets\b|raises\b|files\b)"
 )
 _NOT_COMPANY = {
     "sensex", "nifty", "market", "markets", "stocks", "stock", "top", "best", "these", "why", "how", "what", "here",
     "sebi", "rbi", "india", "indian", "wall", "global", "us", "the", "this", "fii", "fiis", "dii", "diis", "gold", "rupee",
+    "from", "who", "can", "is", "will",
 }
 
 
@@ -99,9 +104,24 @@ def news_company(headline: str) -> str | None:
     if not m:
         return None
     name = re.sub(r"(?i)\s+(ltd|limited)\.?$", "", m.group(1)).strip()
+    name = re.split(r"['’]s\b", name)[0].strip()  # "Vedanta's Anil Agarwal plans" -> Vedanta
     if name.split()[0].lower() in _NOT_COMPANY or " among " in headline[: len(name) + 8].lower():
         return None
     return name
+
+
+_AMONG = re.compile(r"^([A-Z][\w&.'-]*(?:\s+[A-Z0-9][\w&.'-]*){0,3}),?\s+among\s+\d+")
+
+
+def news_company_any(headline: str) -> str | None:
+    """news_company, plus 'Patanjali Foods among 7 stocks ...' (one named share, not 'A and B among ...')."""
+    found = news_company(headline)
+    if found:
+        return found
+    m = _AMONG.match(headline.strip())
+    if m and m.group(1).split()[0].lower() not in _NOT_COMPANY:
+        return re.sub(r"(?i)\s+(ltd|limited)\.?$", "", m.group(1))
+    return None
 
 
 def news_sentiment(headline: str) -> str:
@@ -279,7 +299,8 @@ MARKET_RSS_FEEDS: list[tuple[str, str, bool]] = [
     ("https://economictimes.indiatimes.com/markets/stocks/news/rssfeeds/2146842.cms", "Economic Times", False),
     ("https://www.livemint.com/rss/companies", "Mint", False),
 ]
-MAX_MARKET_ITEMS = 80
+MAX_MARKET_ITEMS = 400
+NEWS_KEEP_DAYS = 10  # older headlines stay searchable in the app for this long
 
 
 def collect_news(
@@ -290,6 +311,7 @@ def collect_news(
     limiter: DomainRateLimiter | None = None,
     include_samples: bool | None = None,
     now_utc: datetime | None = None,
+    previous: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     ts = utc_now_iso(now_utc)
     if include_samples is None:
@@ -319,13 +341,20 @@ def collect_news(
                 item["kind"] = kind
             items.extend(i for i in parsed if not (kind == "market" and _TIPS.search(i["headline"])))
 
+    # Last run's headlines (live only) so a share's news stays findable for NEWS_KEEP_DAYS; fresh copies win.
+    if use_live_network and previous:
+        cutoff = (now_utc or datetime.now(timezone.utc)).timestamp() - NEWS_KEEP_DAYS * 86400
+        items.extend(dict(p) for p in previous if not p.get("sample") and _published(p).timestamp() >= cutoff)
+
     for item in items:
         item.setdefault("kind", "ipo")
         if not item.get("ipo_id"):
             item["ipo_id"] = match_ipo_id(item["headline"], ipos)
         ipo_name = next((i.get("name") for i in ipos if i.get("id") == item["ipo_id"]), None)
-        item["company"] = ipo_name or news_company(item["headline"])
+        item["company"] = ipo_name or news_company_any(item["headline"])
         item["sentiment"] = news_sentiment(item["headline"])
+    # Exchange circulars ("Daily Bulletin", surveillance lists, T-bill auctions) are noise unless about an IPO we track.
+    items = [i for i in items if not (i.get("official") and not i.get("sample") and not i.get("ipo_id"))]
 
     clustered = sorted(deduplicate_and_cluster(items), key=_published, reverse=True)
     market = [i for i in clustered if i["kind"] == "market"][MAX_MARKET_ITEMS:]
