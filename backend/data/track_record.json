@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T07:58:04Z",
+  "generated_at": "2026-12-22T10:01:58Z",
   "from": "2025-12-22",
   "to": "2026-12-22",
   "n": 358,
@@ -27,15 +27,70 @@
       "held_median": 1.9,
       "gmp": [
         {
-          "label": "no GMP",
-          "n": 135,
-          "up": 92,
-          "median": 5.5,
-          "worst": -38.1,
+          "label": "a GMP above 60%",
+          "n": 5,
+          "up": 5,
+          "median": 76.5,
+          "worst": 41.5,
           "best": 111.3,
-          "now_n": 135,
-          "above_now": 89,
-          "median_now": 14.1
+          "now_n": 5,
+          "above_now": 5,
+          "median_now": 95.7
+        },
+        {
+          "label": "a GMP of 30 to 60%",
+          "n": 21,
+          "up": 21,
+          "median": 37.7,
+          "worst": 13.8,
+          "best": 75.4,
+          "now_n": 21,
+          "above_now": 17,
+          "median_now": 30.9
+        },
+        {
+          "label": "a GMP of 15 to 30%",
+          "n": 15,
+          "up": 13,
+          "median": 19.4,
+          "worst": -10.1,
+          "best": 34.0,
+          "now_n": 15,
+          "above_now": 12,
+          "median_now": 33.9
+        },
+        {
+          "label": "a GMP of 5 to 15%",
+          "n": 26,
+          "up": 22,
+          "median": 9.4,
+          "worst": 0.0,
+          "best": 24.9,
+          "now_n": 26,
+          "above_now": 16,
+          "median_now": 7.7
+        },
+        {
+          "label": "a GMP of up to 5%",
+          "n": 40,
+          "up": 27,
+          "median": 1.8,
+          "worst": -7.3,
+          "best": 11.1,
+          "now_n": 40,
+          "above_now": 26,
+          "median_now": 8.1
+        },
+        {
+          "label": "no GMP",
+          "n": 28,
+          "up": 4,
+          "median": -4.2,
+          "worst": -38.1,
+          "best": 13.5,
+          "now_n": 28,
+          "above_now": 13,
+          "median_now": -4.3
         }
       ],
       "leads": [
@@ -140,15 +195,70 @@
       "held_median": -11.7,
       "gmp": [
         {
-          "label": "no GMP",
-          "n": 223,
-          "up": 120,
-          "median": 0.8,
-          "worst": -20.0,
+          "label": "a GMP above 60%",
+          "n": 17,
+          "up": 17,
+          "median": 90.0,
+          "worst": 46.6,
           "best": 90.0,
-          "now_n": 223,
-          "above_now": 99,
-          "median_now": -3.5
+          "now_n": 17,
+          "above_now": 13,
+          "median_now": 31.4
+        },
+        {
+          "label": "a GMP of 30 to 60%",
+          "n": 13,
+          "up": 13,
+          "median": 48.1,
+          "worst": 9.9,
+          "best": 90.0,
+          "now_n": 13,
+          "above_now": 10,
+          "median_now": 32.1
+        },
+        {
+          "label": "a GMP of 15 to 30%",
+          "n": 24,
+          "up": 21,
+          "median": 21.8,
+          "worst": -7.2,
+          "best": 90.0,
+          "now_n": 24,
+          "above_now": 12,
+          "median_now": 1.1
+        },
+        {
+          "label": "a GMP of 5 to 15%",
+          "n": 26,
+          "up": 19,
+          "median": 11.3,
+          "worst": -20.0,
+          "best": 53.4,
+          "now_n": 26,
+          "above_now": 16,
+          "median_now": 4.6
+        },
+        {
+          "label": "a GMP of up to 5%",
+          "n": 47,
+          "up": 15,
+          "median": 0.0,
+          "worst": -20.0,
+          "best": 19.2,
+          "now_n": 47,
+          "above_now": 14,
+          "median_now": -26.4
+        },
+        {
+          "label": "no GMP",
+          "n": 96,
+          "up": 35,
+          "median": 0.0,
+          "worst": -20.0,
+          "best": 11.8,
+          "now_n": 96,
+          "above_now": 34,
+          "median_now": -14.0
         }
       ],
       "leads": [
@@ -322,10 +432,28 @@
   },
   "backtest": [
     {
+      "label": "0-40%",
+      "n": 79,
+      "expected": 31,
+      "actual": 37
+    },
+    {
       "label": "40-70%",
-      "n": 238,
+      "n": 56,
       "expected": 59,
-      "actual": 64
+      "actual": 61
+    },
+    {
+      "label": "70-90%",
+      "n": 47,
+      "expected": 81,
+      "actual": 85
+    },
+    {
+      "label": "90-100%",
+      "n": 56,
+      "expected": 95,
+      "actual": 89
     }
   ],
   "note": "Past listings, not a promise. GMP here is the last one before listing; it can move until then."
