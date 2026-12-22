@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T08:24:58Z",
+  "generated_at": "2026-12-22T08:30:08Z",
   "data_mode": "live",
   "ipos": [
     {
@@ -37,7 +37,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -343,6 +343,50 @@
           "min_amount": 1036800.0
         }
       },
+      "track": {
+        "label": "SME IPOs with a GMP of 15 to 30%",
+        "n": 23,
+        "up": 21,
+        "median": 22.1,
+        "worst": -2.5,
+        "best": 90.0,
+        "now_n": 23,
+        "above_now": 12,
+        "median_now": 2.2,
+        "chance": 0.883,
+        "range": "73-95%",
+        "examples": [
+          {
+            "name": "HGS (India)",
+            "gain": 33.33,
+            "now": 22.71
+          },
+          {
+            "name": "Acme India Industries",
+            "gain": 12.76,
+            "now": -28.93
+          },
+          {
+            "name": "Sollfege Smart Electronics",
+            "gain": 89.82,
+            "now": 0.0
+          }
+        ],
+        "lead": {
+          "name": "GYR Capital Advisors Pvt.Ltd.",
+          "n": 11,
+          "up": 9,
+          "median": 43.6,
+          "worst": 0.0,
+          "best": 90.0,
+          "now_n": 11,
+          "above_now": 10,
+          "median_now": 44.7
+        }
+      },
+      "ai_score": 88,
+      "probability_band": "73-95%",
+      "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-22",
         "pdf": "https://www.conceptia.in/wp-content/uploads/2026/12/Conceptia_RHP-19122026.pdf",
@@ -537,7 +581,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -697,7 +741,7 @@
       "face_value": 5.0,
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-22",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-22T08:30:08Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://oswalcables.com/wp-content/uploads/2026/12/RHP.pdf",
@@ -934,7 +978,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -950,11 +994,6 @@
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/transline-technologies-ipo/1863/",
       "gmp_history": [
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
-          "gmp_pct": 0.0
-        },
         {
           "date": "Dec 21",
           "gmp_inr": 18.0,
@@ -1125,6 +1164,50 @@
           "min_amount": 1009120.0
         }
       },
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 5 to 15%",
+        "n": 26,
+        "up": 22,
+        "median": 9.4,
+        "worst": 0.0,
+        "best": 24.9,
+        "now_n": 26,
+        "above_now": 16,
+        "median_now": 7.7,
+        "chance": 0.834,
+        "range": "68-92%",
+        "examples": [
+          {
+            "name": "Mehta Hitech",
+            "gain": 12.5,
+            "now": -3.85
+          },
+          {
+            "name": "Matangi Rubber",
+            "gain": 0.0,
+            "now": -19.07
+          },
+          {
+            "name": "Crystal Crop Protection",
+            "gain": 2.21,
+            "now": -19.42
+          }
+        ],
+        "lead": {
+          "name": "Motilal Oswal Investment Advisors...",
+          "n": 6,
+          "up": 4,
+          "median": 13.7,
+          "worst": -2.6,
+          "best": 34.1,
+          "now_n": 6,
+          "above_now": 3,
+          "median_now": 0.2
+        }
+      },
+      "ai_score": 83,
+      "probability_band": "68-92%",
+      "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-18",
         "pdf": "https://translineindia.com/documents/ipo-documents/rhp.pdf",
@@ -1326,7 +1409,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -1457,7 +1540,7 @@
       "face_value": 10.0,
       "listing_exchanges": "BSE, NSE",
       "gmp_backfilled_on": "2026-12-22",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-22T08:30:08Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -1611,7 +1694,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -1636,11 +1719,6 @@
           "date": "Dec 16",
           "gmp_inr": 0.0,
           "gmp_pct": null
-        },
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
-          "gmp_pct": 0.0
         },
         {
           "date": "Dec 18",
@@ -1931,6 +2009,50 @@
           "min_amount": 1013880.0
         }
       },
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 5 to 15%",
+        "n": 26,
+        "up": 22,
+        "median": 9.4,
+        "worst": 0.0,
+        "best": 24.9,
+        "now_n": 26,
+        "above_now": 16,
+        "median_now": 7.7,
+        "chance": 0.834,
+        "range": "68-92%",
+        "examples": [
+          {
+            "name": "Mehta Hitech",
+            "gain": 12.5,
+            "now": -3.85
+          },
+          {
+            "name": "Matangi Rubber",
+            "gain": 0.0,
+            "now": -19.07
+          },
+          {
+            "name": "Crystal Crop Protection",
+            "gain": 2.21,
+            "now": -19.42
+          }
+        ],
+        "lead": {
+          "name": "IIFL Capital Services Ltd.",
+          "n": 9,
+          "up": 6,
+          "median": 6.6,
+          "worst": -11.5,
+          "best": 65.4,
+          "now_n": 9,
+          "above_now": 5,
+          "median_now": 14.1
+        }
+      },
+      "ai_score": 83,
+      "probability_band": "68-92%",
+      "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-16",
         "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/supreet-chemicals-limited-rhp_106294.html",
@@ -2115,12 +2237,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -2388,31 +2510,31 @@
       },
       "track": {
         "label": "SME IPOs with no GMP",
-        "n": 223,
-        "up": 120,
-        "median": 0.8,
+        "n": 94,
+        "up": 34,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 223,
-        "above_now": 99,
-        "median_now": -3.5,
-        "chance": 0.538,
-        "range": "48-59%",
+        "best": 11.8,
+        "now_n": 94,
+        "above_now": 34,
+        "median_now": -16.8,
+        "chance": 0.365,
+        "range": "29-45%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
+            "name": "Mother Agri Food",
+            "gain": 7.14,
+            "now": 23.17
+          },
+          {
+            "name": "Cloud Interiors",
+            "gain": -4.55,
+            "now": -13.85
+          },
+          {
+            "name": "Shree Balajee Tapes & Packaging",
             "gain": 0.0,
-            "now": 0.0
-          },
-          {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
-          },
-          {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "now": 16.14
           }
         ],
         "lead": {
@@ -2427,8 +2549,8 @@
           "median_now": 33.1
         }
       },
-      "ai_score": 54,
-      "probability_band": "48-59%",
+      "ai_score": 36,
+      "probability_band": "29-45%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-22"
@@ -2527,7 +2649,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -2552,11 +2674,6 @@
           "date": "Dec 16",
           "gmp_inr": 0.0,
           "gmp_pct": null
-        },
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
-          "gmp_pct": 0.0
         },
         {
           "date": "Dec 18",
@@ -2820,6 +2937,39 @@
           "min_amount": 1002320.0
         }
       },
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 5 to 15%",
+        "n": 26,
+        "up": 22,
+        "median": 9.4,
+        "worst": 0.0,
+        "best": 24.9,
+        "now_n": 26,
+        "above_now": 16,
+        "median_now": 7.7,
+        "chance": 0.834,
+        "range": "68-92%",
+        "examples": [
+          {
+            "name": "Mehta Hitech",
+            "gain": 12.5,
+            "now": -3.85
+          },
+          {
+            "name": "Matangi Rubber",
+            "gain": 0.0,
+            "now": -19.07
+          },
+          {
+            "name": "Crystal Crop Protection",
+            "gain": 2.21,
+            "now": -19.42
+          }
+        ]
+      },
+      "ai_score": 83,
+      "probability_band": "68-92%",
+      "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-16",
         "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/krishna-buildspace-limited-rhp_106295.html",
@@ -2999,7 +3149,7 @@
       "lot_size": 153,
       "issue_size_cr": 3409.29,
       "subscription": {
-        "retail": 0.28,
+        "retail": 0.3,
         "nii": 0.06,
         "qib": 0.0,
         "total": 0.07
@@ -3017,12 +3167,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:16:15Z"
+          "at": "2026-12-22T08:26:27Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -3042,11 +3192,6 @@
           "date": "Dec 16",
           "gmp_inr": 27.0,
           "gmp_pct": null
-        },
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
-          "gmp_pct": 0.0
         },
         {
           "date": "Dec 17",
@@ -3334,13 +3479,13 @@
       "day_wise_subscription": [
         {
           "day": "Day 1",
-          "date": "22nd Dec 2026 13:46",
+          "date": "22nd Dec 2026 13:56",
           "qib": 0.0,
           "nii": 0.06,
           "snii": 0.11,
           "bnii": 0.03,
-          "retail": 0.28,
-          "employee": 1.4,
+          "retail": 0.3,
+          "employee": 1.42,
           "total": 0.07
         }
       ],
@@ -3418,6 +3563,50 @@
           "min_amount": 1004598.0
         }
       },
+      "track": {
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 38,
+        "up": 26,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 38,
+        "above_now": 24,
+        "median_now": 7.8,
+        "chance": 0.684,
+        "range": "55-79%",
+        "examples": [
+          {
+            "name": "Milestone Gears",
+            "gain": 2.25,
+            "now": 3.57
+          },
+          {
+            "name": "Gujarat Victory Forging",
+            "gain": 0.0,
+            "now": 8.16
+          },
+          {
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 7.59
+          }
+        ],
+        "lead": {
+          "name": "Kotak Mahindra Capital Co.Ltd.",
+          "n": 15,
+          "up": 13,
+          "median": 4.3,
+          "worst": -1.9,
+          "best": 65.7,
+          "now_n": 15,
+          "above_now": 9,
+          "median_now": 8.0
+        }
+      },
+      "ai_score": 68,
+      "probability_band": "55-79%",
+      "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-16",
         "pdf": "https://live.jmfl.com/od/UploadedFiles/48F6B055-33A2-40A5-B3E0-5029D1F8A256.pdf",
@@ -3598,7 +3787,7 @@
       "issue_size_cr": 33.18,
       "subscription": {
         "retail": 0.03,
-        "nii": 0.04,
+        "nii": 0.03,
         "qib": 0.0,
         "total": 0.03
       },
@@ -3615,12 +3804,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
-          "name": "InvestorGain subscription (unofficial)",
+          "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:16:12Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -3918,9 +4107,9 @@
         },
         {
           "day": "Day 2",
-          "date": "22nd Dec 2026 13:41",
+          "date": "22nd Dec 2026 13:46",
           "qib": 0.0,
-          "nii": 0.04,
+          "nii": 0.03,
           "snii": 0.03,
           "bnii": 0.04,
           "retail": 0.03,
@@ -3997,31 +4186,31 @@
       },
       "track": {
         "label": "SME IPOs with no GMP",
-        "n": 223,
-        "up": 120,
-        "median": 0.8,
+        "n": 94,
+        "up": 34,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 223,
-        "above_now": 99,
-        "median_now": -3.5,
-        "chance": 0.538,
-        "range": "48-59%",
+        "best": 11.8,
+        "now_n": 94,
+        "above_now": 34,
+        "median_now": -16.8,
+        "chance": 0.365,
+        "range": "29-45%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
+            "name": "Mother Agri Food",
+            "gain": 7.14,
+            "now": 23.17
+          },
+          {
+            "name": "Cloud Interiors",
+            "gain": -4.55,
+            "now": -13.85
+          },
+          {
+            "name": "Shree Balajee Tapes & Packaging",
             "gain": 0.0,
-            "now": 0.0
-          },
-          {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
-          },
-          {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "now": 16.14
           }
         ],
         "lead": {
@@ -4036,8 +4225,8 @@
           "median_now": 33.1
         }
       },
-      "ai_score": 54,
-      "probability_band": "48-59%",
+      "ai_score": 36,
+      "probability_band": "29-45%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-17",
@@ -4224,7 +4413,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -4575,6 +4764,39 @@
           "min_amount": 1036800.0
         }
       },
+      "track": {
+        "label": "SME IPOs with a GMP of 15 to 30%",
+        "n": 23,
+        "up": 21,
+        "median": 22.1,
+        "worst": -2.5,
+        "best": 90.0,
+        "now_n": 23,
+        "above_now": 12,
+        "median_now": 2.2,
+        "chance": 0.883,
+        "range": "73-95%",
+        "examples": [
+          {
+            "name": "HGS (India)",
+            "gain": 33.33,
+            "now": 22.71
+          },
+          {
+            "name": "Acme India Industries",
+            "gain": 12.76,
+            "now": -28.93
+          },
+          {
+            "name": "Sollfege Smart Electronics",
+            "gain": 89.82,
+            "now": 0.0
+          }
+        ]
+      },
+      "ai_score": 88,
+      "probability_band": "73-95%",
+      "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-17",
         "pdf": "https://www.chittorgarh.net/reports/ipo_notes/ecofuel-systems-rhp.pdf",
@@ -4727,10 +4949,10 @@
       "lot_size": 27,
       "issue_size_cr": 1100.0,
       "subscription": {
-        "retail": 18.69,
-        "nii": 88.15,
-        "qib": 15.93,
-        "total": 32.78
+        "retail": 19.48,
+        "nii": 92.56,
+        "qib": 29.69,
+        "total": 38.06
       },
       "dates": {
         "open": "2026-12-18",
@@ -4745,12 +4967,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:16:14Z"
+          "at": "2026-12-22T08:26:26Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -4767,6 +4989,21 @@
       "aggregator_url": "https://www.investorgain.com/gmp/anjali-labtech-ipo/2040/",
       "gmp_history": [
         {
+          "date": "Dec 11",
+          "gmp_inr": 0.0,
+          "gmp_pct": null
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 0.0,
+          "gmp_pct": null
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 0.0,
+          "gmp_pct": null
+        },
+        {
           "date": "Dec 14",
           "gmp_inr": 210.0,
           "gmp_pct": null
@@ -4780,21 +5017,6 @@
           "date": "Dec 16",
           "gmp_inr": 303.0,
           "gmp_pct": 56.22
-        },
-        {
-          "date": "Dec 13",
-          "gmp_inr": 0.0,
-          "gmp_pct": null
-        },
-        {
-          "date": "Dec 12",
-          "gmp_inr": 0.0,
-          "gmp_pct": null
-        },
-        {
-          "date": "Dec 11",
-          "gmp_inr": 0.0,
-          "gmp_pct": null
         },
         {
           "date": "Dec 17",
@@ -5132,13 +5354,13 @@
         },
         {
           "day": "Day 3",
-          "date": "22nd Dec 2026 13:46",
-          "qib": 15.93,
-          "nii": 88.15,
+          "date": "22nd Dec 2026 13:56",
+          "qib": 29.69,
+          "nii": 92.56,
           "snii": 91.25,
           "bnii": 99.71,
-          "retail": 18.69,
-          "total": 32.78
+          "retail": 19.48,
+          "total": 38.06
         }
       ],
       "subscription_final": false,
@@ -5209,6 +5431,50 @@
           "min_amount": 1004157.0
         }
       },
+      "track": {
+        "label": "Mainboard IPOs with a GMP of 30 to 60%",
+        "n": 20,
+        "up": 20,
+        "median": 37.7,
+        "worst": 13.8,
+        "best": 75.4,
+        "now_n": 20,
+        "above_now": 16,
+        "median_now": 29.8,
+        "chance": 0.971,
+        "range": "83-100%",
+        "examples": [
+          {
+            "name": "Encube Ethicals",
+            "gain": 43.84,
+            "now": 52.85
+          },
+          {
+            "name": "BLS Polymers",
+            "gain": 65.33,
+            "now": 122.93
+          },
+          {
+            "name": "SRIT India",
+            "gain": 13.85,
+            "now": -21.45
+          }
+        ],
+        "lead": {
+          "name": "IIFL Capital Services Ltd.",
+          "n": 9,
+          "up": 6,
+          "median": 6.6,
+          "worst": -11.5,
+          "best": 65.4,
+          "now_n": 9,
+          "above_now": 5,
+          "median_now": 14.1
+        }
+      },
+      "ai_score": 97,
+      "probability_band": "83-100%",
+      "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-16",
         "page": "https://www.sebi.gov.in/filings/public-issues/dec-2026/anjali-labtech-limited-rhp_106285.html",
@@ -5404,7 +5670,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
@@ -5421,22 +5687,7 @@
       "aggregator_url": "https://www.investorgain.com/gmp/ndr-invit-trust-invit/2390/",
       "gmp_history": [
         {
-          "date": "Dec 16",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 15",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 14",
-          "gmp_inr": 0.0,
-          "gmp_pct": null
-        },
-        {
-          "date": "Dec 13",
+          "date": "Dec 11",
           "gmp_inr": 0.0,
           "gmp_pct": null
         },
@@ -5446,9 +5697,24 @@
           "gmp_pct": null
         },
         {
-          "date": "Dec 11",
+          "date": "Dec 13",
           "gmp_inr": 0.0,
           "gmp_pct": null
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 0.0,
+          "gmp_pct": null
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
         }
       ],
       "ipoji_url": "https://www.ipoji.com/ipo/ndr-invit-trust-invit",
@@ -5633,7 +5899,7 @@
         }
       ],
       "symbol": "NDRINVIT",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-22T08:30:08Z",
       "is_new_sme": false,
       "face_value": 2,
       "issue_type": "Bookbuilding IPO",
@@ -5799,10 +6065,10 @@
       "lot_size": 1600,
       "issue_size_cr": 18.8,
       "subscription": {
-        "retail": 6.03,
-        "nii": 5.36,
+        "retail": 6.48,
+        "nii": 5.89,
         "qib": 2.53,
-        "total": 4.92
+        "total": 5.27
       },
       "dates": {
         "open": "2026-12-18",
@@ -5817,12 +6083,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "Groww subscription (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:16:14Z"
+          "at": "2026-12-22T08:26:26Z"
         },
         "gmp": {
           "name": "IPO Market GMP (unofficial)",
@@ -5839,7 +6105,7 @@
       "aggregator_url": "https://www.investorgain.com/gmp/apar-advertisers-ipo/2350/",
       "gmp_history": [
         {
-          "date": "Dec 16",
+          "date": "Dec 14",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
@@ -5849,7 +6115,7 @@
           "gmp_pct": 0.0
         },
         {
-          "date": "Dec 14",
+          "date": "Dec 16",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
@@ -6191,13 +6457,13 @@
         },
         {
           "day": "Day 3",
-          "date": "22nd Dec 2026 13:46",
+          "date": "22nd Dec 2026 13:56",
           "qib": 2.53,
-          "nii": 5.36,
+          "nii": 5.89,
           "snii": 6.24,
           "bnii": 8.17,
-          "retail": 6.03,
-          "total": 4.92
+          "retail": 6.48,
+          "total": 5.27
         }
       ],
       "subscription_final": false,
@@ -6269,36 +6535,36 @@
       },
       "track": {
         "label": "SME IPOs with no GMP",
-        "n": 223,
-        "up": 120,
-        "median": 0.8,
+        "n": 94,
+        "up": 34,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 223,
-        "above_now": 99,
-        "median_now": -3.5,
-        "chance": 0.538,
-        "range": "48-59%",
+        "best": 11.8,
+        "now_n": 94,
+        "above_now": 34,
+        "median_now": -16.8,
+        "chance": 0.365,
+        "range": "29-45%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
+            "name": "Mother Agri Food",
+            "gain": 7.14,
+            "now": 23.17
+          },
+          {
+            "name": "Cloud Interiors",
+            "gain": -4.55,
+            "now": -13.85
+          },
+          {
+            "name": "Shree Balajee Tapes & Packaging",
             "gain": 0.0,
-            "now": 0.0
-          },
-          {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
-          },
-          {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "now": 16.14
           }
         ]
       },
-      "ai_score": 54,
-      "probability_band": "48-59%",
+      "ai_score": 36,
+      "probability_band": "29-45%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-14",
@@ -6525,7 +6791,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -6536,11 +6802,21 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T13:59:02Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-21T23:02:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/appl-containers-ipo/1913/",
       "gmp_history": [
+        {
+          "date": "Dec 11",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
         {
           "date": "Dec 12",
           "gmp_inr": 18.0,
@@ -6565,16 +6841,6 @@
           "date": "Dec 16",
           "gmp_inr": 26.0,
           "gmp_pct": 3.17
-        },
-        {
-          "date": "Dec 11",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
-          "gmp_pct": 0.0
         },
         {
           "date": "Dec 17",
@@ -6959,7 +7225,7 @@
         }
       ],
       "symbol": "APPLCONTNR",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-21T23:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.applcontainers.com/documents/investors-downloads/offer-documents/APPL_RHP_09.12.26_with_RFS.pdf",
@@ -6981,38 +7247,40 @@
           "min_amount": 1002456.0
         }
       },
+      "gmp_inr": 25.0,
+      "gmp_pct": 3.05,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 135,
-        "up": 92,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 135,
-        "above_now": 89,
-        "median_now": 14.1,
-        "chance": 0.681,
-        "range": "61-74%",
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 38,
+        "up": 26,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 38,
+        "above_now": 24,
+        "median_now": 7.8,
+        "chance": 0.684,
+        "range": "55-79%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Milestone Gears",
+            "gain": 2.25,
+            "now": 3.57
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Gujarat Victory Forging",
+            "gain": 0.0,
+            "now": 8.16
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 7.59
           }
         ]
       },
       "ai_score": 68,
-      "probability_band": "61-74%",
+      "probability_band": "55-79%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
@@ -7220,7 +7488,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -7231,6 +7499,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T22:30:45Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-21T23:02:00Z"
         }
       },
       "data_origin": "live",
@@ -7260,11 +7533,6 @@
           "date": "Dec 16",
           "gmp_inr": 90.0,
           "gmp_pct": 21.18
-        },
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
-          "gmp_pct": 0.0
         },
         {
           "date": "Dec 17",
@@ -7739,7 +8007,7 @@
         }
       ],
       "symbol": "CARLINDIA",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-21T23:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://investmentbank.kotak.com//kib-cms/sites/default/files/offer-documets/Carlsberg%20India%20Limited%20-%20RHP.pdf",
@@ -7761,33 +8029,35 @@
           "min_amount": 1011500.0
         }
       },
+      "gmp_inr": 110.0,
+      "gmp_pct": 25.9,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 135,
-        "up": 92,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 135,
-        "above_now": 89,
-        "median_now": 14.1,
-        "chance": 0.681,
-        "range": "61-74%",
+        "label": "Mainboard IPOs with a GMP of 15 to 30%",
+        "n": 14,
+        "up": 12,
+        "median": 18.9,
+        "worst": -10.1,
+        "best": 34.0,
+        "now_n": 14,
+        "above_now": 11,
+        "median_now": 38.0,
+        "chance": 0.835,
+        "range": "62-94%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Monomark Engineering",
+            "gain": 18.46,
+            "now": 33.86
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Jio Platforms",
+            "gain": 21.36,
+            "now": 22.7
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "HD Fire Protect",
+            "gain": 23.62,
+            "now": 12.27
           }
         ],
         "lead": {
@@ -7802,8 +8072,8 @@
           "median_now": 27.3
         }
       },
-      "ai_score": 68,
-      "probability_band": "61-74%",
+      "ai_score": 84,
+      "probability_band": "62-94%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-12",
@@ -7981,7 +8251,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -7992,13 +8262,18 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T16:14:21Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-21T23:02:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/hotel-polo-towers-ipo/1918/",
       "gmp_history": [
         {
-          "date": "Dec 16",
+          "date": "Dec 14",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
@@ -8008,23 +8283,8 @@
           "gmp_pct": 0.0
         },
         {
-          "date": "Dec 14",
+          "date": "Dec 16",
           "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 13",
-          "gmp_inr": 0.0,
-          "gmp_pct": null
-        },
-        {
-          "date": "Dec 12",
-          "gmp_inr": 0.0,
-          "gmp_pct": null
-        },
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
           "gmp_pct": 0.0
         },
         {
@@ -8402,7 +8662,7 @@
         }
       ],
       "symbol": "HOTELPOLO",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-21T23:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797232909370.pdf",
@@ -8424,33 +8684,35 @@
           "min_amount": 1002320.0
         }
       },
+      "gmp_inr": 0.0,
+      "gmp_pct": 0.0,
       "track": {
         "label": "Mainboard IPOs with no GMP",
-        "n": 135,
-        "up": 92,
-        "median": 5.5,
+        "n": 28,
+        "up": 4,
+        "median": -4.2,
         "worst": -38.1,
-        "best": 111.3,
-        "now_n": 135,
-        "above_now": 89,
-        "median_now": 14.1,
-        "chance": 0.681,
-        "range": "61-74%",
+        "best": 13.5,
+        "now_n": 28,
+        "above_now": 13,
+        "median_now": -4.3,
+        "chance": 0.179,
+        "range": "9-32%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "InCred Holdings",
+            "gain": -0.15,
+            "now": 14.05
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Veritas Finance",
+            "gain": -7.41,
+            "now": -13.39
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Travelstack Tech",
+            "gain": -0.63,
+            "now": -3.89
           }
         ],
         "lead": {
@@ -8465,8 +8727,8 @@
           "median_now": 40.1
         }
       },
-      "ai_score": 68,
-      "probability_band": "61-74%",
+      "ai_score": 18,
+      "probability_band": "9-32%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-15",
@@ -8663,7 +8925,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -8674,13 +8936,18 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-22T05:40:34Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-21T23:02:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/harit-industries-ipo/2221/",
       "gmp_history": [
         {
-          "date": "Dec 16",
+          "date": "Dec 14",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
@@ -8690,7 +8957,7 @@
           "gmp_pct": 0.0
         },
         {
-          "date": "Dec 14",
+          "date": "Dec 16",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
@@ -8711,8 +8978,8 @@
         },
         {
           "date": "Dec 20",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
+          "gmp_inr": 1.0,
+          "gmp_pct": 0.83
         },
         {
           "date": "Dec 21",
@@ -9003,7 +9270,7 @@
         }
       ],
       "symbol": "HARITIND",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-21T23:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://harit-pdfs.s3.us-east-1.amazonaws.com/pdf/1797101383087-rj837p.pdf",
@@ -9026,38 +9293,40 @@
           "min_amount": 1008000.0
         }
       },
+      "gmp_inr": 0.0,
+      "gmp_pct": 0.0,
       "track": {
         "label": "SME IPOs with no GMP",
-        "n": 223,
-        "up": 120,
-        "median": 0.8,
+        "n": 94,
+        "up": 34,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 223,
-        "above_now": 99,
-        "median_now": -3.5,
-        "chance": 0.538,
-        "range": "48-59%",
+        "best": 11.8,
+        "now_n": 94,
+        "above_now": 34,
+        "median_now": -16.8,
+        "chance": 0.365,
+        "range": "29-45%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
+            "name": "Mother Agri Food",
+            "gain": 7.14,
+            "now": 23.17
+          },
+          {
+            "name": "Cloud Interiors",
+            "gain": -4.55,
+            "now": -13.85
+          },
+          {
+            "name": "Shree Balajee Tapes & Packaging",
             "gain": 0.0,
-            "now": 0.0
-          },
-          {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
-          },
-          {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "now": 16.14
           }
         ]
       },
-      "ai_score": 54,
-      "probability_band": "48-59%",
+      "ai_score": 36,
+      "probability_band": "29-45%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-14",
@@ -9162,7 +9431,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -9173,6 +9442,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T12:46:21Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-21T23:02:00Z"
         }
       },
       "data_origin": "live",
@@ -9192,21 +9466,6 @@
           "date": "Dec 16",
           "gmp_inr": 5.0,
           "gmp_pct": 3.27
-        },
-        {
-          "date": "Dec 13",
-          "gmp_inr": 0.0,
-          "gmp_pct": null
-        },
-        {
-          "date": "Dec 12",
-          "gmp_inr": 0.0,
-          "gmp_pct": null
-        },
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
-          "gmp_pct": 0.0
         },
         {
           "date": "Dec 17",
@@ -9586,7 +9845,7 @@
         }
       ],
       "symbol": "UJINPHARMA",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-21T23:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245465831.pdf",
@@ -9608,38 +9867,40 @@
           "min_amount": 1005210.0
         }
       },
+      "gmp_inr": 7.0,
+      "gmp_pct": 4.58,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 135,
-        "up": 92,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 135,
-        "above_now": 89,
-        "median_now": 14.1,
-        "chance": 0.681,
-        "range": "61-74%",
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 38,
+        "up": 26,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 38,
+        "above_now": 24,
+        "median_now": 7.8,
+        "chance": 0.684,
+        "range": "55-79%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Milestone Gears",
+            "gain": 2.25,
+            "now": 3.57
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Gujarat Victory Forging",
+            "gain": 0.0,
+            "now": 8.16
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 7.59
           }
         ]
       },
       "ai_score": 68,
-      "probability_band": "61-74%",
+      "probability_band": "55-79%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-15",
@@ -9875,7 +10136,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -9886,6 +10147,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T20:34:33Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-18T22:02:00Z"
         }
       },
       "data_origin": "live",
@@ -9920,11 +10186,6 @@
           "date": "Dec 16",
           "gmp_inr": 1.0,
           "gmp_pct": 0.91
-        },
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
-          "gmp_pct": 0.0
         },
         {
           "date": "Dec 17",
@@ -10342,7 +10603,7 @@
       ],
       "symbol": "SVATANTRA",
       "registrar_company_id": "11988",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-18T22:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.svatantramicrofin.com/uploads/Red_Herring_Prospectus_RHP_15646a2967.pdf",
@@ -10364,33 +10625,35 @@
           "min_amount": 1002320.0
         }
       },
+      "gmp_inr": 2.0,
+      "gmp_pct": 1.36,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 135,
-        "up": 92,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 135,
-        "above_now": 89,
-        "median_now": 14.1,
-        "chance": 0.681,
-        "range": "61-74%",
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 38,
+        "up": 26,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 38,
+        "above_now": 24,
+        "median_now": 7.8,
+        "chance": 0.684,
+        "range": "55-79%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Milestone Gears",
+            "gain": 2.25,
+            "now": 3.57
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Gujarat Victory Forging",
+            "gain": 0.0,
+            "now": 8.16
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 7.59
           }
         ],
         "lead": {
@@ -10406,7 +10669,7 @@
         }
       },
       "ai_score": 68,
-      "probability_band": "61-74%",
+      "probability_band": "55-79%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
@@ -10588,7 +10851,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -10603,7 +10866,12 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-18T22:02:00Z"
         }
       },
       "data_origin": "live",
@@ -10638,11 +10906,6 @@
           "date": "Dec 16",
           "gmp_inr": 6.0,
           "gmp_pct": 8.33
-        },
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
-          "gmp_pct": 0.0
         },
         {
           "date": "Dec 17",
@@ -11016,7 +11279,7 @@
         }
       ],
       "symbol": "SILLVERTON",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-18T22:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://sillvertonindustries.com/assets/downloads/rhp/red-herring-prospectus.pdf",
@@ -11038,38 +11301,40 @@
           "min_amount": 1003392.0
         }
       },
+      "gmp_inr": 2.0,
+      "gmp_pct": 2.78,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 135,
-        "up": 92,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 135,
-        "above_now": 89,
-        "median_now": 14.1,
-        "chance": 0.681,
-        "range": "61-74%",
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 38,
+        "up": 26,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 38,
+        "above_now": 24,
+        "median_now": 7.8,
+        "chance": 0.684,
+        "range": "55-79%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Milestone Gears",
+            "gain": 2.25,
+            "now": 3.57
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Gujarat Victory Forging",
+            "gain": 0.0,
+            "now": 8.16
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 7.59
           }
         ]
       },
       "ai_score": 68,
-      "probability_band": "61-74%",
+      "probability_band": "55-79%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
@@ -11267,22 +11532,73 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:09:18Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-17T00:25:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/sobo-films-holdings-ipo/1976/",
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 09",
+          "gmp_inr": 7.0,
+          "gmp_pct": 8.64
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 11.0,
+          "gmp_pct": 13.58
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/sobo-films-logo.png",
         "reservation": [
@@ -11456,7 +11772,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-17T00:25:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -11480,38 +11796,40 @@
           "min_amount": 1036800.0
         }
       },
+      "gmp_inr": 1.0,
+      "gmp_pct": 1.23,
       "track": {
-        "label": "SME IPOs with no GMP",
-        "n": 223,
-        "up": 120,
-        "median": 0.8,
+        "label": "SME IPOs with a GMP of up to 5%",
+        "n": 46,
+        "up": 15,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 223,
-        "above_now": 99,
-        "median_now": -3.5,
-        "chance": 0.538,
-        "range": "48-59%",
+        "best": 19.2,
+        "now_n": 46,
+        "above_now": 14,
+        "median_now": -23.8,
+        "chance": 0.335,
+        "range": "23-46%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
+            "name": "Aditya Creative Ornaments",
+            "gain": -0.09,
+            "now": -6.98
+          },
+          {
+            "name": "Shreyas Fabtech",
+            "gain": 14.21,
+            "now": 8.29
+          },
+          {
+            "name": "Yogiraj Powertech",
             "gain": 0.0,
-            "now": 0.0
-          },
-          {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
-          },
-          {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "now": -26.36
           }
         ]
       },
-      "ai_score": 54,
-      "probability_band": "48-59%",
+      "ai_score": 34,
+      "probability_band": "23-46%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/sobo_films_holdings.png",
       "checks": [
@@ -11649,7 +11967,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -11660,6 +11978,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T11:30:06Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-17T22:02:00Z"
         }
       },
       "data_origin": "live",
@@ -11667,22 +11990,7 @@
       "listing_price": 61.6,
       "gmp_history": [
         {
-          "date": "Dec 15",
-          "gmp_inr": 8.0,
-          "gmp_pct": 10.39
-        },
-        {
-          "date": "Dec 16",
-          "gmp_inr": 8.0,
-          "gmp_pct": 10.39
-        },
-        {
-          "date": "Dec 14",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 13",
+          "date": "Dec 11",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
@@ -11692,14 +12000,24 @@
           "gmp_pct": 0.0
         },
         {
-          "date": "Dec 11",
+          "date": "Dec 13",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
         {
-          "date": "Latest",
-          "gmp_inr": 0,
+          "date": "Dec 14",
+          "gmp_inr": 0.0,
           "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 8.0,
+          "gmp_pct": 10.39
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 8.0,
+          "gmp_pct": 10.39
         },
         {
           "date": "Dec 17",
@@ -11935,7 +12253,7 @@
         }
       ],
       "symbol": "METATECH",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-17T22:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.chittorgarh.net/reports/ipo_notes/metatech_venturesprospectus.pdf",
@@ -11958,33 +12276,35 @@
           "min_amount": 1108800.0
         }
       },
+      "gmp_inr": 8.0,
+      "gmp_pct": 10.39,
       "track": {
-        "label": "SME IPOs with no GMP",
-        "n": 222,
-        "up": 120,
-        "median": 0.9,
-        "worst": -20.0,
-        "best": 90.0,
-        "now_n": 222,
-        "above_now": 99,
-        "median_now": -3.9,
-        "chance": 0.541,
-        "range": "49-59%",
+        "label": "SME IPOs with a GMP of 5 to 15%",
+        "n": 25,
+        "up": 19,
+        "median": 11.5,
+        "worst": -19.9,
+        "best": 53.4,
+        "now_n": 25,
+        "above_now": 16,
+        "median_now": 7.9,
+        "chance": 0.744,
+        "range": "58-86%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
-            "gain": 0.0,
-            "now": 0.0
+            "name": "A J Packaging",
+            "gain": 11.11,
+            "now": 22.78
           },
           {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
+            "name": "Watrana Rentals",
+            "gain": -0.82,
+            "now": -7.76
           },
           {
-            "name": "Paptech Corp",
-            "gain": 0.08,
-            "now": 0.0
+            "name": "Carver Roboweld",
+            "gain": 12.5,
+            "now": 33.12
           }
         ],
         "lead": {
@@ -11999,8 +12319,8 @@
           "median_now": -13.2
         }
       },
-      "ai_score": 54,
-      "probability_band": "49-59%",
+      "ai_score": 74,
+      "probability_band": "58-86%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-10",
@@ -12181,7 +12501,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -12192,6 +12512,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T15:00:28Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-17T22:02:00Z"
         }
       },
       "data_origin": "live",
@@ -12199,22 +12524,7 @@
       "listing_price": 118.0,
       "gmp_history": [
         {
-          "date": "Dec 16",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 15",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 14",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 13",
+          "date": "Dec 11",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
@@ -12224,13 +12534,23 @@
           "gmp_pct": 0.0
         },
         {
-          "date": "Dec 11",
+          "date": "Dec 13",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
         {
-          "date": "Latest",
-          "gmp_inr": 0,
+          "date": "Dec 14",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
         {
@@ -12617,7 +12937,7 @@
         }
       ],
       "symbol": "ADD",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-17T22:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
@@ -12639,38 +12959,40 @@
           "min_amount": 1132800.0
         }
       },
+      "gmp_inr": 0.0,
+      "gmp_pct": 0.0,
       "track": {
         "label": "SME IPOs with no GMP",
-        "n": 222,
-        "up": 120,
-        "median": 0.9,
+        "n": 94,
+        "up": 34,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 222,
-        "above_now": 99,
-        "median_now": -3.9,
-        "chance": 0.541,
-        "range": "49-59%",
+        "best": 11.8,
+        "now_n": 94,
+        "above_now": 34,
+        "median_now": -16.8,
+        "chance": 0.365,
+        "range": "29-45%",
         "examples": [
           {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
+            "name": "Mother Agri Food",
+            "gain": 7.14,
+            "now": 23.17
           },
           {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "name": "Cloud Interiors",
+            "gain": -4.55,
+            "now": -13.85
           },
           {
-            "name": "Paptech Corp",
-            "gain": 0.08,
-            "now": 0.0
+            "name": "Shree Balajee Tapes & Packaging",
+            "gain": 0.0,
+            "now": 16.14
           }
         ]
       },
-      "ai_score": 54,
-      "probability_band": "49-59%",
+      "ai_score": 36,
+      "probability_band": "29-45%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
@@ -12890,7 +13212,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -12901,12 +13223,32 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T11:30:06Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-17T22:02:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/dasra-healthcare-ipo/1680/",
       "listing_price": 180.0,
       "gmp_history": [
+        {
+          "date": "Dec 11",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
         {
           "date": "Dec 14",
           "gmp_inr": 20.0,
@@ -12921,26 +13263,6 @@
           "date": "Dec 16",
           "gmp_inr": 25.0,
           "gmp_pct": 12.89
-        },
-        {
-          "date": "Dec 13",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 12",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 11",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Latest",
-          "gmp_inr": 0,
-          "gmp_pct": 0.0
         },
         {
           "date": "Dec 17",
@@ -13269,7 +13591,7 @@
         }
       ],
       "symbol": "DASRA",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-17T22:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
@@ -13292,38 +13614,40 @@
           "min_amount": 1047600.0
         }
       },
+      "gmp_inr": 35.0,
+      "gmp_pct": 18.04,
       "track": {
-        "label": "SME IPOs with no GMP",
-        "n": 222,
-        "up": 120,
-        "median": 0.9,
-        "worst": -20.0,
+        "label": "SME IPOs with a GMP of 15 to 30%",
+        "n": 23,
+        "up": 21,
+        "median": 22.1,
+        "worst": -2.5,
         "best": 90.0,
-        "now_n": 222,
-        "above_now": 99,
-        "median_now": -3.9,
-        "chance": 0.541,
-        "range": "49-59%",
+        "now_n": 23,
+        "above_now": 12,
+        "median_now": 2.2,
+        "chance": 0.883,
+        "range": "73-95%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
-            "gain": 0.0,
-            "now": 0.0
+            "name": "HGS (India)",
+            "gain": 33.33,
+            "now": 22.71
           },
           {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "name": "Acme India Industries",
+            "gain": 12.76,
+            "now": -28.93
           },
           {
-            "name": "Paptech Corp",
-            "gain": 0.08,
+            "name": "Sollfege Smart Electronics",
+            "gain": 89.82,
             "now": 0.0
           }
         ]
       },
-      "ai_score": 54,
-      "probability_band": "49-59%",
+      "ai_score": 88,
+      "probability_band": "73-95%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-12",
@@ -13518,7 +13842,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -13529,6 +13853,11 @@
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T11:30:06Z"
+        },
+        "gmp": {
+          "name": "IPO Market GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-17T22:02:00Z"
         }
       },
       "data_origin": "live",
@@ -13536,22 +13865,7 @@
       "listing_price": 100.08,
       "gmp_history": [
         {
-          "date": "Dec 16",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 15",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 14",
-          "gmp_inr": 0.0,
-          "gmp_pct": 0.0
-        },
-        {
-          "date": "Dec 13",
+          "date": "Dec 11",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
@@ -13561,13 +13875,23 @@
           "gmp_pct": 0.0
         },
         {
-          "date": "Dec 11",
+          "date": "Dec 13",
           "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
         {
-          "date": "Latest",
-          "gmp_inr": 0,
+          "date": "Dec 14",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 0.0,
           "gmp_pct": 0.0
         },
         {
@@ -13885,7 +14209,7 @@
       ],
       "symbol": "PAPTECH",
       "registrar_company_id": "11987",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-17T22:02:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.afsl.co.in/pdfnew/Paptech%20RHP.pdf",
@@ -13908,38 +14232,40 @@
           "min_amount": 1080000.0
         }
       },
+      "gmp_inr": 0.0,
+      "gmp_pct": 0.0,
       "track": {
         "label": "SME IPOs with no GMP",
-        "n": 222,
-        "up": 119,
-        "median": 0.9,
+        "n": 94,
+        "up": 34,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 222,
-        "above_now": 99,
-        "median_now": -3.9,
-        "chance": 0.536,
-        "range": "48-59%",
+        "best": 11.8,
+        "now_n": 94,
+        "above_now": 34,
+        "median_now": -16.8,
+        "chance": 0.365,
+        "range": "29-45%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
+            "name": "Mother Agri Food",
+            "gain": 7.14,
+            "now": 23.17
+          },
+          {
+            "name": "Cloud Interiors",
+            "gain": -4.55,
+            "now": -13.85
+          },
+          {
+            "name": "Shree Balajee Tapes & Packaging",
             "gain": 0.0,
-            "now": 0.0
-          },
-          {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
-          },
-          {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "now": 16.14
           }
         ]
       },
-      "ai_score": 54,
-      "probability_band": "48-59%",
+      "ai_score": 36,
+      "probability_band": "29-45%",
       "ai_label": "historical-pattern estimate",
       "prospectus": {
         "checked_on": "2026-12-11",
@@ -14141,23 +14467,69 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:09:18Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-17T02:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/govindah-nutrition-ipo/2002/",
       "listing_price": 142.4,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 10",
+          "gmp_inr": 10.0,
+          "gmp_pct": 5.62
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 20.0,
+          "gmp_pct": 11.24
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 20.0,
+          "gmp_pct": 11.24
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 30.0,
+          "gmp_pct": 16.85
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 34.0,
+          "gmp_pct": 19.1
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 1.0,
+          "gmp_pct": 0.56
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 1.0,
+          "gmp_pct": 0.56
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 1.0,
+          "gmp_pct": 0.56
+        }
+      ],
       "ipoji_url": "https://www.ipoji.com/ipo/govindah-nutrition-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/govindah-ipo-logo.jpg",
@@ -14399,7 +14771,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-17T02:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -14423,38 +14795,40 @@
           "min_amount": 1139200.0
         }
       },
+      "gmp_inr": 1.0,
+      "gmp_pct": 0.56,
       "track": {
-        "label": "SME IPOs with no GMP",
-        "n": 222,
-        "up": 120,
-        "median": 0.9,
+        "label": "SME IPOs with a GMP of up to 5%",
+        "n": 46,
+        "up": 15,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 222,
-        "above_now": 99,
-        "median_now": -3.5,
-        "chance": 0.541,
-        "range": "49-59%",
+        "best": 19.2,
+        "now_n": 46,
+        "above_now": 14,
+        "median_now": -23.8,
+        "chance": 0.335,
+        "range": "23-46%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
+            "name": "Aditya Creative Ornaments",
+            "gain": -0.09,
+            "now": -6.98
+          },
+          {
+            "name": "Shreyas Fabtech",
+            "gain": 14.21,
+            "now": 8.29
+          },
+          {
+            "name": "Yogiraj Powertech",
             "gain": 0.0,
-            "now": 0.0
-          },
-          {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
-          },
-          {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "now": -26.36
           }
         ]
       },
-      "ai_score": 54,
-      "probability_band": "49-59%",
+      "ai_score": 34,
+      "probability_band": "23-46%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/govindah_nutrition.jpg",
       "checks": [
@@ -14610,23 +14984,79 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:09:18Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-16T06:30:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/oyo-ipo/2095/",
       "listing_price": 13.5,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 15",
+          "gmp_inr": 0.05,
+          "gmp_pct": 0.38
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 0.25,
+          "gmp_pct": 1.92
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 0.5,
+          "gmp_pct": 3.85
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 0.55,
+          "gmp_pct": 4.23
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 0.45,
+          "gmp_pct": 3.46
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 0.6,
+          "gmp_pct": 4.62
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 0.5,
+          "gmp_pct": 3.85
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 0.3,
+          "gmp_pct": 2.31
+        },
+        {
+          "date": "Dec 07",
+          "gmp_inr": 0.65,
+          "gmp_pct": 5.0
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 0.05,
+          "gmp_pct": 0.38
+        }
+      ],
       "ipoji_url": "https://www.ipoji.com/ipo/oyo-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/oravel-ipo-logo.jpg",
@@ -14917,7 +15347,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-16T06:30:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -14941,33 +15371,35 @@
           "min_amount": 1004263.0
         }
       },
+      "gmp_inr": 0.05,
+      "gmp_pct": 0.38,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 134,
-        "up": 91,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 134,
-        "above_now": 88,
-        "median_now": 13.5,
-        "chance": 0.679,
-        "range": "61-74%",
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 38,
+        "up": 26,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 38,
+        "above_now": 24,
+        "median_now": 7.8,
+        "chance": 0.684,
+        "range": "55-79%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Milestone Gears",
+            "gain": 2.25,
+            "now": 3.57
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Gujarat Victory Forging",
+            "gain": 0.0,
+            "now": 8.16
           },
           {
-            "name": "Social Worth Technologies",
-            "gain": -0.59,
-            "now": 10.47
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 7.59
           }
         ],
         "lead": {
@@ -14983,7 +15415,7 @@
         }
       },
       "ai_score": 68,
-      "probability_band": "61-74%",
+      "probability_band": "55-79%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/oyo.jpg",
       "checks": [
@@ -15132,23 +15564,79 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:09:18Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-17T02:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/atomberg-technologies-ipo/2381/",
       "listing_price": 166.0,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 08",
+          "gmp_inr": 25.5,
+          "gmp_pct": 20.08
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 29.0,
+          "gmp_pct": 22.83
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 40.0,
+          "gmp_pct": 31.5
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 50.0,
+          "gmp_pct": 39.37
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 60.0,
+          "gmp_pct": 47.24
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 65.0,
+          "gmp_pct": 51.18
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 52.0,
+          "gmp_pct": 40.94
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 57.0,
+          "gmp_pct": 44.88
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 49.0,
+          "gmp_pct": 38.58
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 49.0,
+          "gmp_pct": 38.58
+        }
+      ],
       "ipoji_url": "https://www.ipoji.com/ipo/atomberg-technologies-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
@@ -15491,7 +15979,7 @@
         }
       ],
       "registrar_company_id": "11986",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-17T02:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -15515,33 +16003,35 @@
           "min_amount": 1004062.0
         }
       },
+      "gmp_inr": 49.0,
+      "gmp_pct": 38.58,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 134,
-        "up": 91,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 134,
-        "above_now": 88,
-        "median_now": 13.5,
-        "chance": 0.679,
-        "range": "61-74%",
+        "label": "Mainboard IPOs with a GMP of 30 to 60%",
+        "n": 20,
+        "up": 20,
+        "median": 37.7,
+        "worst": 13.8,
+        "best": 75.4,
+        "now_n": 20,
+        "above_now": 16,
+        "median_now": 29.8,
+        "chance": 0.971,
+        "range": "83-100%",
         "examples": [
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Encube Ethicals",
+            "gain": 43.84,
+            "now": 52.85
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "BLS Polymers",
+            "gain": 65.33,
+            "now": 122.93
           },
           {
-            "name": "Social Worth Technologies",
-            "gain": -0.59,
-            "now": 10.47
+            "name": "SRIT India",
+            "gain": 13.85,
+            "now": -21.45
           }
         ],
         "lead": {
@@ -15556,8 +16046,8 @@
           "median_now": 13.8
         }
       },
-      "ai_score": 68,
-      "probability_band": "61-74%",
+      "ai_score": 97,
+      "probability_band": "83-100%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/atomberg_technologies.png",
       "checks": [
@@ -15713,23 +16203,84 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:09:18Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-17T02:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/lalbaba-engineering-ipo/1929/",
       "listing_price": 530.05,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 07",
+          "gmp_inr": 29.0,
+          "gmp_pct": 6.87
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 50.5,
+          "gmp_pct": 11.97
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 65.0,
+          "gmp_pct": 15.4
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 83.0,
+          "gmp_pct": 19.67
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 80.0,
+          "gmp_pct": 18.96
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 83.0,
+          "gmp_pct": 19.67
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 82.0,
+          "gmp_pct": 19.43
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 97.0,
+          "gmp_pct": 22.99
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 91.0,
+          "gmp_pct": 21.56
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 114.0,
+          "gmp_pct": 27.01
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 114.0,
+          "gmp_pct": 27.01
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/lalbaba-engineering-logo.png",
         "anchor": {
@@ -16002,7 +16553,7 @@
         }
       ],
       "registrar_company_id": "11984",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-17T02:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -16026,33 +16577,35 @@
           "min_amount": 1004360.0
         }
       },
+      "gmp_inr": 114.0,
+      "gmp_pct": 27.01,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 134,
-        "up": 91,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 134,
-        "above_now": 88,
-        "median_now": 13.5,
-        "chance": 0.679,
-        "range": "61-74%",
+        "label": "Mainboard IPOs with a GMP of 15 to 30%",
+        "n": 14,
+        "up": 12,
+        "median": 18.9,
+        "worst": -10.1,
+        "best": 34.0,
+        "now_n": 14,
+        "above_now": 11,
+        "median_now": 38.0,
+        "chance": 0.835,
+        "range": "62-94%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Monomark Engineering",
+            "gain": 18.46,
+            "now": 33.86
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Jio Platforms",
+            "gain": 21.36,
+            "now": 22.7
           },
           {
-            "name": "Social Worth Technologies",
-            "gain": -0.59,
-            "now": 10.47
+            "name": "HD Fire Protect",
+            "gain": 23.62,
+            "now": 12.27
           }
         ],
         "lead": {
@@ -16067,8 +16620,8 @@
           "median_now": 4.7
         }
       },
-      "ai_score": 68,
-      "probability_band": "61-74%",
+      "ai_score": 84,
+      "probability_band": "62-94%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/lalbaba_engineering.png",
       "checks": [
@@ -16214,23 +16767,84 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:09:18Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-17T02:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/social-worth-technologies-ipo/2319/",
       "listing_price": 177.95,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 07",
+          "gmp_inr": 8.0,
+          "gmp_pct": 4.47
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 7.0,
+          "gmp_pct": 3.91
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 7.0,
+          "gmp_pct": 3.91
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 2.0,
+          "gmp_pct": 1.12
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 4.0,
+          "gmp_pct": 2.23
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 4.5,
+          "gmp_pct": 2.51
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 6.0,
+          "gmp_pct": 3.35
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 2.25,
+          "gmp_pct": 1.26
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 1.0,
+          "gmp_pct": 0.56
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 3.0,
+          "gmp_pct": 1.68
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 3.0,
+          "gmp_pct": 1.68
+        }
+      ],
       "ipoji_url": "https://www.ipoji.com/ipo/fibe-ipo",
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/fibe.png",
@@ -16541,7 +17155,7 @@
         }
       ],
       "registrar_company_id": "11983",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-17T02:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -16565,33 +17179,35 @@
           "min_amount": 1010276.0
         }
       },
+      "gmp_inr": 3.0,
+      "gmp_pct": 1.68,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 134,
-        "up": 92,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 134,
-        "above_now": 88,
-        "median_now": 14.2,
-        "chance": 0.687,
-        "range": "62-75%",
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 38,
+        "up": 26,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 38,
+        "above_now": 24,
+        "median_now": 7.8,
+        "chance": 0.684,
+        "range": "55-79%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Milestone Gears",
+            "gain": 2.25,
+            "now": 3.57
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Gujarat Victory Forging",
+            "gain": 0.0,
+            "now": 8.16
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 7.59
           }
         ],
         "lead": {
@@ -16606,8 +17222,8 @@
           "median_now": 31.9
         }
       },
-      "ai_score": 69,
-      "probability_band": "62-75%",
+      "ai_score": 68,
+      "probability_band": "55-79%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/social_worth_technologies.png",
       "checks": [
@@ -16756,23 +17372,74 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:14:30Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-16T04:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/aditya-creative-ornaments-ipo/2391/",
       "listing_price": 105.9,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 09",
+          "gmp_inr": 2.0,
+          "gmp_pct": 1.89
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 2.0,
+          "gmp_pct": 1.89
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.47
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.47
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.47
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.47
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.47
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.47
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.47
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/aco-logo.png",
         "anchor": {
@@ -17061,7 +17728,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-16T04:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -17085,38 +17752,40 @@
           "min_amount": 1017600.0
         }
       },
+      "gmp_inr": 0.5,
+      "gmp_pct": 0.47,
       "track": {
-        "label": "SME IPOs with no GMP",
-        "n": 222,
-        "up": 120,
-        "median": 0.9,
+        "label": "SME IPOs with a GMP of up to 5%",
+        "n": 45,
+        "up": 15,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 222,
-        "above_now": 99,
-        "median_now": -3.5,
-        "chance": 0.541,
-        "range": "49-59%",
+        "best": 19.2,
+        "now_n": 45,
+        "above_now": 14,
+        "median_now": -26.4,
+        "chance": 0.342,
+        "range": "24-46%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
+            "name": "Shreyas Fabtech",
+            "gain": 14.21,
+            "now": 8.29
+          },
+          {
+            "name": "Yogiraj Powertech",
             "gain": 0.0,
-            "now": 0.0
+            "now": -26.36
           },
           {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
-          },
-          {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 52.79
           }
         ]
       },
-      "ai_score": 54,
-      "probability_band": "49-59%",
+      "ai_score": 34,
+      "probability_band": "24-46%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/aditya_creative_ornaments.png",
       "checks": [
@@ -17280,23 +17949,94 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:09:18Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-16T03:32:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/incred-holdings-ipo/2051/",
       "listing_price": 129.8,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 04",
+          "gmp_inr": 4.0,
+          "gmp_pct": 3.08
+        },
+        {
+          "date": "Dec 05",
+          "gmp_inr": 3.0,
+          "gmp_pct": 2.31
+        },
+        {
+          "date": "Dec 06",
+          "gmp_inr": 2.5,
+          "gmp_pct": 1.92
+        },
+        {
+          "date": "Dec 07",
+          "gmp_inr": 2.5,
+          "gmp_pct": 1.92
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 2.0,
+          "gmp_pct": 1.54
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 2.0,
+          "gmp_pct": 1.54
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 1.25,
+          "gmp_pct": 0.96
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 0.85,
+          "gmp_pct": 0.65
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 0.75,
+          "gmp_pct": 0.58
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.38
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.38
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": -3.0,
+          "gmp_pct": -2.31
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": -3.0,
+          "gmp_pct": -2.31
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/incred-logo.png",
         "anchor": {
@@ -17581,7 +18321,7 @@
         }
       ],
       "registrar_company_id": "11982",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-16T03:32:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -17605,33 +18345,35 @@
           "min_amount": 1001650.0
         }
       },
+      "gmp_inr": -3.0,
+      "gmp_pct": -2.31,
       "track": {
         "label": "Mainboard IPOs with no GMP",
-        "n": 134,
-        "up": 92,
-        "median": 5.5,
+        "n": 27,
+        "up": 4,
+        "median": -4.8,
         "worst": -38.1,
-        "best": 111.3,
-        "now_n": 134,
-        "above_now": 88,
-        "median_now": 13.7,
-        "chance": 0.687,
-        "range": "62-75%",
+        "best": 13.5,
+        "now_n": 27,
+        "above_now": 12,
+        "median_now": -4.8,
+        "chance": 0.185,
+        "range": "9-33%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Veritas Finance",
+            "gain": -7.41,
+            "now": -13.39
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Travelstack Tech",
+            "gain": -0.63,
+            "now": -3.89
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Acevector",
+            "gain": -11.5,
+            "now": -50.47
           }
         ],
         "lead": {
@@ -17646,8 +18388,8 @@
           "median_now": 6.0
         }
       },
-      "ai_score": 69,
-      "probability_band": "62-75%",
+      "ai_score": 18,
+      "probability_band": "9-33%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/incred_holdings.png",
       "checks": [
@@ -17815,23 +18557,64 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:09:18Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-11T04:32:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/veritas-finance-ipo/1614/",
       "listing_price": 325.0,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 05",
+          "gmp_inr": 7.0,
+          "gmp_pct": 1.99
+        },
+        {
+          "date": "Dec 06",
+          "gmp_inr": 5.0,
+          "gmp_pct": 1.42
+        },
+        {
+          "date": "Dec 07",
+          "gmp_inr": 5.0,
+          "gmp_pct": 1.42
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 5.0,
+          "gmp_pct": 1.42
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 3.0,
+          "gmp_pct": 0.85
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 3.0,
+          "gmp_pct": 0.85
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 3.0,
+          "gmp_pct": 0.85
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/veritas-finance-logo.png",
         "anchor": {
@@ -18100,7 +18883,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-11T04:32:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -18124,33 +18907,35 @@
           "min_amount": 1002456.0
         }
       },
+      "gmp_inr": 3.0,
+      "gmp_pct": 0.85,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 134,
-        "up": 92,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 134,
-        "above_now": 89,
-        "median_now": 14.2,
-        "chance": 0.687,
-        "range": "62-75%",
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 38,
+        "up": 26,
+        "median": 1.8,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 38,
+        "above_now": 24,
+        "median_now": 7.8,
+        "chance": 0.684,
+        "range": "55-79%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Milestone Gears",
+            "gain": 2.25,
+            "now": 3.57
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Gujarat Victory Forging",
+            "gain": 0.0,
+            "now": 8.16
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 7.59
           }
         ],
         "lead": {
@@ -18165,8 +18950,8 @@
           "median_now": 19.8
         }
       },
-      "ai_score": 69,
-      "probability_band": "62-75%",
+      "ai_score": 68,
+      "probability_band": "55-79%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/veritas_finance.png",
       "checks": [
@@ -18316,12 +19101,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -18625,7 +19410,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-22T08:30:08Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -18650,7 +19435,7 @@
         }
       },
       "track": {
-        "label": "SME IPOs with no GMP",
+        "label": "SME IPOs",
         "n": 222,
         "up": 119,
         "median": 0.7,
@@ -18860,23 +19645,109 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:14:30Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-15T04:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/mehta-hitech-ipo/2086/",
       "listing_price": 270.0,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 02",
+          "gmp_inr": 24.0,
+          "gmp_pct": null
+        },
+        {
+          "date": "Dec 03",
+          "gmp_inr": 28.0,
+          "gmp_pct": 11.67
+        },
+        {
+          "date": "Dec 04",
+          "gmp_inr": 30.0,
+          "gmp_pct": 12.5
+        },
+        {
+          "date": "Dec 05",
+          "gmp_inr": 29.0,
+          "gmp_pct": 12.08
+        },
+        {
+          "date": "Dec 06",
+          "gmp_inr": 29.0,
+          "gmp_pct": 12.08
+        },
+        {
+          "date": "Dec 07",
+          "gmp_inr": 28.5,
+          "gmp_pct": 11.88
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 23.0,
+          "gmp_pct": 9.58
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 24.0,
+          "gmp_pct": 10.0
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 21.0,
+          "gmp_pct": 8.75
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 24.0,
+          "gmp_pct": 10.0
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 25.0,
+          "gmp_pct": 10.42
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 25.0,
+          "gmp_pct": 10.42
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 26.0,
+          "gmp_pct": 10.83
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 26.0,
+          "gmp_pct": 10.83
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 26.0,
+          "gmp_pct": 10.83
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 26.0,
+          "gmp_pct": 10.83
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/mehta-hitech-ipo-logo.png",
         "anchor": {
@@ -19185,7 +20056,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-15T04:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -19209,38 +20080,40 @@
           "min_amount": 1008000.0
         }
       },
+      "gmp_inr": 26.0,
+      "gmp_pct": 10.83,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 134,
-        "up": 91,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 134,
-        "above_now": 89,
-        "median_now": 14.2,
-        "chance": 0.679,
-        "range": "61-74%",
+        "label": "Mainboard IPOs with a GMP of 5 to 15%",
+        "n": 25,
+        "up": 21,
+        "median": 8.9,
+        "worst": 0.0,
+        "best": 24.9,
+        "now_n": 25,
+        "above_now": 16,
+        "median_now": 12.5,
+        "chance": 0.828,
+        "range": "67-92%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Matangi Rubber",
+            "gain": 0.0,
+            "now": -19.07
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Crystal Crop Protection",
+            "gain": 2.21,
+            "now": -19.42
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Bombay Coated and Special Steels",
+            "gain": 10.98,
+            "now": 0.44
           }
         ]
       },
-      "ai_score": 68,
-      "probability_band": "61-74%",
+      "ai_score": 83,
+      "probability_band": "67-92%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/mehta_hitech.png",
       "checks": [
@@ -19381,23 +20254,104 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:14:30Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-15T04:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/milestone-gears-ipo/2053/",
       "listing_price": 227.0,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 03",
+          "gmp_inr": 20.0,
+          "gmp_pct": 9.01
+        },
+        {
+          "date": "Dec 04",
+          "gmp_inr": 10.0,
+          "gmp_pct": 4.5
+        },
+        {
+          "date": "Dec 05",
+          "gmp_inr": 4.0,
+          "gmp_pct": 1.8
+        },
+        {
+          "date": "Dec 06",
+          "gmp_inr": 4.0,
+          "gmp_pct": 1.8
+        },
+        {
+          "date": "Dec 07",
+          "gmp_inr": 5.0,
+          "gmp_pct": 2.25
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 5.0,
+          "gmp_pct": 2.25
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 5.0,
+          "gmp_pct": 2.25
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 1.0,
+          "gmp_pct": 0.45
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.23
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 2.0,
+          "gmp_pct": 0.9
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 8.0,
+          "gmp_pct": 3.6
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 6.0,
+          "gmp_pct": 2.7
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 6.0,
+          "gmp_pct": 2.7
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 6.0,
+          "gmp_pct": 2.7
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 6.0,
+          "gmp_pct": 2.7
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/milestone-gears-logo.png",
         "anchor": {
@@ -19723,7 +20677,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-15T04:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -19747,33 +20701,35 @@
           "min_amount": 1011432.0
         }
       },
+      "gmp_inr": 6.0,
+      "gmp_pct": 2.7,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 134,
-        "up": 91,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 134,
-        "above_now": 88,
-        "median_now": 14.2,
-        "chance": 0.679,
-        "range": "61-74%",
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 37,
+        "up": 25,
+        "median": 1.7,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 37,
+        "above_now": 23,
+        "median_now": 8.0,
+        "chance": 0.676,
+        "range": "54-79%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Gujarat Victory Forging",
+            "gain": 0.0,
+            "now": 8.16
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 7.59
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 21.85
           }
         ],
         "lead": {
@@ -19789,7 +20745,7 @@
         }
       },
       "ai_score": 68,
-      "probability_band": "61-74%",
+      "probability_band": "54-79%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/milestone_gears.png",
       "checks": [
@@ -19950,23 +20906,109 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:14:30Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-14T04:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/shreyas-fabtech-ipo/1797/",
       "listing_price": 79.95,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 02",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 03",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 04",
+          "gmp_inr": 2.0,
+          "gmp_pct": 2.86
+        },
+        {
+          "date": "Dec 05",
+          "gmp_inr": 2.0,
+          "gmp_pct": 2.86
+        },
+        {
+          "date": "Dec 06",
+          "gmp_inr": 2.0,
+          "gmp_pct": 2.86
+        },
+        {
+          "date": "Dec 07",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 2.0,
+          "gmp_pct": 2.86
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.29
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/shreyas-fabtech-logo.png",
         "anchor": {
@@ -20240,7 +21282,7 @@
         }
       ],
       "registrar_company_id": "11981",
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-14T04:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -20264,38 +21306,40 @@
           "min_amount": 1120000.0
         }
       },
+      "gmp_inr": 3.0,
+      "gmp_pct": 4.29,
       "track": {
-        "label": "SME IPOs with no GMP",
-        "n": 222,
-        "up": 119,
-        "median": 0.7,
+        "label": "SME IPOs with a GMP of up to 5%",
+        "n": 45,
+        "up": 14,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 222,
-        "above_now": 98,
-        "median_now": -3.9,
-        "chance": 0.536,
-        "range": "48-59%",
+        "best": 19.2,
+        "now_n": 45,
+        "above_now": 13,
+        "median_now": -26.4,
+        "chance": 0.321,
+        "range": "22-44%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
+            "name": "Aditya Creative Ornaments",
+            "gain": -0.09,
+            "now": -6.98
+          },
+          {
+            "name": "Yogiraj Powertech",
             "gain": 0.0,
-            "now": 0.0
+            "now": -26.36
           },
           {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
-          },
-          {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 52.79
           }
         ]
       },
-      "ai_score": 54,
-      "probability_band": "48-59%",
+      "ai_score": 32,
+      "probability_band": "22-44%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/shreyas_fabtech.png",
       "checks": [
@@ -20452,23 +21496,109 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:14:30Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-14T04:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/gujarat-victory-forging-ipo/2237/",
       "listing_price": 152.0,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 02",
+          "gmp_inr": 10.0,
+          "gmp_pct": 6.58
+        },
+        {
+          "date": "Dec 03",
+          "gmp_inr": 19.0,
+          "gmp_pct": 12.5
+        },
+        {
+          "date": "Dec 04",
+          "gmp_inr": 16.0,
+          "gmp_pct": 10.53
+        },
+        {
+          "date": "Dec 05",
+          "gmp_inr": 17.0,
+          "gmp_pct": 11.18
+        },
+        {
+          "date": "Dec 06",
+          "gmp_inr": 17.0,
+          "gmp_pct": 11.18
+        },
+        {
+          "date": "Dec 07",
+          "gmp_inr": 8.0,
+          "gmp_pct": 5.26
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 5.5,
+          "gmp_pct": 3.62
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.33
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.33
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.33
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.33
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.33
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.33
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.33
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.33
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 0.5,
+          "gmp_pct": 0.33
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/gujarat-victory-forgings.png",
         "anchor": {
@@ -20736,7 +21866,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-14T04:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -20760,38 +21890,40 @@
           "min_amount": 1012928.0
         }
       },
+      "gmp_inr": 0.5,
+      "gmp_pct": 0.33,
       "track": {
-        "label": "Mainboard IPOs with no GMP",
-        "n": 134,
-        "up": 92,
-        "median": 5.5,
-        "worst": -38.1,
-        "best": 111.3,
-        "now_n": 134,
-        "above_now": 88,
-        "median_now": 14.2,
-        "chance": 0.687,
-        "range": "62-75%",
+        "label": "Mainboard IPOs with a GMP of up to 5%",
+        "n": 37,
+        "up": 26,
+        "median": 2.0,
+        "worst": -7.3,
+        "best": 11.1,
+        "now_n": 37,
+        "above_now": 23,
+        "median_now": 7.6,
+        "chance": 0.702,
+        "range": "57-81%",
         "examples": [
           {
-            "name": "Atomberg Technologies",
-            "gain": 30.71,
-            "now": 34.89
+            "name": "Milestone Gears",
+            "gain": 2.25,
+            "now": 3.57
           },
           {
-            "name": "OYO",
-            "gain": 3.85,
-            "now": 16.15
+            "name": "Integris Medtech",
+            "gain": 1.69,
+            "now": 7.59
           },
           {
-            "name": "Lalbaba Engineering",
-            "gain": 25.6,
-            "now": 16.73
+            "name": "Tmc Transformers (India)",
+            "gain": 9.03,
+            "now": 21.85
           }
         ]
       },
-      "ai_score": 69,
-      "probability_band": "62-75%",
+      "ai_score": 70,
+      "probability_band": "57-81%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/gujarat_victory_forging.png",
       "checks": [
@@ -20936,23 +22068,99 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:14:30Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-14T04:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/yogiraj-powertech-ipo/2258/",
       "listing_price": 81.0,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 04",
+          "gmp_inr": 4.0,
+          "gmp_pct": 4.94
+        },
+        {
+          "date": "Dec 05",
+          "gmp_inr": 4.0,
+          "gmp_pct": 4.94
+        },
+        {
+          "date": "Dec 06",
+          "gmp_inr": 8.0,
+          "gmp_pct": 9.88
+        },
+        {
+          "date": "Dec 07",
+          "gmp_inr": 15.0,
+          "gmp_pct": 18.52
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 14.0,
+          "gmp_pct": 17.28
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 10",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 11",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 12",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 13",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 14",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 15",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 16",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        },
+        {
+          "date": "Dec 17",
+          "gmp_inr": 1.0,
+          "gmp_pct": 1.23
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
         "reservation": [
@@ -21140,7 +22348,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-14T04:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -21164,33 +22372,35 @@
           "min_amount": 1036800.0
         }
       },
+      "gmp_inr": 1.0,
+      "gmp_pct": 1.23,
       "track": {
-        "label": "SME IPOs with no GMP",
-        "n": 222,
-        "up": 120,
-        "median": 0.9,
+        "label": "SME IPOs with a GMP of up to 5%",
+        "n": 45,
+        "up": 15,
+        "median": 0.0,
         "worst": -20.0,
-        "best": 90.0,
-        "now_n": 222,
-        "above_now": 99,
-        "median_now": -3.5,
-        "chance": 0.541,
-        "range": "49-59%",
+        "best": 19.2,
+        "now_n": 45,
+        "above_now": 14,
+        "median_now": -21.2,
+        "chance": 0.342,
+        "range": "24-46%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
-            "gain": 0.0,
-            "now": 0.0
+            "name": "Aditya Creative Ornaments",
+            "gain": -0.09,
+            "now": -6.98
           },
           {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
+            "name": "Shreyas Fabtech",
+            "gain": 14.21,
+            "now": 8.29
           },
           {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "name": "Vishwas Refoils & Consumer",
+            "gain": 6.67,
+            "now": 52.79
           }
         ],
         "lead": {
@@ -21205,8 +22415,8 @@
           "median_now": 0.0
         }
       },
-      "ai_score": 54,
-      "probability_band": "49-59%",
+      "ai_score": 34,
+      "probability_band": "24-46%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/yogiraj_powertech.jpg",
       "checks": [
@@ -21348,23 +22558,64 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-22T08:24:58Z"
+          "at": "2026-12-22T08:30:08Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
           "at": "2026-12-21T19:14:30Z"
+        },
+        "gmp": {
+          "name": "InvestorGain GMP (unofficial)",
+          "official": false,
+          "at": "2026-12-09T07:07:00Z"
         }
       },
       "data_origin": "live",
       "aggregator_url": "https://www.investorgain.com/gmp/cloud-interiors-ipo/2300/",
       "listing_price": 63.0,
-      "gmp_history": [],
+      "gmp_history": [
+        {
+          "date": "Dec 03",
+          "gmp_inr": 3.0,
+          "gmp_pct": 4.55
+        },
+        {
+          "date": "Dec 04",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 05",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 06",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 07",
+          "gmp_inr": 0.0,
+          "gmp_pct": 0.0
+        },
+        {
+          "date": "Dec 08",
+          "gmp_inr": 5.0,
+          "gmp_pct": 7.58
+        },
+        {
+          "date": "Dec 09",
+          "gmp_inr": 5.0,
+          "gmp_pct": 7.58
+        }
+      ],
       "profile": {
         "logo_url": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
         "reservation": [
@@ -21587,7 +22838,7 @@
           "is_total": true
         }
       ],
-      "gmp_updated_at": "2026-12-22T08:24:58Z",
+      "gmp_updated_at": "2026-12-09T07:07:00Z",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -21611,38 +22862,40 @@
           "min_amount": 1056000.0
         }
       },
+      "gmp_inr": 5.0,
+      "gmp_pct": 7.58,
       "track": {
-        "label": "SME IPOs with no GMP",
-        "n": 222,
-        "up": 120,
-        "median": 0.9,
-        "worst": -20.0,
-        "best": 90.0,
-        "now_n": 222,
-        "above_now": 99,
-        "median_now": -3.5,
-        "chance": 0.541,
-        "range": "49-59%",
+        "label": "SME IPOs with a GMP of 5 to 15%",
+        "n": 25,
+        "up": 19,
+        "median": 11.5,
+        "worst": -19.9,
+        "best": 53.4,
+        "now_n": 25,
+        "above_now": 16,
+        "median_now": 7.9,
+        "chance": 0.744,
+        "range": "58-86%",
         "examples": [
           {
-            "name": "Alps Digital Devices",
-            "gain": 0.0,
-            "now": 0.0
+            "name": "A J Packaging",
+            "gain": 11.11,
+            "now": 22.78
           },
           {
-            "name": "Dasra Healthcare",
-            "gain": -7.22,
-            "now": 0.0
+            "name": "Watrana Rentals",
+            "gain": -0.82,
+            "now": -7.76
           },
           {
-            "name": "Meta Tech Ventures",
-            "gain": -20.0,
-            "now": 0.0
+            "name": "Carver Roboweld",
+            "gain": 12.5,
+            "now": 33.12
           }
         ]
       },
-      "ai_score": 54,
-      "probability_band": "49-59%",
+      "ai_score": 74,
+      "probability_band": "58-86%",
       "ai_label": "historical-pattern estimate",
       "logo": "logos/cloud_interiors.png",
       "checks": [
