@@ -1,8 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T00:32:40Z",
-  "generated_ist": "22 Dec 2026, 06:02:40 AM IST",
+  "generated_at": "2026-12-22T00:47:43Z",
+  "generated_ist": "22 Dec 2026, 06:17:43 AM IST",
   "events": [
+    {
+      "key": "new_ipo_oswal_cables",
+      "type": "new_ipo",
+      "ipo_id": "oswal_cables",
+      "title": "New IPO: Oswal Cables",
+      "body": "Mainboard · Price ₹106 · opens 28 Dec",
+      "ist_date": "2026-12-22",
+      "detected_at": "2026-12-22T00:47:43Z",
+      "detected_ist": "22 Dec 2026, 06:17:43 AM IST",
+      "pushed_at": "2026-12-22T00:47:43Z",
+      "pushed_ist": "22 Dec 2026, 06:17:43 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji Calendar (unofficial)",
+        "category": "mainboard",
+        "open_date": "2026-12-28",
+        "close_date": "2026-12-30"
+      }
+    },
     {
       "key": "anchor_list_sagar_defence_engineering",
       "type": "anchor_list",
@@ -1485,38 +1507,39 @@
   ],
   "daily_runs": {
     "2026-12-22": {
-      "runs": 48,
+      "runs": 49,
       "first_run_at": "2026-12-21T18:33:23Z",
       "first_run_ist": "22 Dec 2026, 12:03:23 AM IST",
-      "last_run_at": "2026-12-22T00:32:40Z",
-      "last_run_ist": "22 Dec 2026, 06:02:40 AM IST",
+      "last_run_at": "2026-12-22T00:47:43Z",
+      "last_run_ist": "22 Dec 2026, 06:17:43 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 48,
-        "skyline": 48,
-        "integrated": 48,
+        "mufg_intime": 49,
+        "skyline": 49,
+        "integrated": 49,
         "bigshare": 3,
         "kfintech": 3
       },
       "registrar_total_runs": {
-        "mufg_intime": 48,
-        "bigshare": 48,
-        "skyline": 48,
-        "integrated": 48,
-        "kfintech": 48
+        "mufg_intime": 49,
+        "bigshare": 49,
+        "skyline": 49,
+        "integrated": 49,
+        "kfintech": 49
       },
       "flows_checks": {
-        "runs": 48,
+        "runs": 49,
         "ok": 0,
-        "skipped": 48,
+        "skipped": 49,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "new_ipo": 1,
         "anchor_list": 1,
         "allotment_live": 1
       },
-      "sent_count": 2,
+      "sent_count": 3,
       "failed_count": 0
     },
     "2026-12-21": {
