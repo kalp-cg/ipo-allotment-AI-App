@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:10:12Z",
-  "generated_ist": "22 Dec 2026, 10:40:12 PM IST",
+  "generated_at": "2026-12-22T17:15:13Z",
+  "generated_ist": "22 Dec 2026, 10:45:13 PM IST",
   "events": [
+    {
+      "key": "allotment_live_harit_industries",
+      "type": "allotment_live",
+      "ipo_id": "harit_industries",
+      "title": "Allotment out: Harit Industries",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-22",
+      "detected_at": "2026-12-22T17:15:13Z",
+      "detected_ist": "22 Dec 2026, 10:45:13 PM IST",
+      "pushed_at": "2026-12-22T17:15:13Z",
+      "pushed_ist": "22 Dec 2026, 10:45:13 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "bigshare",
+        "source_at": "2026-12-22T17:15:13Z"
+      }
+    },
     {
       "key": "allotment_live_ujin_pharma",
       "type": "allotment_live",
@@ -1618,42 +1642,42 @@
   ],
   "daily_runs": {
     "2026-12-22": {
-      "runs": 237,
+      "runs": 238,
       "first_run_at": "2026-12-21T18:33:23Z",
       "first_run_ist": "22 Dec 2026, 12:03:23 AM IST",
-      "last_run_at": "2026-12-22T17:10:12Z",
-      "last_run_ist": "22 Dec 2026, 10:40:12 PM IST",
+      "last_run_at": "2026-12-22T17:15:13Z",
+      "last_run_ist": "22 Dec 2026, 10:45:13 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 237,
-        "skyline": 237,
-        "integrated": 237,
+        "mufg_intime": 238,
+        "skyline": 238,
+        "integrated": 238,
         "bigshare": 36,
         "kfintech": 36
       },
       "registrar_total_runs": {
-        "mufg_intime": 237,
-        "bigshare": 237,
-        "skyline": 237,
-        "integrated": 237,
-        "kfintech": 237
+        "mufg_intime": 238,
+        "bigshare": 238,
+        "skyline": 238,
+        "integrated": 238,
+        "kfintech": 238
       },
       "flows_checks": {
-        "runs": 237,
+        "runs": 238,
         "ok": 22,
-        "skipped": 215,
+        "skipped": 216,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "allotment_live": 3,
+        "allotment_live": 4,
         "market_flows": 1,
         "last_day": 1,
         "new_ipo": 2,
         "anchor_list": 1
       },
-      "sent_count": 8,
+      "sent_count": 9,
       "failed_count": 0
     },
     "2026-12-21": {
