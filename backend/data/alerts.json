@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:26:00Z",
+  "generated_at": "2026-12-22T17:29:10Z",
   "alerts": [
+    {
+      "id": "allot_hotel_polo_towers",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "hotel_polo_towers",
+      "ipo_name": "Hotel Polo Towers",
+      "category": "MAINBOARD",
+      "title": "Hotel Polo Towers (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-22T17:28:27Z",
+      "event_date": "2026-12-22",
+      "action": "open_queue"
+    },
     {
       "id": "allot_harit_industries",
       "type": "allotment_out",

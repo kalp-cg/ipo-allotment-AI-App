@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:25:16Z",
-  "generated_ist": "22 Dec 2026, 10:55:16 PM IST",
+  "generated_at": "2026-12-22T17:28:27Z",
+  "generated_ist": "22 Dec 2026, 10:58:27 PM IST",
   "events": [
+    {
+      "key": "allotment_live_hotel_polo_towers",
+      "type": "allotment_live",
+      "ipo_id": "hotel_polo_towers",
+      "title": "Allotment out: Hotel Polo Towers",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-22",
+      "detected_at": "2026-12-22T17:28:27Z",
+      "detected_ist": "22 Dec 2026, 10:58:27 PM IST",
+      "pushed_at": "2026-12-22T17:28:27Z",
+      "pushed_ist": "22 Dec 2026, 10:58:27 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "MUFG Intime India IPO list",
+        "allotment_sources": [
+          "registrar_api_dropdown"
+        ],
+        "adapter_id": "mufg_intime",
+        "source_at": "2026-12-22T17:28:27Z"
+      }
+    },
     {
       "key": "allotment_live_harit_industries",
       "type": "allotment_live",
@@ -1642,42 +1666,42 @@
   ],
   "daily_runs": {
     "2026-12-22": {
-      "runs": 240,
+      "runs": 241,
       "first_run_at": "2026-12-21T18:33:23Z",
       "first_run_ist": "22 Dec 2026, 12:03:23 AM IST",
-      "last_run_at": "2026-12-22T17:25:16Z",
-      "last_run_ist": "22 Dec 2026, 10:55:16 PM IST",
+      "last_run_at": "2026-12-22T17:28:27Z",
+      "last_run_ist": "22 Dec 2026, 10:58:27 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 240,
-        "skyline": 240,
-        "integrated": 240,
+        "mufg_intime": 241,
+        "skyline": 241,
+        "integrated": 241,
         "bigshare": 36,
         "kfintech": 36
       },
       "registrar_total_runs": {
-        "mufg_intime": 240,
-        "bigshare": 240,
-        "skyline": 240,
-        "integrated": 240,
-        "kfintech": 240
+        "mufg_intime": 241,
+        "bigshare": 241,
+        "skyline": 241,
+        "integrated": 241,
+        "kfintech": 241
       },
       "flows_checks": {
-        "runs": 240,
+        "runs": 241,
         "ok": 22,
-        "skipped": 218,
+        "skipped": 219,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "allotment_live": 4,
+        "allotment_live": 5,
         "market_flows": 1,
         "last_day": 1,
         "new_ipo": 2,
         "anchor_list": 1
       },
-      "sent_count": 9,
+      "sent_count": 10,
       "failed_count": 0
     },
     "2026-12-21": {
