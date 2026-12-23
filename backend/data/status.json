@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T12:01:46Z",
-  "full_run_at": "2026-12-23T10:03:52Z",
+  "generated_at": "2026-12-23T12:07:39Z",
+  "full_run_at": "2026-12-23T12:07:39Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
@@ -78,13 +78,12 @@
     "history": {
       "ok": true,
       "count": 359,
-      "last_success_at": "2026-12-23T10:04:31Z",
-      "errors": [],
+      "fresh_until": "2026-12-23T10:04:31Z",
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-23T12:01:46Z",
+      "last_success_at": "2026-12-23T12:07:39Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -98,31 +97,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-23T12:01:46Z"
+          "at": "2026-12-23T12:07:39Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-23T12:01:46Z"
+          "at": "2026-12-23T12:07:39Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-23T12:01:46Z"
+          "at": "2026-12-23T12:07:39Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-23T12:01:46Z"
+          "at": "2026-12-23T12:07:39Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-23T12:01:46Z"
+          "at": "2026-12-23T12:07:39Z"
         }
       },
       "count": 40
@@ -130,7 +129,7 @@
     "flows": {
       "ok": true,
       "latest": "2026-12-22",
-      "last_success_at": "2026-12-23T12:02:28Z",
+      "last_success_at": "2026-12-23T12:14:13Z",
       "warnings": [
         "FII/DII Trendlyne: Disallowed or unreachable robots.txt for https://trendlyne.com/macro-data/fii-dii/latest/cash-pastmonth/"
       ]
@@ -143,29 +142,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-23T12:01:46Z",
+      "last_success_at": "2026-12-23T12:07:39Z",
       "errors": [],
       "events_tracked": 81
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-23T10:08:30Z",
+      "last_success_at": "2026-12-23T12:14:17Z",
       "warnings": [],
-      "count": 186
+      "count": 195
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-23T10:03:52Z",
+      "last_success_at": "2026-12-23T12:07:39Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-23T10:03:52Z",
+      "last_success_at": "2026-12-23T12:07:39Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-23T10:03:52Z",
+      "last_success_at": "2026-12-23T12:07:39Z",
       "errors": []
     },
     "track_record": {
@@ -174,7 +173,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-23T12:01:46Z",
+      "last_success_at": "2026-12-23T12:07:39Z",
       "errors": []
     },
     "data_health": {
