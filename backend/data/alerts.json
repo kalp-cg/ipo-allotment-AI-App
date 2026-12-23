@@ -1,7 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T12:32:53Z",
+  "generated_at": "2026-12-23T12:37:04Z",
   "alerts": [
+    {
+      "id": "flows_2026-12-23",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 23 Dec",
+      "body": "🌍 FII bought ₹14 Cr net · 🇮🇳 DII bought ₹160 Cr net · Net +₹175 Cr (provisional).",
+      "flows": {
+        "date": "2026-12-23",
+        "fii_net": 14.33,
+        "dii_net": 160.5,
+        "combined_net": 174.83
+      },
+      "detected_at": "2026-12-23T12:37:01Z",
+      "action": "none"
+    },
     {
       "id": "last_2026-12-23",
       "type": "last_day",
@@ -90,28 +108,6 @@
       "detected_at": "2026-12-22T14:51:44Z",
       "event_date": "2026-12-22",
       "action": "open_queue"
-    },
-    {
-      "id": "flows_2026-12-22",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 22 Dec",
-      "body": "🌍 FII sold ₹2,534 Cr net · 🇮🇳 DII bought ₹3,331 Cr net · Net +₹797 Cr (provisional).",
-      "flows": {
-        "date": "2026-12-22",
-        "fii_net": -2534.3,
-        "dii_net": 3331.4,
-        "combined_net": 797.1,
-        "fii_buy": 11542.6,
-        "fii_sell": 14076.9,
-        "dii_buy": 15436.6,
-        "dii_sell": 12105.2
-      },
-      "detected_at": "2026-12-22T12:50:25Z",
-      "action": "none"
     },
     {
       "id": "new_shriram_food_industry",
