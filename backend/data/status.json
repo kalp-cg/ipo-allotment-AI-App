@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T07:41:12Z",
-  "full_run_at": "2026-12-23T05:41:45Z",
+  "generated_at": "2026-12-23T07:47:09Z",
+  "full_run_at": "2026-12-23T07:47:09Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
@@ -10,14 +10,11 @@
       "summaries": 39,
       "waiting": 0,
       "drafts": {
-        "utazzo_services": "slow",
-        "shriram_food_industry": "busy",
         "supreet_chemicals": "busy",
-        "maharaja_polyfab": "busy",
         "sagar_defence_engineering": "slow",
         "neptune_holidays": "busy",
-        "ndr_invit_trust_invit": "busy",
         "apar_advertisers": "busy",
+        "ndr_invit_trust_invit": "busy",
         "ujin_pharma": "slow",
         "sobo_films_holdings": "daily_limit",
         "svatantra_microfin": "busy",
@@ -28,8 +25,8 @@
         "incred_holdings": "slow",
         "mehta_hitech": "",
         "milestone_gears": "slow",
-        "gujarat_victory_forging": "daily_limit",
-        "yogiraj_powertech": "daily_limit"
+        "yogiraj_powertech": "daily_limit",
+        "gujarat_victory_forging": "daily_limit"
       },
       "rewrites": 0,
       "gemini_blocked": {
@@ -59,11 +56,11 @@
           "hard-to-copy point looks generic: The company claims to be India’s second fastest‑growing dive",
           "hard-to-copy point looks generic: It offers a diversified product mix across personal, student"
         ],
-        "mother_agri_food": [
-          "hard-to-copy point looks generic: Employs fungible processing lines capable of handling 11 dis"
-        ],
         "milestone_gears": [
           "hard-to-copy point looks generic: Long-standing relationships with top 10 customers averaging "
+        ],
+        "mother_agri_food": [
+          "hard-to-copy point looks generic: Employs fungible processing lines capable of handling 11 dis"
         ],
         "foodlink_f_b_holdings": [
           "no English bottom_line",
@@ -82,20 +79,18 @@
     },
     "history": {
       "ok": true,
-      "count": 357,
-      "last_success_at": "2026-12-23T05:42:22Z",
+      "count": 359,
+      "last_success_at": "2026-12-23T07:47:47Z",
       "errors": [],
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-23T07:41:12Z",
+      "last_success_at": "2026-12-23T07:47:09Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
-        "bigshare: HTTP 403: Forbidden",
-        "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
       "registrar_health": {
@@ -103,31 +98,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-23T07:41:12Z"
+          "at": "2026-12-23T07:47:09Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
-          "ok": false,
-          "error": "HTTP 403: Forbidden",
-          "at": "2026-12-23T07:41:12Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-23T07:47:09Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-23T07:41:12Z"
+          "at": "2026-12-23T07:47:09Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-23T07:41:12Z"
+          "at": "2026-12-23T07:47:09Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
-          "ok": false,
-          "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-23T07:41:12Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-23T07:47:09Z"
         }
       },
       "count": 40
@@ -144,32 +139,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-23T07:41:12Z",
+      "last_success_at": "2026-12-23T07:47:09Z",
       "errors": [],
       "events_tracked": 80
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-23T05:49:34Z",
-      "warnings": [
-        "ET Markets IPO: HTTP 403",
-        "Economic Times: HTTP 403"
-      ],
-      "count": 167
+      "last_success_at": "2026-12-23T07:54:38Z",
+      "warnings": [],
+      "count": 182
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-23T05:41:45Z",
+      "last_success_at": "2026-12-23T07:47:09Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-23T05:41:45Z",
+      "last_success_at": "2026-12-23T07:47:09Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-23T05:41:45Z",
+      "last_success_at": "2026-12-23T07:47:09Z",
       "errors": []
     },
     "track_record": {
@@ -178,7 +170,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-23T07:41:12Z",
+      "last_success_at": "2026-12-23T07:47:09Z",
       "errors": []
     },
     "data_health": {
@@ -188,7 +180,7 @@
       "rhp_facts_pct": 52,
       "ai_pct": 98,
       "ai_study_pct": 59,
-      "registrars_ok": 3,
+      "registrars_ok": 5,
       "registrars_total": 5,
       "ok": true,
       "warnings": []
