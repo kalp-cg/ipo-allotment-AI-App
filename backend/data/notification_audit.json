@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T16:16:12Z",
-  "generated_ist": "23 Dec 2026, 09:46:12 PM IST",
+  "generated_at": "2026-12-23T16:24:52Z",
+  "generated_ist": "23 Dec 2026, 09:54:52 PM IST",
   "events": [
+    {
+      "key": "allotment_live_apar_advertisers",
+      "type": "allotment_live",
+      "ipo_id": "apar_advertisers",
+      "title": "Allotment out: Apar Advertisers",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-23",
+      "detected_at": "2026-12-23T16:24:52Z",
+      "detected_ist": "23 Dec 2026, 09:54:52 PM IST",
+      "pushed_at": "2026-12-23T16:24:52Z",
+      "pushed_ist": "23 Dec 2026, 09:54:52 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "bigshare",
+        "source_at": "2026-12-23T16:24:52Z"
+      }
+    },
     {
       "key": "market_flows_2026-12-23",
       "type": "market_flows",
@@ -1753,41 +1777,41 @@
   ],
   "daily_runs": {
     "2026-12-23": {
-      "runs": 227,
+      "runs": 228,
       "first_run_at": "2026-12-22T18:33:43Z",
       "first_run_ist": "23 Dec 2026, 12:03:43 AM IST",
-      "last_run_at": "2026-12-23T16:16:12Z",
-      "last_run_ist": "23 Dec 2026, 09:46:12 PM IST",
+      "last_run_at": "2026-12-23T16:24:52Z",
+      "last_run_ist": "23 Dec 2026, 09:54:52 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 227,
+        "mufg_intime": 228,
         "bigshare": 37,
-        "skyline": 227,
-        "integrated": 227,
+        "skyline": 228,
+        "integrated": 228,
         "kfintech": 37
       },
       "registrar_total_runs": {
-        "mufg_intime": 227,
-        "bigshare": 227,
-        "skyline": 227,
-        "integrated": 227,
-        "kfintech": 227
+        "mufg_intime": 228,
+        "bigshare": 228,
+        "skyline": 228,
+        "integrated": 228,
+        "kfintech": 228
       },
       "flows_checks": {
-        "runs": 227,
+        "runs": 228,
         "ok": 20,
-        "skipped": 207,
+        "skipped": 208,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "allotment_live": 2,
         "market_flows": 1,
         "last_day": 1,
-        "new_ipo": 1,
-        "allotment_live": 1
+        "new_ipo": 1
       },
-      "sent_count": 4,
+      "sent_count": 5,
       "failed_count": 0
     },
     "2026-12-22": {

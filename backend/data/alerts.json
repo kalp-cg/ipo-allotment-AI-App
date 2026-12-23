@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T16:22:55Z",
+  "generated_at": "2026-12-23T16:25:33Z",
   "alerts": [
+    {
+      "id": "allot_apar_advertisers",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "apar_advertisers",
+      "ipo_name": "Apar Advertisers",
+      "category": "SME",
+      "title": "Apar Advertisers (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-23T16:24:52Z",
+      "event_date": "2026-12-23",
+      "action": "open_queue"
+    },
     {
       "id": "flows_2026-12-23",
       "type": "market_flows",
