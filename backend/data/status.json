@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T12:36:18Z",
+  "generated_at": "2026-12-23T12:41:15Z",
   "full_run_at": "2026-12-23T12:07:39Z",
   "overall_ok": true,
   "data_mode": "live",
@@ -83,7 +83,7 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-23T12:36:18Z",
+      "last_success_at": "2026-12-23T12:41:15Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -97,52 +97,51 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-23T12:36:18Z"
+          "at": "2026-12-23T12:41:15Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-23T12:36:18Z"
+          "at": "2026-12-23T12:41:15Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-23T12:36:18Z"
+          "at": "2026-12-23T12:41:15Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-23T12:36:18Z"
+          "at": "2026-12-23T12:41:15Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-23T12:36:18Z"
+          "at": "2026-12-23T12:41:15Z"
         }
       },
       "count": 40
     },
     "flows": {
       "ok": true,
-      "latest": "2026-12-23",
-      "last_success_at": "2026-12-23T12:37:01Z",
+      "skipped": "waiting for buy/sell",
       "warnings": [
         "FII/DII Trendlyne: Disallowed or unreachable robots.txt for https://trendlyne.com/macro-data/fii-dii/latest/cash-pastmonth/"
       ]
     },
     "push": {
       "configured": true,
-      "events": 1,
-      "sent": 1,
+      "events": 0,
+      "sent": 0,
       "errors": []
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-23T12:36:18Z",
+      "last_success_at": "2026-12-23T12:41:15Z",
       "errors": [],
       "events_tracked": 82
     },
@@ -173,7 +172,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-23T12:36:18Z",
+      "last_success_at": "2026-12-23T12:41:15Z",
       "errors": []
     },
     "data_health": {
