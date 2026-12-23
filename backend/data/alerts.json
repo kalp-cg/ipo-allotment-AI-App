@@ -1,7 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T03:45:21Z",
+  "generated_at": "2026-12-23T03:50:32Z",
   "alerts": [
+    {
+      "id": "new_utazzo_services",
+      "type": "new_ipo",
+      "severity": "info",
+      "ipo_id": "utazzo_services",
+      "ipo_name": "Utazzo Services",
+      "category": "SME",
+      "title": "New IPO: Utazzo Services (SME)",
+      "body": "₹63/share · 2000 shares/lot\nOpen 28 Dec to 30 Dec",
+      "detected_at": "2026-12-23T03:49:46Z",
+      "action": "open_detail"
+    },
     {
       "id": "allot_carlsberg_india",
       "type": "allotment_out",
