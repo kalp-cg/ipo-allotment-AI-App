@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T12:52:05Z",
+  "generated_at": "2026-12-24T12:57:10Z",
   "alerts": [
+    {
+      "id": "allot_neptune_holidays",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "neptune_holidays",
+      "ipo_name": "Neptune Holidays",
+      "category": "SME",
+      "title": "Neptune Holidays (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-24T12:56:26Z",
+      "event_date": "2026-12-24",
+      "action": "open_queue"
+    },
     {
       "id": "anchor_oswal_cables",
       "type": "anchor_list",
