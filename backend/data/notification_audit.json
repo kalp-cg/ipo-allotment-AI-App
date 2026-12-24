@@ -1,8 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T08:25:44Z",
-  "generated_ist": "24 Dec 2026, 01:55:44 PM IST",
+  "generated_at": "2026-12-24T08:30:30Z",
+  "generated_ist": "24 Dec 2026, 02:00:30 PM IST",
   "events": [
+    {
+      "key": "last_day_2026-12-24",
+      "type": "last_day",
+      "ipo_id": "",
+      "title": "Closes today: Sagar Defence Engineering, Supreet Chemicals +2",
+      "body": "Sagar Defence Engineering: total 1.1x · QIB 1.1x · retail 1.8x\nSupreet Chemicals: total 13.1x · QIB 3.4x · retail 8.1x\nKrishna Buildspace: total 2.8x · QIB 1.0x · retail 3.8x\nMaharaja Polyfab: total 1.1x · retail 1.6x\nUPI requests must be approved by 5 PM.",
+      "ist_date": "2026-12-24",
+      "detected_at": "2026-12-24T08:30:30Z",
+      "detected_ist": "24 Dec 2026, 02:00:30 PM IST",
+      "pushed_at": "2026-12-24T08:30:30Z",
+      "pushed_ist": "24 Dec 2026, 02:00:30 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {}
+    },
     {
       "key": "allotment_live_anjali_labtech",
       "type": "allotment_live",
@@ -1801,35 +1818,37 @@
   ],
   "daily_runs": {
     "2026-12-24": {
-      "runs": 131,
+      "runs": 132,
       "first_run_at": "2026-12-23T18:32:39Z",
       "first_run_ist": "24 Dec 2026, 12:02:39 AM IST",
-      "last_run_at": "2026-12-24T08:25:44Z",
-      "last_run_ist": "24 Dec 2026, 01:55:44 PM IST",
+      "last_run_at": "2026-12-24T08:30:30Z",
+      "last_run_ist": "24 Dec 2026, 02:00:30 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 131,
+        "mufg_intime": 132,
         "bigshare": 21,
-        "skyline": 131,
-        "integrated": 130,
+        "skyline": 132,
+        "integrated": 131,
         "kfintech": 20
       },
       "registrar_total_runs": {
-        "mufg_intime": 131,
-        "bigshare": 131,
-        "skyline": 131,
-        "integrated": 131,
-        "kfintech": 131
+        "mufg_intime": 132,
+        "bigshare": 132,
+        "skyline": 132,
+        "integrated": 132,
+        "kfintech": 132
       },
       "flows_checks": {
-        "runs": 131,
+        "runs": 132,
         "ok": 0,
-        "skipped": 131,
+        "skipped": 132,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "last_day": 1
+      },
+      "sent_count": 1,
       "failed_count": 0
     },
     "2026-12-23": {
