@@ -1,7 +1,29 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T12:45:02Z",
+  "generated_at": "2026-12-24T12:49:17Z",
   "alerts": [
+    {
+      "id": "flows_2026-12-24",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 24 Dec",
+      "body": "🌍 FII sold ₹1,855 Cr net · 🇮🇳 DII bought ₹2,211 Cr net · Net +₹356 Cr (provisional).",
+      "flows": {
+        "date": "2026-12-24",
+        "fii_net": -1855.2,
+        "dii_net": 2211.2,
+        "combined_net": 356.0,
+        "fii_buy": 7177.2,
+        "fii_sell": 9032.4,
+        "dii_buy": 14492.9,
+        "dii_sell": 12281.7
+      },
+      "detected_at": "2026-12-24T12:49:15Z",
+      "action": "none"
+    },
     {
       "id": "anchor_conceptia_technologies",
       "type": "anchor_list",
@@ -51,28 +73,6 @@
       "detected_at": "2026-12-23T16:24:52Z",
       "event_date": "2026-12-23",
       "action": "open_queue"
-    },
-    {
-      "id": "flows_2026-12-23",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 23 Dec",
-      "body": "🌍 FII bought ₹14 Cr net · 🇮🇳 DII bought ₹160 Cr net · Net +₹175 Cr (provisional).",
-      "flows": {
-        "date": "2026-12-23",
-        "fii_net": 14.3,
-        "dii_net": 160.5,
-        "combined_net": 174.8,
-        "fii_buy": 10367.9,
-        "fii_sell": 10353.6,
-        "dii_buy": 12905.2,
-        "dii_sell": 12744.7
-      },
-      "detected_at": "2026-12-23T12:37:01Z",
-      "action": "none"
     },
     {
       "id": "new_utazzo_services",
