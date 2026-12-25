@@ -23,7 +23,7 @@ from collectors.base import (
     write_json_failsafe,
 )
 from collectors.glossary_builder import build_glossary_payload, validate_glossary_payload
-from collectors.ipo_checks import analyst_checks
+from collectors.ipo_checks import analyst_checks, full_year_pe
 from collectors.ipo_collector import collect_ipos, compute_data_health, keep_allotment_out, validate_ipos_payload
 from collectors.gmp_collector import SHOW_GMP, drop_gmp, keep_last_gmp
 from collectors.ipo_history import backfill_logo_urls, carry_registrar_metadata, collect_history, fill_archive_gmp, validate_history_payload
@@ -256,6 +256,7 @@ def run_pipeline(
         if quick:
             old = previous_by_id.get(ipo["id"], {})
             ipo.update({k: old[k] for k in ("prospectus", "logo") if k in old})
+        full_year_pe(ipo.get("profile") or {})
         ipo["checks"] = analyst_checks(ipo)
     # An IPO missing from the source for one run must not lose its analysis.
     kept = load_previous_json(output_dir / "listed_analysis.json", {}).get("items") or {}

@@ -6,6 +6,7 @@ from collectors.ipo_profile import parse_ipo_detail
 from collectors.listed_analysis import _backfill_lockin
 from collectors.prospectus_reader import read_rhp_tables
 from collectors.rhp_facts import money_use, operating_cash_flow, peer_pe, promoter_cost, promoter_pledge, rhp_facts
+from collectors.rhp_facts import cash_flow_seen_twice, customer_share
 
 # Shortened from real RHPs (TMC Transformers, Mother Agri Food, 2026).
 PEERS = """3. Industry Peer Group P/ E ratio
@@ -320,6 +321,40 @@ class QualityTest(unittest.TestCase):
         self.assertIn("looks generic", text)
         self.assertIn("hidden point without page", text)
         self.assertIn("hi moat: 0 points, English has 1", text)
+
+
+class TestEveryLayout(unittest.TestCase):
+    """Rows and sentences as real 2026 prospectuses print them."""
+
+    def test_customer_share(self):
+        def share(text):
+            got = customer_share(["Revenue from operations \n" + text])
+            return got and (got.get("top1"), got["top10"])
+
+        self.assertEqual(share("Top 1 Customer 272.42 15.84% 1,954.63 31.91% 706.31 13.48% 736.80 17.33% \n"
+                               "Top 10 Customers 1098.09 63.84% 3,950.67 64.50% 3,046.02 58.14% 2,557.70 60.15% \n"), (31.91, 64.5))
+        self.assertEqual(share("Revenue from top \ncustomer – \nGovernment of \nIndia(1) \n1,900.81 85.53 2,465.23 96.83 966.57 93.05 "
+                               "327.05 82.80 \nRevenue from top \n10 customers(2) \n2,222.40 99.99 2,545.28 99.98 1,012.56 97.48 378.98 95.94 \n"),
+                         (96.83, 99.98))
+        self.assertEqual(share("We are dependent on our top ten customers who contribute to 99.33%, 87.97%, 92.87%, and 92.16% of our "
+                               "revenue from operations"), (None, 87.97))
+        # The number belongs to the largest customer, not to the ten.
+        self.assertIsNone(share("from our top 10 customers, with our largest customer \ncontributing 34.85%, 15.52%, 25.53%, and 23.04% of "
+                                "our revenue from operations"))
+        self.assertIsNone(share("Order Book value \nattributable to our top 10 customers \n6,000 91.1 5,000 76.7 2,900 93.9 2,800 91.2 \n"))
+        self.assertIsNone(share("10 Top 10 Customer                   2,462.00  0.45% \n"))
+
+    def test_oldest_year_first_is_not_read(self):
+        row = "Fiscal 2024 Fiscal 2025 Fiscal 2026 \nRevenue from top 10 customers 60.15% 58.14% 64.50% \n"
+        self.assertIsNone(customer_share([row]))
+        self.assertEqual(customer_share([row.replace("2024 Fiscal 2025 Fiscal 2026", "2026 Fiscal 2025 Fiscal 2024")])["top10"], 60.15)
+
+    def test_cash_flow_row_must_be_printed_twice(self):
+        summary = ("(₹ in million) \nFiscal 2026 Fiscal 2025 Fiscal 2024 \nNet Cash from/(used in) Operating Activities (A) "
+                   "70.98 (525.01) 492.17 168.14 \n")
+        self.assertIsNone(cash_flow_seen_twice([summary]))
+        got = cash_flow_seen_twice([summary, "net cash used in operating activities was ₹ 525.01 million."])
+        self.assertEqual((got["series"], got["page"]), ({"FY26": -52.5, "FY25": 49.22, "FY24": 16.81}, 1))
 
 
 if __name__ == "__main__":

@@ -136,6 +136,7 @@ _UNIT_CUES = (
     (1.0, re.compile(r"(?:₹|Rs\.?|INR|\bin)\s*(?:in\s+)?crores?\b", re.I)),
     (10.0, re.compile(r"(?:₹|Rs\.?|INR|\bin)\s*(?:in\s+)?millions?\b", re.I)),
     (100.0, re.compile(r"(?:₹|Rs\.?|INR|\bin)\s*(?:in\s+)?(?:lakhs?|lacs?)\b", re.I)),
+    (10_000.0, re.compile(r"(?:₹|rs\.?|inr|amounts?)[^\n]{0,25}\bthousands?\b", re.I)),
 )
 _COL_TOKEN = re.compile(
     r"(?P<stub>(?:June|Jun|September|Sep|Sept|December|Dec)\s+\d{1,2},?\s*(?:20)?\d{2}"
@@ -217,10 +218,90 @@ def operating_cash_flow(pages: list[str]) -> dict[str, Any] | None:
         for (fy, is_fy), raw in zip(cols, raw_vals):
             if is_fy and fy not in series:
                 series[fy] = round(_signed_number(raw) / divisor, 2)
-        if not series:
+        if len(series) < 2:  # one year alone is a merger or part-reconciliation table
             continue
         latest_fy = max(series)
         return {"year": latest_fy, "ocf_cr": series[latest_fy], "series": series, "page": n}
+    return None
+
+
+_OCF_LINE = re.compile(r"net\s+cash[^\n]{0,50}\n?[^\n]{0,40}operating\s+activities\s*:?\s*(?:\([A-Z]\))?\s*", re.I)
+_YEAR_HEAD = re.compile(r"(?:March\s+31,?\s*|31(?:st)?\s+March,?\s*|Fiscals?\s+|FY\s*)(20\d\d)(?:-(\d\d)\b)?", re.I)
+
+
+def _oldest_first(text: str) -> bool:
+    """Years printed 2024, 2025, 2026 in a row: these tables are not read, as newest-first is assumed."""
+    years = [int(y) for y in re.findall(r"\b20[12]\d", text)]
+    return any(b == a + 1 and c == a + 2 for a, b, c in zip(years, years[1:], years[2:]))
+
+
+def cash_flow_seen_twice(pages: list[str]) -> dict[str, Any] | None:
+    """For layouts operating_cash_flow cannot read: a row of 3 or 4 numbers, newest first (a part-year may lead).
+
+    Trusted only when the last full year's number is printed on another page too: a wrongly cut row, or a
+    part-reconciliation, is not repeated."""
+    rows: dict[tuple[str, ...], list[int]] = {}
+    for n, text in enumerate(pages, 1):
+        for m in _OCF_LINE.finditer(text):
+            line = text[m.end(): m.end() + 260].split("\n", 1)[0]
+            if not re.search(r"[A-Za-z₹%]", line) and len(row := tuple(_CF_NUM.findall(line))) in (3, 4):
+                rows.setdefault(row, []).append(n)
+    for row, found in sorted(rows.items(), key=lambda kv: -len(kv[1])):
+        latest_raw = row[-3].strip("()-− ")
+        if "." not in latest_raw or sum(latest_raw in text for text in pages) < 2:
+            continue
+        units = {d for n in found if (d := _unit_divisor("", pages[n - 1]))}
+        for n in found:
+            years = {int(m.group(1)[:2] + m.group(2)) if m.group(2) else int(m.group(1)) for m in _YEAR_HEAD.finditer(pages[n - 1])}
+            if len(units) != 1 or _oldest_first(pages[n - 1]) or not years or not {max(years) - 1, max(years) - 2} <= years:
+                continue
+            divisor = next(iter(units))
+            series = {f"FY{(max(years) - k) % 100}": round(_signed_number(v) / divisor, 2) for k, v in enumerate(row[-3:])}
+            latest = f"FY{max(years) % 100}"
+            return {"year": latest, "ocf_cr": series[latest], "series": series, "page": n}
+    return None
+
+
+_CUSTOMERS = {
+    "top1": re.compile(r"\b(?:top|largest)\s+(?:(?:1|one)\s+)?customer\b", re.I),
+    "top10": re.compile(r"\btop\s+(?:10|ten)\s+customers?\b", re.I),
+}
+# "Revenue from top customer - Government of India(1) \n1,900.81 85.53 2,465.23 96.83 ..."
+_CUSTOMER_ROW = re.compile(r"(?:(?!customer|contribut|table|includ)[^\d,:.%]){0,60}(?:\(\d\))?\s*((?:[\d,]+(?:\.\d+)?\s*%?[ \t]*){3,8})(?:\n|$)", re.I)
+# "our top 10 customers contributed to 45.29%, 55.53%, 56.25% and 54.06% of our Revenue from Operations"
+_CUSTOMER_SAID = re.compile(r"(?:(?!customer|supplier)[^%:]){0,140}?((?:\d{1,3}(?:\.\d+)?\s?%[,\s]*(?:and\s+)?){3,4})\s*of\s+(?:our\s+)?(?:total\s+)?(?:revenue|income)", re.I)
+_NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _year_share(numbers: list[float]) -> float | None:
+    """The last full year's % of a row: 3 years, or a part-year and 3 years; % alone or after each amount."""
+    if len(numbers) in (6, 8):
+        numbers = numbers[1::2]
+    if len(numbers) not in (3, 4) or not all(0 < x <= 100 for x in numbers):
+        return None
+    return numbers[-3]
+
+
+def customer_share(pages: list[str]) -> dict[str, Any] | None:
+    """How much of the last full year's income came from the ten biggest customers, and from the biggest one."""
+    for n, text in enumerate(pages, 1):
+        out: dict[str, Any] = {}
+        for key, label in _CUSTOMERS.items():
+            for m in label.finditer(text):
+                before = text[max(0, m.start() - 120): m.start()].lower()
+                other = max((x.start() for x in re.finditer(r"order\s+book|receivable|purchase", before)), default=-1)
+                if other > max(before.rfind("revenue"), before.rfind("income")):
+                    continue
+                found = _CUSTOMER_ROW.match(text, m.end()) or _CUSTOMER_SAID.match(text, m.end())
+                share = _year_share([_f(x) for x in _NUMBER.findall(found.group(1))]) if found else None
+                if share is not None:
+                    out[key] = share
+                    break
+        ten, one = out.get("top10"), out.get("top1")
+        if ten and one and not (one < ten <= 10 * one or ten >= 99):  # one of the two is something else
+            continue
+        if ten and not _oldest_first(text):
+            return {**out, "page": n}
     return None
 
 
@@ -264,7 +345,8 @@ def rhp_facts(pages: list[str]) -> dict[str, Any]:
         ("peer_pe", peer_pe),
         ("promoter_cost", promoter_cost),
         ("money_use", money_use),
-        ("cash_flow", operating_cash_flow),
+        ("cash_flow", lambda p: operating_cash_flow(p) or cash_flow_seen_twice(p)),
+        ("customers", customer_share),
         ("pledge", promoter_pledge),
     ):
         try:

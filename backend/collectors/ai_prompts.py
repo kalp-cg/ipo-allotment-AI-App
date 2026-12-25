@@ -87,6 +87,9 @@ SYSTEM = (
     "or tax cases, come before price or offer-for-sale points. (E.g. offer-for-sale only, high P/E, "
     "one customer, plant or country bringing most of the income, large court or tax cases, "
     "falling profit, high borrowing, SME liquidity, promoter holding dropping); never invent risks.\n"
+    "- Price: pe_post is on the last full year's profit; pe_annualised only multiplies the latest months up to a year. "
+    "Quote pe_post first, and never call the price low or a discount from pe_annualised, or from a rivals' average "
+    "whose highest is over 5 times its lowest.\n"
     "- beginner_note: 1-2 sentences explaining one term from these facts (e.g. P/E, OFS, WACA, lot size).\n"
     "- hidden_points: only if 'prospectus_excerpt' is given (text from the offer document, marked [page N]); "
     "else an empty list. Up to 8 concrete facts a first-time investor would miss, each a specific sentence with "
@@ -158,7 +161,7 @@ def ai_facts(ipo: dict[str, Any]) -> dict[str, Any]:
         "analysis_version": 10,  # bump to rewrite every analysis after a prompt or sampler change
     }
     for key in (
-        "sector", "incorporated", "about", "strengths", "financials", "kpis", "pe_pre", "pe_post",
+        "sector", "incorporated", "about", "strengths", "financials", "kpis", "pe_pre", "pe_post", "pe_annualised",
         "promoter_holding_pre", "promoter_holding_post", "market_cap_cr", "lead_managers",
     ):
         if profile.get(key) not in (None, "", [], {}):

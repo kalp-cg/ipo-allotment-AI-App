@@ -1,7 +1,7 @@
 import unittest
 
 from collectors.ai_writer import ai_facts, invented_numbers, pick_gemini_model, pick_groq_model
-from collectors.ipo_checks import analyst_checks
+from collectors.ipo_checks import analyst_checks, full_year_pe
 
 
 def _ipo(**over):
@@ -35,6 +35,51 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(c["pe"]["tone"], "watch")
         self.assertEqual(c["promoter"]["tone"], "watch")
         self.assertNotIn("margin", c)
+
+    def test_price_is_on_a_full_year_not_on_a_strong_half(self):
+        ipo = _ipo()
+        p = ipo["profile"]
+        p.update(market_cap_cr=2303.4, pe_post=26.04)
+        p["financials"]["periods"][0] = "30 Sep 2026"
+        p["financials"]["rows"][1]["values"] = [44.23, 28.93, 29.77, 26.74]
+        ipo["prospectus"] = {"facts": {"peer_pe": {"high": 63.8, "low": 19.37, "average": 36.15, "page": 147}}}
+        full_year_pe(p)
+        full_year_pe(p)  # every run: the same result
+        self.assertEqual((p["pe_post"], p["pe_annualised"]), (79.62, 26.04))
+        c = {x["id"]: x for x in analyst_checks(ipo)}
+        self.assertEqual(c["pe"]["tone"], "watch")
+        self.assertIn("79.6 times", c["pe"]["text"])
+        self.assertIn("26.0 if the latest", c["pe"]["text"])
+        self.assertIn("6 months to 30 Sep 2026 made ₹44.2 Cr profit, against ₹28.9 Cr in all of FY26", c["latest"]["text"])
+        ipo["prospectus"]["facts"]["peer_pe"].update(high=494.8, low=16.4, average=235.9)
+        text = {x["id"]: x for x in analyst_checks(ipo)}["pe"]["text"]
+        self.assertIn("16.4 to 494.8", text)
+        self.assertNotIn("235.9", text)
+
+    def test_dependence_on_few_customers(self):
+        def tone(**share):
+            ipo = _ipo(prospectus={"facts": {"customers": {"page": 35, **share}}})
+            return next(c for c in analyst_checks(ipo) if c["id"] == "customers")
+        self.assertEqual(tone(top10=57.8, top1=14.5)["text"],
+                         "The 10 biggest customers brought 58% of income in FY26, the biggest one alone 14% (p. 35).")
+        self.assertEqual([tone(top10=57.8)["tone"], tone(top10=71)["tone"], tone(top10=60, top1=32)["tone"]], ["info", "watch", "watch"])
+
+    def test_cash_flow_says_how_often_and_spares_lenders(self):
+        flow = {"year": "FY26", "ocf_cr": -52.5, "series": {"FY26": -52.5, "FY25": 49.2, "FY24": -16.8}, "page": 82}
+        ipo = _ipo(prospectus={"facts": {"cash_flow": flow}})
+        text = {c["id"]: c for c in analyst_checks(ipo)}["cash_flow"]["text"]
+        self.assertIn("negative in 2 of the last 3 years", text)
+        ipo["profile"]["about"] = "An NBFC that lends to small shops."
+        self.assertNotIn("cash_flow", {c["id"] for c in analyst_checks(ipo)})
+
+    def test_full_year_price_without_numbers_or_profit(self):
+        p = {"pe_post": 12.0}
+        full_year_pe(p)
+        self.assertEqual(p, {"pe_post": 12.0})  # nothing to work it out from: the source's stays
+        p = {"pe_post": 12.0, "market_cap_cr": 100, "financials": {"periods": ["30 Jun 2026", "31 Mar 2026"], "rows": [
+            {"label": "Profit After Tax", "values": [2, -5]}]}}
+        full_year_pe(p)
+        self.assertEqual((p["pe_post"], p["pe_annualised"]), (None, 12.5))
 
     def test_sme_and_bad_promoter_number(self):
         ipo = _ipo(category="sme")

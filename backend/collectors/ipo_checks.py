@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 import re
+from datetime import datetime
 from typing import Any
 
 
@@ -41,6 +42,37 @@ def _find(rows: dict[str, list[float | None]], *names: str) -> list[float | None
         if n in rows:
             return rows[n]
     return []
+
+
+def _latest_months(profile: dict[str, Any]) -> tuple[int, str, float, str, float] | None:
+    """Profit of the part-year after the last full one: (months, period, profit, 'FY26', FY26 profit)."""
+    periods, rows = _rows(profile)
+    values = _find(rows, "profit after tax")
+    full = _annual(periods, values)
+    if not full or not periods or values[0] is None or periods[0].startswith("31 Mar"):
+        return None
+    try:
+        end = datetime.strptime(periods[0], "%d %b %Y")
+    except ValueError:
+        return None
+    months = (end.year - 2000 - int(full[-1][0][2:])) * 12 + end.month - 3
+    return (months, periods[0], values[0], *full[-1]) if 0 < months < 12 else None
+
+
+def full_year_pe(profile: dict[str, Any]) -> None:
+    """P/E after the issue on the last full year's profit. The source multiplies the latest 3 or 6 months up to a
+    year, so one strong (or seasonal) half made a share at 80 times earnings look like 26. That one is kept apart."""
+    cap, periods_rows = profile.get("market_cap_cr"), _rows(profile)
+    pat = _annual(periods_rows[0], _find(periods_rows[1], "profit after tax"))
+    if not pat or not isinstance(cap, (int, float)) or cap <= 0:
+        return
+    source, full = profile.get("pe_post"), round(cap / pat[-1][1], 2) if pat[-1][1] > 0 else None
+    if source == full:
+        return
+    latest = _latest_months(profile)
+    if latest and latest[2] > 0:
+        profile["pe_annualised"] = round(cap / (latest[2] * 12 / latest[0]), 2)
+    profile["pe_post"] = full
 
 
 def is_lender(profile: dict[str, Any]) -> bool:
@@ -151,6 +183,23 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
                     f"{yp} में घाटे के बाद {yl} में मुनाफे में आई (₹{last:,.1f} Cr)।",
                     f"{yp} માં ખોટ પછી {yl} માં નફામાં આવી (₹{last:,.1f} Cr).")
 
+    # 3b. The months since: the pace a buyer is really paying for
+    if (latest := _latest_months(profile)) and latest[4] > 0:
+        months, end, profit, year, before = latest
+        pace = profit * 12 / months / before
+        if pace >= 1.5 or pace <= 0.7:
+            fast = pace > 1
+            add("latest", "watch",
+                f"The {months} months to {end} made ₹{profit:,.1f} Cr profit, against ₹{before:,.1f} Cr in all of {year}: "
+                + ("a much faster pace just before the IPO. Check whether it can last." if fast else
+                   "a much slower pace. Check whether the business is seasonal or slowing."),
+                f"{end} तक के {months} महीनों में ₹{profit:,.1f} Cr मुनाफा, जबकि पूरे {year} में ₹{before:,.1f} Cr: "
+                + ("IPO से ठीक पहले रफ्तार बहुत तेज़। जांचें कि यह टिक पाएगी या नहीं।" if fast else
+                   "रफ्तार बहुत धीमी। जांचें कि कारोबार मौसमी है या धीमा पड़ रहा है।"),
+                f"{end} સુધીના {months} મહિનામાં ₹{profit:,.1f} Cr નફો, જ્યારે આખા {year} માં ₹{before:,.1f} Cr: "
+                + ("IPO ની બરાબર પહેલાં ઝડપ ઘણી વધારે. તે ટકી શકશે કે નહીં તે ચકાસો." if fast else
+                   "ઝડપ ઘણી ઓછી. ધંધો મોસમી છે કે ધીમો પડી રહ્યો છે તે ચકાસો."))
+
     # 4. Borrowing. Ratios come from the last full year: the source's KPIs can be for a quarter.
     last_worth = worth[-1][1] if worth and worth[-1][1] > 0 else None
     de = debt[-1][1] / last_worth if debt and last_worth else kpis.get("Debt / Equity")
@@ -213,20 +262,24 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
             ocf = [(str(cf["year"]), float(cf["ocf_cr"]))]
             ocf_page = int(cf_page) if isinstance(cf_page, int) else None
 
-    if ocf and pat:
+    if ocf and pat and not is_lender(profile):  # lending more uses cash: normal for a lender
         pat_by_year = dict(pat)
         rev_by_year = dict(revenue)
         matched = [(y, v, pat_by_year[y]) for y, v in ocf if y in pat_by_year]
-        if matched:
+        if matched and matched[-1][0] == pat[-1][0]:  # an older year would look like news
             year, ocf_val, pat_val = matched[-1]
             rev_val = rev_by_year.get(year)
             unit_outlier = ocf_page is not None and rev_val is not None and rev_val > 0 and abs(ocf_val) > 5.0 * rev_val
             cite = f", p. {ocf_page}" if ocf_page else ""
             if not unit_outlier:
                 if pat_val > 0 and ocf_val < 0:
-                    add("cash_flow", "watch", f"Reported ₹{pat_val:,.1f} Cr profit in {year}, but operating cash flow was negative (₹{ocf_val:,.1f} Cr{cite}).",
-                        f"{year} में ₹{pat_val:,.1f} Cr मुनाफा दिखाया, पर ऑपरेटिंग कैश फ्लो नेगेटिव था (₹{ocf_val:,.1f} Cr{cite})।",
-                        f"{year} માં ₹{pat_val:,.1f} Cr નફો બતાવ્યો, પણ ઓપરેટિંગ કેશ ફ્લો નેગેટિવ હતો (₹{ocf_val:,.1f} Cr{cite}).")
+                    below, of = sum(v < 0 for _, v, _ in matched), len(matched)
+                    often = f" It was negative in {below} of the last {of} years." if of > 1 else ""
+                    often_hi = f" पिछले {of} में से {below} साल यह नेगेटिव रहा।" if of > 1 else ""
+                    often_gu = f" છેલ્લા {of} માંથી {below} વર્ષ તે નેગેટિવ રહ્યો." if of > 1 else ""
+                    add("cash_flow", "watch", f"Reported ₹{pat_val:,.1f} Cr profit in {year}, but operating cash flow was negative (₹{ocf_val:,.1f} Cr{cite}).{often}",
+                        f"{year} में ₹{pat_val:,.1f} Cr मुनाफा दिखाया, पर ऑपरेटिंग कैश फ्लो नेगेटिव था (₹{ocf_val:,.1f} Cr{cite})।{often_hi}",
+                        f"{year} માં ₹{pat_val:,.1f} Cr નફો બતાવ્યો, પણ ઓપરેટિંગ કેશ ફ્લો નેગેટિવ હતો (₹{ocf_val:,.1f} Cr{cite}).{often_gu}")
                 elif pat_val > 0 and ocf_val >= pat_val:
                     add("cash_flow", "strong", f"Cash-backed profit in {year}: operating cash flow (₹{ocf_val:,.1f} Cr{cite}) covered net profit (₹{pat_val:,.1f} Cr).",
                         f"{year} में नकदी वाला मुनाफा: ऑपरेटिंग कैश फ्लो (₹{ocf_val:,.1f} Cr{cite}) ने शुद्ध मुनाफे (₹{pat_val:,.1f} Cr) को पूरा किया।",
@@ -235,6 +288,18 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
                     add("cash_flow", "info", f"Operating cash flow in {year} was ₹{ocf_val:,.1f} Cr{cite} against net profit of ₹{pat_val:,.1f} Cr.",
                         f"{year} में ऑपरेटिंग कैश फ्लो ₹{ocf_val:,.1f} Cr{cite} था, जबकि शुद्ध मुनाफा ₹{pat_val:,.1f} Cr।",
                         f"{year} માં ઓપરેટિંગ કેશ ફ્લો ₹{ocf_val:,.1f} Cr{cite} હતો, જ્યારે ચોખ્ખો નફો ₹{pat_val:,.1f} Cr.")
+
+    # 5b. Dependence on a few customers
+    if (buyers := rhp.get("customers")) and revenue:
+        year, ten, one, page = revenue[-1][0], buyers["top10"], buyers.get("top1"), buyers["page"]
+        few = ten >= 70 or (one or 0) >= 25
+        add("customers", "watch" if few else "info",
+            f"The 10 biggest customers brought {ten:.0f}% of income in {year}" + (f", the biggest one alone {one:.0f}%" if one else "")
+            + f" (p. {page})." + (" Losing one of them would hurt." if few else ""),
+            f"{year} में {ten:.0f}% आय 10 सबसे बड़े ग्राहकों से आई" + (f", अकेले सबसे बड़े से {one:.0f}%" if one else "")
+            + f" (p. {page})।" + (" इनमें से एक भी गया तो असर पड़ेगा।" if few else ""),
+            f"{year} માં {ten:.0f}% આવક 10 સૌથી મોટા ગ્રાહકો પાસેથી આવી" + (f", એકલા સૌથી મોટા પાસેથી {one:.0f}%" if one else "")
+            + f" (p. {page})." + (" તેમાંથી એક પણ જાય તો અસર પડે." if few else ""))
 
     # 6. Price, against the listed rivals the company itself names in its RHP
     peers = rhp.get("peer_pe")
@@ -245,7 +310,20 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
         before = isinstance(pe_pre, (int, float))
         priced_hi = f"इश्यू के बाद कमाई का {pe_post:.1f} गुना भाव (P/E)" + (f", पहले {pe_pre:.1f}" if before else "")
         priced_gu = f"ઇશ્યૂ પછી કમાણીના {pe_post:.1f} ગણો ભાવ (P/E)" + (f", પહેલાં {pe_pre:.1f}" if before else "")
-        if peers:
+        if annualised := profile.get("pe_annualised"):
+            priced += f", on the last full year's profit; {annualised:.1f} if the latest months' pace holds for a year"
+            priced_hi += f", पिछले पूरे साल के मुनाफे पर; हाल के महीनों की रफ्तार पूरे साल रहे तो {annualised:.1f}"
+            priced_gu += f", છેલ્લા પૂરા વર્ષના નફા પર; તાજેતરના મહિનાઓની ઝડપ આખું વર્ષ રહે તો {annualised:.1f}"
+        # One rival at 495 lifts the average to 236: then the average says nothing.
+        if peers and peers["high"] > 5 * peers["low"]:
+            add("pe", "watch" if pe_post > peers["high"] else "info",
+                f"{priced}. Listed rivals named in the RHP range too widely to compare by their average: "
+                f"{peers['low']:.1f} to {peers['high']:.1f} (p. {peers['page']}).",
+                f"{priced_hi}। RHP में बताई गई लिस्टेड साथी कंपनियों का दायरा इतना बड़ा है कि औसत से तुलना नहीं हो सकती: "
+                f"{peers['low']:.1f} से {peers['high']:.1f} (p. {peers['page']})।",
+                f"{priced_gu}. RHP માં જણાવેલી લિસ્ટેડ સાથી કંપનીઓનો ગાળો એટલો મોટો છે કે સરેરાશથી સરખામણી ન થઈ શકે: "
+                f"{peers['low']:.1f} થી {peers['high']:.1f} (p. {peers['page']}).")
+        elif peers:
             rivals = (f"listed rivals named in the RHP trade at {peers['average']:.1f} on average "
                       f"({peers['low']:.1f} to {peers['high']:.1f}, p. {peers['page']})")
             range_hi = f"{peers['low']:.1f} से {peers['high']:.1f}, p. {peers['page']}"
