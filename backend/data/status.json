@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T21:33:21Z",
-  "full_run_at": "2026-12-25T19:39:15Z",
+  "generated_at": "2026-12-25T21:48:50Z",
+  "full_run_at": "2026-12-25T21:48:50Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
-      "ok": false,
+      "ok": true,
       "summaries": 40,
       "waiting": 0,
       "drafts": {
@@ -33,14 +33,12 @@
         "gujarat_victory_forging": "daily_limit",
         "yogiraj_powertech": "daily_limit"
       },
-      "rewrites": 0,
+      "rewrites": 2,
       "gemini_blocked": {
         "gemini-3.8-flash#1": "2026-12-26T08:00:00Z",
         "gemini-3.8-flash#2": "2026-12-26T08:00:00Z"
       },
-      "warnings": [
-        "AI sobo_films_holdings: dropped (gemini-3.8-flash), numbers not in the facts [67.0, 67.0, 67.0]"
-      ]
+      "warnings": []
     },
     "listed_ai": {
       "ok": true,
@@ -102,7 +100,7 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-25T21:33:21Z",
+      "last_success_at": "2026-12-25T21:48:50Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -117,31 +115,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T21:33:21Z"
+          "at": "2026-12-25T21:48:50Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-25T21:33:21Z"
+          "at": "2026-12-25T21:48:50Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T21:33:21Z"
+          "at": "2026-12-25T21:48:50Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T21:33:21Z"
+          "at": "2026-12-25T21:48:50Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-25T21:33:21Z"
+          "at": "2026-12-25T21:48:50Z"
         }
       },
       "count": 41
@@ -158,29 +156,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-25T21:33:21Z",
+      "last_success_at": "2026-12-25T21:48:50Z",
       "errors": [],
       "events_tracked": 91
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-25T19:45:58Z",
+      "last_success_at": "2026-12-25T21:54:49Z",
       "warnings": [],
       "count": 285
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-25T19:39:15Z",
+      "last_success_at": "2026-12-25T21:48:50Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-25T19:39:15Z",
+      "last_success_at": "2026-12-25T21:48:50Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-25T19:39:15Z",
+      "last_success_at": "2026-12-25T21:48:50Z",
       "errors": []
     },
     "track_record": {
@@ -189,7 +187,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-25T21:33:21Z",
+      "last_success_at": "2026-12-25T21:48:50Z",
       "errors": []
     },
     "data_health": {
