@@ -336,9 +336,9 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
             rivals_hi = f"RHP में बताई गई लिस्टेड साथी कंपनियां औसतन {peers['average']:.1f} पर ट्रेड होती हैं ({range_hi})"
             rivals_gu = f"RHP માં જણાવેલી લિસ્ટેડ સાથી કંપનીઓ સરેરાશ {peers['average']:.1f} પર ટ્રેડ થાય છે ({range_gu})"
             if pe_post > peers["high"]:
-                add("pe", "watch", f"{priced}: above every listed rival named in the RHP ({rivals}).",
-                    f"{priced_hi}: RHP में बताई हर लिस्टेड साथी कंपनी से ऊपर ({rivals_hi})।",
-                    f"{priced_gu}: RHP માં જણાવેલી દરેક લિસ્ટેડ સાથી કંપની કરતાં ઉપર ({rivals_gu}).")
+                add("pe", "watch", f"{priced}: above every listed rival named in the RHP. {rivals[0].upper()}{rivals[1:]}.",
+                    f"{priced_hi}: RHP में बताई हर लिस्टेड साथी कंपनी से ऊपर। {rivals_hi}।",
+                    f"{priced_gu}: RHP માં જણાવેલી દરેક લિસ્ટેડ સાથી કંપની કરતાં ઉપર. {rivals_gu}.")
             else:
                 add("pe", "info", f"{priced}; {rivals}.", f"{priced_hi}; {rivals_hi}।", f"{priced_gu}; {rivals_gu}.")
         else:
