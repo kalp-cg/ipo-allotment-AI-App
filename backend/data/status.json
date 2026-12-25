@@ -1,19 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T14:21:23Z",
-  "full_run_at": "2026-12-25T13:52:54Z",
+  "generated_at": "2026-12-25T14:26:59Z",
+  "full_run_at": "2026-12-25T14:26:59Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
-      "ok": false,
+      "ok": true,
       "summaries": 40,
       "waiting": 0,
       "drafts": {
         "oswal_cables": "slow",
         "transline_technologies": "slow",
         "shriram_food_industry": "slow",
-        "supreet_chemicals": "slow",
+        "supreet_chemicals": "busy",
+        "maharaja_polyfab": "slow",
         "sagar_defence_engineering": "slow",
         "neptune_holidays": "busy",
         "anjali_labtech": "slow",
@@ -32,11 +33,11 @@
         "gujarat_victory_forging": "daily_limit",
         "yogiraj_powertech": "daily_limit"
       },
-      "rewrites": 1,
-      "gemini_blocked": {},
-      "warnings": [
-        "AI transline_technologies: dropped (gemini-3.5-flash-lite), amounts given in Cr but written as million ['226.34', '489.80', '226.34']"
-      ]
+      "rewrites": 0,
+      "gemini_blocked": {
+        "gemini-3.8-flash#1": "2026-12-26T08:00:00Z"
+      },
+      "warnings": []
     },
     "listed_ai": {
       "ok": true,
@@ -101,7 +102,7 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-25T14:21:23Z",
+      "last_success_at": "2026-12-25T14:26:59Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -116,31 +117,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T14:21:23Z"
+          "at": "2026-12-25T14:26:59Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-25T14:21:23Z"
+          "at": "2026-12-25T14:26:59Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T14:21:23Z"
+          "at": "2026-12-25T14:26:59Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T14:21:23Z"
+          "at": "2026-12-25T14:26:59Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-25T14:21:23Z"
+          "at": "2026-12-25T14:26:59Z"
         }
       },
       "count": 41
@@ -148,7 +149,7 @@
     "flows": {
       "ok": true,
       "latest": "2026-12-24",
-      "last_success_at": "2026-12-25T14:21:52Z",
+      "last_success_at": "2026-12-25T14:34:41Z",
       "warnings": [
         "FII/DII Trendlyne: Disallowed or unreachable robots.txt for https://trendlyne.com/macro-data/fii-dii/latest/cash-pastmonth/"
       ]
@@ -161,29 +162,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-25T14:21:23Z",
+      "last_success_at": "2026-12-25T14:26:59Z",
       "errors": [],
       "events_tracked": 91
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-25T13:58:55Z",
+      "last_success_at": "2026-12-25T14:34:45Z",
       "warnings": [],
       "count": 281
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-25T13:52:54Z",
+      "last_success_at": "2026-12-25T14:26:59Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-25T13:52:54Z",
+      "last_success_at": "2026-12-25T14:26:59Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-25T13:52:54Z",
+      "last_success_at": "2026-12-25T14:26:59Z",
       "errors": []
     },
     "track_record": {
@@ -192,7 +193,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-25T14:21:23Z",
+      "last_success_at": "2026-12-25T14:26:59Z",
       "errors": []
     },
     "data_health": {
@@ -201,7 +202,7 @@
       "financials_pct": 100,
       "rhp_facts_pct": 51,
       "ai_pct": 98,
-      "ai_study_pct": 62,
+      "ai_study_pct": 65,
       "registrars_ok": 3,
       "registrars_total": 5,
       "ok": true,
