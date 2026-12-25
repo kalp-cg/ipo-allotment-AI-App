@@ -18,6 +18,8 @@ from typing import Any
 # (lowest GMP % of the band, words for it); highest band first.
 GMP_BANDS = ((60, "a GMP above 60%"), (30, "a GMP of 30 to 60%"), (15, "a GMP of 15 to 30%"),
              (5, "a GMP of 5 to 15%"), (0.01, "a GMP of up to 5%"), (-math.inf, "no GMP"))
+# Times the whole issue was bid for at the close; the app finds the live IPO's own row.
+DEMAND_BANDS = ((0, 2), (2, 5), (5, 10), (10, 30), (30, 100), (100, None))
 MIN_GROUP = 10  # a smaller group is joined with the band below it
 RECENT = 30  # listings that count as "lately"
 MIN_LEAD = 5  # a lead manager with fewer past IPOs has no record to speak of
@@ -116,10 +118,23 @@ def similar(ipo: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any] |
         "label": label, **_stats(group), "chance": round(p, 3), "range": f"{low}-{high}%",
         "examples": [{"name": r["name"], "gain": r["gain"], "now": r["now"]} for r in reversed(group[-3:])],
     }
+    if ipo.get("status") != "listed":
+        out["demand"] = _by_demand(board_rows)
     lead = (ipo.get("profile") or {}).get("lead_manager")
     led = [r for r in rows if lead and r["lead"] and r["lead"]["id"] == lead["id"] and r["board"] == board]
     if len(led) >= MIN_LEAD:
         out["lead"] = {"name": lead["name"], **_stats(led)}
+    return out
+
+
+def _by_demand(board_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """How past IPOs of this board listed, by their final subscription. [low, high) times."""
+    out = []
+    for low, high in DEMAND_BANDS:
+        group = [r for r in board_rows if r["sub"] and low <= r["sub"] and (high is None or r["sub"] < high)]
+        if len(group) >= MIN_GROUP:
+            s = _stats(group)
+            out.append({"from": low, "to": high, **{k: s[k] for k in ("n", "up", "median", "worst")}})
     return out
 
 

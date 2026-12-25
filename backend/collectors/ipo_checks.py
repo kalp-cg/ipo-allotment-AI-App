@@ -10,6 +10,7 @@ buy, sell, apply or avoid.
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Any
 
@@ -395,9 +396,11 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
     # 11. SME
     if str(ipo.get("category", "")).lower() == "sme":
         price, lot = ipo.get("price_max"), ipo.get("lot_size")
-        min_inv = f" Minimum bid is ₹{price * lot / 1e5:.2f} lakh." if price and lot else ""
-        min_hi = f" न्यूनतम बिड ₹{price * lot / 1e5:.2f} लाख है।" if price and lot else ""
-        min_gu = f" ઓછામાં ઓછી બિડ ₹{price * lot / 1e5:.2f} લાખ છે." if price and lot else ""
+        # At least two lots, and above ₹2 lakh (SEBI, March 2025). Same rule as minLots in the app.
+        least = price * lot * max(2, math.ceil(200001 / (price * lot))) if price and lot else 0
+        min_inv = f" Minimum bid is ₹{least / 1e5:.2f} lakh." if least else ""
+        min_hi = f" न्यूनतम बिड ₹{least / 1e5:.2f} लाख है।" if least else ""
+        min_gu = f" ઓછામાં ઓછી બિડ ₹{least / 1e5:.2f} લાખ છે." if least else ""
         add("sme", "watch", "SME issue: smaller company, exchange-approved (lighter checks than mainboard), "
             "and trading can be thin after listing (few buyers on some days)." + min_inv,
             "SME इश्यू: छोटी कंपनी, एक्सचेंज से मंज़ूर (मेनबोर्ड से हल्की जांच), और लिस्टिंग के बाद "

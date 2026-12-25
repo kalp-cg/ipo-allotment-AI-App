@@ -40,7 +40,7 @@ class TestChecks(unittest.TestCase):
         ipo = _ipo(category="sme")
         ipo["profile"]["promoter_holding_post"] = 0.0
         c = {x["id"]: x for x in analyst_checks(ipo)}
-        self.assertIn("₹0.15 lakh", c["sme"]["text"])
+        self.assertIn("₹2.10 lakh", c["sme"]["text"])
         self.assertNotIn("promoter", c)
 
     def test_value_of_a_loss_maker_and_of_a_lender(self):

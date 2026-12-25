@@ -33,6 +33,14 @@ class TestEstimate(unittest.TestCase):
         self.assertNotIn("ai_score", early)  # the same for every mainboard IPO: not an estimate of this one
         self.assertNotIn("range", early["track"])
 
+    def test_past_results_by_final_subscription(self) -> None:
+        past = listed([{**i, "subscription_total": 3 if n % 2 else 150} for n, i in enumerate(ARCHIVE)] + [{**_past(1, "mainboard", 0, 9, start=99)[0], "subscription_total": 1.5}])
+        ipo = {"id": "a", "name": "A", "category": "mainboard", "status": "open"}
+        rows = score_ipo(ipo, past)["track"]["demand"]
+        self.assertEqual([(r["from"], r["to"]) for r in rows], [(2, 5), (100, None)])  # one IPO at 1.5x is no group
+        self.assertEqual(sum(r["n"] for r in rows), 43)
+        self.assertNotIn("demand", score_ipo({**ipo, "status": "listed"}, past)["track"])
+
     def test_few_listings_in_a_band_join_the_next_one(self) -> None:
         t = score_ipo({"id": "a", "name": "A", "category": "mainboard", "status": "open", "gmp_pct": 90.0}, listed(ARCHIVE))["track"]
         self.assertEqual((t["label"], t["n"]), ("Mainboard IPOs with a GMP above 30%", 23))
