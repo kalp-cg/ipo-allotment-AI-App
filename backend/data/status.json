@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T16:21:49Z",
-  "full_run_at": "2026-12-25T14:26:59Z",
+  "generated_at": "2026-12-25T16:27:44Z",
+  "full_run_at": "2026-12-25T16:27:44Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
@@ -11,7 +11,7 @@
       "waiting": 0,
       "drafts": {
         "oswal_cables": "slow",
-        "transline_technologies": "slow",
+        "transline_technologies": "busy",
         "shriram_food_industry": "slow",
         "supreet_chemicals": "busy",
         "maharaja_polyfab": "slow",
@@ -33,7 +33,7 @@
         "gujarat_victory_forging": "daily_limit",
         "yogiraj_powertech": "daily_limit"
       },
-      "rewrites": 0,
+      "rewrites": 1,
       "gemini_blocked": {
         "gemini-3.8-flash#1": "2026-12-26T08:00:00Z"
       },
@@ -46,11 +46,8 @@
     },
     "ai_quality": {
       "checked": 129,
-      "clean": 118,
+      "clean": 119,
       "issues": {
-        "transline_technologies": [
-          "hard-to-copy point looks generic: The company's R&D team comprises 66 employees focused on sof"
-        ],
         "anjali_labtech": [
           "hi risks: 5 points, English has 4",
           "gu risks: 5 points, English has 4"
@@ -102,14 +99,12 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-25T16:21:49Z",
+      "last_success_at": "2026-12-25T16:27:44Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
         "utazzo_services: not on the source page, kept as last seen",
-        "bigshare: HTTP 403: Forbidden",
-        "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
       "registrar_health": {
@@ -117,31 +112,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T16:21:49Z"
+          "at": "2026-12-25T16:27:44Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
-          "ok": false,
-          "error": "HTTP 403: Forbidden",
-          "at": "2026-12-25T16:21:49Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-25T16:27:44Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T16:21:49Z"
+          "at": "2026-12-25T16:27:44Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T16:21:49Z"
+          "at": "2026-12-25T16:27:44Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
-          "ok": false,
-          "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-25T16:21:49Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-25T16:27:44Z"
         }
       },
       "count": 41
@@ -149,7 +144,7 @@
     "flows": {
       "ok": true,
       "latest": "2026-12-24",
-      "last_success_at": "2026-12-25T16:22:18Z",
+      "last_success_at": "2026-12-25T16:34:53Z",
       "warnings": [
         "FII/DII Trendlyne: Disallowed or unreachable robots.txt for https://trendlyne.com/macro-data/fii-dii/latest/cash-pastmonth/"
       ]
@@ -162,29 +157,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-25T16:21:49Z",
+      "last_success_at": "2026-12-25T16:27:44Z",
       "errors": [],
       "events_tracked": 91
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-25T14:34:45Z",
+      "last_success_at": "2026-12-25T16:34:58Z",
       "warnings": [],
-      "count": 281
+      "count": 284
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-25T14:26:59Z",
+      "last_success_at": "2026-12-25T16:27:44Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-25T14:26:59Z",
+      "last_success_at": "2026-12-25T16:27:44Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-25T14:26:59Z",
+      "last_success_at": "2026-12-25T16:27:44Z",
       "errors": []
     },
     "track_record": {
@@ -193,7 +188,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-25T16:21:49Z",
+      "last_success_at": "2026-12-25T16:27:44Z",
       "errors": []
     },
     "data_health": {
@@ -202,8 +197,8 @@
       "financials_pct": 100,
       "rhp_facts_pct": 51,
       "ai_pct": 98,
-      "ai_study_pct": 65,
-      "registrars_ok": 3,
+      "ai_study_pct": 68,
+      "registrars_ok": 5,
       "registrars_total": 5,
       "ok": true,
       "warnings": []
