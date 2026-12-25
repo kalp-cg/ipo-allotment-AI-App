@@ -22,6 +22,19 @@ def ipo(**kw):
             "profile": {"about": "Gives loans."}, "prospectus": {"pdf": "https://x.test/a.pdf", "facts": {}}, **kw}
 
 
+class OldPriceTest(unittest.TestCase):
+    def test_a_price_on_a_few_good_months_is_removed_until_the_text_is_rewritten(self):
+        old = {k: v for k, v in answer().items() if k != "_model"}
+        old["en"] = {**old["en"], "bottom_line": "Strong returns and a P/E of 26.04x, below rivals (p. 9). The worry is debt of ₹26.04 Cr.",
+                     "strengths": ["The P/E of 26.04x is a discount to rivals.", "Income grew 26.04%.",
+                                   "P/E is 79.62x on FY26 profit and 26.04x on the latest months."]}
+        x = ipo(profile={"about": "Makes cables.", "pe_post": 79.62, "pe_annualised": 26.04})
+        write_ai_summaries([x], {"x": {"ai": {**old, "model": "m", "facts_hash": "old"}}}, "2026-12-25T06:00:00Z")
+        self.assertEqual(x["ai"]["en"]["bottom_line"], "The worry is debt of ₹26.04 Cr.")
+        self.assertEqual(x["ai"]["en"]["strengths"],
+                         ["Income grew 26.04%.", "P/E is 79.62x on FY26 profit and 26.04x on the latest months."])
+
+
 class ReaderTest(unittest.TestCase):
     def test_business_chapter_is_the_titled_one_not_a_risk_page_that_names_it(self):
         pages = ["Cover", "23\nSECTION II - RISK FACTORS\nRisks", "63\nsee Our Business on page 267. Adverse events", "filler",

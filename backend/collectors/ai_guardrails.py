@@ -170,6 +170,36 @@ def drop_unproven(ai: dict[str, Any], pages: dict[int, str], facts: dict[str, An
     return {"checked": checked, "removed": removed}
 
 
+_TIMES = re.compile(r"(?<![\d.,₹])(\d+(?:\.\d+)?)\s*(?:x\b|times\b|गुना|ગણ)", re.I)
+_PE_NUMBER = re.compile(r"(?<![\d.,₹])(\d+\.\d+)(?!\s*%|\d)")
+_SENTENCE = re.compile(r"(?<=[.।])(?<!\bp\.)\s+")
+
+
+def drop_old_price(ai: dict[str, Any], profile: dict[str, Any]) -> None:
+    """Removes sentences that still quote the P/E on a few months' profit made up to a year (`pe_annualised`),
+    from texts written before the full-year one: "26x, cheaper than its rivals" for a share at 80."""
+    old, new = profile.get("pe_annualised"), profile.get("pe_post")
+    if not old:
+        return
+
+    def quotes(text: str, value: Any) -> bool:
+        found = _TIMES.findall(text) + (_PE_NUMBER.findall(text) if "P/E" in text else [])
+        return bool(value) and any(abs(float(n) - value) <= 0.07 for n in found)
+
+    def clean(value: Any) -> Any:
+        if isinstance(value, dict):
+            return {k: clean(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [c for v in value if (c := clean(v)) or not v]
+        if not isinstance(value, str) or not quotes(value, old) or quotes(value, new):
+            return value
+        return " ".join(s for s in _SENTENCE.split(value) if not quotes(s, old))
+
+    for lang in LANGS:
+        if lang in ai:
+            ai[lang] = clean(ai[lang])
+
+
 def wrong_units(result: dict[str, Any], facts: dict[str, Any]) -> list[str]:
     """Amounts written in Cr that the sources do not give in Cr (a document's Rs million is 10x less)."""
     base = {k: v for k, v in facts.items() if k != "prospectus_excerpt"}

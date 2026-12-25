@@ -15,6 +15,7 @@ from typing import Any, Callable
 from .ai_guardrails import (
     BANNED,
     clean_study,
+    drop_old_price,
     drop_unproven,
     excerpt_pages,
     invented_numbers,
@@ -257,6 +258,9 @@ def write_ai_summaries(
             "official": False,
             "at": ts,
         }
+    for ipo in ipos:
+        if ipo.get("ai"):
+            drop_old_price(ipo["ai"], ipo.get("profile") or {})
     return warnings
 
 
