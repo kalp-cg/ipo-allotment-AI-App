@@ -1,16 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T08:01:57Z",
-  "full_run_at": "2026-12-25T07:03:08Z",
+  "generated_at": "2026-12-25T08:07:30Z",
+  "full_run_at": "2026-12-25T08:07:30Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
       "ok": true,
       "summaries": 40,
-      "waiting": 4,
+      "waiting": 1,
       "drafts": {
         "conceptia_technologies": "slow",
+        "oswal_cables": "slow",
+        "transline_technologies": "busy",
+        "shriram_food_industry": "slow",
         "supreet_chemicals": "slow",
         "sagar_defence_engineering": "slow",
         "neptune_holidays": "busy",
@@ -42,8 +45,11 @@
     },
     "ai_quality": {
       "checked": 129,
-      "clean": 118,
+      "clean": 117,
       "issues": {
+        "transline_technologies": [
+          "hard-to-copy point looks generic: The R&D team comprises 66 employees focused on software deve"
+        ],
         "anjali_labtech": [
           "hi risks: 5 points, English has 4",
           "gu risks: 5 points, English has 4"
@@ -93,13 +99,13 @@
     "history": {
       "ok": true,
       "count": 361,
-      "last_success_at": "2026-12-25T07:03:34Z",
+      "last_success_at": "2026-12-25T08:07:58Z",
       "errors": [],
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-25T08:01:57Z",
+      "last_success_at": "2026-12-25T08:07:30Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -114,31 +120,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T08:01:57Z"
+          "at": "2026-12-25T08:07:30Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-25T08:01:57Z"
+          "at": "2026-12-25T08:07:30Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T08:01:57Z"
+          "at": "2026-12-25T08:07:30Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T08:01:57Z"
+          "at": "2026-12-25T08:07:30Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-25T08:01:57Z"
+          "at": "2026-12-25T08:07:30Z"
         }
       },
       "count": 41
@@ -155,29 +161,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-25T08:01:57Z",
+      "last_success_at": "2026-12-25T08:07:30Z",
       "errors": [],
       "events_tracked": 91
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-25T07:13:28Z",
+      "last_success_at": "2026-12-25T08:19:05Z",
       "warnings": [],
-      "count": 263
+      "count": 265
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-25T07:03:08Z",
+      "last_success_at": "2026-12-25T08:07:30Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-25T07:03:08Z",
+      "last_success_at": "2026-12-25T08:07:30Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-25T07:03:08Z",
+      "last_success_at": "2026-12-25T08:07:30Z",
       "errors": []
     },
     "track_record": {
@@ -186,7 +192,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-25T08:01:57Z",
+      "last_success_at": "2026-12-25T08:07:30Z",
       "errors": []
     },
     "data_health": {
@@ -195,7 +201,7 @@
       "financials_pct": 100,
       "rhp_facts_pct": 51,
       "ai_pct": 98,
-      "ai_study_pct": 58,
+      "ai_study_pct": 60,
       "registrars_ok": 3,
       "registrars_total": 5,
       "ok": true,
