@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T13:47:12Z",
-  "full_run_at": "2026-12-25T11:47:25Z",
+  "generated_at": "2026-12-25T13:52:54Z",
+  "full_run_at": "2026-12-25T13:52:54Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
-      "ok": true,
+      "ok": false,
       "summaries": 40,
       "waiting": 0,
       "drafts": {
@@ -32,9 +32,11 @@
         "gujarat_victory_forging": "daily_limit",
         "yogiraj_powertech": "daily_limit"
       },
-      "rewrites": 0,
+      "rewrites": 1,
       "gemini_blocked": {},
-      "warnings": []
+      "warnings": [
+        "AI transline_technologies: dropped (gemini-3.5-flash-lite), amounts given in Cr but written as million ['226.34', '489.80', '226.34']"
+      ]
     },
     "listed_ai": {
       "ok": true,
@@ -99,14 +101,12 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-25T13:47:12Z",
+      "last_success_at": "2026-12-25T13:52:54Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
         "utazzo_services: not on the source page, kept as last seen",
-        "bigshare: HTTP 403: Forbidden",
-        "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
       "registrar_health": {
@@ -114,31 +114,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T13:47:12Z"
+          "at": "2026-12-25T13:52:54Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
-          "ok": false,
-          "error": "HTTP 403: Forbidden",
-          "at": "2026-12-25T13:47:12Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-25T13:52:54Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T13:47:12Z"
+          "at": "2026-12-25T13:52:54Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-25T13:47:12Z"
+          "at": "2026-12-25T13:52:54Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
-          "ok": false,
-          "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-25T13:47:12Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-25T13:52:54Z"
         }
       },
       "count": 41
@@ -146,7 +146,7 @@
     "flows": {
       "ok": true,
       "latest": "2026-12-24",
-      "last_success_at": "2026-12-25T13:47:41Z",
+      "last_success_at": "2026-12-25T13:58:51Z",
       "warnings": [
         "FII/DII Trendlyne: Disallowed or unreachable robots.txt for https://trendlyne.com/macro-data/fii-dii/latest/cash-pastmonth/"
       ]
@@ -159,29 +159,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-25T13:47:12Z",
+      "last_success_at": "2026-12-25T13:52:54Z",
       "errors": [],
       "events_tracked": 91
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-25T11:54:02Z",
+      "last_success_at": "2026-12-25T13:58:55Z",
       "warnings": [],
-      "count": 276
+      "count": 281
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-25T11:47:25Z",
+      "last_success_at": "2026-12-25T13:52:54Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-25T11:47:25Z",
+      "last_success_at": "2026-12-25T13:52:54Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-25T11:47:25Z",
+      "last_success_at": "2026-12-25T13:52:54Z",
       "errors": []
     },
     "track_record": {
@@ -190,7 +190,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-25T13:47:12Z",
+      "last_success_at": "2026-12-25T13:52:54Z",
       "errors": []
     },
     "data_health": {
@@ -199,8 +199,8 @@
       "financials_pct": 100,
       "rhp_facts_pct": 51,
       "ai_pct": 98,
-      "ai_study_pct": 65,
-      "registrars_ok": 3,
+      "ai_study_pct": 62,
+      "registrars_ok": 5,
       "registrars_total": 5,
       "ok": true,
       "warnings": []
