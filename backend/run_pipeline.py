@@ -11,7 +11,7 @@ from typing import Any
 from collectors.adapters_builder import build_adapters_payload, validate_adapters_payload
 from collectors.ai_quality import quality_report
 from collectors.about_translator import attach as attach_about_translations
-from collectors.ai_writer import MAX_CALLS_PER_RUN, ai_facts, can_analyse, drafts_to_rewrite, facts_hash, free_caller, write_ai_summaries
+from collectors.ai_writer import MAX_CALLS_PER_RUN, ai_facts, can_analyse, drafts_to_rewrite, facts_hash, free_caller, prove_published, write_ai_summaries
 from collectors.alerts_builder import active_announcements, build_alerts_payload, validate_alerts_payload
 from collectors.base import (
     DomainRateLimiter,
@@ -30,7 +30,7 @@ from collectors.ipo_history import backfill_logo_urls, carry_registrar_metadata,
 from collectors.logo_mirror import mirror_logos
 from collectors.news_collector import collect_news, validate_news_payload
 from collectors.listed_analysis import keep_analyses, validate_listed_payload
-from collectors.prospectus_reader import FACTS_PER_RUN, MAX_PDF_BYTES, attach_prospectus_links, load_excerpt, read_rhp_tables
+from collectors.prospectus_reader import FACTS_PER_RUN, MAX_PDF_BYTES, attach_prospectus_links, load_excerpt, load_pages, read_rhp_tables
 from collectors.prediction_scorer import build_predictions_payload, score_ipo, validate_predictions_payload
 from collectors.market_flows import collect_flows, validate_flows_payload
 from collectors.notification_audit import record_audit_run, validate_notification_audit
@@ -47,6 +47,7 @@ from collectors.push_notifier import (
 from collectors.track_record import build_track_record, listed, validate_track_record
 
 
+PROOF_S = 60  # no new document is opened after this to check already published analyses
 RHP_TABLES_S = 150  # time for downloading offer documents just to read their tables
 IST = timezone(timedelta(hours=5, minutes=30))
 AI_WAITING_EVERY = timedelta(hours=1)  # sooner while open or upcoming IPOs wait for their AI analysis
@@ -138,6 +139,13 @@ def _slow_work(
         excerpt_loader=excerpt_loader,
         blocked=blocked,
     )
+    if use_live_network:
+        ai_warnings += prove_published(
+            ipos_payload.get("ipos", []),
+            lambda ipo: load_pages(ipo["prospectus"]["pdf"], fetch_pdf),
+            deadline=time.monotonic() + PROOF_S,
+            per_run=100 if backfill else 3,
+        )
     collectors_status["ai"] = {
         "ok": not ai_warnings,
         "summaries": sum(1 for i in ipos_payload.get("ipos", []) if i.get("ai")),

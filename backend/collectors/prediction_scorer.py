@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Any
 
 from .base import utc_now_iso
-from .track_record import similar
+from .track_record import live_gmp, similar
 
 LABEL = "historical-pattern estimate"
 
@@ -20,6 +20,8 @@ def score_ipo(ipo: dict[str, Any], past: list[dict[str, Any]]) -> dict[str, Any]
     track = similar(ipo, past)
     if not track:
         return {}
+    if live_gmp(ipo) is None:  # only the whole board to compare with: the same number for every IPO is no estimate
+        return {"track": {k: v for k, v in track.items() if k not in ("chance", "range")}}
     return {"track": track, "ai_score": round(100 * track["chance"]), "probability_band": track["range"], "ai_label": LABEL}
 
 

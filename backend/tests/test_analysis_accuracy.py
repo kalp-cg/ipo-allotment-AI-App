@@ -40,7 +40,7 @@ class ReaderTest(unittest.TestCase):
     def test_compressed_document_is_opened(self):
         prospectus_reader._PAGES.clear()
         with mock.patch.object(prospectus_reader, "pdf_pages", side_effect=lambda d: [d.decode()]):
-            pages = prospectus_reader._load_pages("https://x.test/z.pdf", lambda u: gzip.compress(b"%PDF-1.7"))
+            pages = prospectus_reader.load_pages("https://x.test/z.pdf", lambda u: gzip.compress(b"%PDF-1.7"))
         self.assertEqual(pages, ["%PDF-1.7"])
 
     def test_failed_download_is_tried_again_but_not_for_ever(self):

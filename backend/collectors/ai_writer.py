@@ -6,6 +6,7 @@ to single-responsibility submodules while preserving public & test-patch exports
 
 from __future__ import annotations
 
+import copy
 import re
 import time
 from datetime import datetime
@@ -14,6 +15,8 @@ from typing import Any, Callable
 from .ai_guardrails import (
     BANNED,
     clean_study,
+    drop_unproven,
+    excerpt_pages,
     invented_numbers,
     millions_to_crore,
     problems,
@@ -71,6 +74,7 @@ __all__ = [
     "claude_caller",
     "can_analyse",
     "write_ai_summaries",
+    "prove_published",
 ]
 
 
@@ -238,12 +242,14 @@ def write_ai_summaries(
         if same_facts and draft and (knows_less or weaker):
             ipo["ai"] = prev
             continue
+        proof = drop_unproven(result, excerpt_pages(call_facts["prospectus_excerpt"]), facts) if read_document else None
         ipo["ai"] = {
             **{lang: millions_to_crore(result[lang]) for lang in LANGS},
             "model": model,
             "generated_at": ts,
             "facts_hash": digest,
             "read_document": read_document,
+            **({"proof": proof} if proof else {}),
             **({"draft": True, "why": why, "tries": prev["tries"] if same_facts else 1} if draft else {}),
         }
         ipo.setdefault("sources", {})["ai"] = {
@@ -251,4 +257,25 @@ def write_ai_summaries(
             "official": False,
             "at": ts,
         }
+    return warnings
+
+
+def prove_published(
+    ipos: list[dict[str, Any]], load_pages: Callable[[dict[str, Any]], list[str]], deadline: float, per_run: int = 3
+) -> list[str]:
+    """Checks analyses written before drop_unproven existed, once each, against the whole offer document."""
+    order = ("open", "upcoming", "allotment_pending", "allotment_out")
+    todo = [i for i in ipos if i.get("status") in order and (i.get("prospectus") or {}).get("pdf")
+            and (i.get("ai") or {}).get("read_document") and "proof" not in i["ai"]]
+    warnings: list[str] = []
+    for ipo in sorted(todo, key=lambda i: order.index(i["status"]))[:per_run]:
+        if time.monotonic() > deadline:
+            break
+        try:
+            if pages := load_pages(ipo):
+                ai = copy.deepcopy(ipo["ai"])
+                ai["proof"] = drop_unproven(ai, dict(enumerate(pages, 1)), ai_facts(ipo))
+                ipo["ai"] = ai
+        except Exception as exc:  # one bad PDF must not stop the run
+            warnings.append(f"AI proof {ipo['id']}: {type(exc).__name__}: {exc}"[:200])
     return warnings

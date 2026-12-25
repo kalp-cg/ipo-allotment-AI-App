@@ -181,7 +181,8 @@ def build_track_record(archive: list[dict[str, Any]], ts: str) -> dict[str, Any]
         "n": len(rows),
         "boards": boards,
         "backtest": _backtest(rows),
-        "note": "Past listings, not a promise. GMP here is the last one before listing; it can move until then.",
+        "note": "Past listings, not a promise."
+                + (" GMP here is the last one before listing; it can move until then." if any(r["gmp"] is not None for r in rows) else ""),
     }
 
 

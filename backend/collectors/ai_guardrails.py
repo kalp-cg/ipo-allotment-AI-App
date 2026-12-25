@@ -121,6 +121,55 @@ def clean_study(result: dict[str, Any], facts: dict[str, Any]) -> dict[str, Any]
     return result
 
 
+def page_numbers(text: str) -> set[float]:
+    """Numbers printed on a page, also those the PDF text splits: '997. 98', '2 9 ongoing projects'."""
+    out = _numbers(text)
+    for a, b in re.findall(r"(\d[\d,]*\.) (\d+)", text) + re.findall(r"(?<![\d.,] )(?<![\d.,])(\d) (\d)(?! ?[\d.,])", text):
+        out |= _numbers(a + b)
+    return out
+
+
+def excerpt_pages(excerpt: str) -> dict[int, str]:
+    parts = re.split(r"^\[page (\d+)\]$", excerpt, flags=re.M)
+    return {int(n): text for n, text in zip(parts[1::2], parts[2::2])}
+
+
+def _proven(text: str, pages: dict[int, set[float]], base: set[float]) -> bool:
+    """Every number of a point is on the page it cites (or the one beside it), or in our own facts."""
+    cited = {int(n) for group in _CITED.findall(text) for n in re.findall(r"\d+", group)}
+    known = base.union(*(pages.get(n + d, set()) for n in cited for d in (-1, 0, 1)))
+    in_cr = {n for m in _CRORE.findall(text) for n in _numbers(m)}
+
+    def found(n: float) -> bool:
+        if (n == int(n) and n <= 12) or n == 100 or 2000 <= n <= 2100 or any(abs(n - k) <= 0.051 for k in known):
+            return True
+        # The document says million or lakh, we say Cr (rounded to whole crores from 100 on).
+        off = 0.51 if n >= 100 else 0.0051
+        return n in in_cr and any(abs(n * unit - k) <= off * unit for unit in (10, 100) for k in known)
+
+    return all(found(n) for n in _numbers(re.sub(r"\b(?:FY|Q\d)\s?\d\d(?:-\d\d)?\b", "", _CITED.sub("", text))))
+
+
+def drop_unproven(ai: dict[str, Any], pages: dict[int, str], facts: dict[str, Any]) -> dict[str, int]:
+    """Removes points whose numbers are not on the page they cite. Returns how many cited points passed
+    (`checked`, English) and how many points went (`removed`)."""
+    numbers = {n: page_numbers(text) for n, text in pages.items()}
+    base = _numbers(json.dumps({k: v for k, v in facts.items() if k != "prospectus_excerpt"}, ensure_ascii=False))
+    checked = removed = 0
+    blocks = [b for lang in LANGS if isinstance(b := ai.get(lang), dict)]
+    for key in _POINTS:
+        lists = [b[key] for b in blocks if isinstance(b.get(key), list)]
+        aligned = len({len(x) for x in lists}) == 1
+        for n, x in enumerate(lists):
+            if n == 0 or not aligned:
+                bad = {i for i, t in enumerate(x) if not _proven(str(t), numbers, base)}
+            if n == 0:
+                removed += len(bad)
+                checked += sum(i not in bad and bool(_CITED.search(str(t))) for i, t in enumerate(x))
+            x[:] = [t for i, t in enumerate(x) if i not in bad]
+    return {"checked": checked, "removed": removed}
+
+
 def wrong_units(result: dict[str, Any], facts: dict[str, Any]) -> list[str]:
     """Amounts written in Cr that the sources do not give in Cr (a document's Rs million is 10x less)."""
     base = {k: v for k, v in facts.items() if k != "prospectus_excerpt"}

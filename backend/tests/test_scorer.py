@@ -30,6 +30,8 @@ class TestEstimate(unittest.TestCase):
         self.assertEqual((cold["track"]["n"], cold["track"]["up"]), (20, 5))
         early = score_ipo({"id": "c", "name": "C", "category": "mainboard", "status": "upcoming"}, past)
         self.assertEqual((early["track"]["label"], early["track"]["n"]), ("Mainboard IPOs", 43))  # not quoted yet
+        self.assertNotIn("ai_score", early)  # the same for every mainboard IPO: not an estimate of this one
+        self.assertNotIn("range", early["track"])
 
     def test_few_listings_in_a_band_join_the_next_one(self) -> None:
         t = score_ipo({"id": "a", "name": "A", "category": "mainboard", "status": "open", "gmp_pct": 90.0}, listed(ARCHIVE))["track"]

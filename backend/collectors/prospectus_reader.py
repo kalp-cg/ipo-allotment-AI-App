@@ -267,7 +267,7 @@ def load_excerpt(ipo: dict[str, Any], fetch_bytes: FetchBytes) -> str:
     info = ipo.get("prospectus") or {}
     if not info.get("pdf"):
         return ""
-    pages = _load_pages(info["pdf"], fetch_bytes)
+    pages = load_pages(info["pdf"], fetch_bytes)
     if not pages:
         return ""
     if info.get("facts_v") != FACTS_VERSION:
@@ -275,7 +275,7 @@ def load_excerpt(ipo: dict[str, Any], fetch_bytes: FetchBytes) -> str:
     return excerpt_from_pages(pages, info.get("kind", "rhp"))
 
 
-def _load_pages(url: str, fetch_bytes: FetchBytes) -> list[str]:
+def load_pages(url: str, fetch_bytes: FetchBytes) -> list[str]:
     if url not in _PAGES:
         data = fetch_bytes(url)
         if data and data.startswith(b"\x1f\x8b"):  # some sites always send it compressed
@@ -306,7 +306,7 @@ def read_rhp_tables(
             break
         info = ipo["prospectus"]
         try:
-            if pages := _load_pages(info["pdf"], fetch_bytes):
+            if pages := load_pages(info["pdf"], fetch_bytes):
                 info.update(facts=rhp_facts(pages), facts_v=FACTS_VERSION)
                 continue
             why = "document did not download"
