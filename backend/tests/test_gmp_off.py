@@ -34,6 +34,12 @@ class GmpOffTest(unittest.TestCase):
                     self.assertTrue(json.loads(text)["ipos"])
                     self.assertEqual([f for f in FIELDS if f in text], [], name)
 
+    def test_an_ipo_kept_from_the_last_file_loses_its_old_score(self) -> None:
+        kept = {"id": "u", "name": "U", "category": "sme", "status": "upcoming", "ai_score": 54, "probability_band": "49-59%", "track": {"range": "x"}}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(run_pipeline, "collect_ipos", return_value=({"ipos": [kept]}, {"ok": True})):
+            run_pipeline.run_pipeline(Path(tmp), include_samples=True, quick=True)
+        self.assertFalse({"ai_score", "probability_band", "track"} & kept.keys())
+
     def test_only_the_shared_report_is_fetched(self) -> None:
         page = (Path(__file__).parent / "fixtures" / "gmp_report.html").read_text(encoding="utf-8")
         urls: list[str] = []

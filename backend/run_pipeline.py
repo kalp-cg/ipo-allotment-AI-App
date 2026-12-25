@@ -250,6 +250,8 @@ def run_pipeline(
         drop_gmp(ipos_payload.get("ipos", []) + archive)
     past = listed(archive)
     for ipo in ipos_payload.get("ipos", []):
+        for key in ("track", "ai_score", "probability_band", "ai_label"):  # an IPO kept from the last file has old ones
+            ipo.pop(key, None)
         ipo.update(score_ipo(ipo, past))
         if quick:
             old = previous_by_id.get(ipo["id"], {})
