@@ -97,6 +97,11 @@ def anchor_mix(names: list[str]) -> tuple[int, int]:
     return len(houses), len(insurers)
 
 
+def _rs(x: float) -> str:
+    """₹7.6, and −₹7.6 rather than ₹-7.6."""
+    return f"{'−' if x < 0 else ''}₹{abs(x):,.1f}"
+
+
 def _pct(x: float) -> str:
     return f"{x:.0f}%"
 
@@ -165,23 +170,23 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
             (yp, prev), (yl, last) = pat[-2], pat[-1]
             if prev > 0 and last >= 3 * prev:
                 add("profit_jump", "watch", f"Profit jumped {last / prev:.1f} times in the year before the IPO "
-                    f"({yp} ₹{prev:,.1f} Cr to {yl} ₹{last:,.1f} Cr): check whether it can last.",
-                    f"IPO से पहले वाले साल में मुनाफा {last / prev:.1f} गुना उछला ({yp} ₹{prev:,.1f} Cr से {yl} ₹{last:,.1f} Cr): "
+                    f"({yp} {_rs(prev)} Cr to {yl} {_rs(last)} Cr): check whether it can last.",
+                    f"IPO से पहले वाले साल में मुनाफा {last / prev:.1f} गुना उछला ({yp} {_rs(prev)} Cr से {yl} {_rs(last)} Cr): "
                     "जांचें कि यह टिक पाएगा या नहीं।",
-                    f"IPO પહેલાંના વર્ષમાં નફો {last / prev:.1f} ગણો ઉછળ્યો ({yp} ₹{prev:,.1f} Cr થી {yl} ₹{last:,.1f} Cr): "
+                    f"IPO પહેલાંના વર્ષમાં નફો {last / prev:.1f} ગણો ઉછળ્યો ({yp} {_rs(prev)} Cr થી {yl} {_rs(last)} Cr): "
                     "તે ટકી શકશે કે નહીં તે ચકાસો.")
             elif prev > 0 and last > prev and not losses:
-                add("profit", "strong", f"Profit rose from ₹{prev:,.1f} Cr ({yp}) to ₹{last:,.1f} Cr ({yl}).",
-                    f"मुनाफा ₹{prev:,.1f} Cr ({yp}) से बढ़कर ₹{last:,.1f} Cr ({yl}) हुआ।",
-                    f"નફો ₹{prev:,.1f} Cr ({yp}) થી વધીને ₹{last:,.1f} Cr ({yl}) થયો.")
+                add("profit", "strong", f"Profit rose from {_rs(prev)} Cr ({yp}) to {_rs(last)} Cr ({yl}).",
+                    f"मुनाफा {_rs(prev)} Cr ({yp}) से बढ़कर {_rs(last)} Cr ({yl}) हुआ।",
+                    f"નફો {_rs(prev)} Cr ({yp}) થી વધીને {_rs(last)} Cr ({yl}) થયો.")
             elif prev > 0 and last < prev:
-                add("profit", "watch", f"Profit fell from ₹{prev:,.1f} Cr ({yp}) to ₹{last:,.1f} Cr ({yl}).",
-                    f"मुनाफा ₹{prev:,.1f} Cr ({yp}) से घटकर ₹{last:,.1f} Cr ({yl}) हुआ।",
-                    f"નફો ₹{prev:,.1f} Cr ({yp}) થી ઘટીને ₹{last:,.1f} Cr ({yl}) થયો.")
+                add("profit", "watch", f"Profit fell from {_rs(prev)} Cr ({yp}) to {_rs(last)} Cr ({yl}).",
+                    f"मुनाफा {_rs(prev)} Cr ({yp}) से घटकर {_rs(last)} Cr ({yl}) हुआ।",
+                    f"નફો {_rs(prev)} Cr ({yp}) થી ઘટીને {_rs(last)} Cr ({yl}) થયો.")
             elif prev <= 0 < last:
-                add("profit", "info", f"Turned profitable in {yl} (₹{last:,.1f} Cr) after a loss in {yp}.",
-                    f"{yp} में घाटे के बाद {yl} में मुनाफे में आई (₹{last:,.1f} Cr)।",
-                    f"{yp} માં ખોટ પછી {yl} માં નફામાં આવી (₹{last:,.1f} Cr).")
+                add("profit", "info", f"Turned profitable in {yl} ({_rs(last)} Cr) after a loss in {yp}.",
+                    f"{yp} में घाटे के बाद {yl} में मुनाफे में आई ({_rs(last)} Cr)।",
+                    f"{yp} માં ખોટ પછી {yl} માં નફામાં આવી ({_rs(last)} Cr).")
 
     # 3b. The months since: the pace a buyer is really paying for
     if (latest := _latest_months(profile)) and latest[4] > 0:
@@ -190,13 +195,13 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
         if pace >= 1.5 or pace <= 0.7:
             fast = pace > 1
             add("latest", "watch",
-                f"The {months} months to {end} made ₹{profit:,.1f} Cr profit, against ₹{before:,.1f} Cr in all of {year}: "
+                f"The {months} months to {end} made {_rs(profit)} Cr profit, against {_rs(before)} Cr in all of {year}: "
                 + ("a much faster pace just before the IPO. Check whether it can last." if fast else
                    "a much slower pace. Check whether the business is seasonal or slowing."),
-                f"{end} तक के {months} महीनों में ₹{profit:,.1f} Cr मुनाफा, जबकि पूरे {year} में ₹{before:,.1f} Cr: "
+                f"{end} तक के {months} महीनों में {_rs(profit)} Cr मुनाफा, जबकि पूरे {year} में {_rs(before)} Cr: "
                 + ("IPO से ठीक पहले रफ्तार बहुत तेज़। जांचें कि यह टिक पाएगी या नहीं।" if fast else
                    "रफ्तार बहुत धीमी। जांचें कि कारोबार मौसमी है या धीमा पड़ रहा है।"),
-                f"{end} સુધીના {months} મહિનામાં ₹{profit:,.1f} Cr નફો, જ્યારે આખા {year} માં ₹{before:,.1f} Cr: "
+                f"{end} સુધીના {months} મહિનામાં {_rs(profit)} Cr નફો, જ્યારે આખા {year} માં {_rs(before)} Cr: "
                 + ("IPO ની બરાબર પહેલાં ઝડપ ઘણી વધારે. તે ટકી શકશે કે નહીં તે ચકાસો." if fast else
                    "ઝડપ ઘણી ઓછી. ધંધો મોસમી છે કે ધીમો પડી રહ્યો છે તે ચકાસો."))
 
@@ -277,17 +282,17 @@ def analyst_checks(ipo: dict[str, Any]) -> list[dict[str, str]]:
                     often = f" It was negative in {below} of the last {of} years." if of > 1 else ""
                     often_hi = f" पिछले {of} में से {below} साल यह नेगेटिव रहा।" if of > 1 else ""
                     often_gu = f" છેલ્લા {of} માંથી {below} વર્ષ તે નેગેટિવ રહ્યો." if of > 1 else ""
-                    add("cash_flow", "watch", f"Reported ₹{pat_val:,.1f} Cr profit in {year}, but operating cash flow was negative (₹{ocf_val:,.1f} Cr{cite}).{often}",
-                        f"{year} में ₹{pat_val:,.1f} Cr मुनाफा दिखाया, पर ऑपरेटिंग कैश फ्लो नेगेटिव था (₹{ocf_val:,.1f} Cr{cite})।{often_hi}",
-                        f"{year} માં ₹{pat_val:,.1f} Cr નફો બતાવ્યો, પણ ઓપરેટિંગ કેશ ફ્લો નેગેટિવ હતો (₹{ocf_val:,.1f} Cr{cite}).{often_gu}")
+                    add("cash_flow", "watch", f"Reported {_rs(pat_val)} Cr profit in {year}, but operating cash flow was negative ({_rs(ocf_val)} Cr{cite}).{often}",
+                        f"{year} में {_rs(pat_val)} Cr मुनाफा दिखाया, पर ऑपरेटिंग कैश फ्लो नेगेटिव था ({_rs(ocf_val)} Cr{cite})।{often_hi}",
+                        f"{year} માં {_rs(pat_val)} Cr નફો બતાવ્યો, પણ ઓપરેટિંગ કેશ ફ્લો નેગેટિવ હતો ({_rs(ocf_val)} Cr{cite}).{often_gu}")
                 elif pat_val > 0 and ocf_val >= pat_val:
-                    add("cash_flow", "strong", f"Cash-backed profit in {year}: operating cash flow (₹{ocf_val:,.1f} Cr{cite}) covered net profit (₹{pat_val:,.1f} Cr).",
-                        f"{year} में नकदी वाला मुनाफा: ऑपरेटिंग कैश फ्लो (₹{ocf_val:,.1f} Cr{cite}) ने शुद्ध मुनाफे (₹{pat_val:,.1f} Cr) को पूरा किया।",
-                        f"{year} માં રોકડવાળો નફો: ઓપરેટિંગ કેશ ફ્લો (₹{ocf_val:,.1f} Cr{cite}) એ ચોખ્ખા નફા (₹{pat_val:,.1f} Cr) ને આવરી લીધો.")
+                    add("cash_flow", "strong", f"Cash-backed profit in {year}: operating cash flow ({_rs(ocf_val)} Cr{cite}) covered net profit ({_rs(pat_val)} Cr).",
+                        f"{year} में नकदी वाला मुनाफा: ऑपरेटिंग कैश फ्लो ({_rs(ocf_val)} Cr{cite}) ने शुद्ध मुनाफे ({_rs(pat_val)} Cr) को पूरा किया।",
+                        f"{year} માં રોકડવાળો નફો: ઓપરેટિંગ કેશ ફ્લો ({_rs(ocf_val)} Cr{cite}) એ ચોખ્ખા નફા ({_rs(pat_val)} Cr) ને આવરી લીધો.")
                 elif pat_val > 0:
-                    add("cash_flow", "info", f"Operating cash flow in {year} was ₹{ocf_val:,.1f} Cr{cite} against net profit of ₹{pat_val:,.1f} Cr.",
-                        f"{year} में ऑपरेटिंग कैश फ्लो ₹{ocf_val:,.1f} Cr{cite} था, जबकि शुद्ध मुनाफा ₹{pat_val:,.1f} Cr।",
-                        f"{year} માં ઓપરેટિંગ કેશ ફ્લો ₹{ocf_val:,.1f} Cr{cite} હતો, જ્યારે ચોખ્ખો નફો ₹{pat_val:,.1f} Cr.")
+                    add("cash_flow", "info", f"Operating cash flow in {year} was {_rs(ocf_val)} Cr{cite} against net profit of {_rs(pat_val)} Cr.",
+                        f"{year} में ऑपरेटिंग कैश फ्लो {_rs(ocf_val)} Cr{cite} था, जबकि शुद्ध मुनाफा {_rs(pat_val)} Cr।",
+                        f"{year} માં ઓપરેટિંગ કેશ ફ્લો {_rs(ocf_val)} Cr{cite} હતો, જ્યારે ચોખ્ખો નફો {_rs(pat_val)} Cr.")
 
     # 5b. Dependence on a few customers
     if (buyers := rhp.get("customers")) and revenue:

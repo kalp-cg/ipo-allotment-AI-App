@@ -13,6 +13,7 @@ from __future__ import annotations
 import math
 import re
 from statistics import median
+from collections import Counter
 from typing import Any
 
 # (lowest GMP % of the band, words for it); highest band first.
@@ -38,7 +39,21 @@ def listed(archive: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "gmp": None if i.get("gmp_inr") is None else 100 * i["gmp_inr"] / price, "gain": gain, "now": i.get("ltp_gain_pct"),
                 "sub": i.get("subscription_total"), "lead": i.get("lead_manager"),
             })
+    _name_leads(rows)
     return sorted(rows, key=lambda r: r["date"])
+
+
+def _name_leads(rows: list[dict[str, Any]]) -> None:
+    """The source's bank name and bank id often belong to two different banks of the same issue. The id leads; it gets
+    the name it has in at least 70% of its IPOs, and an id without such a name is left out: no bank is given another's results."""
+    names: dict[int, Counter[str]] = {}
+    for r in rows:
+        if r["lead"]:
+            names.setdefault(r["lead"]["id"], Counter())[r["lead"]["name"]] += 1
+    for r in rows:
+        if r["lead"]:
+            name, n = names[r["lead"]["id"]].most_common(1)[0]
+            r["lead"] = {"id": r["lead"]["id"], "name": name} if n >= 0.7 * names[r["lead"]["id"]].total() else None
 
 
 def _stats(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -123,7 +138,7 @@ def similar(ipo: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any] |
     lead = (ipo.get("profile") or {}).get("lead_manager")
     led = [r for r in rows if lead and r["lead"] and r["lead"]["id"] == lead["id"] and r["board"] == board]
     if len(led) >= MIN_LEAD:
-        out["lead"] = {"name": lead["name"], **_stats(led)}
+        out["lead"] = {"name": led[-1]["lead"]["name"], **_stats(led)}
     return out
 
 

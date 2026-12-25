@@ -33,6 +33,14 @@ class TestEstimate(unittest.TestCase):
         self.assertNotIn("ai_score", early)  # the same for every mainboard IPO: not an estimate of this one
         self.assertNotIn("range", early["track"])
 
+    def test_a_bank_never_gets_another_banks_results(self) -> None:
+        def lead(bank, name):
+            return {"lead_manager": {"id": bank, "name": name}}
+        rows = listed([{**i, **(lead(12, "Kotak" if n % 10 else "JM") if n < 20 else lead(113, "Kotak" if n % 2 else "IIFL"))}
+                       for n, i in enumerate(ARCHIVE)])
+        self.assertEqual({r["lead"]["name"] for r in rows if r["lead"]}, {"Kotak"})
+        self.assertEqual(sum(bool(r["lead"]) for r in rows), 20)
+
     def test_past_results_by_final_subscription(self) -> None:
         past = listed([{**i, "subscription_total": 3 if n % 2 else 150} for n, i in enumerate(ARCHIVE)] + [{**_past(1, "mainboard", 0, 9, start=99)[0], "subscription_total": 1.5}])
         ipo = {"id": "a", "name": "A", "category": "mainboard", "status": "open"}

@@ -30,7 +30,7 @@ MAX_PDF_BYTES = 40_000_000
 MAX_SCAN_PAGES = 1000
 EXCERPT_CHARS = 150_000
 FACTS_VERSION = 7  # bump to re-read every document's tables after a reader fix
-FACTS_PER_RUN = 3  # offer documents downloaded per run just to read their tables
+FACTS_PER_RUN = 10  # offer documents downloaded per run just to read their tables; RHP_TABLES_S limits the time
 MAX_READ_FAILS = 5  # then stop asking for a document that never downloads
 _PAGES: dict[str, list[str]] = {}  # pdf url -> page texts, so one run downloads a document once
 
