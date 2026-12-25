@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T14:47:20Z",
+  "generated_at": "2026-12-25T14:52:17Z",
   "data_mode": "live",
   "ipos": [
     {
@@ -37,7 +37,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -652,12 +652,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-24T14:50:06Z"
+          "at": "2026-12-25T14:52:17Z"
         }
       },
       "data_origin": "live",
@@ -675,21 +675,71 @@
           "amount_cr": 130.5,
           "investors": 8,
           "top_investors": [
-            "ADITYA BIRLA SUN LIFE MUTUAL FUND",
+            "ADITYA BIRLA SUN LIFE SMALL CAP FUND",
             "BANDHAN LARGE & MID CAP FUND",
-            "CARNELIAN PRIVATE GROWTH AND INNOVATION FUND 2 INVESTMENT ACCOUNT"
+            "CARNELIAN PRIVATE GROWTH & INNOVATION FUND 2"
           ],
           "names": [
-            "ADITYA BIRLA SUN LIFE MUTUAL FUND",
+            "ADITYA BIRLA SUN LIFE SMALL CAP FUND",
             "BANDHAN LARGE & MID CAP FUND",
-            "CARNELIAN PRIVATE GROWTH AND INNOVATION FUND 2 INVESTMENT ACCOUNT",
-            "CARNELIAN PRIVATE GROWTH AND INNOVATION FUND INVESTMENT ACCOUNT",
+            "CARNELIAN PRIVATE GROWTH & INNOVATION FUND 2",
+            "CARNELIAN PRIVATE GROWTH & INNOVATION FUND",
             "VQ FASTERCAP FUND II",
             "MALABAR MIDCAP FUND",
-            "NUVAMA CROSSOVER OPPORTUNITIES FUND SERIES IIIB COLLECTION ACCOUNT",
+            "NUVAMA CROSSOVER OPPORTUNITIES FUND-SERIES III B",
             "GAGANDEEP CREDIT CAPITAL PVT.LTD."
           ]
         },
+        "reservation": [
+          {
+            "category": "QIB",
+            "shares": 20629318,
+            "pct": 49.12
+          },
+          {
+            "category": "Anchor Investor",
+            "shares": 12311365,
+            "pct": 29.31,
+            "is_sub": true
+          },
+          {
+            "category": "QIB (Ex. Anchor)",
+            "shares": 8317953,
+            "pct": 19.81,
+            "is_sub": true
+          },
+          {
+            "category": "NII (HNI)",
+            "shares": 6410400,
+            "pct": 15.26
+          },
+          {
+            "category": "bNII > ₹10L",
+            "shares": 4273600,
+            "pct": 10.18,
+            "is_sub": true,
+            "max_allottees": 2164
+          },
+          {
+            "category": "sNII < ₹10L",
+            "shares": 2136800,
+            "pct": 5.09,
+            "is_sub": true,
+            "max_allottees": 1082
+          },
+          {
+            "category": "Retail",
+            "shares": 14957600,
+            "pct": 35.62,
+            "max_allottees": 106082
+          },
+          {
+            "category": "Total",
+            "shares": 41997318,
+            "pct": 100.0,
+            "is_total": true
+          }
+        ],
         "sector": "Cables - Electricals",
         "incorporated": "1971",
         "about": "Oswal Cables is engaged in the manufacturing of high-voltage conductors and cables, offering products and solutions with voltage capabilities of up to 765 kV. Its products cater to a broad range of sectors, including power transmission and distribution, renewable energy, railways and various industrial applications.\nThe Company's product portfolio covers conventional and specialised conductors, aerial bunched cables, low-voltage energy cables, railway signalling cables, service drop cables and concentric cables. It manufactures cables with up to four cores, covering sizes ranging from 1.5 sq. mm to 1,000 sq. mm. Its products are designed to comply with various domestic and international specifications, including ASTM, BIS, BS, DIN and NFC standards. Several products have undergone testing and certification by recognised institutions such as CPRI, ERDA and Kinectrics.",
@@ -804,7 +854,7 @@
         },
         "face_value": 5.0,
         "price_low": 100.0,
-        "fetched_at": "2026-12-24T14:50:06Z",
+        "fetched_at": "2026-12-25T14:52:17Z",
         "source_url": "https://www.investorgain.com/ipo/oswal-cables-ipo/1942/",
         "v": 5,
         "pe_annualised": 26.04,
@@ -827,6 +877,56 @@
       },
       "face_value": 5.0,
       "listing_exchanges": "BSE, NSE",
+      "reservation": [
+        {
+          "category": "QIB",
+          "shares": 20629318,
+          "pct": 49.12
+        },
+        {
+          "category": "Anchor Investor",
+          "shares": 12311365,
+          "pct": 29.31,
+          "is_sub": true
+        },
+        {
+          "category": "QIB (Ex. Anchor)",
+          "shares": 8317953,
+          "pct": 19.81,
+          "is_sub": true
+        },
+        {
+          "category": "NII (HNI)",
+          "shares": 6410400,
+          "pct": 15.26
+        },
+        {
+          "category": "bNII > ₹10L",
+          "shares": 4273600,
+          "pct": 10.18,
+          "is_sub": true,
+          "max_allottees": 2164
+        },
+        {
+          "category": "sNII < ₹10L",
+          "shares": 2136800,
+          "pct": 5.09,
+          "is_sub": true,
+          "max_allottees": 1082
+        },
+        {
+          "category": "Retail",
+          "shares": 14957600,
+          "pct": 35.62,
+          "max_allottees": 106082
+        },
+        {
+          "category": "Total",
+          "shares": 41997318,
+          "pct": 100.0,
+          "is_total": true
+        }
+      ],
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://oswalcables.com/wp-content/uploads/2026/12/RHP.pdf",
@@ -1154,7 +1254,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -1649,7 +1749,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -2051,7 +2151,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -2746,7 +2846,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -3252,7 +3352,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -3927,7 +4027,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -4742,7 +4842,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -4757,7 +4857,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         }
       },
       "data_origin": "live",
@@ -5376,7 +5476,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -5934,7 +6034,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -6604,7 +6704,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -6981,7 +7081,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -6996,7 +7096,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         }
       },
       "data_origin": "live",
@@ -7679,12 +7779,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -8111,7 +8211,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -8709,7 +8809,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -9405,7 +9505,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -10001,7 +10101,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -10451,7 +10551,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -11069,7 +11169,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -11720,7 +11820,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -12327,7 +12427,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -12806,7 +12906,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -13444,7 +13544,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -14003,7 +14103,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -14571,12 +14671,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -15034,12 +15134,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -15539,12 +15639,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -16112,12 +16212,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -16593,12 +16693,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -17134,12 +17234,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -17651,12 +17751,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -18174,12 +18274,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -18668,12 +18768,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -19204,12 +19304,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -19717,12 +19817,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -20287,12 +20387,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -20781,12 +20881,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -21259,12 +21359,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -21670,12 +21770,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-25T14:47:20Z"
+          "at": "2026-12-25T14:52:17Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
