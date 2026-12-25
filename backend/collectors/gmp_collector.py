@@ -16,6 +16,9 @@ from typing import Any
 
 from .base import make_source
 
+# Off since 25 Dec 2026: SEBI's advisory (PR 75/2026) asks that GMP not be published. The report is still
+# read for the IPO list, dates, subscription and listing prices; its GMP is never published.
+SHOW_GMP = False
 GMP_REPORT_URL = "https://www.investorgain.com/report/ipo-gmp-live/331/"
 GMP_SOURCE_NAME = "InvestorGain GMP (unofficial)"
 # The backup: InvestorGain took GMP off its pages on 17 Dec 2026 (after SEBI's advisory of 23 Nov).
@@ -328,6 +331,14 @@ def has_gmp(ipo: dict[str, Any]) -> bool:
     """A quoted GMP (₹0 counts), not the 0 an IPO gets while no source quotes it."""
     source = ((ipo.get("sources") or {}).get("gmp") or {}).get("name")
     return ipo.get("gmp_inr") is not None and source not in (None, "Not Available")
+
+
+def drop_gmp(ipos: list[dict[str, Any]]) -> None:
+    """Removes every GMP field, also from IPOs carried over from an earlier file."""
+    for ipo in ipos:
+        for key in ("gmp_inr", "gmp_pct", "gmp_updated_at", "gmp_history", "gmp_backfilled_on"):
+            ipo.pop(key, None)
+        (ipo.get("sources") or {}).pop("gmp", None)
 
 
 def keep_last_gmp(ipos: list[dict[str, Any]], previous_by_id: dict[str, dict[str, Any]], seed: dict[str, dict[str, Any]]) -> None:

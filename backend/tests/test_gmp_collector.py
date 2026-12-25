@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from unittest import mock
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -229,6 +230,7 @@ class TestIpoMarketBackup(unittest.TestCase):
         self.assertNotIn("gmp_inr", other)
         self.assertEqual(len(ipos), 3)  # the backup adds no IPOs
 
+    @mock.patch("collectors.ipo_aggregator_sync.SHOW_GMP", True)
     def test_pipeline_step_uses_the_backup_when_the_report_has_no_gmp(self) -> None:
         pages = {GMP_REPORT_URL: FetchResult(ok=False, error="HTTP 503"), IPOMARKET_GMP_URL: FetchResult(ok=True, text=IPOMARKET)}
         ipos = [{"id": "dasra", "name": "Dasra Healthcare"}]

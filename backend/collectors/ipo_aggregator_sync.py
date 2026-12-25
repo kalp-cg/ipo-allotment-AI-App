@@ -12,6 +12,7 @@ from .base import DomainRateLimiter, FetchResult, RobotsChecker, make_source, po
 from .gmp_collector import (
     GMP_REPORT_URL,
     IPOMARKET_GMP_URL,
+    SHOW_GMP,
     clean_gmp_history,
     fill_gmp_rows,
     merge_gmp_rows,
@@ -149,6 +150,8 @@ def _merge_live_gmp(
         merge_gmp_rows(ipos, rows, ts, previous_history=previous_history)
         have = {normalize_name(r["name"]) for r in rows if r["gmp_inr"] is not None}
 
+    if not SHOW_GMP:
+        return
     backup = fetch_fn(IPOMARKET_GMP_URL, robots=robots, limiter=limiter, timeout=10.0)
     backup_rows = parse_ipomarket_gmp(backup.text, now_utc=now_utc) if backup.ok else []
     if not backup.ok:

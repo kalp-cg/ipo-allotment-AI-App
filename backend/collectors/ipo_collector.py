@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from .base import DomainRateLimiter, RobotsChecker, make_source, polite_fetch, utc_now_iso
-from .gmp_collector import IST, clean_gmp_history
+from .gmp_collector import IST, SHOW_GMP, clean_gmp_history
 from .ipo_aggregator_sync import (
     BSE_LIVE_ENDPOINT,
     GMP_BACKFILL_PER_RUN,
@@ -301,7 +301,8 @@ def collect_ipos(
         profile_cap = max(100, len(ipos)) if backfill else PROFILE_MAX_FETCHES_PER_RUN
         gmp_cap = max(100, len(ipos)) if backfill else GMP_BACKFILL_PER_RUN
         _attach_profiles(ipos, r, lim, ts, live_errors, previous_by_id, now_utc=now_utc, budget=profile_cap, force=backfill)
-        _backfill_gmp_history(ipos, r, lim, live_errors, previous_by_id, now_utc or datetime.now(timezone.utc), budget=gmp_cap, force=backfill)
+        if SHOW_GMP:
+            _backfill_gmp_history(ipos, r, lim, live_errors, previous_by_id, now_utc or datetime.now(timezone.utc), budget=gmp_cap, force=backfill)
         today_ist = (now_utc or datetime.now(timezone.utc)).astimezone(IST).date()
         for ipo in ipos:
             ipo["gmp_history"] = clean_gmp_history(ipo.get("gmp_history") or [], today_ist)

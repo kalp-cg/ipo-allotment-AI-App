@@ -30,7 +30,7 @@ class TestPipeline(unittest.TestCase):
             self.assertTrue(any(i["id"] == "mahanadi_coalfields_2026" for i in ipos_data["ipos"]))
             for ipo in ipos_data["ipos"]:
                 self.assertNotIn("ai_score", ipo)  # no history to compare with: no estimate
-                self.assertTrue(len(ipo.get("gmp_history", [])) >= 2)
+                self.assertNotIn("gmp_history", ipo)  # GMP is off
 
     def test_news_dedup_and_clustering_prefers_official(self) -> None:
         items = [

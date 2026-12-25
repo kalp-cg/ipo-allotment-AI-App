@@ -25,7 +25,7 @@ from collectors.base import (
 from collectors.glossary_builder import build_glossary_payload, validate_glossary_payload
 from collectors.ipo_checks import analyst_checks
 from collectors.ipo_collector import collect_ipos, compute_data_health, keep_allotment_out, validate_ipos_payload
-from collectors.gmp_collector import keep_last_gmp
+from collectors.gmp_collector import SHOW_GMP, drop_gmp, keep_last_gmp
 from collectors.ipo_history import backfill_logo_urls, carry_registrar_metadata, collect_history, fill_archive_gmp, validate_history_payload
 from collectors.logo_mirror import mirror_logos
 from collectors.news_collector import collect_news, validate_news_payload
@@ -98,7 +98,10 @@ def _slow_work(
             mirror_logos(ipos_payload.get("ipos", []) + archive_payload["ipos"], output_dir)
         )
     carry_registrar_metadata(archive_payload["ipos"], ipos_payload.get("ipos", []), list(previous_by_id.values()))
-    fill_archive_gmp(archive_payload["ipos"], ipos_payload.get("ipos", []), _gmp_last_seen("archive"))
+    if SHOW_GMP:
+        fill_archive_gmp(archive_payload["ipos"], ipos_payload.get("ipos", []), _gmp_last_seen("archive"))
+    else:
+        drop_gmp(archive_payload["ipos"])
     excerpt_loader = None
     if use_live_network:
         # Offer-document links (once a day per IPO until found); the PDF itself is read only
@@ -231,9 +234,12 @@ def run_pipeline(
         backfill=backfill,
     )
     keep_allotment_out(ipos_payload.get("ipos", []), previous_by_id, datetime.now(IST).date())
-    keep_last_gmp(ipos_payload.get("ipos", []), previous_by_id, _gmp_last_seen("live"))
     archive = (load_previous_json(output_dir / "ipos_archive.json", None) or {}).get("ipos") or []
-    fill_archive_gmp(archive, [], _gmp_last_seen("archive"))
+    if SHOW_GMP:
+        keep_last_gmp(ipos_payload.get("ipos", []), previous_by_id, _gmp_last_seen("live"))
+        fill_archive_gmp(archive, [], _gmp_last_seen("archive"))
+    else:
+        drop_gmp(ipos_payload.get("ipos", []) + archive)
     past = listed(archive)
     for ipo in ipos_payload.get("ipos", []):
         ipo.update(score_ipo(ipo, past))

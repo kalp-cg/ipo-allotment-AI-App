@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 from typing import Any
 
 from .base import DomainRateLimiter, RobotsChecker, polite_fetch, utc_now_iso
+from .gmp_collector import SHOW_GMP
 
 ALLOWED_TAGS = {
     "SEBI approval",
@@ -29,6 +30,10 @@ BANNED_ADVICE_RE = re.compile(
     r"\b(buy|sell|apply|avoid|guaranteed|sure\s+shot|must\s+apply|hold\s+long\s+term)\b",
     re.IGNORECASE,
 )
+
+
+# GMP headlines are left out (see SHOW_GMP), but not the warnings about it.
+_GMP_NEWS = re.compile(r"^(?!.*\bsebi\b).*(\bgmp\b|\bgr[ea]y[ -]market\b)", re.I | re.S)
 
 
 def normalize_url(url: str) -> str:
@@ -346,6 +351,8 @@ def collect_news(
         cutoff = (now_utc or datetime.now(timezone.utc)).timestamp() - NEWS_KEEP_DAYS * 86400
         items.extend(dict(p) for p in previous if not p.get("sample") and _published(p).timestamp() >= cutoff)
 
+    if not SHOW_GMP:
+        items = [i for i in items if not _GMP_NEWS.search(i["headline"])]
     for item in items:
         item.setdefault("kind", "ipo")
         if not item.get("ipo_id"):
