@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T00:25:15Z",
-  "full_run_at": "2026-12-25T22:33:50Z",
+  "generated_at": "2026-12-26T00:40:45Z",
+  "full_run_at": "2026-12-26T00:40:45Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
-      "ok": false,
+      "ok": true,
       "summaries": 40,
       "waiting": 0,
       "drafts": {
@@ -17,8 +17,9 @@
         "maharaja_polyfab": "slow",
         "krishna_buildspace": "slow",
         "neptune_holidays": "busy",
+        "ecofuel_systems_india": "busy",
         "ndr_invit_trust_invit": "slow",
-        "apar_advertisers": "busy",
+        "apar_advertisers": "slow",
         "sobo_films_holdings": "busy",
         "ujin_pharma": "slow",
         "svatantra_microfin": "busy",
@@ -37,10 +38,7 @@
         "gemini-3.8-flash#1": "2026-12-26T08:00:00Z",
         "gemini-3.8-flash#2": "2026-12-26T08:00:00Z"
       },
-      "warnings": [
-        "AI transline_technologies: dropped (gemini-3.5-flash-lite), letters from another language کسیایککو",
-        "AI apar_advertisers: dropped (gemini-3.8-flash), numbers not in the facts [40.56, 40.56, 40.56]; amounts not given in Cr ['50.06', '40.56', '40.56']"
-      ]
+      "warnings": []
     },
     "listed_ai": {
       "ok": true,
@@ -49,8 +47,12 @@
     },
     "ai_quality": {
       "checked": 129,
-      "clean": 120,
+      "clean": 119,
       "issues": {
+        "apar_advertisers": [
+          "hard-to-copy point without page: The company operates an extensive hoarding network consistin",
+          "hard-to-copy point without page: It holds participation capabilities in Indian Railways adver"
+        ],
         "appl_containers": [
           "hi long_term_concerns: 3 points, English has 2",
           "hi risks: 8 points, English has 7"
@@ -98,7 +100,7 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-26T00:25:15Z",
+      "last_success_at": "2026-12-26T00:40:45Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -113,31 +115,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-26T00:25:15Z"
+          "at": "2026-12-26T00:40:45Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-26T00:25:15Z"
+          "at": "2026-12-26T00:40:45Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-26T00:25:15Z"
+          "at": "2026-12-26T00:40:45Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-26T00:25:15Z"
+          "at": "2026-12-26T00:40:45Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-26T00:25:15Z"
+          "at": "2026-12-26T00:40:45Z"
         }
       },
       "count": 41
@@ -154,29 +156,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-26T00:25:15Z",
+      "last_success_at": "2026-12-26T00:40:45Z",
       "errors": [],
       "events_tracked": 91
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-25T22:39:50Z",
+      "last_success_at": "2026-12-26T00:47:42Z",
       "warnings": [],
       "count": 285
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-25T22:33:50Z",
+      "last_success_at": "2026-12-26T00:40:45Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-25T22:33:50Z",
+      "last_success_at": "2026-12-26T00:40:45Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-25T22:33:50Z",
+      "last_success_at": "2026-12-26T00:40:45Z",
       "errors": []
     },
     "track_record": {
@@ -185,7 +187,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-26T00:25:15Z",
+      "last_success_at": "2026-12-26T00:40:45Z",
       "errors": []
     },
     "data_health": {
@@ -194,7 +196,7 @@
       "financials_pct": 100,
       "rhp_facts_pct": 51,
       "ai_pct": 98,
-      "ai_study_pct": 68,
+      "ai_study_pct": 65,
       "registrars_ok": 3,
       "registrars_total": 5,
       "ok": true,
