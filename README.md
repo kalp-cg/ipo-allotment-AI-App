@@ -8,7 +8,7 @@ Allotly is an Android app that checks IPO allotments for your whole family with 
 
 <p>
   <img src="docs/01-family-allotment.jpg" width="24%" alt="Allotment results for five family members">
-  <img src="docs/02-all-ipos.jpg" width="24%" alt="Open IPOs with price, GMP and subscription">
+  <img src="docs/07-calendar.jpg" width="24%" alt="Calendar of IPO open, close, allotment and listing dates">
   <img src="docs/03-alerts.jpg" width="24%" alt="Alerts for allotments and anchor lists">
   <img src="docs/05-ai-checklist.jpg" width="24%" alt="Analyst checklist for an IPO">
 </p>
@@ -17,7 +17,7 @@ Allotly is an Android app that checks IPO allotments for your whole family with 
 
 - **Checks every PAN at once** with MUFG Intime, KFin, Bigshare and Skyline.
 - **Alerts you** when an allotment is out, a new IPO is announced or an anchor list is published.
-- **Shows each IPO clearly**, with dates, price, GMP, subscription and a checklist of its financials.
+- **Shows each IPO clearly**, with dates, price, subscription and a checklist of its financials.
 - **Tracks family money**: what is blocked, and for whom.
 - **Speaks your language**: English, हिन्दी and ગુજરાતી.
 
@@ -61,7 +61,7 @@ python3 -m unittest discover -s tests
 
 ## Please note
 
-Allotly is not registered with SEBI and does not give investment advice. GMP and some other data come from unofficial sources, and AI-written text can be wrong. Check the facts with your broker or a SEBI-registered adviser before you invest.
+Allotly is not registered with SEBI and does not give investment advice. Some data comes from unofficial sources, and AI-written text can be wrong. Check the facts with your broker or a SEBI-registered adviser before you invest.
 
 ## License
 
