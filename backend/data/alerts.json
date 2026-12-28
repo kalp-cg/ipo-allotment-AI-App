@@ -1,7 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T12:45:31Z",
+  "generated_at": "2026-12-28T12:48:18Z",
   "alerts": [
+    {
+      "id": "flows_2026-12-28",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 28 Dec",
+      "body": "🌍 FII bought ₹1,298 Cr net · 🇮🇳 DII sold ₹442 Cr net · Net +₹856 Cr (provisional).",
+      "flows": {
+        "date": "2026-12-28",
+        "fii_net": 1297.94,
+        "dii_net": -441.85,
+        "combined_net": 856.09
+      },
+      "detected_at": "2026-12-28T12:48:14Z",
+      "action": "none"
+    },
     {
       "id": "allot_ndr_invit_trust_invit",
       "type": "allotment_out",
@@ -76,28 +94,6 @@
       "body": "Anchor list is out. ₹130.50 Cr at ₹106 a share · 8 investors.",
       "detected_at": "2026-12-24T12:51:17Z",
       "action": "open_detail"
-    },
-    {
-      "id": "flows_2026-12-24",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 24 Dec",
-      "body": "🌍 FII sold ₹1,855 Cr net · 🇮🇳 DII bought ₹2,211 Cr net · Net +₹356 Cr (provisional).",
-      "flows": {
-        "date": "2026-12-24",
-        "fii_net": -1855.2,
-        "dii_net": 2211.2,
-        "combined_net": 356.0,
-        "fii_buy": 7177.2,
-        "fii_sell": 9032.4,
-        "dii_buy": 14492.9,
-        "dii_sell": 12281.7
-      },
-      "detected_at": "2026-12-24T12:49:15Z",
-      "action": "none"
     },
     {
       "id": "anchor_conceptia_technologies",
