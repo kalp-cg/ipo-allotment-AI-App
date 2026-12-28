@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T06:57:01Z",
+  "generated_at": "2026-12-28T07:00:56Z",
   "alerts": [
+    {
+      "id": "allot_ndr_invit_trust_invit",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "ndr_invit_trust_invit",
+      "ipo_name": "NDR InvIT Trust InvIT",
+      "category": "MAINBOARD",
+      "title": "NDR InvIT Trust InvIT (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-28T07:00:15Z",
+      "event_date": "2026-12-28",
+      "action": "open_queue"
+    },
     {
       "id": "ai_conceptia_technologies",
       "type": "ai_ready",
