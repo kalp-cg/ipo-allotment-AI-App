@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T01:13:06Z",
-  "full_run_at": "2026-12-27T23:24:36Z",
+  "generated_at": "2026-12-28T01:28:54Z",
+  "full_run_at": "2026-12-28T01:28:54Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
@@ -19,8 +19,8 @@
         "neptune_holidays": "busy",
         "ecofuel_systems_india": "busy",
         "ndr_invit_trust_invit": "slow",
-        "apar_advertisers": "slow",
         "sobo_films_holdings": "busy",
+        "apar_advertisers": "slow",
         "ujin_pharma": "slow",
         "svatantra_microfin": "busy",
         "sillverton_industries": "slow",
@@ -92,18 +92,17 @@
     "history": {
       "ok": true,
       "count": 361,
-      "fresh_until": "2026-12-27T03:58:11Z",
+      "last_success_at": "2026-12-28T01:29:32Z",
+      "errors": [],
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-28T01:13:06Z",
+      "last_success_at": "2026-12-28T01:28:54Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
-        "bigshare: HTTP 403: Forbidden",
-        "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
       ],
       "registrar_health": {
@@ -111,31 +110,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-28T01:13:06Z"
+          "at": "2026-12-28T01:28:54Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
-          "ok": false,
-          "error": "HTTP 403: Forbidden",
-          "at": "2026-12-28T01:13:06Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-28T01:28:54Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-28T01:13:06Z"
+          "at": "2026-12-28T01:28:54Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-28T01:13:06Z"
+          "at": "2026-12-28T01:28:54Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
-          "ok": false,
-          "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-28T01:13:06Z"
+          "ok": true,
+          "error": null,
+          "at": "2026-12-28T01:28:54Z"
         }
       },
       "count": 40
@@ -152,29 +151,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-28T01:13:06Z",
+      "last_success_at": "2026-12-28T01:28:54Z",
       "errors": [],
       "events_tracked": 92
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-27T23:25:18Z",
+      "last_success_at": "2026-12-28T01:29:44Z",
       "warnings": [],
-      "count": 316
+      "count": 319
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-27T23:24:36Z",
+      "last_success_at": "2026-12-28T01:28:54Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-27T23:24:36Z",
+      "last_success_at": "2026-12-28T01:28:54Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-27T23:24:36Z",
+      "last_success_at": "2026-12-28T01:28:54Z",
       "errors": []
     },
     "track_record": {
@@ -183,7 +182,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-28T01:13:06Z",
+      "last_success_at": "2026-12-28T01:28:54Z",
       "errors": []
     },
     "data_health": {
@@ -193,7 +192,7 @@
       "rhp_facts_pct": 52,
       "ai_pct": 98,
       "ai_study_pct": 67,
-      "registrars_ok": 3,
+      "registrars_ok": 5,
       "registrars_total": 5,
       "ok": true,
       "warnings": []
