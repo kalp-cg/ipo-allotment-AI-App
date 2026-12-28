@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:00:17Z",
-  "generated_ist": "28 Dec 2026, 10:30:17 PM IST",
+  "generated_at": "2026-12-28T17:02:58Z",
+  "generated_ist": "28 Dec 2026, 10:32:58 PM IST",
   "events": [
+    {
+      "key": "allotment_live_sagar_defence_engineering",
+      "type": "allotment_live",
+      "ipo_id": "sagar_defence_engineering",
+      "title": "Allotment out: Sagar Defence Engineering",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-28",
+      "detected_at": "2026-12-28T17:02:58Z",
+      "detected_ist": "28 Dec 2026, 10:32:58 PM IST",
+      "pushed_at": "2026-12-28T17:02:58Z",
+      "pushed_ist": "28 Dec 2026, 10:32:58 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "MUFG Intime India IPO list",
+        "allotment_sources": [
+          "registrar_api_dropdown"
+        ],
+        "adapter_id": "mufg_intime",
+        "source_at": "2026-12-28T17:02:58Z"
+      }
+    },
     {
       "key": "allotment_live_krishna_buildspace",
       "type": "allotment_live",
@@ -2048,39 +2072,39 @@
   ],
   "daily_runs": {
     "2026-12-28": {
-      "runs": 220,
+      "runs": 221,
       "first_run_at": "2026-12-27T18:34:05Z",
       "first_run_ist": "28 Dec 2026, 12:04:05 AM IST",
-      "last_run_at": "2026-12-28T17:00:17Z",
-      "last_run_ist": "28 Dec 2026, 10:30:17 PM IST",
+      "last_run_at": "2026-12-28T17:02:58Z",
+      "last_run_ist": "28 Dec 2026, 10:32:58 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 219,
-        "skyline": 220,
-        "integrated": 220,
+        "mufg_intime": 220,
+        "skyline": 221,
+        "integrated": 221,
         "bigshare": 32,
         "kfintech": 32
       },
       "registrar_total_runs": {
-        "mufg_intime": 220,
-        "bigshare": 220,
-        "skyline": 220,
-        "integrated": 220,
-        "kfintech": 220
+        "mufg_intime": 221,
+        "bigshare": 221,
+        "skyline": 221,
+        "integrated": 221,
+        "kfintech": 221
       },
       "flows_checks": {
-        "runs": 220,
+        "runs": 221,
         "ok": 23,
-        "skipped": 197,
+        "skipped": 198,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "allotment_live": 2,
+        "allotment_live": 3,
         "market_flows": 1
       },
-      "sent_count": 3,
+      "sent_count": 4,
       "failed_count": 0
     },
     "2026-12-27": {
