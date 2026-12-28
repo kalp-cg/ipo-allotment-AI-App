@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:33:57Z",
+  "generated_at": "2026-12-28T17:37:21Z",
   "alerts": [
+    {
+      "id": "allot_supreet_chemicals",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "supreet_chemicals",
+      "ipo_name": "Supreet Chemicals",
+      "category": "MAINBOARD",
+      "title": "Supreet Chemicals (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-28T17:36:45Z",
+      "event_date": "2026-12-28",
+      "action": "open_queue"
+    },
     {
       "id": "allot_sagar_defence_engineering",
       "type": "allotment_out",

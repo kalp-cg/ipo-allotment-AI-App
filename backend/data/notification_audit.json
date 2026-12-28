@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:33:18Z",
-  "generated_ist": "28 Dec 2026, 11:03:18 PM IST",
+  "generated_at": "2026-12-28T17:36:45Z",
+  "generated_ist": "28 Dec 2026, 11:06:45 PM IST",
   "events": [
+    {
+      "key": "allotment_live_supreet_chemicals",
+      "type": "allotment_live",
+      "ipo_id": "supreet_chemicals",
+      "title": "Allotment out: Supreet Chemicals",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-28",
+      "detected_at": "2026-12-28T17:36:45Z",
+      "detected_ist": "28 Dec 2026, 11:06:45 PM IST",
+      "pushed_at": "2026-12-28T17:36:45Z",
+      "pushed_ist": "28 Dec 2026, 11:06:45 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "MUFG Intime India IPO list",
+        "allotment_sources": [
+          "registrar_api_dropdown"
+        ],
+        "adapter_id": "mufg_intime",
+        "source_at": "2026-12-28T17:36:45Z"
+      }
+    },
     {
       "key": "allotment_live_sagar_defence_engineering",
       "type": "allotment_live",
@@ -2072,39 +2096,39 @@
   ],
   "daily_runs": {
     "2026-12-28": {
-      "runs": 227,
+      "runs": 228,
       "first_run_at": "2026-12-27T18:34:05Z",
       "first_run_ist": "28 Dec 2026, 12:04:05 AM IST",
-      "last_run_at": "2026-12-28T17:33:18Z",
-      "last_run_ist": "28 Dec 2026, 11:03:18 PM IST",
+      "last_run_at": "2026-12-28T17:36:45Z",
+      "last_run_ist": "28 Dec 2026, 11:06:45 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 226,
-        "skyline": 227,
-        "integrated": 227,
-        "bigshare": 32,
-        "kfintech": 32
+        "mufg_intime": 227,
+        "skyline": 228,
+        "integrated": 228,
+        "bigshare": 33,
+        "kfintech": 33
       },
       "registrar_total_runs": {
-        "mufg_intime": 227,
-        "bigshare": 227,
-        "skyline": 227,
-        "integrated": 227,
-        "kfintech": 227
+        "mufg_intime": 228,
+        "bigshare": 228,
+        "skyline": 228,
+        "integrated": 228,
+        "kfintech": 228
       },
       "flows_checks": {
-        "runs": 227,
+        "runs": 228,
         "ok": 23,
-        "skipped": 204,
+        "skipped": 205,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "allotment_live": 3,
+        "allotment_live": 4,
         "market_flows": 1
       },
-      "sent_count": 4,
+      "sent_count": 5,
       "failed_count": 0
     },
     "2026-12-27": {
