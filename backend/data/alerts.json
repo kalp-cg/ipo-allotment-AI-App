@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:37:21Z",
+  "generated_at": "2026-12-28T17:42:19Z",
   "alerts": [
+    {
+      "id": "allot_maharaja_polyfab",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "maharaja_polyfab",
+      "ipo_name": "Maharaja Polyfab",
+      "category": "SME",
+      "title": "Maharaja Polyfab (SME)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-28T17:41:39Z",
+      "event_date": "2026-12-28",
+      "action": "open_queue"
+    },
     {
       "id": "allot_supreet_chemicals",
       "type": "allotment_out",

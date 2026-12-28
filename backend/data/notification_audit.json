@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:36:45Z",
-  "generated_ist": "28 Dec 2026, 11:06:45 PM IST",
+  "generated_at": "2026-12-28T17:41:39Z",
+  "generated_ist": "28 Dec 2026, 11:11:39 PM IST",
   "events": [
+    {
+      "key": "allotment_live_maharaja_polyfab",
+      "type": "allotment_live",
+      "ipo_id": "maharaja_polyfab",
+      "title": "Allotment out: Maharaja Polyfab",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-28",
+      "detected_at": "2026-12-28T17:41:39Z",
+      "detected_ist": "28 Dec 2026, 11:11:39 PM IST",
+      "pushed_at": "2026-12-28T17:41:39Z",
+      "pushed_ist": "28 Dec 2026, 11:11:39 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "purva",
+        "source_at": "2026-12-28T17:41:39Z"
+      }
+    },
     {
       "key": "allotment_live_supreet_chemicals",
       "type": "allotment_live",
@@ -2096,39 +2120,39 @@
   ],
   "daily_runs": {
     "2026-12-28": {
-      "runs": 228,
+      "runs": 229,
       "first_run_at": "2026-12-27T18:34:05Z",
       "first_run_ist": "28 Dec 2026, 12:04:05 AM IST",
-      "last_run_at": "2026-12-28T17:36:45Z",
-      "last_run_ist": "28 Dec 2026, 11:06:45 PM IST",
+      "last_run_at": "2026-12-28T17:41:39Z",
+      "last_run_ist": "28 Dec 2026, 11:11:39 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 227,
-        "skyline": 228,
-        "integrated": 228,
+        "mufg_intime": 228,
+        "skyline": 229,
+        "integrated": 229,
         "bigshare": 33,
         "kfintech": 33
       },
       "registrar_total_runs": {
-        "mufg_intime": 228,
-        "bigshare": 228,
-        "skyline": 228,
-        "integrated": 228,
-        "kfintech": 228
+        "mufg_intime": 229,
+        "bigshare": 229,
+        "skyline": 229,
+        "integrated": 229,
+        "kfintech": 229
       },
       "flows_checks": {
-        "runs": 228,
+        "runs": 229,
         "ok": 23,
-        "skipped": 205,
+        "skipped": 206,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "allotment_live": 4,
+        "allotment_live": 5,
         "market_flows": 1
       },
-      "sent_count": 5,
+      "sent_count": 6,
       "failed_count": 0
     },
     "2026-12-27": {
