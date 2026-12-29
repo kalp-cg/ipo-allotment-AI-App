@@ -1,37 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T13:13:14Z",
-  "full_run_at": "2026-12-29T10:32:38Z",
+  "generated_at": "2026-12-29T13:18:56Z",
+  "full_run_at": "2026-12-29T13:18:56Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
       "ok": true,
-      "summaries": 39,
+      "summaries": 9,
       "waiting": 0,
       "drafts": {
-        "oswal_cables": "slow",
         "transline_technologies": "busy",
+        "oswal_cables": "slow",
         "supreet_chemicals": "busy",
         "maharaja_polyfab": "slow",
         "krishna_buildspace": "slow",
         "sagar_defence_engineering": "busy",
-        "ndr_invit_trust_invit": "slow",
-        "sobo_films_holdings": "busy",
-        "neptune_holidays": "busy",
-        "ecofuel_systems_india": "slow",
-        "apar_advertisers": "slow",
-        "ujin_pharma": "slow",
-        "svatantra_microfin": "busy",
-        "sillverton_industries": "slow",
-        "oyo": "busy",
-        "atomberg_technologies": "busy",
-        "lalbaba_engineering": "daily_limit",
-        "incred_holdings": "slow",
-        "mehta_hitech": "",
-        "milestone_gears": "slow",
-        "gujarat_victory_forging": "daily_limit",
-        "yogiraj_powertech": "daily_limit"
+        "ndr_invit_trust_invit": "slow"
       },
       "rewrites": 0,
       "gemini_blocked": {},
@@ -43,37 +28,9 @@
       "warnings": []
     },
     "ai_quality": {
-      "checked": 128,
-      "clean": 118,
+      "checked": 98,
+      "clean": 88,
       "issues": {
-        "apar_advertisers": [
-          "hard-to-copy point without page: The company operates an extensive hoarding network consistin",
-          "hard-to-copy point without page: It holds participation capabilities in Indian Railways adver"
-        ],
-        "appl_containers": [
-          "hi long_term_concerns: 3 points, English has 2",
-          "hi risks: 8 points, English has 7"
-        ],
-        "carlsberg_india": [
-          "hidden point without page: Total income contracted slightly from ₹9,018.15 Cr in FY25 t"
-        ],
-        "svatantra_microfin": [
-          "hi long_term_positives: 5 points, English has 4",
-          "gu long_term_positives: 5 points, English has 4"
-        ],
-        "dasra_healthcare": [
-          "hard-to-copy point looks generic: Recognised by the Employees State Insurance Corporation (ESI"
-        ],
-        "incred_holdings": [
-          "hard-to-copy point looks generic: The company claims to be India’s second fastest‑growing dive",
-          "hard-to-copy point looks generic: It offers a diversified product mix across personal, student"
-        ],
-        "mother_agri_food": [
-          "hard-to-copy point looks generic: Employs fungible processing lines capable of handling 11 dis"
-        ],
-        "milestone_gears": [
-          "hard-to-copy point looks generic: Long-standing relationships with top 10 customers averaging "
-        ],
         "foodlink_f_b_holdings": [
           "no English bottom_line",
           "hard-to-copy point looks generic: The company operates an integrated business model comprising",
@@ -86,6 +43,34 @@
           "no English bottom_line",
           "no hi bottom_line",
           "no gu bottom_line"
+        ],
+        "appl_containers": [
+          "hi long_term_concerns: 3 points, English has 2",
+          "hi risks: 8 points, English has 7"
+        ],
+        "svatantra_microfin": [
+          "hi long_term_positives: 5 points, English has 4",
+          "gu long_term_positives: 5 points, English has 4"
+        ],
+        "incred_holdings": [
+          "hard-to-copy point looks generic: The company claims to be India’s second fastest‑growing dive",
+          "hard-to-copy point looks generic: It offers a diversified product mix across personal, student"
+        ],
+        "milestone_gears": [
+          "hard-to-copy point looks generic: Long-standing relationships with top 10 customers averaging "
+        ],
+        "mother_agri_food": [
+          "hard-to-copy point looks generic: Employs fungible processing lines capable of handling 11 dis"
+        ],
+        "carlsberg_india": [
+          "hidden point without page: Total income contracted slightly from ₹9,018.15 Cr in FY25 t"
+        ],
+        "dasra_healthcare": [
+          "hard-to-copy point looks generic: Recognised by the Employees State Insurance Corporation (ESI"
+        ],
+        "apar_advertisers": [
+          "hard-to-copy point without page: The company operates an extensive hoarding network consistin",
+          "hard-to-copy point without page: It holds participation capabilities in Indian Railways adver"
         ]
       }
     },
@@ -97,11 +82,17 @@
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-29T13:13:14Z",
+      "last_success_at": "2026-12-29T13:18:56Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
         "Exchange https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/PublicIssue/w",
+        "GMP report: The read operation timed out",
+        "supreet_chemicals: not on the source page, kept as last seen",
+        "maharaja_polyfab: not on the source page, kept as last seen",
+        "krishna_buildspace: not on the source page, kept as last seen",
+        "sagar_defence_engineering: not on the source page, kept as last seen",
+        "ndr_invit_trust_invit: not on the source page, kept as last seen",
         "bigshare: HTTP 403: Forbidden",
         "kfintech: https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
         "BSE Announcements: Disallowed or unreachable robots.txt for https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w?strCat=-1&strPrevDate=&strScrip=&strSearch=Basis%20of%20Allotment&strToDate=&strType=C"
@@ -111,42 +102,38 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-29T13:13:14Z"
+          "at": "2026-12-29T13:18:56Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-29T13:13:14Z"
+          "at": "2026-12-29T13:18:56Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-29T13:13:14Z"
+          "at": "2026-12-29T13:18:56Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-29T13:13:14Z"
+          "at": "2026-12-29T13:18:56Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-29T13:13:14Z"
+          "at": "2026-12-29T13:18:56Z"
         }
       },
-      "count": 40
+      "count": 9
     },
     "flows": {
       "ok": true,
-      "latest": "2026-12-28",
-      "last_success_at": "2026-12-29T13:13:48Z",
-      "warnings": [
-        "FII/DII Trendlyne: Disallowed or unreachable robots.txt for https://trendlyne.com/macro-data/fii-dii/latest/cash-pastmonth/"
-      ]
+      "skipped": "not due"
     },
     "push": {
       "configured": true,
@@ -156,29 +143,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-29T13:13:14Z",
+      "last_success_at": "2026-12-29T13:18:56Z",
       "errors": [],
       "events_tracked": 99
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-29T10:33:17Z",
+      "last_success_at": "2026-12-29T13:19:41Z",
       "warnings": [],
-      "count": 358
+      "count": 366
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-29T10:32:38Z",
+      "last_success_at": "2026-12-29T13:18:56Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-29T10:32:38Z",
+      "last_success_at": "2026-12-29T13:18:56Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-29T10:32:38Z",
+      "last_success_at": "2026-12-29T13:18:56Z",
       "errors": []
     },
     "track_record": {
@@ -187,16 +174,16 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-29T13:13:14Z",
+      "last_success_at": "2026-12-29T13:18:56Z",
       "errors": []
     },
     "data_health": {
-      "live_count": 40,
-      "quotas_pct": 98,
+      "live_count": 9,
+      "quotas_pct": 89,
       "financials_pct": 100,
-      "rhp_facts_pct": 55,
-      "ai_pct": 98,
-      "ai_study_pct": 69,
+      "rhp_facts_pct": 89,
+      "ai_pct": 100,
+      "ai_study_pct": 89,
       "registrars_ok": 3,
       "registrars_total": 5,
       "ok": true,
