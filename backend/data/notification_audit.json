@@ -1,8 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T02:27:01Z",
-  "generated_ist": "29 Dec 2026, 07:57:01 AM IST",
+  "generated_at": "2026-12-29T02:57:33Z",
+  "generated_ist": "29 Dec 2026, 08:27:33 AM IST",
   "events": [
+    {
+      "key": "ai_ready_shriram_food_industry",
+      "type": "ai_ready",
+      "ipo_id": "shriram_food_industry",
+      "title": "AI has read the prospectus: Shriram Food Industry",
+      "body": "The main attraction is the rapid top-line expansion, with total income growing at about 43% a year from ₹674.07 Cr in FY24 to ₹1,375.62 Cr in FY26, accompanied by an 18.2% return on equity. The main worry is high vulnerability to customer and export curbs, seen when China suspended the firm's export registration in March 2026 after contributing 16.59% of FY26 revenue, alongside a post-issue P/E of 18.54 that sits above every listed peer named in the RHP.",
+      "ist_date": "2026-12-29",
+      "detected_at": "2026-12-29T02:57:33Z",
+      "detected_ist": "29 Dec 2026, 08:27:33 AM IST",
+      "pushed_at": "2026-12-29T02:57:33Z",
+      "pushed_ist": "29 Dec 2026, 08:27:33 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {}
+    },
     {
       "key": "allotment_live_maharaja_polyfab",
       "type": "allotment_live",
@@ -2120,35 +2137,37 @@
   ],
   "daily_runs": {
     "2026-12-29": {
-      "runs": 60,
+      "runs": 61,
       "first_run_at": "2026-12-28T18:32:01Z",
       "first_run_ist": "29 Dec 2026, 12:02:01 AM IST",
-      "last_run_at": "2026-12-29T02:27:01Z",
-      "last_run_ist": "29 Dec 2026, 07:57:01 AM IST",
+      "last_run_at": "2026-12-29T02:57:33Z",
+      "last_run_ist": "29 Dec 2026, 08:27:33 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 60,
-        "skyline": 59,
-        "integrated": 60,
+        "mufg_intime": 61,
+        "skyline": 60,
+        "integrated": 61,
         "bigshare": 14,
         "kfintech": 14
       },
       "registrar_total_runs": {
-        "mufg_intime": 60,
-        "bigshare": 60,
-        "skyline": 60,
-        "integrated": 60,
-        "kfintech": 60
+        "mufg_intime": 61,
+        "bigshare": 61,
+        "skyline": 61,
+        "integrated": 61,
+        "kfintech": 61
       },
       "flows_checks": {
-        "runs": 60,
+        "runs": 61,
         "ok": 0,
-        "skipped": 60,
+        "skipped": 61,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "ai_ready": 1
+      },
+      "sent_count": 1,
       "failed_count": 0
     },
     "2026-12-28": {
