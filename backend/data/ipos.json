@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-30T17:25:17Z",
+  "generated_at": "2026-12-30T17:30:27Z",
   "data_mode": "live",
   "ipos": [
     {
@@ -37,7 +37,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -844,7 +844,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -1642,7 +1642,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -2413,7 +2413,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -3195,12 +3195,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -3688,7 +3688,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -4431,7 +4431,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -4961,7 +4961,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -5690,7 +5690,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -6537,9 +6537,9 @@
       "lot_size": 1600,
       "issue_size_cr": 33.18,
       "subscription": {
-        "retail": 0.0,
-        "nii": 0.0,
-        "qib": 0.0,
+        "retail": 0.24,
+        "nii": 3.66,
+        "qib": 2.46,
         "total": 1.12
       },
       "dates": {
@@ -6555,12 +6555,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
-          "name": "InvestorGain (unofficial)",
+          "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -6801,12 +6801,89 @@
           "is_total": true
         }
       ],
+      "bids_retried_on": "2026-12-30",
+      "day_wise_subscription": [
+        {
+          "day": "Day 1",
+          "date": "21st Dec 2026 17:08",
+          "qib": 0.0,
+          "nii": 0.01,
+          "snii": 0.03,
+          "bnii": 0.0,
+          "retail": 0.02,
+          "total": 0.02
+        },
+        {
+          "day": "Day 2",
+          "date": "22nd Dec 2026 17:08",
+          "qib": 0.0,
+          "nii": 0.23,
+          "snii": 0.03,
+          "bnii": 0.32,
+          "retail": 0.05,
+          "total": 0.09
+        },
+        {
+          "day": "Day 3",
+          "date": "23rd Dec 2026 17:56",
+          "qib": 2.46,
+          "nii": 3.66,
+          "snii": 0.36,
+          "bnii": 5.32,
+          "retail": 0.24,
+          "total": 1.12
+        }
+      ],
+      "subscription_detail": [
+        {
+          "category": "QIB",
+          "offered_shares": 44800,
+          "applied_shares": 110400,
+          "times": 2.46,
+          "demand_cr": 0.79
+        },
+        {
+          "category": "HNI (total)",
+          "offered_shares": 1059200,
+          "applied_shares": 3878400,
+          "times": 3.66,
+          "demand_cr": 27.92
+        },
+        {
+          "category": "HNI 2-10 lakh",
+          "offered_shares": 353600,
+          "applied_shares": 126400,
+          "times": 0.36,
+          "demand_cr": 0.91
+        },
+        {
+          "category": "HNI 10 lakh+",
+          "offered_shares": 705600,
+          "applied_shares": 3752000,
+          "times": 5.32,
+          "demand_cr": 27.01
+        },
+        {
+          "category": "Retail",
+          "offered_shares": 3136000,
+          "applied_shares": 764800,
+          "times": 0.24,
+          "demand_cr": 5.51
+        },
+        {
+          "category": "Total",
+          "offered_shares": 4240000,
+          "applied_shares": 4753600,
+          "times": 1.12,
+          "demand_cr": 34.23
+        }
+      ],
+      "subscription_final": true,
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
-      "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
           "lots": 2,
@@ -7121,12 +7198,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -7622,9 +7699,9 @@
       "lot_size": 27,
       "issue_size_cr": 1100.0,
       "subscription": {
-        "retail": 0.0,
-        "nii": 0.0,
-        "qib": 0.0,
+        "retail": 26.53,
+        "nii": 127.41,
+        "qib": 238.53,
         "total": 108.72
       },
       "dates": {
@@ -7640,12 +7717,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
-          "name": "InvestorGain (unofficial)",
+          "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -7935,13 +8012,90 @@
           "is_total": true
         }
       ],
+      "bids_retried_on": "2026-12-30",
+      "day_wise_subscription": [
+        {
+          "day": "Day 1",
+          "date": "18th Dec 2026 17:10",
+          "qib": 0.01,
+          "nii": 7.12,
+          "snii": 10.37,
+          "bnii": 5.5,
+          "retail": 3.12,
+          "total": 3.09
+        },
+        {
+          "day": "Day 2",
+          "date": "21st Dec 2026 17:09",
+          "qib": 0.23,
+          "nii": 46.01,
+          "snii": 51.51,
+          "bnii": 43.25,
+          "retail": 11.99,
+          "total": 15.92
+        },
+        {
+          "day": "Day 3",
+          "date": "22nd Dec 2026 17:48",
+          "qib": 238.53,
+          "nii": 127.41,
+          "snii": 114.26,
+          "bnii": 133.99,
+          "retail": 26.53,
+          "total": 108.72
+        }
+      ],
+      "subscription_detail": [
+        {
+          "category": "QIB",
+          "offered_shares": 4081634,
+          "applied_shares": 973595997,
+          "times": 238.53,
+          "demand_cr": 52476.82
+        },
+        {
+          "category": "HNI (total)",
+          "offered_shares": 3061224,
+          "applied_shares": 390041406,
+          "times": 127.41,
+          "demand_cr": 21023.23
+        },
+        {
+          "category": "HNI 2-10 lakh",
+          "offered_shares": 1020408,
+          "applied_shares": 116587566,
+          "times": 114.26,
+          "demand_cr": 6284.07
+        },
+        {
+          "category": "HNI 10 lakh+",
+          "offered_shares": 2040816,
+          "applied_shares": 273453840,
+          "times": 133.99,
+          "demand_cr": 14739.16
+        },
+        {
+          "category": "Retail",
+          "offered_shares": 7142856,
+          "applied_shares": 189484839,
+          "times": 26.53,
+          "demand_cr": 10213.23
+        },
+        {
+          "category": "Total",
+          "offered_shares": 14285714,
+          "applied_shares": 1553122242,
+          "times": 108.72,
+          "demand_cr": 83713.29
+        }
+      ],
+      "subscription_final": true,
       "registrar_company_id": "11991",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
-      "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
           "lots": 1,
@@ -8267,7 +8421,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -8282,7 +8436,7 @@
         "allotment_live": {
           "name": "MUFG Intime India IPO list",
           "official": true,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         }
       },
       "data_origin": "live",
@@ -8727,9 +8881,9 @@
       "lot_size": 1600,
       "issue_size_cr": 18.8,
       "subscription": {
-        "retail": 0.0,
-        "nii": 0.0,
-        "qib": 0.0,
+        "retail": 10.62,
+        "nii": 15.65,
+        "qib": 4.93,
         "total": 10.08
       },
       "dates": {
@@ -8745,12 +8899,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
-          "name": "InvestorGain (unofficial)",
+          "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -9040,12 +9194,89 @@
           "is_total": true
         }
       ],
+      "bids_retried_on": "2026-12-30",
+      "day_wise_subscription": [
+        {
+          "day": "Day 1",
+          "date": "18th Dec 2026 17:07",
+          "qib": 1.68,
+          "nii": 1.67,
+          "snii": 1.08,
+          "bnii": 1.96,
+          "retail": 1.67,
+          "total": 1.67
+        },
+        {
+          "day": "Day 2",
+          "date": "21st Dec 2026 17:09",
+          "qib": 1.68,
+          "nii": 4.62,
+          "snii": 3.59,
+          "bnii": 5.14,
+          "retail": 3.28,
+          "total": 3.12
+        },
+        {
+          "day": "Day 3",
+          "date": "22nd Dec 2026 17:56",
+          "qib": 4.93,
+          "nii": 15.65,
+          "snii": 12.33,
+          "bnii": 17.31,
+          "retail": 10.62,
+          "total": 10.08
+        }
+      ],
+      "subscription_detail": [
+        {
+          "category": "QIB",
+          "offered_shares": 475200,
+          "applied_shares": 2340800,
+          "times": 4.93,
+          "demand_cr": 17.56
+        },
+        {
+          "category": "HNI (total)",
+          "offered_shares": 360000,
+          "applied_shares": 5635200,
+          "times": 15.65,
+          "demand_cr": 42.26
+        },
+        {
+          "category": "HNI 2-10 lakh",
+          "offered_shares": 120000,
+          "applied_shares": 1480000,
+          "times": 12.33,
+          "demand_cr": 11.1
+        },
+        {
+          "category": "HNI 10 lakh+",
+          "offered_shares": 240000,
+          "applied_shares": 4155200,
+          "times": 17.31,
+          "demand_cr": 31.16
+        },
+        {
+          "category": "Retail",
+          "offered_shares": 835200,
+          "applied_shares": 8867200,
+          "times": 10.62,
+          "demand_cr": 66.5
+        },
+        {
+          "category": "Total",
+          "offered_shares": 1670400,
+          "applied_shares": 16843200,
+          "times": 10.08,
+          "demand_cr": 126.32
+        }
+      ],
+      "subscription_final": true,
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
-      "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
           "lots": 2,
@@ -9333,7 +9564,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -9621,7 +9852,6 @@
           "is_total": true
         }
       ],
-      "bids_retried_on": "2026-12-30",
       "day_wise_subscription": [
         {
           "day": "Day 1",
@@ -9654,6 +9884,7 @@
           "total": 8.55
         }
       ],
+      "subscription_final": true,
       "subscription_detail": [
         {
           "category": "QIB",
@@ -9698,7 +9929,7 @@
           "demand_cr": 1835.31
         }
       ],
-      "subscription_final": true,
+      "bids_retried_on": "2026-12-30",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -10001,7 +10232,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -10378,7 +10609,6 @@
           "is_total": true
         }
       ],
-      "bids_retried_on": "2026-12-30",
       "day_wise_subscription": [
         {
           "day": "Day 1",
@@ -10411,6 +10641,7 @@
           "total": 64.75
         }
       ],
+      "subscription_final": true,
       "subscription_detail": [
         {
           "category": "QIB",
@@ -10455,7 +10686,7 @@
           "demand_cr": 166482.63
         }
       ],
-      "subscription_final": true,
+      "bids_retried_on": "2026-12-30",
       "registrar_company_id": "11989",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
@@ -10789,7 +11020,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -11069,7 +11300,6 @@
           "is_total": true
         }
       ],
-      "bids_retried_on": "2026-12-30",
       "day_wise_subscription": [
         {
           "day": "Day 1",
@@ -11102,6 +11332,7 @@
           "total": 1.12
         }
       ],
+      "subscription_final": true,
       "subscription_detail": [
         {
           "category": "QIB",
@@ -11146,7 +11377,7 @@
           "demand_cr": 327.1
         }
       ],
-      "subscription_final": true,
+      "bids_retried_on": "2026-12-30",
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
@@ -11443,9 +11674,9 @@
       "lot_size": 1200,
       "issue_size_cr": 70.0,
       "subscription": {
-        "retail": 0.0,
-        "nii": 0.0,
-        "qib": 0.0,
+        "retail": 0.7,
+        "nii": 13.07,
+        "qib": 61.44,
         "total": 4.39
       },
       "dates": {
@@ -11461,12 +11692,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
-          "name": "InvestorGain (unofficial)",
+          "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -11677,12 +11908,89 @@
           "is_total": true
         }
       ],
+      "bids_retried_on": "2026-12-30",
+      "day_wise_subscription": [
+        {
+          "day": "Day 1",
+          "date": "17th Dec 2026 17:56",
+          "qib": 12.93,
+          "nii": 4.53,
+          "snii": 0.41,
+          "bnii": 6.6,
+          "retail": 0.09,
+          "total": 1.32
+        },
+        {
+          "day": "Day 2",
+          "date": "18th Dec 2026 17:57",
+          "qib": 19.0,
+          "nii": 5.3,
+          "snii": 1.05,
+          "bnii": 7.43,
+          "retail": 0.15,
+          "total": 1.63
+        },
+        {
+          "day": "Day 3",
+          "date": "21st Dec 2026 17:56",
+          "qib": 61.44,
+          "nii": 13.07,
+          "snii": 1.63,
+          "bnii": 18.8,
+          "retail": 0.7,
+          "total": 4.39
+        }
+      ],
+      "subscription_detail": [
+        {
+          "category": "QIB",
+          "offered_shares": 54000,
+          "applied_shares": 3318000,
+          "times": 61.44,
+          "demand_cr": 39.82
+        },
+        {
+          "category": "HNI (total)",
+          "offered_shares": 1384800,
+          "applied_shares": 18097200,
+          "times": 13.07,
+          "demand_cr": 217.17
+        },
+        {
+          "category": "HNI 2-10 lakh",
+          "offered_shares": 462000,
+          "applied_shares": 751200,
+          "times": 1.63,
+          "demand_cr": 9.01
+        },
+        {
+          "category": "HNI 10 lakh+",
+          "offered_shares": 922800,
+          "applied_shares": 17346000,
+          "times": 18.8,
+          "demand_cr": 208.15
+        },
+        {
+          "category": "Retail",
+          "offered_shares": 4101600,
+          "applied_shares": 2884800,
+          "times": 0.7,
+          "demand_cr": 34.62
+        },
+        {
+          "category": "Total",
+          "offered_shares": 5540400,
+          "applied_shares": 24300000,
+          "times": 4.39,
+          "demand_cr": 291.6
+        }
+      ],
+      "subscription_final": true,
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
-      "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
           "lots": 2,
@@ -11804,9 +12112,9 @@
       "lot_size": 90,
       "issue_size_cr": 293.02,
       "subscription": {
-        "retail": 0.0,
-        "nii": 0.0,
-        "qib": 0.0,
+        "retail": 4.15,
+        "nii": 16.35,
+        "qib": 14.38,
         "total": 9.69
       },
       "dates": {
@@ -11822,12 +12130,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
-          "name": "InvestorGain (unofficial)",
+          "name": "InvestorGain subscription (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -12105,12 +12413,89 @@
           "is_total": true
         }
       ],
+      "bids_retried_on": "2026-12-30",
+      "day_wise_subscription": [
+        {
+          "day": "Day 1",
+          "date": "17th Dec 2026 17:08",
+          "qib": 0.17,
+          "nii": 1.31,
+          "snii": 0.2,
+          "bnii": 1.87,
+          "retail": 0.2,
+          "total": 0.43
+        },
+        {
+          "day": "Day 2",
+          "date": "18th Dec 2026 17:09",
+          "qib": 2.76,
+          "nii": 1.86,
+          "snii": 0.7,
+          "bnii": 2.43,
+          "retail": 0.46,
+          "total": 1.42
+        },
+        {
+          "day": "Day 3",
+          "date": "21st Dec 2026 17:56",
+          "qib": 14.38,
+          "nii": 16.35,
+          "snii": 15.22,
+          "bnii": 16.92,
+          "retail": 4.15,
+          "total": 9.69
+        }
+      ],
+      "subscription_detail": [
+        {
+          "category": "QIB",
+          "offered_shares": 3830280,
+          "applied_shares": 55085490,
+          "times": 14.38,
+          "demand_cr": 842.81
+        },
+        {
+          "category": "HNI (total)",
+          "offered_shares": 2872710,
+          "applied_shares": 46974240,
+          "times": 16.35,
+          "demand_cr": 718.71
+        },
+        {
+          "category": "HNI 2-10 lakh",
+          "offered_shares": 957570,
+          "applied_shares": 14571990,
+          "times": 15.22,
+          "demand_cr": 222.95
+        },
+        {
+          "category": "HNI 10 lakh+",
+          "offered_shares": 1915140,
+          "applied_shares": 32402250,
+          "times": 16.92,
+          "demand_cr": 495.75
+        },
+        {
+          "category": "Retail",
+          "offered_shares": 6702990,
+          "applied_shares": 27826830,
+          "times": 4.15,
+          "demand_cr": 425.75
+        },
+        {
+          "category": "Total",
+          "offered_shares": 13405980,
+          "applied_shares": 129886560,
+          "times": 9.69,
+          "demand_cr": 1987.26
+        }
+      ],
+      "subscription_final": true,
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
       "anchor_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx",
       "lead_managers": [],
-      "day_wise_subscription": [],
       "lot_distribution": {
         "retail": {
           "lots": 1,
@@ -12395,12 +12780,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -13043,12 +13428,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -13651,12 +14036,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -14138,12 +14523,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -14775,12 +15160,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -15330,12 +15715,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -15884,12 +16269,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -16448,12 +16833,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -17041,12 +17426,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -17720,12 +18105,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -18277,12 +18662,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -18924,12 +19309,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -19550,12 +19935,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -20196,12 +20581,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -20799,12 +21184,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -21452,12 +21837,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -22034,12 +22419,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -22696,12 +23081,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -23289,12 +23674,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -23848,12 +24233,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -24330,12 +24715,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2026-12-30T17:25:17Z"
+          "at": "2026-12-30T17:30:27Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
