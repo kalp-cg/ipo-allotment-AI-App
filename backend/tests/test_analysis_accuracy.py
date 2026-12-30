@@ -6,7 +6,7 @@ from unittest import mock
 
 from collectors import prospectus_reader
 from collectors.ai_guardrails import millions_to_crore, problems
-from collectors.ai_writer import DRAFT_TRIES, write_ai_summaries
+from collectors.ai_writer import write_ai_summaries
 from collectors.ipo_checks import analyst_checks
 from collectors.prospectus_reader import MAX_READ_FAILS, excerpt_from_pages, read_rhp_tables
 
@@ -109,14 +109,14 @@ class DraftTest(unittest.TestCase):
         self.assertEqual((calls, final["model"], "draft" in final), (1, "gemini-3.8-flash", False))
         self.assertEqual(self.run_once(final, "2026-12-12T14:00:00Z", "gemini-3.8-flash")[1], 0)  # settled
 
-    def test_answer_without_the_document_never_replaces_one_with_it_and_tries_end(self):
+    def test_answer_without_the_document_never_replaces_one_with_it_and_is_asked_once_a_day(self):
         ai, _ = self.run_once(None, "2026-12-01T00:00:00Z", "openai/gpt-oss-120b")
         total = 0
         for day in range(2, 12):
             ai, calls = self.run_once(ai, f"2026-12-{day:02d}T00:00:00Z", "gemini-3.5-flash-lite", excerpt="")
             total += calls
             self.assertTrue(ai["read_document"])
-        self.assertEqual(total, DRAFT_TRIES - 1)
+        self.assertEqual(total, 10)  # one a day, also after DRAFT_TRIES
 
 
 if __name__ == "__main__":

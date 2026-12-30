@@ -174,6 +174,12 @@ class WriterTest(unittest.TestCase):
         self.assertEqual(drafts_to_rewrite(ipos, ts, {f"{MAIN}#1": RESET}), 1)  # another key is free
         self.assertEqual(drafts_to_rewrite(ipos, ts, {MAIN: RESET}), 0)
 
+    def test_a_draft_out_of_tries_is_tried_once_a_day(self):
+        """Oswal Cables: the sixth try was three days before it opened, so it stayed a draft to the end."""
+        one = ipo(ai={"draft": True, "why": "slow", "tries": DRAFT_TRIES, "tried_at": "2026-12-25T21:48:50Z"})
+        self.assertEqual(drafts_to_rewrite([one], "2026-12-26T09:00:00Z", {}), 0)
+        self.assertEqual(drafts_to_rewrite([one], "2026-12-28T04:00:00Z", {}), 1)
+
     def test_main_model_is_not_asked_twice_about_the_same_facts(self):
         calls, pages = [], {"text": ""}
 

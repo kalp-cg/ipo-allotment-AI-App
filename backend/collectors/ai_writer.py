@@ -97,7 +97,7 @@ def free_caller(blocked: dict[str, str] | None = None) -> Caller | None:
 
 DRAFT_RETRY_H = 5  # hours before a draft is tried again
 DRAFT_RETRY_SOON_H = 2  # when Gemini was only busy
-DRAFT_TRIES = 6
+DRAFT_TRIES = 6  # then once a day: an IPO's text is written days before it opens, when nobody can apply yet
 _MAIN_MODEL = re.compile(r"gemini-[\d.]+-flash|claude-.*")
 
 
@@ -116,12 +116,12 @@ def _retry_draft(ai: dict[str, Any], ts: str, main_blocked: bool) -> bool:
         return False
     if ai.get("why") == "daily_limit":  # the quota is back
         return True
-    if ai.get("tries", 1) >= DRAFT_TRIES:
-        return False
     try:
         hours = (datetime.fromisoformat(ts) - datetime.fromisoformat(ai.get("tried_at") or ai["generated_at"])).total_seconds() / 3600
     except (KeyError, ValueError):
         return False
+    if ai.get("tries", 1) >= DRAFT_TRIES:
+        return hours >= 24
     return hours >= (DRAFT_RETRY_SOON_H if ai.get("why") in ("busy", "minute_limit", "slow") else DRAFT_RETRY_H)
 
 
