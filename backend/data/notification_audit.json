@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T12:45:51Z",
-  "generated_ist": "30 Dec 2026, 06:15:51 PM IST",
+  "generated_at": "2026-12-30T12:49:53Z",
+  "generated_ist": "30 Dec 2026, 06:19:53 PM IST",
   "events": [
+    {
+      "key": "market_flows_2026-12-30",
+      "type": "market_flows",
+      "ipo_id": "",
+      "title": "FII / DII today (30 Dec)",
+      "body": "🌍 FII sold ₹369 Cr · 🇮🇳 DII bought ₹2,479 Cr · Net +₹2,110 Cr",
+      "ist_date": "2026-12-30",
+      "detected_at": "2026-12-30T12:49:53Z",
+      "detected_ist": "30 Dec 2026, 06:19:53 PM IST",
+      "pushed_at": "2026-12-30T12:49:53Z",
+      "pushed_ist": "30 Dec 2026, 06:19:53 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "5paisa FII/DII data (unofficial, exchange provisional figures)",
+        "flow_date": "2026-12-30",
+        "fii_net": -369.1,
+        "dii_net": 2479.4,
+        "combined_net": 2110.3,
+        "source_at": "2026-12-30T12:50:27Z"
+      }
+    },
     {
       "key": "last_day_2026-12-30",
       "type": "last_day",
@@ -2178,28 +2202,28 @@
   ],
   "daily_runs": {
     "2026-12-30": {
-      "runs": 189,
+      "runs": 190,
       "first_run_at": "2026-12-29T18:30:10Z",
       "first_run_ist": "30 Dec 2026, 12:00:10 AM IST",
-      "last_run_at": "2026-12-30T12:45:51Z",
-      "last_run_ist": "30 Dec 2026, 06:15:51 PM IST",
+      "last_run_at": "2026-12-30T12:49:53Z",
+      "last_run_ist": "30 Dec 2026, 06:19:53 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 189,
-        "skyline": 189,
-        "integrated": 189,
+        "mufg_intime": 190,
+        "skyline": 190,
+        "integrated": 190,
         "bigshare": 36,
         "kfintech": 36
       },
       "registrar_total_runs": {
-        "mufg_intime": 189,
-        "bigshare": 189,
-        "skyline": 189,
-        "integrated": 189,
-        "kfintech": 189
+        "mufg_intime": 190,
+        "bigshare": 190,
+        "skyline": 190,
+        "integrated": 190,
+        "kfintech": 190
       },
       "flows_checks": {
-        "runs": 189,
-        "ok": 22,
+        "runs": 190,
+        "ok": 23,
         "skipped": 167,
         "sources": [
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)",
@@ -2207,9 +2231,10 @@
         ]
       },
       "counts_by_type": {
+        "market_flows": 1,
         "last_day": 1
       },
-      "sent_count": 1,
+      "sent_count": 2,
       "failed_count": 0
     },
     "2026-12-29": {

@@ -1,7 +1,29 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T12:46:30Z",
+  "generated_at": "2026-12-30T12:50:28Z",
   "alerts": [
+    {
+      "id": "flows_2026-12-30",
+      "type": "market_flows",
+      "severity": "info",
+      "ipo_id": null,
+      "ipo_name": "FII / DII",
+      "category": "MARKET",
+      "title": "FII / DII cash flows — 30 Dec",
+      "body": "🌍 FII sold ₹369 Cr net · 🇮🇳 DII bought ₹2,479 Cr net · Net +₹2,110 Cr (provisional).",
+      "flows": {
+        "date": "2026-12-30",
+        "fii_net": -369.1,
+        "dii_net": 2479.4,
+        "combined_net": 2110.3,
+        "fii_buy": 13379.4,
+        "fii_sell": 13748.5,
+        "dii_buy": 43576.5,
+        "dii_sell": 41097.2
+      },
+      "detected_at": "2026-12-30T12:50:27Z",
+      "action": "none"
+    },
     {
       "id": "last_2026-12-30",
       "type": "last_day",
@@ -12,28 +34,6 @@
       "title": "Closes today: Oswal Cables, Transline Technologies +2",
       "body": "Oswal Cables: total 3.1x · QIB 0.49x · retail 3.3x\nTransline Technologies: total 6.8x · QIB 0.97x · retail 4.7x\nShriram Food Industry: total 9.1x · QIB 16.5x · retail 4.8x\nConceptia Technologies: total 541.3x · QIB 68.4x · retail 666.0x\nUPI requests must be approved by 5 PM.",
       "detected_at": "2026-12-30T08:34:14Z",
-      "action": "none"
-    },
-    {
-      "id": "flows_2026-12-29",
-      "type": "market_flows",
-      "severity": "info",
-      "ipo_id": null,
-      "ipo_name": "FII / DII",
-      "category": "MARKET",
-      "title": "FII / DII cash flows — 29 Dec",
-      "body": "🌍 FII bought ₹4,731 Cr net · 🇮🇳 DII sold ₹2,094 Cr net · Net +₹2,637 Cr (provisional).",
-      "flows": {
-        "date": "2026-12-29",
-        "fii_net": 4731.0,
-        "dii_net": -2094.1,
-        "combined_net": 2636.9,
-        "fii_buy": 13090.2,
-        "fii_sell": 8359.1,
-        "dii_buy": 14085.3,
-        "dii_sell": 16179.4
-      },
-      "detected_at": "2026-12-29T15:34:53Z",
       "action": "none"
     },
     {
