@@ -1,8 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T08:29:07Z",
-  "generated_ist": "30 Dec 2026, 01:59:07 PM IST",
+  "generated_at": "2026-12-30T08:34:14Z",
+  "generated_ist": "30 Dec 2026, 02:04:14 PM IST",
   "events": [
+    {
+      "key": "last_day_2026-12-30",
+      "type": "last_day",
+      "ipo_id": "",
+      "title": "Closes today: Oswal Cables, Transline Technologies +2",
+      "body": "Oswal Cables: total 3.1x · QIB 0.49x · retail 3.3x\nTransline Technologies: total 6.8x · QIB 0.97x · retail 4.7x\nShriram Food Industry: total 9.1x · QIB 16.5x · retail 4.8x\nConceptia Technologies: total 541.3x · QIB 68.4x · retail 666.0x\nUPI requests must be approved by 5 PM.",
+      "ist_date": "2026-12-30",
+      "detected_at": "2026-12-30T08:34:14Z",
+      "detected_ist": "30 Dec 2026, 02:04:14 PM IST",
+      "pushed_at": "2026-12-30T08:34:14Z",
+      "pushed_ist": "30 Dec 2026, 02:04:14 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {}
+    },
     {
       "key": "market_flows_2026-12-29",
       "type": "market_flows",
@@ -2161,35 +2178,37 @@
   ],
   "daily_runs": {
     "2026-12-30": {
-      "runs": 136,
+      "runs": 137,
       "first_run_at": "2026-12-29T18:30:10Z",
       "first_run_ist": "30 Dec 2026, 12:00:10 AM IST",
-      "last_run_at": "2026-12-30T08:29:07Z",
-      "last_run_ist": "30 Dec 2026, 01:59:07 PM IST",
+      "last_run_at": "2026-12-30T08:34:14Z",
+      "last_run_ist": "30 Dec 2026, 02:04:14 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 136,
-        "skyline": 136,
-        "integrated": 136,
+        "mufg_intime": 137,
+        "skyline": 137,
+        "integrated": 137,
         "bigshare": 23,
         "kfintech": 23
       },
       "registrar_total_runs": {
-        "mufg_intime": 136,
-        "bigshare": 136,
-        "skyline": 136,
-        "integrated": 136,
-        "kfintech": 136
+        "mufg_intime": 137,
+        "bigshare": 137,
+        "skyline": 137,
+        "integrated": 137,
+        "kfintech": 137
       },
       "flows_checks": {
-        "runs": 136,
+        "runs": 137,
         "ok": 0,
-        "skipped": 136,
+        "skipped": 137,
         "sources": [
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "last_day": 1
+      },
+      "sent_count": 1,
       "failed_count": 0
     },
     "2026-12-29": {
