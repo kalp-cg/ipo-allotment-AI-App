@@ -149,6 +149,44 @@ class TestSubscription(unittest.TestCase):
         self.assertEqual(restored[0]["subscription"]["total"], 5.4)
         self.assertIn("Groww", restored[0]["sources"]["subscription"]["name"])
 
+    def test_rates_of_a_thousand_times_have_a_comma(self) -> None:
+        self.assertEqual(parse_day_wise(PAGE.replace("2.35x", "1,037.57x"))[-1]["total"], 1037.57)
+
+    def _groww(self, at: str, total: float):
+        def page(props):
+            return FetchResult(ok=True, text='<script id="__NEXT_DATA__" type="application/json">'
+                               + json.dumps({"props": {"pageProps": props}}) + "</script>")
+        rates = [{"category": c, "subscriptionRate": total} for c in ("QIB", "NII", "RETAIL", "TOTAL")]
+        return lambda u: page({"openDataList": [{"searchId": "e", "symbol": "E", "companyName": "Encube Ethicals"}]}) \
+            if u.endswith("/ipo") else page({"ipoData": {"symbol": "E", "subscriptionUpdatedAt": at, "subscriptionRates": rates}})
+
+    def test_groww_never_leaves_old_demand_beside_its_rates(self) -> None:
+        table = [{"category": "Total", "offered_shares": 100, "applied_shares": 235, "times": 2.35, "demand_cr": 1.0}]
+        prev = encube()
+        attach_subscriptions([prev], lambda _u: FetchResult(ok=True, text=PAGE), {}, [], "2026-12-04T12:00:00Z")
+        prev["subscription_detail"] = table
+        down = lambda _u: FetchResult(ok=False, error="down")
+        # A little newer: InvestorGain's complete numbers stay, the list page's total does not mix in.
+        kept = encube(subscription={"total": 9.0})
+        attach_subscriptions([kept], down, {"encube": prev}, [], "2026-12-04T12:00:00Z", groww_fetch=self._groww("2026-12-04T17:30:00", 3.0))
+        self.assertEqual((kept["subscription"]["total"], kept["subscription_detail"]), (2.35, table))
+        # The next day: a new day, and no old demand.
+        moved = encube()
+        attach_subscriptions([moved], down, {"encube": prev}, [], "2026-12-05T06:00:00Z", groww_fetch=self._groww("2026-12-05T10:16:00", 5.0))
+        self.assertEqual([d["total"] for d in moved["day_wise_subscription"]][1:], [2.35, 5.0])
+        self.assertNotIn("subscription_detail", moved)
+
+    def test_mismatched_final_numbers_are_read_again(self) -> None:
+        # 30 Dec 2026: 5.38x beside a table saying 0.33x was marked final.
+        wrong = encube(status="allotment_pending", subscription_final=True, subscription={"total": 5.38},
+                       day_wise_subscription=[{"day": "Day 1", "date": "4th Dec 2026 16:56", "total": 5.38}],
+                       subscription_detail=[{"category": "Total", "times": 0.33, "demand_cr": 116.01}])
+        now = encube(status="allotment_pending", aggregator_url=None)  # the link is remembered too
+        attach_subscriptions([now], lambda _u: FetchResult(ok=True, text=PAGE), {"encube": wrong}, [], "2026-12-04T14:00:00Z")
+        self.assertEqual(now["subscription"]["total"], 2.35)
+        self.assertEqual(len(now["day_wise_subscription"]), 2)
+        self.assertTrue(now["subscription_final"])
+
 
 if __name__ == "__main__":
     unittest.main()

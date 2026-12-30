@@ -110,7 +110,8 @@ def parse_gmp_report(page_html: str, now_utc: datetime | None = None) -> list[di
         sub = _num(_text(cells.get("Sub", "")))
         size = _num(_text(cells.get("IPO Size", "")))
         registrar = re.search(r'<a href="(https://[^"]+)"[^>]*title="Check Allotment"', name_html)
-        link = re.search(r'<a href="(/gmp/[^"]+)"', name_html)
+        # /gmp/ until 28 Dec 2026, /ipo/ since. Kept as /gmp/: installed apps and the archive expect that form.
+        link = re.search(r'<a href="/(?:gmp|ipo)/([^"]+)"', name_html)
         updated = re.match(r"\s*(\d{1,2}-[A-Za-z]{3})\s+(\d{1,2}):(\d{2})", _text(cells.get("Updated-On", "")))
         updated_iso = None
         if updated and (d := _day_month(updated.group(1), today)):
@@ -136,7 +137,7 @@ def parse_gmp_report(page_html: str, now_utc: datetime | None = None) -> list[di
                 "dates": dates,
                 "listing_price": float(listing.group(1)) if listing else None,
                 "registrar_url": registrar.group(1) if registrar else None,
-                "detail_url": f"https://www.investorgain.com{link.group(1)}" if link else None,
+                "detail_url": f"https://www.investorgain.com/gmp/{link.group(1)}" if link else None,
                 "updated_at": updated_iso,
             }
         )

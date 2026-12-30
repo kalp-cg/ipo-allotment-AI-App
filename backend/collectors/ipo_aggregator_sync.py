@@ -127,6 +127,9 @@ def _append_live_exchange_ipos(
             live_errors.append(f"Exchange parse error ({url}): {exc}")
 
 
+NO_LINKS = "GMP report: no IPO links"  # run_pipeline fails the run on this, which opens the alert issue
+
+
 def _merge_live_gmp(
     ipos: list[dict[str, Any]],
     robots: RobotsChecker,
@@ -147,6 +150,8 @@ def _merge_live_gmp(
     elif not rows:
         live_errors.append("GMP report: no rows parsed (layout changed?)")
     else:
+        if not any(r["detail_url"] for r in rows):
+            live_errors.append(f"{NO_LINKS}: subscription and company pages cannot be read (layout changed?)")
         merge_gmp_rows(ipos, rows, ts, previous_history=previous_history)
         have = {normalize_name(r["name"]) for r in rows if r["gmp_inr"] is not None}
 

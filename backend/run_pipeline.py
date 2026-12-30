@@ -26,6 +26,7 @@ from collectors.glossary_builder import build_glossary_payload, validate_glossar
 from collectors.ipo_checks import analyst_checks, full_year_pe
 from collectors.ipo_collector import collect_ipos, compute_data_health, keep_allotment_out, validate_ipos_payload
 from collectors.gmp_collector import SHOW_GMP, drop_gmp, keep_last_gmp
+from collectors.ipo_aggregator_sync import NO_LINKS
 from collectors.ipo_history import backfill_logo_urls, carry_registrar_metadata, collect_history, fill_archive_gmp, validate_history_payload
 from collectors.logo_mirror import mirror_logos
 from collectors.news_collector import collect_news, validate_news_payload
@@ -279,6 +280,8 @@ def run_pipeline(
         ipos_status = {"ok": False, "errors": ipos_errs, "last_attempt_at": ts}
         ipos_payload = load_previous_json(ipos_path, {"ipos": []})
     collectors_status["ipos"] = ipos_status
+    if any(w.startswith(NO_LINKS) for w in ipos_status.get("warnings") or []):
+        all_ok = False  # 28 Dec 2026: this went unnoticed for two days and bids went stale
     if app_errors := write_app_files(output_dir, ipos_payload):
         ipos_status.setdefault("warnings", []).extend(f"app files: {e}" for e in app_errors[:5])
     # What phones need for their 15-minute background check: about 1 KB instead of 100+.

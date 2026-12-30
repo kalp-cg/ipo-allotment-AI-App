@@ -18,6 +18,7 @@ from .ipo_registrar_sync import _registrar_tokens, _score_registrar_match
 
 IST = timezone(timedelta(hours=5, minutes=30))
 PER_RUN = 20
+GROWW_LEAD = timedelta(minutes=45)  # Groww has no shares or demand, so it replaces InvestorGain only when that is this far behind
 FINAL_AFTER_HOUR = 19  # IST on the close date: the exchanges' last numbers are in by then
 SOURCE_NAME = "InvestorGain subscription (unofficial)"
 GROWW_IPO_URL = "https://groww.in/ipo"
@@ -48,7 +49,7 @@ def parse_day_wise(page: str) -> list[dict[str, Any]]:
             continue
         row: dict[str, Any] = {"day": cells[0], "date": cells[1]}
         for head, cell in zip(heads[2:], cells[2:]):
-            m = re.match(r"([\d.]+)x", cell)
+            m = re.match(r"([\d.]+)x", cell.replace(",", ""))
             if head in _COLUMNS and m:
                 row[_COLUMNS[head]] = float(m.group(1))
         if "total" in row:
@@ -203,6 +204,18 @@ def _match_groww_item(ipo: dict[str, Any], rows: list[dict[str, Any]]) -> dict[s
     return best_row
 
 
+def _from_groww(ipo: dict[str, Any]) -> bool:
+    return ((ipo.get("sources") or {}).get("subscription") or {}).get("name") == GROWW_SOURCE_NAME
+
+
+def _consistent(ipo: dict[str, Any]) -> bool:
+    """The table of shares and demand must be from the same moment as the rates shown beside it."""
+    days = ipo.get("day_wise_subscription") or []
+    table = next((r["times"] for r in ipo.get("subscription_detail") or [] if r.get("category") == "Total"), None)
+    total = days[-1].get("total") if days else None
+    return table is None or total is None or abs(table - total) <= max(0.02, 0.02 * total)
+
+
 def attach_subscriptions(
     ipos: list[dict[str, Any]],
     fetch_page: Callable[[str], FetchResult],
@@ -217,21 +230,25 @@ def attach_subscriptions(
     groww_rows: list[dict[str, Any]] = []
     for ipo in sorted(ipos, key=lambda i: (i.get("dates") or {}).get("close") or "9999"):  # closing soonest first
         prev = previous_by_id.get(ipo["id"], {})
+        if prev.get("aggregator_url") and not ipo.get("aggregator_url"):
+            ipo["aggregator_url"] = prev["aggregator_url"]
         if prev.get("day_wise_subscription") and not ipo.get("day_wise_subscription"):
             ipo["day_wise_subscription"] = prev["day_wise_subscription"]
-            ipo["subscription_final"] = prev.get("subscription_final", False)
+            ipo["subscription_final"] = bool(prev.get("subscription_final")) and _consistent(prev)
             if prev.get("subscription_detail"):
                 ipo["subscription_detail"] = prev["subscription_detail"]
             last = prev["day_wise_subscription"][-1]
             sub = ipo.setdefault("subscription", {})
-            restored_final = bool(prev.get("subscription_final"))
+            restored_final = ipo["subscription_final"]
+            # The list page also gives a total: never show it beside category rates from another moment.
+            official = ((ipo.get("sources") or {}).get("subscription") or {}).get("official") is True
             for k in ("retail", "nii", "qib", "total"):
-                if k in last and (restored_final or not sub.get(k)):
+                if k in last and (restored_final or not official or not sub.get(k)):
                     sub[k] = last[k]
             prev_sub_src = (prev.get("sources") or {}).get("subscription")
             if isinstance(prev_sub_src, dict):
                 sources = ipo.setdefault("sources", {})
-                if restored_final or not sources.get("subscription"):
+                if restored_final or not official or not sources.get("subscription"):
                     sources["subscription"] = dict(prev_sub_src)
         if prev.get("symbol") and not ipo.get("symbol"):
             ipo["symbol"] = prev["symbol"]
@@ -252,8 +269,7 @@ def attach_subscriptions(
                 last = days[-1]
                 ig_dt = _parse_investorgain_time(str(last.get("date") or ""))
                 ipo["day_wise_subscription"] = days
-                if detail := parse_bid_table(res.text):
-                    ipo["subscription_detail"] = detail
+                ipo["subscription_detail"] = parse_bid_table(res.text)
                 ipo["subscription"] = {
                     **ipo.get("subscription", {}),
                     **{k: last[k] for k in ("retail", "nii", "qib", "total") if k in last},
@@ -281,8 +297,12 @@ def attach_subscriptions(
                     if g_detail.get("symbol") and not ipo.get("symbol"):
                         ipo["symbol"] = g_detail["symbol"]
                     g_dt = g_detail.get("updated_at")
-                    groww_newer = (not days) or (
-                        g_dt is not None and (ig_dt is None or g_dt - ig_dt > timedelta(seconds=60))
+                    known = ipo.get("day_wise_subscription") or []  # InvestorGain's, now or from an earlier run
+                    known_dt = ig_dt or (_parse_investorgain_time(str(known[-1].get("date") or "")) if known else None)
+                    from_groww = not days and _from_groww(ipo)
+                    lead = timedelta(seconds=60) if from_groww else GROWW_LEAD
+                    groww_newer = known_dt is None or (
+                        g_dt is not None and (g_dt - known_dt > lead or g_dt.date() > known_dt.date())
                     )
                     if groww_newer:
                         rates = g_detail["rates"]
@@ -293,8 +313,8 @@ def attach_subscriptions(
                         if g_dt is not None:
                             stamp = _format_subscription_stamp(g_dt)
                             existing_days = list(ipo.get("day_wise_subscription") or [])
-                            if existing_days and (ig_dt is None or ig_dt.date() == g_dt.date()):
-                                existing_days[-1] = {**existing_days[-1], "date": stamp, **rates}
+                            if existing_days and (known_dt is None or known_dt.date() == g_dt.date()):
+                                existing_days[-1] = {"day": existing_days[-1]["day"], "date": stamp, **rates}
                             else:
                                 day_label = f"Day {len(existing_days) + 1}" if existing_days else "Latest"
                                 existing_days.append({"day": day_label, "date": stamp, **rates})
@@ -303,10 +323,15 @@ def attach_subscriptions(
                         else:
                             src_at = ts
                         ipo.setdefault("sources", {})["subscription"] = make_source(GROWW_SOURCE_NAME, False, src_at)
+                        ipo.pop("subscription_detail", None)  # an older moment's shares and demand
                         updated = True
+
+        if not _consistent(ipo):
+            errors.append(f"Subscription {ipo['id']}: shares table does not match the rates, hidden")
+            ipo.pop("subscription_detail", None)
 
         if updated:
             close = (ipo.get("dates") or {}).get("close", "")[:10]
             ipo["subscription_final"] = ipo.get("status") != "open" and (
-                now.date().isoformat() > close or now.hour >= FINAL_AFTER_HOUR
+                now.date().isoformat() > close or (now.hour >= FINAL_AFTER_HOUR and not _from_groww(ipo))
             )

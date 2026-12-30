@@ -17,7 +17,7 @@ from collectors.gmp_collector import (
     parse_gmp_report,
     parse_ipomarket_gmp,
 )
-from collectors.ipo_aggregator_sync import _merge_live_gmp
+from collectors.ipo_aggregator_sync import NO_LINKS, _merge_live_gmp
 
 FIXTURE = (Path(__file__).parent / "fixtures" / "gmp_report.html").read_text(encoding="utf-8")
 IPOMARKET = (Path(__file__).parent / "fixtures" / "gmp_ipomarket.html").read_text(encoding="utf-8")
@@ -47,6 +47,18 @@ class TestGmpParser(unittest.TestCase):
             {"open": "2026-12-03", "close": "2026-12-07", "allotment": "2026-12-08", "listing": "2026-12-10"},
         )
         self.assertEqual(r["updated_at"], "2026-12-05T18:07:00Z")  # 5-Dec 23:37 IST
+
+    def test_links_moved_from_gmp_to_ipo(self) -> None:
+        """28 Dec 2026: every link changed, nothing was found and nobody was told."""
+        moved = FIXTURE.replace('href="/gmp/', 'href="/ipo/')
+        self.assertNotEqual(moved, FIXTURE)
+        links = [r["detail_url"] for r in parse_gmp_report(moved, now_utc=NOW)]
+        self.assertEqual(links, [r["detail_url"] for r in parse_gmp_report(FIXTURE, now_utc=NOW)])
+        self.assertTrue(any("/gmp/" in (u or "") for u in links))
+        errors: list[str] = []
+        page = FetchResult(ok=True, text=FIXTURE.replace('href="/gmp/', 'href="/new/'))
+        _merge_live_gmp([], None, None, "2026-12-06T06:00:00Z", errors, {}, now_utc=NOW, fetch_fn=lambda *a, **k: page)
+        self.assertTrue(errors and errors[0].startswith(NO_LINKS))
 
     def test_sme_without_gmp_and_upcoming(self) -> None:
         r = self.rows["Aditya Creative Ornaments"]
