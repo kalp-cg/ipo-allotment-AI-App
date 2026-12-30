@@ -18,6 +18,7 @@ from .ipo_registrar_sync import _registrar_tokens, _score_registrar_match
 
 IST = timezone(timedelta(hours=5, minutes=30))
 PER_RUN = 20
+REPAIRS_PER_RUN = 5  # finished IPOs whose bids were lost: read again, at most once a day each
 GROWW_LEAD = timedelta(minutes=45)  # Groww has no shares or demand, so it replaces InvestorGain only when that is this far behind
 FINAL_AFTER_HOUR = 19  # IST on the close date: the exchanges' last numbers are in by then
 SOURCE_NAME = "InvestorGain subscription (unofficial)"
@@ -224,7 +225,7 @@ def attach_subscriptions(
     ts: str,
     groww_fetch: Callable[[str], FetchResult] | None = None,
 ) -> None:
-    budget = PER_RUN
+    budget, repairs = PER_RUN, REPAIRS_PER_RUN
     now = datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(IST)
     groww_loaded = False
     groww_rows: list[dict[str, Any]] = []
@@ -252,10 +253,21 @@ def attach_subscriptions(
                     sources["subscription"] = dict(prev_sub_src)
         if prev.get("symbol") and not ipo.get("symbol"):
             ipo["symbol"] = prev["symbol"]
+        if prev.get("bids_retried_on"):
+            ipo["bids_retried_on"] = prev["bids_retried_on"]
         due = ipo.get("status") == "open" or (
             ipo.get("status") == "allotment_pending" and not ipo.get("subscription_final")
         )
         url = subscription_url(ipo.get("aggregator_url"))
+        repair = bool(
+            url and repairs > 0 and ipo.get("status") in ("allotment_out", "listed")
+            and not ipo.get("day_wise_subscription") and ipo.get("bids_retried_on") != ts[:10]
+        )
+        if repair:
+            repairs -= 1
+            budget += 1  # never at the cost of an open IPO
+            ipo["bids_retried_on"] = ts[:10]
+            due = True
         if not due or budget <= 0 or (not url and groww_fetch is None):
             continue
         budget -= 1
@@ -279,7 +291,7 @@ def attach_subscriptions(
                 errors.append(f"Subscription {ipo['id']}: {res.error}")
 
         updated = bool(days)
-        if groww_fetch is not None:
+        if groww_fetch is not None and not repair:
             if not groww_loaded:
                 groww_loaded = True
                 g_idx = groww_fetch(GROWW_IPO_URL)

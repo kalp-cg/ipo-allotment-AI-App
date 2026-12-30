@@ -171,6 +171,12 @@ class TestHalfLoadedPage(unittest.TestCase):
         self.assertEqual([i["id"] for i in ipos], ["vishwas", "encube"])
         self.assertEqual(ipos[1]["missing_since"], "2026-12-08T10:00:00Z")
         self.assertEqual(len(errors), 1)
+        # The report timed out and only another site answered: listed IPOs stay too, with their bids.
+        half, down = [row("vishwas")], ["GMP report: The read operation timed out"]
+        prev["old"]["day_wise_subscription"] = [{"day": "Day 3", "total": 9.69}]
+        c._keep_missing(half, prev, "2026-12-08T10:00:00Z", down, now)
+        self.assertEqual([i["id"] for i in half], ["vishwas", "encube", "old", "past"])
+        self.assertEqual(half[2]["day_wise_subscription"][0]["total"], 9.69)
         back = {"ipos": [row("encube", "allotment_out", allotment_live=True)]}
         self.assertEqual([e["type"] for e in detect_events({"ipos": ipos}, back)], ["allotment_live"])
         # The source is completely down: still a failed run (the last file stays), not a run full of old data.

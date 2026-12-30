@@ -174,19 +174,24 @@ def _keep_missing(
     live_errors: list[str],
     now: datetime,
 ) -> None:
-    """Keeps an IPO that temporarily drops off the source page before listing for MISSING_KEEP."""
+    """Keeps an IPO that temporarily drops off the source page before listing for MISSING_KEEP.
+
+    When the report itself failed, listed IPOs are kept too: 29 Dec 2026, one timeout dropped 31 of them
+    and they came back without their bids.
+    """
     if not ipos:
         return  # the whole source is down: the run fails and the last file stays
     ids = {i["id"] for i in ipos}
     names = {normalize_name(n) for i in ipos for n in [i["name"], *(i.get("aliases") or [])]}
     today = now.astimezone(IST).date().isoformat()
+    report_failed = any(e.startswith("GMP report:") for e in live_errors)
     for old in previous_by_id.values():
         if (
             old.get("data_origin") != "live"
-            or old.get("status") == "listed"
             or old["id"] in ids
             or normalize_name(old.get("name", "")) in names
-            or str((old.get("dates") or {}).get("listing") or "9999")[:10] < today
+            or not report_failed
+            and (old.get("status") == "listed" or str((old.get("dates") or {}).get("listing") or "9999")[:10] < today)
         ):
             continue
         since = old.get("missing_since") or ts

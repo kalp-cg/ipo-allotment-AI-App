@@ -4,7 +4,8 @@ The live GMP report only carries current IPOs, so they vanish from ipos.json aft
 This reads a public IPO performance report (robots.txt allows it; fetched politely) that has
 every listed IPO per calendar year, and publishes the last 365 days as ipos_archive.json.
 History changes at most daily, so it is re-fetched at most once every REFRESH_EVERY, except during
-market hours, when the last-traded prices (ltp) are refreshed every PRICE_REFRESH_EVERY.
+weekdays from the market's opening to midnight: the report puts in the day's closing price (ltp) some
+time in the evening, so it is asked every PRICE_REFRESH_EVERY.
 Everything here is unofficial aggregator data and is labelled as such.
 """
 
@@ -26,9 +27,9 @@ REFRESH_EVERY = timedelta(hours=20)
 PRICE_REFRESH_EVERY = timedelta(minutes=30)
 
 
-def _market_hours(now: datetime) -> bool:
+def _price_hours(now: datetime) -> bool:
     ist = now.astimezone(timezone(timedelta(hours=5, minutes=30)))
-    return ist.weekday() < 5 and (9, 15) <= (ist.hour, ist.minute) <= (16, 0)
+    return ist.weekday() < 5 and (ist.hour, ist.minute) >= (9, 15)
 LOGO_LOOKUPS_PER_RUN = 20  # detail pages per run: ~360 past IPOs get logos within a few hours, politely
 _CARRIED = (
     "profile",
@@ -133,7 +134,7 @@ def collect_history(
     generated = (previous or {}).get("generated_at")
     if previous and previous["ipos"] and generated:
         age = now - datetime.fromisoformat(generated.replace("Z", "+00:00"))
-        if age < (PRICE_REFRESH_EVERY if _market_hours(now) else REFRESH_EVERY):
+        if age < (PRICE_REFRESH_EVERY if _price_hours(now) else REFRESH_EVERY):
             return previous, {"ok": True, "count": len(previous["ipos"]), "fresh_until": generated}
 
     r, lim = robots or RobotsChecker(), limiter or DomainRateLimiter()

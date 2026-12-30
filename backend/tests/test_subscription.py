@@ -52,6 +52,30 @@ class TestSubscription(unittest.TestCase):
         self.assertEqual(len(asked), 2)  # final numbers kept, not fetched again
         self.assertEqual(again[0]["subscription"]["qib"], 1.48)
 
+    def test_lost_bids_of_a_listed_ipo_are_read_again_once_a_day(self) -> None:
+        asked = []
+        def fetch(text):
+            return lambda u: asked.append(u) or FetchResult(ok=True, text=text)
+        groww = lambda u: self.fail("not needed for a finished IPO")  # noqa: E731
+        lost = [encube(id=f"i{n}", status="listed") for n in range(7)]
+        attach_subscriptions(lost, fetch(PAGE), {}, [], "2026-12-30T04:00:00Z", groww_fetch=groww)
+        self.assertEqual(len(asked), 5)
+        self.assertEqual(lost[0]["subscription"]["qib"], 1.48)
+        self.assertTrue(lost[0]["subscription_final"])
+        # The rest follow in the next run, and what was found is not asked again.
+        again = [encube(id=f"i{n}", status="listed") for n in range(7)]
+        attach_subscriptions(again, fetch(PAGE), {i["id"]: i for i in lost}, [], "2026-12-30T04:05:00Z", groww_fetch=groww)
+        self.assertEqual(len(asked), 7)
+        self.assertTrue(all(i["day_wise_subscription"] for i in again))
+        # A page without a table is asked once a day, not every run.
+        asked.clear()
+        prev = {}
+        for ts in ("2026-12-30T04:00:00Z", "2026-12-30T04:05:00Z", "2026-12-31T04:00:00Z"):
+            ipo = encube(status="listed")
+            attach_subscriptions([ipo], fetch("<html/>"), prev, [], ts, groww_fetch=groww)
+            prev = {"encube": ipo}
+        self.assertEqual(len(asked), 2)
+
     def test_groww_newer_timestamp_overrides_stale_investorgain_and_preserves_older(self) -> None:
         groww_index = '<script id="__NEXT_DATA__" type="application/json">' + json.dumps({
             "props": {"pageProps": {"openDataList": [

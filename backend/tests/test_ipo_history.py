@@ -123,10 +123,12 @@ class TestIpoHistory(unittest.TestCase):
 
 
 class TestPriceRefresh(unittest.TestCase):
-    def test_prices_refresh_every_30_min_in_market_hours_only(self) -> None:
+    def test_prices_refresh_every_30_min_on_weekdays_until_midnight(self) -> None:
         prev = {"generated_at": "2026-12-07T04:00:00Z", "ipos": [{"id": "x", "name": "X", "dates": {"listing": "2026-12-01"}}]}
         market = datetime(2026, 12, 7, 4, 45, tzinfo=timezone.utc)  # Mon 10:15 IST, 45 min old
-        evening = datetime(2026, 12, 7, 13, 0, tzinfo=timezone.utc)  # Mon 18:30 IST, 9 h old
+        evening = datetime(2026, 12, 7, 16, 30, tzinfo=timezone.utc)  # Mon 22:00 IST: the day's closing price is in
+        night = datetime(2026, 12, 7, 20, 0, tzinfo=timezone.utc)  # Tue 01:30 IST
+        weekend = datetime(2026, 12, 5, 10, 0, tzinfo=timezone.utc)
         with mock.patch.object(ipo_history, "polite_fetch", return_value=FetchResult(ok=True, text=PAGE)) as fetch:
             payload, _ = collect_history(prev, True, robots=mock.Mock(), limiter=mock.Mock(), now_utc=market)
             self.assertTrue(fetch.called)
@@ -135,6 +137,10 @@ class TestPriceRefresh(unittest.TestCase):
             self.assertIn("ltp_at", bccl)
             fetch.reset_mock()
             collect_history(prev, True, robots=mock.Mock(), limiter=mock.Mock(), now_utc=evening)
+            self.assertTrue(fetch.called)
+            fetch.reset_mock()
+            collect_history(prev, True, robots=mock.Mock(), limiter=mock.Mock(), now_utc=night)
+            collect_history({**prev, "generated_at": "2026-12-05T04:00:00Z"}, True, robots=mock.Mock(), limiter=mock.Mock(), now_utc=weekend)
             fetch.assert_not_called()
 
     def test_carry_registrar_metadata_and_rebuild_retention(self) -> None:
