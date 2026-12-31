@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T04:29:14Z",
-  "full_run_at": "2026-12-31T02:33:16Z",
+  "generated_at": "2026-12-31T04:34:45Z",
+  "full_run_at": "2026-12-31T04:34:45Z",
   "overall_ok": true,
   "data_mode": "live",
   "collectors": {
     "ai": {
       "ok": true,
-      "summaries": 39,
+      "summaries": 38,
       "waiting": 0,
       "drafts": {
-        "oswal_cables": "slow",
         "transline_technologies": "busy",
+        "oswal_cables": "slow",
         "ndr_invit_trust_invit": "slow",
         "sobo_films_holdings": "busy",
         "supreet_chemicals": "busy",
         "maharaja_polyfab": "slow",
         "krishna_buildspace": "slow",
         "sagar_defence_engineering": "busy",
-        "neptune_holidays": "busy",
         "ecofuel_systems_india": "slow",
+        "neptune_holidays": "busy",
         "apar_advertisers": "slow",
         "ujin_pharma": "slow",
         "svatantra_microfin": "busy",
@@ -28,10 +28,9 @@
         "atomberg_technologies": "busy",
         "lalbaba_engineering": "daily_limit",
         "incred_holdings": "slow",
-        "mehta_hitech": "",
         "milestone_gears": "slow",
-        "gujarat_victory_forging": "daily_limit",
-        "yogiraj_powertech": "daily_limit"
+        "mehta_hitech": "",
+        "gujarat_victory_forging": "daily_limit"
       },
       "rewrites": 0,
       "gemini_blocked": {},
@@ -43,8 +42,8 @@
       "warnings": []
     },
     "ai_quality": {
-      "checked": 128,
-      "clean": 118,
+      "checked": 127,
+      "clean": 117,
       "issues": {
         "apar_advertisers": [
           "hard-to-copy point without page: The company operates an extensive hoarding network consistin",
@@ -68,11 +67,11 @@
           "hard-to-copy point looks generic: The company claims to be India’s second fastest‑growing dive",
           "hard-to-copy point looks generic: It offers a diversified product mix across personal, student"
         ],
-        "mother_agri_food": [
-          "hard-to-copy point looks generic: Employs fungible processing lines capable of handling 11 dis"
-        ],
         "milestone_gears": [
           "hard-to-copy point looks generic: Long-standing relationships with top 10 customers averaging "
+        ],
+        "mother_agri_food": [
+          "hard-to-copy point looks generic: Employs fungible processing lines capable of handling 11 dis"
         ],
         "foodlink_f_b_holdings": [
           "no English bottom_line",
@@ -91,13 +90,14 @@
     },
     "history": {
       "ok": true,
-      "count": 369,
-      "fresh_until": "2026-12-30T18:06:33Z",
+      "count": 364,
+      "last_success_at": "2026-12-31T04:35:18Z",
+      "errors": [],
       "warnings": []
     },
     "ipos": {
       "ok": true,
-      "last_success_at": "2026-12-31T04:29:14Z",
+      "last_success_at": "2026-12-31T04:34:45Z",
       "warnings": [
         "Exchange https://www.nseindia.com/api/ipo-current-issue: The read operation timed out",
         "Exchange https://www.nseindia.com/api/ipo-upcoming: The read operation timed out",
@@ -111,31 +111,31 @@
           "name": "MUFG Intime India",
           "ok": true,
           "error": null,
-          "at": "2026-12-31T04:29:14Z"
+          "at": "2026-12-31T04:34:45Z"
         },
         "bigshare": {
           "name": "Bigshare Services",
           "ok": false,
           "error": "HTTP 403: Forbidden",
-          "at": "2026-12-31T04:29:14Z"
+          "at": "2026-12-31T04:34:45Z"
         },
         "skyline": {
           "name": "Skyline Financial Services",
           "ok": true,
           "error": null,
-          "at": "2026-12-31T04:29:14Z"
+          "at": "2026-12-31T04:34:45Z"
         },
         "integrated": {
           "name": "Integrated Registry",
           "ok": true,
           "error": null,
-          "at": "2026-12-31T04:29:14Z"
+          "at": "2026-12-31T04:34:45Z"
         },
         "kfintech": {
           "name": "KFin Technologies",
           "ok": false,
           "error": "https://ipostatus.kfintech.com: clientId list not found in main bundle | https://ris.kfintech.com/ipostatus: HTTP 404: Not Found",
-          "at": "2026-12-31T04:29:14Z"
+          "at": "2026-12-31T04:34:45Z"
         }
       },
       "count": 40
@@ -152,29 +152,29 @@
     },
     "notification_audit": {
       "ok": true,
-      "last_success_at": "2026-12-31T04:29:14Z",
+      "last_success_at": "2026-12-31T04:34:45Z",
       "errors": [],
       "events_tracked": 103
     },
     "news": {
       "ok": true,
-      "last_success_at": "2026-12-31T02:33:52Z",
+      "last_success_at": "2026-12-31T04:35:30Z",
       "warnings": [],
-      "count": 410
+      "count": 409
     },
     "adapters": {
       "ok": true,
-      "last_success_at": "2026-12-31T02:33:16Z",
+      "last_success_at": "2026-12-31T04:34:45Z",
       "errors": []
     },
     "glossary": {
       "ok": true,
-      "last_success_at": "2026-12-31T02:33:16Z",
+      "last_success_at": "2026-12-31T04:34:45Z",
       "errors": []
     },
     "predictions": {
       "ok": true,
-      "last_success_at": "2026-12-31T02:33:16Z",
+      "last_success_at": "2026-12-31T04:34:45Z",
       "errors": []
     },
     "track_record": {
@@ -183,7 +183,7 @@
     },
     "alerts": {
       "ok": true,
-      "last_success_at": "2026-12-31T04:29:14Z",
+      "last_success_at": "2026-12-31T04:34:45Z",
       "errors": []
     },
     "data_health": {
