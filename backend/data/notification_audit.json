@@ -1,8 +1,30 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T03:18:08Z",
-  "generated_ist": "31 Dec 2026, 08:48:08 AM IST",
+  "generated_at": "2026-12-31T03:23:19Z",
+  "generated_ist": "31 Dec 2026, 08:53:19 AM IST",
   "events": [
+    {
+      "key": "new_ipo_nexa_defence",
+      "type": "new_ipo",
+      "ipo_id": "nexa_defence",
+      "title": "New IPO: Nexa Defence",
+      "body": "SME · Price ₹125 · opens 07 Jan",
+      "ist_date": "2026-12-31",
+      "detected_at": "2026-12-31T03:23:19Z",
+      "detected_ist": "31 Dec 2026, 08:53:19 AM IST",
+      "pushed_at": "2026-12-31T03:23:19Z",
+      "pushed_ist": "31 Dec 2026, 08:53:19 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": false,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "InvestorGain listing (unofficial)",
+        "category": "sme",
+        "open_date": "2027-01-07",
+        "close_date": "2027-01-11"
+      }
+    },
     {
       "key": "market_flows_2026-12-30",
       "type": "market_flows",
@@ -2202,35 +2224,37 @@
   ],
   "daily_runs": {
     "2026-12-31": {
-      "runs": 69,
+      "runs": 70,
       "first_run_at": "2026-12-30T18:31:08Z",
       "first_run_ist": "31 Dec 2026, 12:01:08 AM IST",
-      "last_run_at": "2026-12-31T03:18:08Z",
-      "last_run_ist": "31 Dec 2026, 08:48:08 AM IST",
+      "last_run_at": "2026-12-31T03:23:19Z",
+      "last_run_ist": "31 Dec 2026, 08:53:19 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 69,
+        "mufg_intime": 70,
         "bigshare": 14,
-        "skyline": 69,
-        "integrated": 69,
+        "skyline": 70,
+        "integrated": 70,
         "kfintech": 14
       },
       "registrar_total_runs": {
-        "mufg_intime": 69,
-        "bigshare": 69,
-        "skyline": 69,
-        "integrated": 69,
-        "kfintech": 69
+        "mufg_intime": 70,
+        "bigshare": 70,
+        "skyline": 70,
+        "integrated": 70,
+        "kfintech": 70
       },
       "flows_checks": {
-        "runs": 69,
+        "runs": 70,
         "ok": 0,
-        "skipped": 69,
+        "skipped": 70,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "new_ipo": 1
+      },
+      "sent_count": 1,
       "failed_count": 0
     },
     "2026-12-30": {
