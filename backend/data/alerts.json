@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T16:51:10Z",
+  "generated_at": "2026-12-31T16:55:01Z",
   "alerts": [
+    {
+      "id": "allot_oswal_cables",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "oswal_cables",
+      "ipo_name": "Oswal Cables",
+      "category": "MAINBOARD",
+      "title": "Oswal Cables (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-31T16:54:30Z",
+      "event_date": "2026-12-31",
+      "action": "open_queue"
+    },
     {
       "id": "allot_transline_technologies",
       "type": "allotment_out",

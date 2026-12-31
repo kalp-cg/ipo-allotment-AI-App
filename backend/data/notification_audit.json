@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T16:50:37Z",
-  "generated_ist": "31 Dec 2026, 10:20:37 PM IST",
+  "generated_at": "2026-12-31T16:54:30Z",
+  "generated_ist": "31 Dec 2026, 10:24:30 PM IST",
   "events": [
+    {
+      "key": "allotment_live_oswal_cables",
+      "type": "allotment_live",
+      "ipo_id": "oswal_cables",
+      "title": "Allotment out: Oswal Cables",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-31",
+      "detected_at": "2026-12-31T16:54:30Z",
+      "detected_ist": "31 Dec 2026, 10:24:30 PM IST",
+      "pushed_at": "2026-12-31T16:54:30Z",
+      "pushed_ist": "31 Dec 2026, 10:24:30 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "MUFG Intime India IPO list",
+        "allotment_sources": [
+          "registrar_api_dropdown"
+        ],
+        "adapter_id": "mufg_intime",
+        "source_at": "2026-12-31T16:54:31Z"
+      }
+    },
     {
       "key": "allotment_live_transline_technologies",
       "type": "allotment_live",
@@ -2296,40 +2320,40 @@
   ],
   "daily_runs": {
     "2026-12-31": {
-      "runs": 236,
+      "runs": 237,
       "first_run_at": "2026-12-30T18:31:08Z",
       "first_run_ist": "31 Dec 2026, 12:01:08 AM IST",
-      "last_run_at": "2026-12-31T16:50:37Z",
-      "last_run_ist": "31 Dec 2026, 10:20:37 PM IST",
+      "last_run_at": "2026-12-31T16:54:30Z",
+      "last_run_ist": "31 Dec 2026, 10:24:30 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 236,
+        "mufg_intime": 237,
         "bigshare": 42,
-        "skyline": 236,
-        "integrated": 236,
+        "skyline": 237,
+        "integrated": 237,
         "kfintech": 42
       },
       "registrar_total_runs": {
-        "mufg_intime": 236,
-        "bigshare": 236,
-        "skyline": 236,
-        "integrated": 236,
-        "kfintech": 236
+        "mufg_intime": 237,
+        "bigshare": 237,
+        "skyline": 237,
+        "integrated": 237,
+        "kfintech": 237
       },
       "flows_checks": {
-        "runs": 236,
+        "runs": 237,
         "ok": 38,
-        "skipped": 198,
+        "skipped": 199,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "allotment_live": 2,
+        "allotment_live": 3,
         "market_flows": 1,
         "new_ipo": 1
       },
-      "sent_count": 4,
+      "sent_count": 5,
       "failed_count": 0
     },
     "2026-12-30": {
