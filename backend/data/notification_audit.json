@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T23:16:41Z",
-  "generated_ist": "01 Jan 2027, 04:46:41 AM IST",
+  "generated_at": "2026-12-31T23:19:07Z",
+  "generated_ist": "01 Jan 2027, 04:49:07 AM IST",
   "events": [
+    {
+      "key": "allotment_live_conceptia_technologies",
+      "type": "allotment_live",
+      "ipo_id": "conceptia_technologies",
+      "title": "Allotment out: Conceptia Technologies",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2027-01-01",
+      "detected_at": "2026-12-31T23:19:07Z",
+      "detected_ist": "01 Jan 2027, 04:49:07 AM IST",
+      "pushed_at": "2026-12-31T23:19:07Z",
+      "pushed_ist": "01 Jan 2027, 04:49:07 AM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "Integrated Registry IPO list",
+        "allotment_sources": [
+          "registrar_api_dropdown"
+        ],
+        "adapter_id": "integrated",
+        "source_at": "2026-12-31T23:19:07Z"
+      }
+    },
     {
       "key": "allotment_live_oswal_cables",
       "type": "allotment_live",
@@ -2320,35 +2344,37 @@
   ],
   "daily_runs": {
     "2027-01-01": {
-      "runs": 42,
+      "runs": 43,
       "first_run_at": "2026-12-31T18:30:18Z",
       "first_run_ist": "01 Jan 2027, 12:00:18 AM IST",
-      "last_run_at": "2026-12-31T23:16:41Z",
-      "last_run_ist": "01 Jan 2027, 04:46:41 AM IST",
+      "last_run_at": "2026-12-31T23:19:07Z",
+      "last_run_ist": "01 Jan 2027, 04:49:07 AM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 42,
-        "skyline": 42,
-        "integrated": 42,
+        "mufg_intime": 43,
+        "skyline": 43,
+        "integrated": 43,
         "bigshare": 4,
         "kfintech": 4
       },
       "registrar_total_runs": {
-        "mufg_intime": 42,
-        "bigshare": 42,
-        "skyline": 42,
-        "integrated": 42,
-        "kfintech": 42
+        "mufg_intime": 43,
+        "bigshare": 43,
+        "skyline": 43,
+        "integrated": 43,
+        "kfintech": 43
       },
       "flows_checks": {
-        "runs": 42,
+        "runs": 43,
         "ok": 0,
-        "skipped": 42,
+        "skipped": 43,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
-      "counts_by_type": {},
-      "sent_count": 0,
+      "counts_by_type": {
+        "allotment_live": 1
+      },
+      "sent_count": 1,
       "failed_count": 0
     },
     "2026-12-31": {
