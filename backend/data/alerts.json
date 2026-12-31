@@ -1,7 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T14:31:46Z",
+  "generated_at": "2026-12-31T14:35:41Z",
   "alerts": [
+    {
+      "id": "allot_shriram_food_industry",
+      "type": "allotment_out",
+      "severity": "high",
+      "ipo_id": "shriram_food_industry",
+      "ipo_name": "Shriram Food Industry",
+      "category": "MAINBOARD",
+      "title": "Shriram Food Industry (Mainboard)",
+      "body": "Allotment is out. Tap to check all your PANs.",
+      "detected_at": "2026-12-31T14:35:07Z",
+      "event_date": "2026-12-31",
+      "action": "open_queue"
+    },
     {
       "id": "flows_2026-12-31",
       "type": "market_flows",

@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T14:31:29Z",
-  "generated_ist": "31 Dec 2026, 08:01:29 PM IST",
+  "generated_at": "2026-12-31T14:35:07Z",
+  "generated_ist": "31 Dec 2026, 08:05:07 PM IST",
   "events": [
+    {
+      "key": "allotment_live_shriram_food_industry",
+      "type": "allotment_live",
+      "ipo_id": "shriram_food_industry",
+      "title": "Allotment out: Shriram Food Industry",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-31",
+      "detected_at": "2026-12-31T14:35:07Z",
+      "detected_ist": "31 Dec 2026, 08:05:07 PM IST",
+      "pushed_at": "2026-12-31T14:35:07Z",
+      "pushed_ist": "31 Dec 2026, 08:05:07 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "MUFG Intime India IPO list",
+        "allotment_sources": [
+          "registrar_api_dropdown"
+        ],
+        "adapter_id": "mufg_intime",
+        "source_at": "2026-12-31T14:35:07Z"
+      }
+    },
     {
       "key": "market_flows_2026-12-31",
       "type": "market_flows",
@@ -2248,39 +2272,40 @@
   ],
   "daily_runs": {
     "2026-12-31": {
-      "runs": 207,
+      "runs": 208,
       "first_run_at": "2026-12-30T18:31:08Z",
       "first_run_ist": "31 Dec 2026, 12:01:08 AM IST",
-      "last_run_at": "2026-12-31T14:31:29Z",
-      "last_run_ist": "31 Dec 2026, 08:01:29 PM IST",
+      "last_run_at": "2026-12-31T14:35:07Z",
+      "last_run_ist": "31 Dec 2026, 08:05:07 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 207,
+        "mufg_intime": 208,
         "bigshare": 38,
-        "skyline": 207,
-        "integrated": 207,
+        "skyline": 208,
+        "integrated": 208,
         "kfintech": 38
       },
       "registrar_total_runs": {
-        "mufg_intime": 207,
-        "bigshare": 207,
-        "skyline": 207,
-        "integrated": 207,
-        "kfintech": 207
+        "mufg_intime": 208,
+        "bigshare": 208,
+        "skyline": 208,
+        "integrated": 208,
+        "kfintech": 208
       },
       "flows_checks": {
-        "runs": 207,
+        "runs": 208,
         "ok": 37,
-        "skipped": 170,
+        "skipped": 171,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
+        "allotment_live": 1,
         "market_flows": 1,
         "new_ipo": 1
       },
-      "sent_count": 2,
+      "sent_count": 3,
       "failed_count": 0
     },
     "2026-12-30": {
