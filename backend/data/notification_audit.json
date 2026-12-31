@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T15:15:58Z",
-  "generated_ist": "31 Dec 2026, 08:45:58 PM IST",
+  "generated_at": "2026-12-31T15:20:50Z",
+  "generated_ist": "31 Dec 2026, 08:50:50 PM IST",
   "events": [
+    {
+      "key": "allotment_live_transline_technologies",
+      "type": "allotment_live",
+      "ipo_id": "transline_technologies",
+      "title": "Allotment out: Transline Technologies",
+      "body": "Tap to check every saved PAN in one go.",
+      "ist_date": "2026-12-31",
+      "detected_at": "2026-12-31T15:20:50Z",
+      "detected_ist": "31 Dec 2026, 08:50:50 PM IST",
+      "pushed_at": "2026-12-31T15:20:50Z",
+      "pushed_ist": "31 Dec 2026, 08:50:50 PM IST",
+      "delivery_status": "sent",
+      "wake_sent": true,
+      "attempts": 1,
+      "last_error": null,
+      "source_info": {
+        "source": "IPOji status (unofficial)",
+        "allotment_sources": [
+          "ipoji_status"
+        ],
+        "adapter_id": "bigshare",
+        "source_at": "2026-12-31T15:20:50Z"
+      }
+    },
     {
       "key": "allotment_live_shriram_food_industry",
       "type": "allotment_live",
@@ -2272,40 +2296,40 @@
   ],
   "daily_runs": {
     "2026-12-31": {
-      "runs": 216,
+      "runs": 217,
       "first_run_at": "2026-12-30T18:31:08Z",
       "first_run_ist": "31 Dec 2026, 12:01:08 AM IST",
-      "last_run_at": "2026-12-31T15:15:58Z",
-      "last_run_ist": "31 Dec 2026, 08:45:58 PM IST",
+      "last_run_at": "2026-12-31T15:20:50Z",
+      "last_run_ist": "31 Dec 2026, 08:50:50 PM IST",
       "registrar_ok_runs": {
-        "mufg_intime": 216,
+        "mufg_intime": 217,
         "bigshare": 39,
-        "skyline": 216,
-        "integrated": 216,
+        "skyline": 217,
+        "integrated": 217,
         "kfintech": 39
       },
       "registrar_total_runs": {
-        "mufg_intime": 216,
-        "bigshare": 216,
-        "skyline": 216,
-        "integrated": 216,
-        "kfintech": 216
+        "mufg_intime": 217,
+        "bigshare": 217,
+        "skyline": 217,
+        "integrated": 217,
+        "kfintech": 217
       },
       "flows_checks": {
-        "runs": 216,
+        "runs": 217,
         "ok": 38,
-        "skipped": 178,
+        "skipped": 179,
         "sources": [
           "5paisa FII/DII data (unofficial, exchange provisional figures)",
           "NiftyTrader FII/DII data (unofficial, exchange provisional figures)"
         ]
       },
       "counts_by_type": {
-        "allotment_live": 1,
+        "allotment_live": 2,
         "market_flows": 1,
         "new_ipo": 1
       },
-      "sent_count": 3,
+      "sent_count": 4,
       "failed_count": 0
     },
     "2026-12-30": {
