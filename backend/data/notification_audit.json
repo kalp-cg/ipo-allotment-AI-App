@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T18:25:19Z",
-  "generated_ist": "01 Jan 2027, 11:55:19 PM IST",
+  "generated_at": "2027-01-01T18:30:22Z",
+  "generated_ist": "02 Jan 2027, 12:00:22 AM IST",
   "events": [
     {
       "key": "market_flows_2027-01-01",
@@ -2367,6 +2367,36 @@
     }
   ],
   "daily_runs": {
+    "2027-01-02": {
+      "runs": 1,
+      "first_run_at": "2027-01-01T18:30:22Z",
+      "first_run_ist": "02 Jan 2027, 12:00:22 AM IST",
+      "last_run_at": "2027-01-01T18:30:22Z",
+      "last_run_ist": "02 Jan 2027, 12:00:22 AM IST",
+      "registrar_ok_runs": {
+        "mufg_intime": 1,
+        "skyline": 1,
+        "integrated": 1
+      },
+      "registrar_total_runs": {
+        "mufg_intime": 1,
+        "bigshare": 1,
+        "skyline": 1,
+        "integrated": 1,
+        "kfintech": 1
+      },
+      "flows_checks": {
+        "runs": 1,
+        "ok": 0,
+        "skipped": 1,
+        "sources": [
+          "5paisa FII/DII data (unofficial, exchange provisional figures)"
+        ]
+      },
+      "counts_by_type": {},
+      "sent_count": 0,
+      "failed_count": 0
+    },
     "2027-01-01": {
       "runs": 259,
       "first_run_at": "2026-12-31T18:30:18Z",
