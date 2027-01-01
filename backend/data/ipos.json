@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01T03:20:30Z",
+  "generated_at": "2027-01-01T03:25:35Z",
   "data_mode": "live",
   "ipos": [
     {
@@ -38,12 +38,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
           "official": false,
-          "at": "2026-12-31T03:23:19Z"
+          "at": "2027-01-01T03:25:35Z"
         }
       },
       "data_origin": "live",
@@ -54,6 +54,62 @@
         "anchor": {
           "date": "2027-01-06"
         },
+        "reservation": [
+          {
+            "category": "QIB",
+            "shares": 1566000,
+            "pct": 46.55,
+            "net_pct": 49.53
+          },
+          {
+            "category": "Anchor Investor",
+            "shares": 938000,
+            "pct": 27.88,
+            "is_sub": true
+          },
+          {
+            "category": "QIB (Ex. Anchor)",
+            "shares": 628000,
+            "pct": 18.67,
+            "is_sub": true
+          },
+          {
+            "category": "NII (HNI)",
+            "shares": 486000,
+            "pct": 14.45,
+            "net_pct": 15.37
+          },
+          {
+            "category": "bNII > ₹10L",
+            "shares": 324000,
+            "pct": 9.63,
+            "is_sub": true
+          },
+          {
+            "category": "sNII < ₹10L",
+            "shares": 162000,
+            "pct": 4.82,
+            "is_sub": true
+          },
+          {
+            "category": "Retail",
+            "shares": 1110000,
+            "pct": 33.0,
+            "net_pct": 35.1
+          },
+          {
+            "category": "Market Maker",
+            "shares": 202000,
+            "pct": 6.0
+          },
+          {
+            "category": "Total",
+            "shares": 3364000,
+            "pct": 100.0,
+            "net_pct": 100.0,
+            "is_total": true
+          }
+        ],
         "anchor_lockin": {
           "half": "2027-02-10",
           "rest": "2027-04-11"
@@ -62,7 +118,7 @@
         "financials": {
           "unit": "₹ Cr",
           "periods": [
-            "30 Jun 2026",
+            "30 Sep 2026",
             "31 Mar 2026",
             "31 Mar 2025"
           ],
@@ -70,7 +126,7 @@
             {
               "label": "Assets",
               "values": [
-                28.23,
+                32.78,
                 16.39,
                 0.38
               ]
@@ -78,39 +134,39 @@
             {
               "label": "Total Income",
               "values": [
-                14.43,
-                21.81,
+                29.01,
+                53.45,
                 null
               ]
             },
             {
               "label": "Profit After Tax",
               "values": [
-                2.29,
-                2.21,
+                4.58,
+                4.97,
                 -0.02
               ]
             },
             {
               "label": "EBITDA",
               "values": [
-                3.22,
-                2.96,
-                -0.03
+                6.58,
+                8.47,
+                2.65
               ]
             },
             {
               "label": "NET Worth",
               "values": [
-                9.81,
+                13.71,
                 7.59,
-                null
+                2.7
               ]
             },
             {
               "label": "Reserves and Surplus",
               "values": [
-                8.98,
+                4.98,
                 6.68,
                 -0.02
               ]
@@ -118,21 +174,27 @@
             {
               "label": "Total Borrowing",
               "values": [
-                8.37,
+                7.6,
                 0.21,
                 null
               ]
             }
           ]
         },
+        "pe_pre": 22.4,
+        "pe_post": 30.87,
         "promoter_holding_pre": 91.0,
         "promoter_holding_post": 66.06,
+        "market_cap_cr": 153.4,
         "kpis": {
-          "ROE": 23.39,
-          "RoNW": 23.39,
-          "PAT Margin": 15.95,
-          "EBITDA Margin": 22.4,
-          "EPS (₹)": 2.48
+          "ROE": 33.41,
+          "ROCE": 29.91,
+          "Debt / Equity": 0.55,
+          "RoNW": 33.41,
+          "PAT Margin": 9.34,
+          "EBITDA Margin": 22.73,
+          "Price to Book Value": 8.12,
+          "EPS (₹)": 5.58
         },
         "fresh_issue_cr": 39.53,
         "listing_at": "NSE SME",
@@ -146,12 +208,69 @@
         },
         "face_value": 10.0,
         "price_low": 119.0,
-        "fetched_at": "2026-12-31T03:23:19Z",
+        "fetched_at": "2027-01-01T03:25:35Z",
         "source_url": "https://www.investorgain.com/ipo/nexa-defence-ipo/2439/",
-        "v": 5
+        "v": 5,
+        "pe_annualised": 16.75
       },
       "face_value": 10.0,
       "listing_exchanges": "NSE SME",
+      "reservation": [
+        {
+          "category": "QIB",
+          "shares": 1566000,
+          "pct": 46.55,
+          "net_pct": 49.53
+        },
+        {
+          "category": "Anchor Investor",
+          "shares": 938000,
+          "pct": 27.88,
+          "is_sub": true
+        },
+        {
+          "category": "QIB (Ex. Anchor)",
+          "shares": 628000,
+          "pct": 18.67,
+          "is_sub": true
+        },
+        {
+          "category": "NII (HNI)",
+          "shares": 486000,
+          "pct": 14.45,
+          "net_pct": 15.37
+        },
+        {
+          "category": "bNII > ₹10L",
+          "shares": 324000,
+          "pct": 9.63,
+          "is_sub": true
+        },
+        {
+          "category": "sNII < ₹10L",
+          "shares": 162000,
+          "pct": 4.82,
+          "is_sub": true
+        },
+        {
+          "category": "Retail",
+          "shares": 1110000,
+          "pct": 33.0,
+          "net_pct": 35.1
+        },
+        {
+          "category": "Market Maker",
+          "shares": 202000,
+          "pct": 6.0
+        },
+        {
+          "category": "Total",
+          "shares": 3364000,
+          "pct": 100.0,
+          "net_pct": 100.0,
+          "is_total": true
+        }
+      ],
       "is_new_sme": false,
       "issue_type": "Bookbuilding IPO",
       "rhp_url": "https://www.chittorgarh.net/reports/ipo_notes/rhp_nexa_defence.pdf",
@@ -317,16 +436,16 @@
         {
           "id": "profit",
           "tone": "info",
-          "text": "Turned profitable in FY26 (₹2.2 Cr) after a loss in FY25.",
-          "text_hi": "FY25 में घाटे के बाद FY26 में मुनाफे में आई (₹2.2 Cr)।",
-          "text_gu": "FY25 માં ખોટ પછી FY26 માં નફામાં આવી (₹2.2 Cr)."
+          "text": "Turned profitable in FY26 (₹5.0 Cr) after a loss in FY25.",
+          "text_hi": "FY25 में घाटे के बाद FY26 में मुनाफे में आई (₹5.0 Cr)।",
+          "text_gu": "FY25 માં ખોટ પછી FY26 માં નફામાં આવી (₹5.0 Cr)."
         },
         {
           "id": "latest",
           "tone": "watch",
-          "text": "The 3 months to 30 Jun 2026 made ₹2.3 Cr profit, against ₹2.2 Cr in all of FY26: a much faster pace just before the IPO. Check whether it can last.",
-          "text_hi": "30 Jun 2026 तक के 3 महीनों में ₹2.3 Cr मुनाफा, जबकि पूरे FY26 में ₹2.2 Cr: IPO से ठीक पहले रफ्तार बहुत तेज़। जांचें कि यह टिक पाएगी या नहीं।",
-          "text_gu": "30 Jun 2026 સુધીના 3 મહિનામાં ₹2.3 Cr નફો, જ્યારે આખા FY26 માં ₹2.2 Cr: IPO ની બરાબર પહેલાં ઝડપ ઘણી વધારે. તે ટકી શકશે કે નહીં તે ચકાસો."
+          "text": "The 6 months to 30 Sep 2026 made ₹4.6 Cr profit, against ₹5.0 Cr in all of FY26: a much faster pace just before the IPO. Check whether it can last.",
+          "text_hi": "30 Sep 2026 तक के 6 महीनों में ₹4.6 Cr मुनाफा, जबकि पूरे FY26 में ₹5.0 Cr: IPO से ठीक पहले रफ्तार बहुत तेज़। जांचें कि यह टिक पाएगी या नहीं।",
+          "text_gu": "30 Sep 2026 સુધીના 6 મહિનામાં ₹4.6 Cr નફો, જ્યારે આખા FY26 માં ₹5.0 Cr: IPO ની બરાબર પહેલાં ઝડપ ઘણી વધારે. તે ટકી શકશે કે નહીં તે ચકાસો."
         },
         {
           "id": "debt",
@@ -337,17 +456,17 @@
         },
         {
           "id": "roe",
-          "tone": "strong",
-          "text": "Return on equity 29.1% in FY26: earns well on shareholders' money.",
-          "text_hi": "FY26 में इक्विटी पर रिटर्न 29.1%: शेयरधारकों के पैसे पर अच्छी कमाई।",
-          "text_gu": "FY26 માં ઇક્વિટી પર વળતર 29.1%: શેરધારકોના પૈસા પર સારી કમાણી."
+          "tone": "watch",
+          "text": "Return on equity 65% in FY26 is unusually high: often a sign of a very small equity base. Read the balance sheet.",
+          "text_hi": "FY26 में इक्विटी पर रिटर्न 65% असामान्य रूप से ज़्यादा है: अक्सर यह बहुत छोटे इक्विटी आधार का संकेत होता है। बैलेंस शीट पढ़ें।",
+          "text_gu": "FY26 માં ઇક્વિટી પર વળતર 65% અસામાન્ય રીતે વધુ છે: ઘણી વાર તે બહુ નાના ઇક્વિટી આધારની નિશાની હોય છે. બેલેન્સ શીટ વાંચો."
         },
         {
           "id": "cash_flow",
           "tone": "strong",
-          "text": "Cash-backed profit in FY26: operating cash flow (₹11.3 Cr, p. 327) covered net profit (₹2.2 Cr).",
-          "text_hi": "FY26 में नकदी वाला मुनाफा: ऑपरेटिंग कैश फ्लो (₹11.3 Cr, p. 327) ने शुद्ध मुनाफे (₹2.2 Cr) को पूरा किया।",
-          "text_gu": "FY26 માં રોકડવાળો નફો: ઓપરેટિંગ કેશ ફ્લો (₹11.3 Cr, p. 327) એ ચોખ્ખા નફા (₹2.2 Cr) ને આવરી લીધો."
+          "text": "Cash-backed profit in FY26: operating cash flow (₹11.3 Cr, p. 327) covered net profit (₹5.0 Cr).",
+          "text_hi": "FY26 में नकदी वाला मुनाफा: ऑपरेटिंग कैश फ्लो (₹11.3 Cr, p. 327) ने शुद्ध मुनाफे (₹5.0 Cr) को पूरा किया।",
+          "text_gu": "FY26 માં રોકડવાળો નફો: ઓપરેટિંગ કેશ ફ્લો (₹11.3 Cr, p. 327) એ ચોખ્ખા નફા (₹5.0 Cr) ને આવરી લીધો."
         },
         {
           "id": "customers",
@@ -359,9 +478,9 @@
         {
           "id": "pe",
           "tone": "info",
-          "text": "Listed rivals named in the RHP trade at 65.8 times earnings on average (65.8 to 65.8, p. 136).",
-          "text_hi": "RHP में बताई गई लिस्टेड साथी कंपनियां औसतन कमाई के 65.8 गुना पर ट्रेड होती हैं (65.8 से 65.8, p. 136)।",
-          "text_gu": "RHP માં જણાવેલી લિસ્ટેડ સાથી કંપનીઓ સરેરાશ કમાણીના 65.8 ગણા પર ટ્રેડ થાય છે (65.8 થી 65.8, p. 136)."
+          "text": "Priced at 30.9 times earnings after the issue (P/E), 22.4 before it, on the last full year's profit; 16.8 if the latest months' pace holds for a year; listed rivals named in the RHP trade at 65.8 on average (65.8 to 65.8, p. 136).",
+          "text_hi": "इश्यू के बाद कमाई का 30.9 गुना भाव (P/E), पहले 22.4, पिछले पूरे साल के मुनाफे पर; हाल के महीनों की रफ्तार पूरे साल रहे तो 16.8; RHP में बताई गई लिस्टेड साथी कंपनियां औसतन 65.8 पर ट्रेड होती हैं (65.8 से 65.8, p. 136)।",
+          "text_gu": "ઇશ્યૂ પછી કમાણીના 30.9 ગણો ભાવ (P/E), પહેલાં 22.4, છેલ્લા પૂરા વર્ષના નફા પર; તાજેતરના મહિનાઓની ઝડપ આખું વર્ષ રહે તો 16.8; RHP માં જણાવેલી લિસ્ટેડ સાથી કંપનીઓ સરેરાશ 65.8 પર ટ્રેડ થાય છે (65.8 થી 65.8, p. 136)."
         },
         {
           "id": "promoter",
@@ -587,7 +706,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -602,7 +721,7 @@
         "allotment_live": {
           "name": "Integrated Registry IPO list",
           "official": true,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         }
       },
       "data_origin": "live",
@@ -1402,7 +1521,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -1417,7 +1536,7 @@
         "allotment_live": {
           "name": "IPOji status (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         }
       },
       "data_origin": "live",
@@ -2181,7 +2300,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -2983,7 +3102,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -3768,7 +3887,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -4243,12 +4362,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -4736,7 +4855,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -5479,7 +5598,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -6009,7 +6128,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -6738,7 +6857,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -7603,7 +7722,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -8199,7 +8318,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -8842,7 +8961,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -9542,7 +9661,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -10207,7 +10326,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -10875,7 +10994,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -11547,7 +11666,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -11985,7 +12104,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -12635,7 +12754,7 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain subscription (unofficial)",
@@ -13422,12 +13541,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -14070,12 +14189,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -14678,12 +14797,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -15315,12 +15434,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -15869,12 +15988,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -16356,12 +16475,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -16911,12 +17030,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -17504,12 +17623,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -18068,12 +18187,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -18747,12 +18866,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -19304,12 +19423,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -19951,12 +20070,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -20577,12 +20696,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -21223,12 +21342,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -21826,12 +21945,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -22488,12 +22607,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -23070,12 +23189,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -23723,12 +23842,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -24282,12 +24401,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
@@ -24818,12 +24937,12 @@
         "price_band": {
           "name": "InvestorGain listing (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "subscription": {
           "name": "InvestorGain (unofficial)",
           "official": false,
-          "at": "2027-01-01T03:20:30Z"
+          "at": "2027-01-01T03:25:35Z"
         },
         "profile": {
           "name": "InvestorGain IPO page (unofficial)",
